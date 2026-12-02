@@ -62,6 +62,11 @@ For a **Room-owned pool, plunge basin, or reflecting tray** declared in
   `reflectionRegistration`; keep water texture budgets within 64 MiB). For calm
   Room pools and reflecting basins, use `surface.motion: "still"` rather than
   `"ocean"` so the Room does not fight a paired coastal View's wave solver.
+  Note that real-time Room water does not render planar mirror reflections of
+  surrounding architecture or lamps—avoid designing shallow decorative
+  reflecting pools whose hero thumbnail depends on Cycles mirror reflections
+  (dry zen gardens, stone courts, or deep plunge basins read much more honestly
+  on device).
 - Set `minimumAppVersion` to `"1.3.0"` or later (higher if subfields require it;
   check with `tools/validate_locusplace.py`).
 - If outdoor View water passes beneath a Room terrace or infinity pool, prefer
@@ -230,6 +235,26 @@ View. Instead declare the Room's exact indoor/outdoor relationship in
   instead. Readers continue honoring the field only for legacy Rooms.
 - **`viewForwardYawRadians`** (`1.2.1+`, `-π...π`): decouples the View's
   straight-ahead sky/sun direction from the first seat's facing `yawRadians`.
+- **Open-air perimeters & terrain transitions:**
+  - **Clean vertical foundations:** For towers, exterior stairs, and masonry
+    plinths paired with terrain Views, a tight, accurate
+    `viewGroundFootprint.polygons` plus deep vertical retaining walls joins
+    cleanly with Locus's runtime terrain transition without needing artificial
+    rock aprons solely to hide ground gaps.
+  - **Ground-based open-air decks & patios:** Where a natural landscape
+    threshold enhances the architecture, surround the deck with a compact
+    (~`2.5–3.8 m`) organic tapered near-field terrain/rock/foliage skirt with a
+    watertight closed underside cap (for **Preview in 3D**), matching organic
+    `viewGroundFootprint.polygons`, and `inputs:opacityThreshold = 0.5` on
+    exported alpha-cutout foliage shaders so night views stay free of
+    translucent halos.
+  - **Elevated / floating terraces & water pavilions:** Open-air Rooms do not
+    all need to sit flat at ground level—cantilevered canyon decks (anchoring
+    rear piers into a sculpted cliff shoulder) and elevated or floating
+    two-tier sky terraces offer dramatic vistas above any View. For over-water
+    pavilions, extend pilings cleanly below the waterline and author
+    `viewGroundFootprint.bottomHeightsMeters` so View water flows beneath the
+    deck.
 
 ---
 

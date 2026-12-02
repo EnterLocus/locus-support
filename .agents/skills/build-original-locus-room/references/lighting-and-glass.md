@@ -36,6 +36,14 @@ group.
   receiver layer (`lighting.bakedIndirect.layers`) lights walls, floors,
   ceilings, and furniture; `illuminatedEntities` is only a secondary option for
   authored emissive washes, never a substitute for a baked receiver atlas.
+- **Do not add a decoupled luminaire switch for an `interactiveStates` fireplace or hearth.**
+  When a fireplace or firepit uses `interactiveStates` (`off`/`embers`/`full`)
+  to drive `particleEffects` flames and glowing embers, let that interactive
+  control own the hearth's illumination rather than adding a separate
+  `hearth-firelight` luminaire group that can stay lit while the fire is off.
+- **Verify complete light extinction on off states.** Inspect `all-lights-off`
+  and solo-group-off views—not only `all-on`—to confirm that switching a
+  luminaire group off leaves zero residual emissive glow or cross-layer bleed.
 - **Model physically believable fixtures with open light paths and watertight shells.**
   Connect shades, arms, mounts, and cords cleanly. Delete end caps on
   cylindrical/cone lamp shades (a capped shade traps its bulb), leave clearance

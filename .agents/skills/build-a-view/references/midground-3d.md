@@ -84,6 +84,19 @@ Practical lessons distilled from building large coastal, alpine, and stylized
   3. **Zone 4 (`skyRadiusMeters: 1600`) — far-only 2:1 panorama**: distant
      mountain peaks, sky, and open horizon water — stripped of foreground trees,
      beaches, near stacks, and painted sun discs.
+     - **Telephoto distant-ridge pass**: 4× 90° cubemap faces alone leave distant
+       alpine peaks soft (~`32 px/deg`). Follow with overlapping **`54°–58°` FOV
+       telephoto enhancement passes** (`2880×2880`, ~`50 px/deg`, stitched via
+       2-band Laplacian spherical blend) and pair with a **native 12K
+       (`12288×6144`) `sky-mask.png`** (`~1.1 px` AA ramp, `3.5–4.0 px` inward
+       trim, `12 px` upward mountain RGB bleed against ASTC 6×6) plus a 4K
+       `BOX`-downscaled `sun-disc-mask.png`.
+     - **360° periodic Fourier horizon leveling**: on coastal/ocean skyboxes,
+       use a 360° periodic harmonic horizon leveler (`wrap MAD = 0`) locking the
+       full 360° sea horizon flat at `el = -0.02°` before cutting `sky-mask.png`,
+       clearing ghost islets, and harmonizing the lower hemisphere so daytime
+       `shore` water reflections stay free of raised blue bars or vertical
+       ghost streaks.
 - **3D-baked standees (never crop-upscale from a panorama)**:
   Cropping and upscaling slices from a 12K panorama for standees produces
   blockiness, bright cutout halos, and cloned silhouettes at elevated viewpoints.

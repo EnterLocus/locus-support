@@ -107,7 +107,40 @@ far side corners), build complete full-depth door frames (jamb liners spanning
 wall thickness, threshold/sill, and interior/exterior casings rather than
 face-only trim that exposes wall edges or leaks light), and always evaluate
 vertex heights in **world space (`obj.matrix_world @ v.co`)** in grounding or
-overlap-repair scripts so non-zero object origins never float furniture. Repair
+overlap-repair scripts so non-zero object origins never float furniture.
+
+Also run these high-leverage geometric and prop audits before baking or export:
+
+- **World-space backrest lean & physical seat grounding:** Never trust Euler
+  angle sign conventions by eye—assert in world space on every backrest, back
+  cushion, and throw-pillow connected component that
+  `dot(top_25%_centroid - bottom_25%_centroid, seat_forward) < 0` (backward
+  lean `8°–22°`, `>= 2 mm` above the seat cushion, zero backrest/wall overlap).
+  Raycast downward from every declared seat's final world `(x, y, z)` to verify
+  real seat furniture and solid floor beneath it (`>= 0.5 m` inset from
+  unguarded edges), and match authentic cultural seating typology rather than
+  defaulting every deck to a generic Western sofa.
+- **No buried column caps or overlapping `LocusBakeUV` on pedestal tables:**
+  Terminate table pedestals and columns flush against the tabletop underside
+  with `cap_ends=False` (never let a capped cylinder poke inside the tabletop
+  slab) and assign strictly non-overlapping `LocusBakeUV` islands so dark
+  buried caps never project octagonal shadows onto visible tabletops.
+- **Arc-length UV1 for lathed vessels:** Parameterize `LocusBakeUV` on revolved
+  cups, vases, and bowls by cumulative profile arc length `s` across disjoint
+  islands rather than cylindrical `Z` projection, which collapses horizontal
+  lips and bases to zero texels.
+- **Post-decimate prop cleanup & honest tabletop craft:** On imported or
+  generated props, clear stale custom split normals before smooth shading, seal
+  boundary holes with island-consistent UV0 from the largest shared-edge
+  neighbor (never averaging UV0 across seams), and isolate underside faces in
+  `LocusBakeUV`. Skip unnecessary semi-transparent glass cups on tables (prone
+  to plastic appearance/sort issues), verify functional prop orientation (e.g.,
+  teapot spouts facing inward toward the tea mat), avoid decorative shallow
+  reflecting pools that rely on planar mirror reflections, and route complex
+  figurative sculptures, animals, or plush daybeds to licensed/generated meshes
+  instead of crude procedural primitives.
+
+Repair
 the source and rerender affected views. Contact sheets and geometry checks help
 organize review but do not prove app appearance. If image inspection is
 unavailable, retain the renders and report visual review as pending. Do not ask
