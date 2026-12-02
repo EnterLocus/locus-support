@@ -8,8 +8,15 @@ Covers procedural night skies (`sky`), animated painted clouds (`clouds`), and
 ## 1. Procedural night sky (`sky`, App 1.2.4+)
 
 Contract: `tools/procedural_sky.py`. Requires a `2:1` 8-bit grayscale PNG
-`sky.mask` (color type `0`, max width `4096`; white `255` admits the
-procedural sky and black `0` keeps the painted panorama).
+`sky.mask` (color type `0`; white `255` admits the procedural sky and black `0`
+keeps the painted panorama). For 12K (`12288×6144`) panoramas, **author
+`sky.mask` at native 12K (`12288×6144`)** rather than upscaling a 4K mask:
+bilinear sampling of a 4K mask produces a `7–16 px` blurry horizon halo along
+mountain silhouettes. Use a crisp `~1.1 px` AA ramp, `3.5–4.0 px` inward
+mountain-edge trim, and `12 px` upward true-crest mountain RGB bleed behind
+`mask == 255` (preventing ASTC 6×6 block bleed), and keep
+`environment.sunPath.disc.skyMask` as a separate 4K (`4096×2048`, `BOX`-downscaled)
+mask.
 
 - `stars`: procedural `seed` / `clusters` / `brightStars` or a custom `catalog`
   JSON file (`locus-star-catalog` v1, up to `20,000` stars, `<= 1 MiB`),

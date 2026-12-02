@@ -48,18 +48,27 @@ under `tools/` are CLIs versus importable Python helpers.
 
 ## Core View authoring principles
 
-- **Separate far skybox from real 3D geometry**: static panorama pixels provide
-  no depth, motion, or parallax. When a View is meant to hold up under elevated
-  Rooms or `Glide` / `Move` locomotion, keep the 2:1 panorama strictly far-only
-  (distant peaks, open horizon, sky) and build everything inside the playable
-  envelope (`< 150 m` on `skyRadiusMeters: 1600` worlds) in real 3D. Never put
-  2D cutout billboards inside the reachable/near zone.
+- **Separate far skybox from real 3D geometry & keep Views architecture-free**:
+  static panorama pixels provide no depth, motion, or parallax. When a View is
+  meant to hold up under elevated Rooms or `Glide` / `Move` locomotion, keep the
+  2:1 panorama strictly far-only (distant peaks, open horizon, sky) and build
+  everything inside the playable envelope (`< 150 m` on `skyRadiusMeters: 1600`
+  worlds) in real 3D. Never put 2D cutout billboards inside the reachable/near
+  zone, and do not bake unrequested centerpiece buildings into a View so Rooms
+  and Views remain freely composable.
 - **Design every View to coexist with arbitrary Rooms**: Room
   `viewMidgroundVisibility` (`terrainOnly`/`hidden`) is deprecated for new Rooms
   because large-scale Views keep their land in `midground.path`. Always isolate
   walkable/gradable ground in `terrainEntities`, keep the central ground gentle
   enough for Room placement, and split near props into tight-bounded individual
   units so Room keep-out hides only colliding items.
+- **Verify in harsh daylight, across midnight, and at 1:1 native zoom**:
+  twilight-only beauty renders hide ridgeline white halos, raised horizon bars,
+  flat terrain, and near/far water seams. Before device testing, inspect bright
+  Noon cardinals, pitch-down foreground, elevated overlooks (`+25 m / +45 m`),
+  midnight crossings (`23:55 / 00:00 / 00:05`) for 24-hour Views, and **1:1
+  native-resolution zoomed crops** (see
+  [Package v2 delivery](references/package-v2-delivery.md#pre-headset-visual-qa-and-common-defect-checklist)).
 - **Respect capability coexistence and version floors**:
   - `blackHole` (`1.3.4+`) and `nearOrbit` (`1.3.0+`) exclude `celestial`,
     `sky`, `media`, `midground`, `water`, `shore`, `fireflies`, `clouds`,

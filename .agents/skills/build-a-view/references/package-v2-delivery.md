@@ -138,6 +138,31 @@ with Xcode's `TextureConverter`).
   language-tagged entries (`en`, `zh-Hans`, `ja`, etc.) for `title`, `caption`,
   `libraryCaption`, `searchTerms`, `soundTitles`, and `mediaTitles`.
 
+## Pre-headset visual QA and common defect checklist
+
+Before transferring a View archive to Apple Vision Pro, inspect **1:1
+native-resolution zoomed crops** across bright Noon, Golden Hour, Twilight,
+Midnight, and (for 24-hour `sunPath` Views) a **midnight-crossing triple
+(`23:55 / 00:00 / 00:05`)** plus continuous time scrubbing (note: accelerated
+24-hour test cycles use `environment.sunPath.dayDurationSeconds`, never
+`cycleSeconds`):
+
+- **Ridgeline white halos:** native 12K `sky-mask.png` (`~1.1 px` ramp,
+  `3.5–4.0 px` inward trim, `12 px` upward mountain RGB bleed) eliminates bright
+  sky strips along distant ridges in harsh Noon daylight.
+- **Raised horizon bars & wrap seams:** 360° periodic Fourier horizon leveling
+  at `el = -0.02°` and zero-discontinuity `±180°` wrap stitching prevent
+  floating bright-blue strips and vertical reflection artifacts over `shore`.
+- **Night cyan horizon rims:** keep the night panorama's horizon band
+  (`-1.5°..+2.2°`) desaturated and dark rather than glowing chromatic blue.
+- **Flat terrain or cardboard standees:** inspect pitch-down foreground and
+  `+25 m / +45 m` overlooks at 1:1 crop for normal-mapped rocky strata, zero
+  periodic tiling, zero 2D standees inside `< 150 m`, and zero dry shelf walls
+  or cyan `/\` water-culling triangles (4-edge `shore-bed.png` tapered to
+  `<= -4.5 m`).
+- **Paired-Room compatibility:** confirm clear ground contact, glass sorting,
+  and horizon alignment alongside both ground-level and elevated Rooms.
+
 ## Pack, validate, and test on Apple Vision Pro
 
 ```sh

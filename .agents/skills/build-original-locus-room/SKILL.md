@@ -148,9 +148,21 @@ floating or intersecting objects, unsupported props, incomplete walls or door
 frames, light leaks, backwards fixtures, single-sided lamp shades culled from
 below, luminaires buried inside cabinets, clipping, poor sightlines, or clutter
 blocking the central work zone of mapped desks.
-Seat eye points belong in front of the backrest over the cushion, not at a
-chair center, and `sourceFloorOffset` must compensate for any negative-Y
-foundation plinth (`authoredFloorY - boundsMinY`). Use [Materials and export](references/materials-and-export.md)
+Seat eye points belong in front of the backrest over the cushion (not at a
+chair center), **every declared seat must sit over physical seat furniture**
+comfortably inset (`>= 0.5 m`) from unguarded drop-offs unless the creator
+explicitly requested a standing overlook, every backrest/back cushion/throw
+pillow must be mathematically verified in world space to lean **backward** away
+from the sitter (`dot(top_25%_centroid - bottom_25%_centroid, seat_forward) < 0`),
+and `sourceFloorOffset` must compensate for any negative-Y
+foundation plinth (`authoredFloorY - boundsMinY`).
+Keep `thumbnail.jpg` honest and faithful to the approved viewpoint: mount a
+complementary outdoor panorama outside windows (never blank grey), **preserve
+an approved interior thumbnail viewpoint even when revising a Room into a
+dramatic elevated or floating exterior structure** (exterior architecture
+belongs in **Preview in 3D**), and never include Cycles-only optical illusions
+(such as planar reflecting-pool mirror reflections or opaque white light-beam
+cones) that do not exist in real time. Use [Materials and export](references/materials-and-export.md)
 for export-safe PBR and [Lighting and glass](references/lighting-and-glass.md)
 for controlled fixtures, baked irradiance lighting, and glazing. A lamp that
 only glows as a fixture is incomplete when the scene calls for it to light
