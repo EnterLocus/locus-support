@@ -4324,6 +4324,9 @@
     "Adaptive Performance & smoother rendering": "Rendimiento adaptable y renderizado más fluido",
     "Locus now automatically trims background effects during movement, toolbar summon, or heavy load to keep interaction smooth while preserving sun shadows. You can adjust this anytime in Settings. Optimized sun-path lighting, Room shadow rendering, and foliage shaders further improve frame rates across complex Rooms and Views.": "Locus reduce ahora automáticamente los efectos de fondo al moverte, abrir la barra de herramientas o con mucha carga para mantener la fluidez conservando las sombras solares. Puedes ajustarlo en cualquier momento en Ajustes. Las mejoras en la iluminación solar, las sombras de la habitación y los shaders de vegetación aumentan la fluidez en habitaciones y vistas complejas.",
     "Room audio & TV playback fixes": "Correcciones de audio de habitación y reproducción de TV",
-    "Room Music now pauses automatically while Room TV audio is playing, and TV playback stops immediately when switching Rooms.": "La música de la habitación se pausa automáticamente mientras suena el audio del televisor, y la reproducción de TV se detiene al instante al cambiar de habitación."
+    "Room Music now pauses automatically while Room TV audio is playing, and TV playback stops immediately when switching Rooms.": "La música de la habitación se pausa automáticamente mientras suena el audio del televisor, y la reproducción de TV se detiene al instante al cambiar de habitación.",
+    "Inspect Rooms & Views natively on Mac, pair Apple Vision Pro or another Mac, and drop annotated feedback.": "Inspecciona Rooms y Views de forma nativa en Mac, enlaza Apple Vision Pro u otro Mac y deja comentarios con anotaciones.",
+    "Preview & iterate with Locus Studio": "Previsualiza e itera con Locus Studio",
+    "macOS workbench": "Entorno macOS"
   }
 }
