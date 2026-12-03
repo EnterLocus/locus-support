@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Preview and iterate with Locus Studio — Locus Tutorial</title>
+  <meta name="description" content="Preview Locus Rooms and Views natively on macOS RealityKit, pair Apple Vision Pro or another Mac with a 6-digit PIN, and run an annotated AI agent feedback loop.">
+  <meta property="og:title" content="Preview and iterate with Locus Studio — Locus Tutorial"><meta property="og:description" content="Native macOS RealityKit previewer, Vision Pro &amp; Mac-to-Mac live streaming, and structured feedback rounds for Room and View authoring."><meta property="og:type" content="website"><meta property="og:url" content="https://enterlocus.com/locus-studio/"><meta property="og:image" content="https://enterlocus.com/assets/tutorials/locus-studio/workbench.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/assets/tutorials/locus-studio/workbench.jpg">
+  <link rel="canonical" href="https://enterlocus.com/locus-studio/"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="/assets/search.css"><script type="module" src="/assets/search.js"></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><a class="brand" href="../" aria-label="Locus home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Locus</span></a><nav aria-label="Primary navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a aria-current="page" href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><button class="search-trigger" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button></nav></header>
+  <main data-pagefind-body id="main" class="page-main tutorial-page">
+    <header class="page-header">
+      <p class="kicker">Creator workbench · macOS</p>
+      <h1>Preview and iterate with Locus Studio.</h1>
+      <p>Locus Studio is the native macOS companion app for building Locus Rooms and Views. It renders your Package v2 assets with the exact same RealityKit pipeline as Apple Vision Pro, streams live updates over Wi-Fi, and turns your visual markup into structured feedback that AI agents can act on.</p>
+    </header>
+
+    <nav class="tutorial-toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <a href="#what-it-does">What Locus Studio does</a>
+      <a href="#explore">Explore built-in Places</a>
+      <a href="#navigation">Navigation &amp; controls</a>
+      <a href="#pair-vision-pro">Pair with Apple Vision Pro</a>
+      <a href="#pair-mac">Pair Mac-to-Mac</a>
+      <a href="#authoring-loop">Authoring &amp; feedback workflow</a>
+    </nav>
+
+    <section class="doc-section" id="what-it-does">
+      <h2>What Locus Studio does</h2>
+      <p>Building a 3D Room or 360° View normally means exporting, copying files to Apple Vision Pro, putting the headset on, taking notes from memory, and repeating. Locus Studio shortens that loop on your Mac before you ever reach for the headset:</p>
+      <div class="link-grid">
+        <div class="link-card static-card"><strong>Real RealityKit parity</strong><span>Loads the same Room v14 baked light layers, ShaderGraph materials, realtime ocean water, painted clouds, and 24-hour sun paths used on Apple Vision Pro.</span></div>
+        <div class="link-card static-card"><strong>Live Vision Pro streaming</strong><span>Built-in Bonjour preview server (<code>_locus-preview._tcp</code>) pushes new revisions straight to Places on Apple Vision Pro with zero manual re-imports.</span></div>
+        <div class="link-card static-card"><strong>Mac-to-Mac remote review</strong><span>Run your Blender or AI authoring agents on a studio Mac and review at native 60 FPS on your MacBook over LAN, Tailscale, or SSH.</span></div>
+        <div class="link-card static-card"><strong>Grounded AI feedback</strong><span>Press <code>F</code> to draw numbered circles, boxes, arrows, or pins; Locus Studio records 3D entity hits and panorama UVs into <code>_feedback/</code>.</span></div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="explore">
+      <h2>Explore the built-in Places first</h2>
+      <p>Locus Studio ships with the four official starter Places already inside the app—<strong>Atrium Loft</strong>, <strong>Courtyard Gallery</strong>, <strong>Horizon Atelier</strong>, and <strong>Autumn Hill View</strong>—so you can test seats, lighting, navigation, and annotation the moment you open it.</p>
+      <figure class="guide-figure">
+        <img src="../assets/tutorials/locus-studio/workbench.jpg" width="1600" height="989" loading="lazy" decoding="async" alt="Locus Studio workbench showing the Local and Remote sidebar tabs, Preview Drop Folder, Horizon Atelier paired with Autumn Hill View, seat cycler, bottom-right navigation and keyboard help icons, and the collapsible Room and Picture &amp; Sunlight inspector">
+        <figcaption>Locus Studio opens directly onto the bundled Places. Pick any Room and View on the left, cycle seats at the bottom-left, and toggle lamps or interactive states in the Inspector on the right.</figcaption>
+      </figure>
+      <p>Locus Studio automatically creates and watches its own sandbox-native drop folder with zero permission prompts: <code>~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/</code>. Use the <strong>Copy Path</strong> or <strong>Reveal</strong> icons under <strong>Preview Drop Folder</strong> in the sidebar to hand the path straight to your tools or AI agents. You can also drag and drop any <code>.locusplace</code>, <code>.zip</code>, unpacked Package v2 directory, or 2:1 panorama image directly onto the 3D viewport. If you open a Room with no View loaded, Locus Studio automatically supplies a neutral daylight sky outside the windows.</p>
+    </section>
+
+    <section class="doc-section" id="navigation">
+      <h2>Navigation &amp; controls</h2>
+      <p>Locus Studio is designed to feel natural on a MacBook trackpad while also supporting keyboard, mouse, and game controllers:</p>
+      <div class="link-grid">
+        <div class="link-card static-card"><strong>Trackpad &amp; mode strip</strong><span>Use the Apple Vision Pro Simulator–style icon strip in the bottom-right corner to switch drag behavior between <strong>Look</strong>, <strong>Pan &amp; Height</strong>, <strong>Move Forward/Back</strong>, and <strong>Orbit</strong>. Two-finger scroll pans or adjusts height, pinch zooms FOV, and Option-drag orbits.</span></div>
+        <div class="link-card static-card"><strong>Keyboard &amp; seats</strong><span><code>W A S D</code> moves horizontally, <code>Q / E</code> or <code>Space / C</code> changes eye height, <code>[</code> and <code>]</code> (or <code>1</code>–<code>9</code>) cycles authored seats, <code>R</code> resets to the current seat, and <code>F</code> captures and opens the annotation overlay.</span></div>
+        <div class="link-card static-card"><strong>3D object interaction</strong><span>Hover any authored lamp or interactive Room/View object (doors, louvers, hearth fire) to highlight it, then click to toggle or cycle states—matching Apple Vision Pro's gaze-and-pinch behavior. Click the keyboard button on the bottom-right strip any time for the full shortcut reference.</span></div>
+        <div class="link-card static-card"><strong>Game controller</strong><span>Connect a DualSense, Xbox, or MFi controller over Bluetooth or USB: left stick moves, right stick looks, triggers change eye height, bumpers cycle seats, and face buttons annotate or reset camera.</span></div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="pair-vision-pro">
+      <h2>Pair with Apple Vision Pro</h2>
+      <p>Once your Room or View looks right on Mac, stream it directly to Apple Vision Pro to verify real-world scale, desk alignment, presence, and comfort. Both devices only need to be on the same Wi-Fi network.</p>
+      <ol class="step-list">
+        <li><strong>Drop your packages into Locus Studio's preview folder.</strong> Copy or APFS-clone (<code>cp -c</code>) your <code>.locusplace</code> packages, unpacked Package v2 directories, or 2:1 panoramas into <code>~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/</code> (or add any extra folder via <code>⌘O</code>).</li>
+        <li><strong>Turn on Share in Locus Studio.</strong> Click <strong>Share</strong> in the top-right toolbar and toggle <strong>Live Preview Server</strong> on. Locus Studio advertises over Bonjour (<code>_locus-preview._tcp</code>) and shows a 6-digit <strong>Pairing PIN</strong>, address, and the list of published items.</li>
+        <li><strong>Pair from Locus on Apple Vision Pro.</strong> Open <strong>Places → Import → Preview from Mac</strong> (or select your discovered Mac in the Local Preview sheet), enter the 6-digit PIN once, and confirm.</li>
+        <li><strong>Try the live preview cards.</strong> Each item in your preview folder appears pinned at the front of <strong>Places</strong> with a dashed <strong>Temporary</strong> frame, its title, thumbnail, and a <strong>Try</strong> button. Whenever you save a new revision to <code>~/LocusPreview/</code>, Vision Pro receives an SSE update automatically.</li>
+      </ol>
+
+      <figure class="guide-figure">
+        <img src="../assets/tutorials/locus-studio/mac-share-pin.jpg" width="1800" height="1091" loading="lazy" decoding="async" alt="Locus Studio on Mac with the Share popover open showing Live Preview Server enabled, 6-digit Pairing PIN 424 242, local Bonjour address, paired device count, and Basalt Cliff Coast and Lighthouse Lantern Room published">
+        <figcaption><strong>Mac side:</strong> Toggle <strong>Live Preview Server</strong> inside <strong>Share</strong> to display the 6-digit PIN, Bonjour address, paired devices, and every ready package in your watched folder.</figcaption>
+      </figure>
+
+      <figure class="guide-figure">
+        <img src="../assets/tutorials/locus-studio/avp-paired-places.jpg" width="1800" height="1012" loading="lazy" decoding="async" alt="Locus on Apple Vision Pro showing Places with Temporary Preview cards for Basalt Cliff Coast and Lighthouse Lantern Room pinned at the top with Try buttons">
+        <figcaption><strong>Apple Vision Pro side:</strong> After entering the 6-digit PIN once, packages streamed from Locus Studio appear as dashed <strong>Temporary</strong> cards at the front of <strong>Places</strong>. Select <strong>Try</strong> to enter them immediately without importing them permanently.</figcaption>
+      </figure>
+
+      <div class="callout"><strong>Built-in Places stay local.</strong> Locus Studio only streams packages from your watched folders (such as <code>~/LocusPreview/</code>). Built-in Rooms and Views are never duplicated into your Vision Pro preview list.</div>
+    </section>
+
+    <section class="doc-section" id="pair-mac">
+      <h2>Pair Mac-to-Mac (Agent Mac ↔ Reviewer Mac)</h2>
+      <p>If your Blender renders or AI authoring agents run on a desktop Mac (for example, a Mac Studio) while you review on a MacBook, screen-sharing 3D RealityKit viewports drops frames. Instead, pair the two Macs directly so your MacBook renders locally at full GPU framerate:</p>
+      <ol class="step-list">
+        <li><strong>Start streaming on the Agent Mac.</strong> Either turn on <strong>Share</strong> inside Locus Studio, or run the headless CLI server in Terminal: <code>python3 scripts/locus_preview.py</code>.</li>
+        <li><strong>Open the Remote tab on your Reviewer Mac.</strong> Nearby Macs appear automatically under <strong>Nearby Macs</strong> via Bonjour. Across networks, enter the Agent Mac's Tailscale address (such as <code>mac-studio.ts.net:8420</code> or <code>100.x.y.z:8420</code>) or an SSH tunnel (<code>ssh -L 8420:127.0.0.1:8420 user@mac-studio</code> → <code>127.0.0.1:8420</code>).</li>
+        <li><strong>Enter the 6-digit PIN and click Pair.</strong> Clicking any remote item caches the package by revision and opens it locally in RealityKit. When the Agent Mac drops a new revision, your viewport hot-reloads automatically.</li>
+      </ol>
+      <figure class="guide-figure">
+        <img src="../assets/tutorials/locus-studio/mac-remote-tab.jpg" width="1600" height="989" loading="lazy" decoding="async" alt="Locus Studio showing the Remote tab in the sidebar with host:port input for LAN, Tailscale, or SSH and a 6-digit PIN pairing field">
+        <figcaption>Use the <strong>Remote</strong> tab to discover nearby Macs on LAN or connect over Tailscale / SSH. Paired Agent Macs stay saved and stream manifest updates live.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-section" id="authoring-loop">
+      <h2>Authoring &amp; AI agent feedback workflow</h2>
+      <p>Locus Studio uses a simple, file-based directory protocol inside its sandbox drop folder (<code>~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/</code>) so any human or AI authoring agent can iterate without custom daemons or permission prompts:</p>
+      <ol class="step-list">
+        <li><strong>Drop a candidate build into Locus Studio's drop folder.</strong> Pack and validate your <code>.locusplace</code> first, then place it atomically with an APFS zero-copy clone (zero permission prompts, zero extra disk space):
+          <pre><code>DROP="$HOME/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview"
+cp -c /path/to/my-room.locusplace "$DROP/.my-room.tmp" \
+  &amp;&amp; mv -f "$DROP/.my-room.tmp" "$DROP/space.my-room.locusplace"</code></pre>
+        </li>
+        <li><strong>Inspect and annotate in Locus Studio.</strong> Move to the seat or camera angle showing an issue, press <code>F</code> (or click the pencil button), draw numbered circles, rectangles, arrows, or pins, and type a short note. Each markup automatically records:
+          <ul>
+            <li><strong>Room 3D hit</strong>: intersected mesh/entity name, world &amp; Room-local meters, and distance.</li>
+            <li><strong>View direction</strong>: panorama yaw, pitch, and equirectangular <code>[u, v]</code> coordinates.</li>
+            <li><strong>Scene state</strong>: active seat, lighting overrides, exposure, and camera pose.</li>
+          </ul>
+        </li>
+        <li><strong>Click Drop Feedback (or Approve).</strong> Locus Studio writes a complete round under <code>&lt;drop-folder&gt;/_feedback/&lt;target-id&gt;/rounds/&lt;round-id&gt;/</code> (containing <code>feedback.json</code>, <code>feedback.md</code>, <code>01-annotated.png</code>, and <code>01-clean.png</code>), updates <code>latest.json</code> atomically, and copies the Markdown summary to your clipboard. If you are reviewing from a paired remote MacBook, Locus Studio automatically uploads the round via <code>POST /v1/feedback</code> straight back onto the Agent Mac's drop folder.</li>
+        <li><strong>Agent reads, fixes, and drops the next revision.</strong> Your agent reads <code>&lt;drop-folder&gt;/_feedback/&lt;target-id&gt;/latest.json</code>, fixes the editable source (<code>.blend</code> or panorama authoring files), writes <code>agent-status.json</code> (<code>"status": "addressed"</code>), and drops the updated <code>.locusplace</code> into the drop folder. Both Locus Studio and Apple Vision Pro reload live.</li>
+      </ol>
+
+      <pre><code>~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/
+  space.lighthouse-lantern-room.locusplace
+  destination.basalt-cliff-coast.locusplace
+  _feedback/
+    space.lighthouse-lantern-room/
+      latest.json
+      rounds/
+        2026-12-02T17-45-12Z_a1b2c3/
+          feedback.json        # Machine-readable locus.preview.feedback.v1
+          feedback.md          # Human + LLM summary with exact paths &amp; 3D/UV hits
+          01-annotated.png     # Screenshot with numbered markups
+          01-clean.png         # Clean screenshot without overlays
+          agent-status.json    # Optional: written by agent when addressed</code></pre>
+
+      <div class="callout"><strong>Final sign-off still belongs on Apple Vision Pro.</strong> Desktop RealityKit catches geometry, seam, UV, lighting, and material issues in seconds, while real-world scale, Room Tracking, desk alignment, and stereo comfort should always be verified on Apple Vision Pro via <strong>Share</strong>.</div>
+    </section>
+
+    <nav class="tutorial-pagination" aria-label="Tutorial navigation">
+      <a href="../tutorials/"><span>All tutorials</span><strong>Back to the tutorial hub</strong></a>
+      <a href="../make-a-room/"><span>Next</span><strong>Make your own Room</strong></a>
+    </nav>
+  </main>
+  <footer><div><span class="brand-footer">Locus</span><span>Locus for Apple Vision Pro.</span></div><nav aria-label="Footer navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><a href="https://github.com/EnterLocus/locus-support/issues/new?template=bug.yml">Report a Bug</a></nav></footer>
+</body>
+</html>
