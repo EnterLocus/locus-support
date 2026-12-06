@@ -83,6 +83,20 @@ under `tools/` are CLIs versus importable Python helpers.
   - Always pass `--current-app-version <target-version>` explicitly to
     `tools/pack_locusplace.py` and `tools/validate_locusplace.py` (default is
     conservatively `1.0.0`).
+- **Default Mac Live Preview output (Locus Studio / `~/LocusPreview/`)**: after
+  packing and validating any new or revised View `.locusplace` archive, **by
+  default always** drop an atomic real-file copy via APFS zero-copy clone
+  (`cp -c <src> <dir>/.<view-id>.tmp || cp <src> <dir>/.<view-id>.tmp; mv -f <dir>/.<view-id>.tmp <dir>/<view-id>.locusplace`
+  — **never** `ln -s` pointing outside the App Sandbox, which Locus Studio
+  rejects as `invalid`) into
+  `~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/<view-id>.locusplace`
+  when Locus Studio is installed, else `~/LocusPreview/<view-id>.locusplace`
+  (overridable via `LOCUS_PREVIEW_DIR`). Locus Studio
+  (<https://enterlocus.com/locus-studio/>) previews it live on Mac, streams it
+  to paired Apple Vision Pro headsets (Locus 1.6.3+) and remote Macs, and
+  writes review rounds back into `<preview-dir>/_feedback/<view-id>/latest.json`.
+  Skip only if the creator explicitly opts out; the preview folder is
+  disposable and never a source input.
 - **Keep verification boundaries honest**: metrics (seam ratios, sharpness
   scores, NCC) locate defects but never certify visual quality; flat renders and
   perspective audits are distinct from Locus import and physical Apple Vision

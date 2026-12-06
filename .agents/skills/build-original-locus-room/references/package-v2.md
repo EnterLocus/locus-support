@@ -158,3 +158,28 @@ proxies, baked-light-layer mixing, or the selected View. It cannot prove that a
 lamp actually changes a wall, floor, tabletop, or ceiling in the app. The
 resulting renders help find geometry, material, and camera problems but cannot
 establish lighting aesthetics, physical comfort, or real-world alignment.
+
+## Default Mac Live Preview output (Locus Studio / `~/LocusPreview/`)
+
+Once `tools/check_room.py` passes, **by default always** drop an atomic
+real-file copy via APFS zero-copy clone (never `ln -s` pointing outside the App
+Sandbox, which Locus Studio rejects as `invalid`) into the Locus Studio drop
+folder when installed, else `~/LocusPreview/` (overridable via
+`LOCUS_PREVIEW_DIR`):
+
+```sh
+STUDIO_DIR="$HOME/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview"
+PREVIEW_DIR="${LOCUS_PREVIEW_DIR:-$([ -d "$STUDIO_DIR" ] && echo "$STUDIO_DIR" || echo "$HOME/LocusPreview")}"
+mkdir -p "$PREVIEW_DIR"
+cp -c /absolute/path/to/MyRoom.locusplace "$PREVIEW_DIR/.<package-id>.tmp" \
+  || cp /absolute/path/to/MyRoom.locusplace "$PREVIEW_DIR/.<package-id>.tmp"
+mv -f "$PREVIEW_DIR/.<package-id>.tmp" "$PREVIEW_DIR/<package-id>.locusplace"
+```
+
+On APFS (macOS), `cp -c` is an instant zero-copy clone (0 extra disk space)
+that stays 100% readable inside Locus Studio's App Sandbox (falling back to
+`cp` on non-APFS volumes), and renaming `.tmp` into place prevents half-written
+`invalid` cards. Keep editable Blender files and canonical archives in the
+creator's own project directory; the preview drop folder is purely disposable
+staging, and Locus Studio writes creator markup rounds back to
+`"$PREVIEW_DIR/_feedback/<package-id>/latest.json"`.

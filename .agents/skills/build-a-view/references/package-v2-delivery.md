@@ -179,8 +179,28 @@ python3 tools/validate_locusplace.py --current-app-version <target-version> \
   and `tools/validate_locus_asset.py`) assign a new UUID on each import and
   cannot carry Package-v2-only blocks such as `midground`, `water`, `shore`,
   `clouds`, `sunPath`, `celestial`, `nearOrbit`, `blackHole`, or `gpuTextures`.
-- Transfer the validated `.locusplace` archive to Apple Vision Pro (AirDrop or
-  iCloud Drive), open **Places → Import → Import a View → Files**, pair with
-  several Rooms, inspect seams, poles, **Edit View** sliders, **Animated View**
-  off / **Reduce Motion**, and record what remains unverified until headset
-  review.
+- **Default Mac Live Preview delivery (Locus Studio / `~/LocusPreview/`, Locus 1.6.3+)**:
+  after `tools/validate_locusplace.py` passes, **by default always** drop an
+  atomic real-file copy via APFS zero-copy clone (never `ln -s` pointing
+  outside the App Sandbox, which Locus Studio rejects as `invalid`) into the
+  Locus Studio drop folder when installed, else `~/LocusPreview/` (overridable
+  via `LOCUS_PREVIEW_DIR`):
+  ```sh
+  STUDIO_DIR="$HOME/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview"
+  PREVIEW_DIR="${LOCUS_PREVIEW_DIR:-$([ -d "$STUDIO_DIR" ] && echo "$STUDIO_DIR" || echo "$HOME/LocusPreview")}"
+  mkdir -p "$PREVIEW_DIR"
+  cp -c /path/to/MyView.locusplace "$PREVIEW_DIR/.<view-id>.tmp" \
+    || cp /path/to/MyView.locusplace "$PREVIEW_DIR/.<view-id>.tmp"
+  mv -f "$PREVIEW_DIR/.<view-id>.tmp" "$PREVIEW_DIR/<view-id>.locusplace"
+  ```
+  Locus Studio (<https://enterlocus.com/locus-studio/>) watches that folder
+  automatically for instant desktop preview, live streaming to paired Apple
+  Vision Pro headsets and remote Macs, and writes annotated feedback rounds
+  back to `"$PREVIEW_DIR/_feedback/<view-id>/latest.json"`. Skip only if the
+  creator explicitly opts out; the preview drop folder is strictly disposable
+  and never a build input.
+- Alternatively (or on earlier Locus versions), transfer the validated
+  `.locusplace` archive to Apple Vision Pro (AirDrop or iCloud Drive) and open
+  **Places → Import → Import a View → Files**. On device, pair with several
+  Rooms, inspect seams, poles, **Edit View** sliders, **Animated View** off /
+  **Reduce Motion**, and record what remains unverified until headset review.
