@@ -538,3 +538,8 @@ SHA-256 values are pinned in `data/external-assets.json`.
 ## Locus 1.7.0 homepage film and poster — December 5, 2026
 
 `promo/locus-1.7-film-1080p.mp4` (1920 × 1080 H.264/AAC, 30.0 s, 15,663,484 bytes, SHA-256 `45526d6d5a66f55bc77355185f450cd1209fbc0f088effd3c3623f918f4ce034`) is web-encoded with `+faststart` from the human-recorded Apple Vision Pro launch film `Dropbox/Locus Launch Media/v1.6.3/app-preview/01-rebuilt-rooms.mp4` and hosted as an immutable object at `https://media.enterlocus.net/promo/locus-1.7-film-1080p.mp4` (pinned in `data/external-assets.json`). `assets/promo/locus-1.7-hero-poster.jpg` (1920 × 1080 JPEG, SHA-256 `b34c8cc41072a3790a79a3fef35b349d5f532010eb2c54bc000a8ea02e95b08c`) is the frame at 00:03.6 from the same recording showing Horizon Atelier overlooking the mountain cloud sea.
+
+## Locus 1.7.0 YouTube 4K masters and Scenes poster — December 6, 2026
+
+- Homepage `Watch the film` links to the 4K real Apple Vision Pro YouTube master `dcDC2-QCoPQ` (`https://www.youtube.com/watch?v=dcDC2-QCoPQ`, `01-rebuilt-rooms.mp4`, SHA-256 `1c68f45e43a62aafa3806eaf75645980ed94da77bdc2f66e3e35bbdb4b41e456`).
+- `whats-new/1-7-0/` embeds the 4K Apple Vision Pro Simulator 1.7.0 film `hVtAMKOGhj0` (`https://www.youtube.com/watch?v=hVtAMKOGhj0`, `03-new-scenes.mp4`, SHA-256 `88225daf97771d243e61015e53f4ce8ab224976a65bf1de5b2996ee76c2c0962`) with text-free poster `assets/promo/locus-1.7-scenes-poster.jpg` (1920 × 1080 JPEG, SHA-256 `a6d88594a0e3ea513f5db5daa2a4174b4803bd7a51b0f92661c8906af49fc2a9`).
