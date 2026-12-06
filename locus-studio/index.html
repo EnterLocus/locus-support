@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
   <title>Preview and iterate with Locus Studio — Locus Tutorial</title>
-  <meta name="description" content="Quick Start and complete guide to Locus Studio for macOS: preview AI-built Rooms and Views in RealityKit, drop grounded feedback, pair Apple Vision Pro, and reload live.">
-  <meta property="og:title" content="Preview and iterate with Locus Studio — Locus Tutorial"><meta property="og:description" content="Quick Start and full guide to Locus Studio: macOS RealityKit preview, annotated AI feedback, Apple Vision Pro live streaming, and Mac-to-Mac review."><meta property="og:type" content="website"><meta property="og:url" content="https://enterlocus.com/locus-studio/"><meta property="og:image" content="https://enterlocus.com/assets/tutorials/locus-studio/workbench.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/assets/tutorials/locus-studio/workbench.jpg">
+  <meta name="description" content="Quick Start and complete guide to Locus Studio for macOS: preview AI-built Rooms, Views, and Scenes in RealityKit, author .locusplace Scenes, drop grounded feedback, pair Apple Vision Pro, and reload live.">
+  <meta property="og:title" content="Preview and iterate with Locus Studio — Locus Tutorial"><meta property="og:description" content="Quick Start and full guide to Locus Studio: macOS RealityKit preview, Scene authoring, annotated AI feedback, Apple Vision Pro live streaming, and Mac-to-Mac review."><meta property="og:type" content="website"><meta property="og:url" content="https://enterlocus.com/locus-studio/"><meta property="og:image" content="https://enterlocus.com/assets/tutorials/locus-studio/workbench.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/assets/tutorials/locus-studio/workbench.jpg">
   <link rel="canonical" href="https://enterlocus.com/locus-studio/"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/docs.css">
   <link rel="stylesheet" href="/assets/search.css"><script type="module" src="/assets/search.js"></script>
@@ -24,7 +24,7 @@
     <header class="page-header">
       <p class="kicker">Creator workbench · macOS</p>
       <h1>Preview and iterate with Locus Studio.</h1>
-      <p>Locus Studio is the native macOS RealityKit companion for building Rooms and Views. Preview AI-generated builds at full fidelity, circle issues into structured agent feedback, and stream live Temporary previews to Apple Vision Pro without manual re-imports.</p>
+      <p>Locus Studio is the native macOS RealityKit companion for building Rooms, Views, and Scenes. Preview AI-generated builds at full fidelity, author and export portable Scene packages, circle issues into structured agent feedback, and stream live Temporary previews to Apple Vision Pro without manual re-imports.</p>
     </header>
 
     <nav class="tutorial-toc" aria-label="On this page">
@@ -32,6 +32,7 @@
       <a href="#quick-start">Quick Start</a>
       <a href="#navigation">Navigation &amp; buttons</a>
       <a href="#feedback">Annotate &amp; AI feedback</a>
+      <a href="#scenes">Author &amp; export Scenes</a>
       <a href="#pair-vision-pro">Pair Apple Vision Pro</a>
       <a href="#pair-mac">Pair Mac-to-Mac</a>
       <a href="#inspector">Built-in Places &amp; Inspector</a>
@@ -39,18 +40,18 @@
 
     <section class="doc-section" id="quick-start">
       <h2>Quick Start: the 6-step creator loop</h2>
-      <p>Use this loop whenever you build a Room or View with an AI coding agent. Start on Mac for fast visual markup, then verify scale and comfort on Apple Vision Pro.</p>
+      <p>Use this loop whenever you build a Room, View, or Scene with an AI coding agent. Start on Mac for fast visual markup, then verify scale and comfort on Apple Vision Pro.</p>
 
       <ol class="step-list">
         <li>
           <strong>Open Locus Studio and copy your drop folder path.</strong>
-          Locus Studio (macOS on Apple Silicon, TestFlight beta) opens with four built-in starter Places ready to explore and automatically creates its zero-prompt sandbox drop folder:
+          Locus Studio (macOS on Apple Silicon) opens with five built-in starter Places ready to explore—plus a built-in Free Views gallery—and automatically creates its zero-prompt sandbox drop folder:
           <code>~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/</code>.
           Under <strong>Preview Drop Folder</strong> in the left sidebar, click the copy button to copy that path (or the folder button to reveal it in Finder).
         </li>
         <li>
           <strong>Start your AI coding agent with Locus skills.</strong>
-          Clone <a href="https://github.com/EnterLocus/locus-support"><code>locus-support</code></a> and open a session in Codex, Claude Code, or Antigravity using the <a href="../make-a-room/"><code>build-original-locus-room</code></a> or <a href="../build-a-view/"><code>build-a-view</code></a> skill. Include the drop folder path you copied so your agent drops every validated <code>.locusplace</code> straight into Locus Studio:
+          Clone <a href="https://github.com/EnterLocus/locus-support"><code>locus-support</code></a> and open a session in Codex, Claude Code, or Antigravity using the <a href="../make-a-room/"><code>build-original-locus-room</code></a>, <a href="../build-a-view/"><code>build-a-view</code></a>, or <a href="../make-a-scene/"><code>build-a-locus-scene</code></a> skill. Include the drop folder path you copied so your agent drops every validated <code>.locusplace</code> straight into Locus Studio:
           <div class="callout agent-prompt">
             <strong class="prompt-label">Prompt for your agent</strong>
             <q>Build a cozy lakeside timber study Room using the build-original-locus-room skill. After check_room.py passes, APFS-clone (cp -c) the .locusplace file atomically into ~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/ so I can inspect it live in Locus Studio.</q>
@@ -210,6 +211,16 @@ cp -c /path/to/my-room.locusplace "$DROP/.my-room.tmp" \
           agent-status.json      # Optional: written by agent when addressed</code></pre>
     </section>
 
+    <section class="doc-section" id="scenes">
+      <h2>Author, preview &amp; export Scenes (Locus 1.7.0+)</h2>
+      <p>Locus Studio supports portable <a href="../scenes/">Scenes</a> end to end. Drop any Scene <code>.locusplace</code> into your Preview Drop Folder to inspect its Room + View pairing, lighting and sky overrides, custom seats, and custom Room Music directly in RealityKit—or compose a new Scene right inside Studio:</p>
+      <ul class="setting-list">
+        <li><strong>Capture the live look</strong> — Dial in your Room, View, solar hour, Night Sky aurora, clouds, and individual lights, then create or edit a Scene to save those overrides automatically.</li>
+        <li><strong>Capture custom seats &amp; Room Music</strong> — Fly the camera to any vantage point to record a custom Scene seat, or attach a looping music track from your Mac.</li>
+        <li><strong>Stream &amp; export</strong> — Stream the Scene live to Apple Vision Pro over LAN with <strong>Share</strong>, or export a self-contained <code>.locusplace</code> archive ready for one-tap import in <strong>Places → Imports</strong>.</li>
+      </ul>
+    </section>
+
     <section class="doc-section" id="pair-vision-pro">
       <h2>Pair with Apple Vision Pro (pure preview &amp; live reload)</h2>
       <p>Once your Room or View looks right on Mac, stream it straight to Apple Vision Pro to verify real-world scale, desk alignment, presence, and stereo comfort. Both devices only need to be on the same Wi-Fi network.</p>
@@ -249,7 +260,7 @@ cp -c /path/to/my-room.locusplace "$DROP/.my-room.tmp" \
 
     <section class="doc-section" id="inspector">
       <h2>Built-in Places &amp; Quick Settings Inspector</h2>
-      <p>Locus Studio ships with four official starter Places—<strong>Atrium Loft</strong>, <strong>Courtyard Gallery</strong>, <strong>Horizon Atelier</strong>, and <strong>Autumn Hill View</strong>—so you can test every control immediately. If you open a Room with no View selected, Locus Studio automatically supplies a neutral daylight sky outside the windows.</p>
+      <p>Locus Studio ships with five official starter Places—<strong>Atrium Loft</strong>, <strong>Courtyard Gallery</strong>, <strong>Horizon Atelier</strong>, <strong>Autumn Hill View</strong>, and <strong>Celestial Cloud Sea</strong>—plus an in-app gallery to download more free Views, so you can test every control immediately. If you open a Room with no View selected, Locus Studio automatically supplies a neutral daylight sky outside the windows.</p>
       <p>The right-hand Inspector starts collapsed to maximize the viewport. Press <kbd class="studio-kbd">⌥⌘I</kbd> (or click the Inspector button in the top-right toolbar) to open it. Every section starts collapsed and mirrors Apple Vision Pro’s Quick Settings:</p>
       <ul class="setting-list">
         <li><strong>Seats</strong> — Jump between all authored seats in the current Room.</li>
