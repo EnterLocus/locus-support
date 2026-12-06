@@ -14,16 +14,18 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><a class="brand" href="../../" aria-label="Locus home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Locus</span></a><nav aria-label="Primary navigation"><a href="../../whats-new/">What’s New</a><a href="../../gallery/">Gallery</a><a aria-current="page" href="../../tutorials/">Tutorials</a><a href="../../faq/">FAQ</a><a href="../../support/">Support</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><button class="search-trigger" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button></nav></header>
-  <main data-pagefind-body id="main" class="page-main reference-page"><article class="reference-content"><p class="kicker">Technical reference</p><h1 id="complete-locus-package-v2-authoring" tabindex="-1">Complete Locus Package v2 authoring</h1><div class="reference-tools"><a class="reference-download" href="../locusplace-format.md" download>Download Markdown</a></div><details class="reference-toc" open><summary>On this page</summary><ol><li class="reference-toc-level-2"><a href="#start-with-a-working-complete-package">Start with a working complete package</a></li><li class="reference-toc-level-2"><a href="#archive-layout">Archive layout</a></li><li class="reference-toc-level-2"><a href="#locusplacejson">locusplace.json</a></li><li class="reference-toc-level-3"><a href="#envelope-field-reference">Envelope field reference</a></li><li class="reference-toc-level-2"><a href="#remove-an-imported-package">Remove an imported package</a></li><li class="reference-toc-level-2"><a href="#package-v2-metadata-inside-the-zip">Package-v2 metadata inside the ZIP</a></li><li class="reference-toc-level-3"><a href="#view-destinationjson">View: destination.json</a></li><li class="reference-toc-level-3"><a href="#room-spacejson">Room: space.json</a></li><li class="reference-toc-level-3"><a href="#experience-experiencejson">Experience: experience.json</a></li><li class="reference-toc-level-2"><a href="#optional-capabilities-and-translated-labels">Optional capabilities and translated labels</a></li><li class="reference-toc-level-3"><a href="#room-tvs">Room TVs</a></li><li class="reference-toc-level-3"><a href="#room-interactive-states">Room interactive states</a></li><li class="reference-toc-level-3"><a href="#view-midground-animations-and-interactive-states">View midground animations and interactive states</a></li><li class="reference-toc-level-2"><a href="#required-provenance">Required provenance</a></li><li class="reference-toc-level-2"><a href="#security-and-resource-budgets">Security and resource budgets</a></li><li class="reference-toc-level-2"><a href="#files-and-url-acquisition">Files and URL acquisition</a></li><li class="reference-toc-level-2"><a href="#package-validation-and-examples">Package validation and examples</a></li><li class="reference-toc-level-3"><a href="#worked-examples-from-the-gallery">Worked examples from the Gallery</a></li></ol></details>
+  <main data-pagefind-body id="main" class="page-main reference-page"><article class="reference-content"><p class="kicker">Technical reference</p><h1 id="complete-locus-package-v2-authoring" tabindex="-1">Complete Locus Package v2 authoring</h1><div class="reference-tools"><a class="reference-download" href="../locusplace-format.md" download>Download Markdown</a></div><details class="reference-toc" open><summary>On this page</summary><ol><li class="reference-toc-level-2"><a href="#start-with-a-working-complete-package">Start with a working complete package</a></li><li class="reference-toc-level-2"><a href="#archive-layout">Archive layout</a></li><li class="reference-toc-level-2"><a href="#locusplacejson">locusplace.json</a></li><li class="reference-toc-level-3"><a href="#envelope-field-reference">Envelope field reference</a></li><li class="reference-toc-level-2"><a href="#remove-an-imported-package">Remove an imported package</a></li><li class="reference-toc-level-2"><a href="#package-v2-metadata-inside-the-zip">Package-v2 metadata inside the ZIP</a></li><li class="reference-toc-level-3"><a href="#view-destinationjson">View: destination.json</a></li><li class="reference-toc-level-3"><a href="#room-spacejson">Room: space.json</a></li><li class="reference-toc-level-3"><a href="#experience-experiencejson">Experience: experience.json</a></li><li class="reference-toc-level-2"><a href="#optional-capabilities-and-translated-labels">Optional capabilities and translated labels</a></li><li class="reference-toc-level-3"><a href="#room-tvs">Room TVs</a></li><li class="reference-toc-level-3"><a href="#room-interactive-states">Room interactive states</a></li><li class="reference-toc-level-3"><a href="#view-midground-animations-and-interactive-states">View midground animations and interactive states</a></li><li class="reference-toc-level-3"><a href="#3d-cloud-sea-room-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163">3D Cloud Sea, Room repeatable modules, and atmospheric mist (Locus 1.7.0+, protocol 1.6.3)</a></li><li class="reference-toc-level-2"><a href="#required-provenance">Required provenance</a></li><li class="reference-toc-level-2"><a href="#security-and-resource-budgets">Security and resource budgets</a></li><li class="reference-toc-level-2"><a href="#scenes-catalogscenesscene-idscenejson-app-163">Scenes (catalog/scenes/&lt;scene-id&gt;/scene.json, App 1.6.3+)</a></li><li class="reference-toc-level-2"><a href="#files-and-url-acquisition">Files and URL acquisition</a></li><li class="reference-toc-level-2"><a href="#package-validation-and-examples">Package validation and examples</a></li><li class="reference-toc-level-3"><a href="#worked-examples-from-the-gallery">Worked examples from the Gallery</a></li></ol></details>
 <p>Status: canonical publication, storage, composition and feature-complete import
 contract. Locus 1.2.1 and later accept this archive from Files or a public HTTPS
 URL for both View and Room imports. The older flat format in
 <a href="../locus-asset-format"><code>locus-asset-format.md</code></a> remains a compatibility input.</p>
 <p>A <code>.zip</code> or <code>.locusplace</code> file is one ordinary ZIP archive containing one or more
-Package-v2 Destinations (product name: Views), Spaces (Rooms), and Experiences.
-It is the secure publication and integrity envelope used by Locus itself and by
-feature-complete portable packages. The ZIP root contains <code>locusplace.json</code> and
-<code>catalog/</code> directly; do not put both inside another parent directory.</p>
+Package-v2 Destinations (product name: Views), Spaces (Rooms), Experiences, and
+Scenes (curated Room + View presets with optional light assets).
+It is the secure publication and integrity envelope used by Locus itself, Locus
+Studio, and feature-complete portable packages. The ZIP root contains
+<code>locusplace.json</code> and <code>catalog/</code> directly; do not put both inside another parent
+directory.</p>
 <p>For ordinary authoring and iteration, package one independently managed View or
 Room per archive, with its own stable <code>packageID</code>. A View-only archive and a
 Room-only archive can be paired after import while still being replaced or
@@ -47,7 +49,8 @@ reference-closure and minimum-version checks.</p>
 <p>Use this guide for the complete envelope and baseline manifests. The
 <a href="../locus-asset-format">field reference</a> documents the optional View and Room
 capabilities, their assets, ranges, and minimum app versions. The
-<a href="../../schemas/locusplace-v1.schema.json">envelope schema</a> and
+<a href="../../schemas/locusplace-v1.schema.json">envelope schema</a>,
+<a href="../../schemas/locusplace-scene-v1.schema.json">Scene schema</a>, and
 <a href="../../schemas/provenance-v1.schema.json">provenance schema</a> describe JSON shape;
 the packer and validator also check file bytes and cross-field rules. A JSON
 Schema alone cannot validate an archive or prove that it will feel comfortable
@@ -60,9 +63,10 @@ Run these commands from its root on macOS, with Python 3.9 or later and an Xcode
 for models. Advanced cloud, water reflection/contact, and sun-free-sky checks
 also need NumPy and Pillow: <code>python3 -m pip install numpy pillow</code>.</p>
 <pre><code class="language-sh">python3 examples/locusplace/build_examples.py /absolute/path/to/locusplace-examples
-python3 tools/validate_locusplace.py --current-app-version 1.4.4 /absolute/path/to/locusplace-examples/view-only.locusplace
-python3 tools/validate_locusplace.py --current-app-version 1.4.4 /absolute/path/to/locusplace-examples/room-only.locusplace
-python3 tools/validate_locusplace.py --current-app-version 1.4.4 /absolute/path/to/locusplace-examples/combined.locusplace
+python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/view-only.locusplace
+python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/room-only.locusplace
+python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/combined.locusplace
+python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/scene-only.locusplace
 </code></pre>
 <p>The target directory must be absent or empty. These tiny synthetic examples
 exercise the format; the gradient and cube are not production-quality scenery
@@ -101,15 +105,21 @@ Apple Vision Pro before sharing a finished place.</p>
     │   ├── space.json
     │   ├── provenance.json
     │   └── ...
-    └── experiences/&lt;experience-id&gt;/
-        └── experience.json
+    ├── experiences/&lt;experience-id&gt;/
+    │   └── experience.json
+    └── scenes/&lt;scene-id&gt;/
+        ├── scene.json
+        ├── provenance.json
+        ├── thumbnail.jpg        (optional)
+        └── music.m4a            (optional custom Room Music loop)
 </code></pre>
 <p>Every non-directory member other than the root <code>locusplace.json</code> must be
 declared in <code>files</code>. Every declared file must exist. The archive may contain
-only the three known catalog collections, and every file must be inside a
-package ID declared by <code>contents</code>. Package-v2 manifests remain
-forward-compatible with unknown fields, but unknown envelope fields, unsupported format versions, collections and content
-modes fail closed. Provenance follows its published schema.</p>
+only the four known catalog collections (<code>destinations</code>, <code>spaces</code>, <code>experiences</code>,
+<code>scenes</code>), and every file must be inside a package ID declared by <code>contents</code>.
+Package-v2 manifests remain forward-compatible with unknown fields, but unknown
+envelope fields, unsupported format versions, collections and content modes
+fail closed. Provenance follows its published schema.</p>
 <p>A View-only or Room-only archive installs reusable catalog content. Once the
 catalog resolves, Locus derives its default pairings: each View with Your Room,
 and each View with every Room that has a destination opening. An explicit
@@ -200,6 +210,11 @@ ZIP CRC, and SHA-256.</p>
 <td><code>contents.experienceIDs</code></td>
 <td style="text-align:right">yes</td>
 <td>Unique Experience IDs owned by the ZIP; use <code>[]</code> when none.</td>
+</tr>
+<tr>
+<td><code>contents.sceneIDs</code></td>
+<td style="text-align:right">no</td>
+<td>Optional unique Scene IDs owned by the ZIP (<code>catalog/scenes/&lt;id&gt;/scene.json</code>). Omit or use <code>[]</code> when none. Requires <code>minimumAppVersion &gt;= 1.6.3</code> when non-empty.</td>
 </tr>
 <tr>
 <td><code>files</code></td>
@@ -1090,6 +1105,20 @@ python3 tools/validate_locusplace.py --current-app-version 1.6.0 MyView.locuspla
 </code></pre>
 <p>See <a href="../locus-asset-format#view-sky-radius-midground-animations-and-interactive-states-locus-160-protocol-151152">View sky radius, midground animations, and interactive states</a>
 for complete constraints.</p>
+<h3 id="3d-cloud-sea-room-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163" tabindex="-1">3D Cloud Sea, Room repeatable modules, and atmospheric mist (Locus 1.7.0+, protocol 1.6.3)</h3>
+<p>Locus 1.7.0 (protocol floor <code>1.6.3</code>) adds four complete-package capabilities for large-scale Views and monumental Rooms:</p>
+<ul>
+<li><strong>View <code>cloudSea</code></strong> (<code>locus.view.cloud-sea.v1</code>): continuous 360° volumetric 3D cloud sea with displaced base deck, layered feathering shells, 24-hour <code>sunPath</code> solar/lunar lighting, optional heightfield <code>contact</code> map around View midground, and live Cloud Altitude / Cloud Coverage / Solid Cloud Layer controls in Current Place. Cannot coexist with root <code>water</code>, <code>shore</code>, <code>midground.water</code>, painted <code>clouds</code>, <code>celestial</code>, <code>nearOrbit</code>, or <code>blackHole</code>.</li>
+<li><strong>View <code>weatherCloudsDefaultVisible</code></strong>: optional boolean on <code>destination.json</code> selecting whether volumetric 3D weather clouds start visible for that View (defaults to <code>false</code> when omitted).</li>
+<li><strong>Room <code>repeatableModules</code></strong> (<code>locus.room.repeatable-modules.v1</code>): instances up to 16 reusable USDZ assemblies across up to 256 poses per module (512 total poses) while sharing one mesh, texture, and baked-irradiance allocation per module, with automatic <code>shadowCutoffMeters</code> (default <code>30.0</code> m) shadow skipping on distant bays and optional per-module <code>bakedIndirect</code> and <code>luminaireBindings</code>.</li>
+<li><strong>Room <code>atmosphericMist</code></strong> (<code>locus.room.atmospheric-mist.v1</code>): world-space distance-attenuated horizon mist (<code>startDistanceMeters</code>, <code>endDistanceMeters</code>, optional <code>maxOpacity</code>, <code>curveExponent</code>, <code>horizonHeightMeters</code>, <code>heightFalloffMeters</code>, <code>tint</code>, <code>tintStrength</code>) evaluated in Room shaders so distant colonnades and towers fade seamlessly into the active View sky.</li>
+<li><strong>Room <code>ambientAnimations[].luminaireGroupID</code></strong>: optional luminaire group link so an ambient Room animation (such as a revolving lighthouse lamp or beam) tracks that luminaire group’s on/off state.</li>
+</ul>
+<p>Validate archives using any of these capabilities against <code>1.7.0</code> (or the <code>1.6.3</code> protocol floor):</p>
+<pre><code class="language-sh">python3 tools/pack_locusplace.py --current-app-version 1.7.0 MyEditablePlace MyPlace.locusplace
+python3 tools/validate_locusplace.py --current-app-version 1.7.0 MyPlace.locusplace
+</code></pre>
+<p>See <a href="../locus-asset-format#3d-cloud-sea-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163">3D Cloud Sea, repeatable modules, and atmospheric mist</a> in the field reference for every field, range, and coexistence rule.</p>
 <h2 id="required-provenance" tabindex="-1">Required provenance</h2>
 <p>Every imported Destination and Space points to a provenance JSON document.
 It records the creator/agency, exactly one of a license or an
@@ -1290,15 +1319,148 @@ and MP3 members.</p>
 </tbody>
 </table>
 </div>
+<h2 id="scenes-catalogscenesscene-idscenejson-app-163" tabindex="-1">Scenes (<code>catalog/scenes/&lt;scene-id&gt;/scene.json</code>, App 1.6.3+)</h2>
+<p>A <strong>Scene</strong> packages a curated Room + View (or Room Portal + View) preset
+together with optional light assets (thumbnail, custom seats, lighting / time /
+capability overrides, and an optional custom Room Music loop). Its machine-readable
+schema is <a href="../../schemas/locusplace-scene-v1.schema.json"><code>locusplace-scene-v1.schema.json</code></a>.</p>
+<ul>
+<li><strong>Unified <code>.locusplace</code> envelope</strong>: A Scene may ship standalone (pure recipe
+or light assets referencing built-in, Official Library, or previously imported
+Room/View IDs) or bundled in the same <code>.locusplace</code> alongside custom
+<code>destinations/</code> and/or <code>spaces/</code>.</li>
+<li><strong>Allowance / Quota</strong>: Pure-recipe and light-asset Scenes (<code>destinationIDs: []</code>,
+<code>spaceIDs: []</code>) do <strong>not</strong> consume Free Room/View import slots and have no
+import count cap. When a <code>.locusplace</code> bundles a custom Room or View alongside
+a Scene, only the bundled <code>spaceIDs</code> and <code>destinationIDs</code> count against Free
+allowances.</li>
+<li><strong>Dependencies</strong>: Importing a Scene never fails merely because a referenced
+<code>roomID</code> or <code>viewID</code> is not yet downloaded. In <strong>Places › Scenes</strong>, imported
+Scenes appear in <strong>Your Scenes</strong> with an <code>Imported</code> badge: missing Official
+Library dependencies offer the normal <strong>Download</strong> / <strong>Unlock</strong> action, and
+missing custom third-party dependencies display as <strong>Unavailable</strong> until the
+companion package is imported.</li>
+<li><strong>Locus Studio authoring &amp; live preview</strong>: Locus Studio can create, edit,
+preview, live-stream over LAN, and export <code>.locusplace</code> Scene packages directly.</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;formatVersion&quot;: 1,
+  &quot;id&quot;: &quot;scene.cozy-winter-evening&quot;,
+  &quot;title&quot;: &quot;Cozy Winter Evening&quot;,
+  &quot;description&quot;: &quot;Warm hearth glow overlooking a quiet twilight valley.&quot;,
+  &quot;provenance&quot;: &quot;provenance.json&quot;,
+  &quot;roomID&quot;: &quot;space.christmas-cabin-living-room&quot;,
+  &quot;viewID&quot;: &quot;destination.snowy-pine-valley&quot;,
+  &quot;seatID&quot;: &quot;scene-seat.fireside&quot;,
+  &quot;dayCycleMode&quot;: &quot;fixed&quot;,
+  &quot;fixedHour&quot;: 19.5,
+  &quot;thumbnail&quot;: &quot;thumbnail.jpg&quot;,
+  &quot;overrides&quot;: {
+    &quot;roomLightsOn&quot;: true,
+    &quot;customSeats&quot;: [
+      {
+        &quot;id&quot;: &quot;scene-seat.fireside&quot;,
+        &quot;title&quot;: &quot;Fireside&quot;,
+        &quot;positionMeters&quot;: [0.1, 1.35, 0.4],
+        &quot;yawDegrees&quot;: 0,
+        &quot;eyeHeightMeters&quot;: 1.15,
+        &quot;allowsOutsideRoom&quot;: false
+      }
+    ],
+    &quot;roomMusicOverride&quot;: {
+      &quot;mode&quot;: &quot;custom&quot;,
+      &quot;title&quot;: &quot;Winter Piano&quot;,
+      &quot;gain&quot;: 0.35,
+      &quot;path&quot;: &quot;music.m4a&quot;
+    }
+  }
+}
+</code></pre>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th style="text-align:right">Required</th>
+<th>Meaning and validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>formatVersion</code></td>
+<td style="text-align:right">yes</td>
+<td>Integer <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td style="text-align:right">yes</td>
+<td>Stable Scene ID; equals its directory and <code>contents.sceneIDs</code> entry.</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td style="text-align:right">yes</td>
+<td>Non-empty display title, at most 80 characters.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td style="text-align:right">no</td>
+<td>Optional short caption, at most 200 characters.</td>
+</tr>
+<tr>
+<td><code>provenance</code></td>
+<td style="text-align:right">yes</td>
+<td>Package-relative path to <code>provenance.json</code> (same schema as Rooms/Views).</td>
+</tr>
+<tr>
+<td><code>roomID</code></td>
+<td style="text-align:right">no</td>
+<td>Stable Room (<code>space.*</code>) ID; omit or <code>null</code> for Room Portal (<code>Your Room</code>).</td>
+</tr>
+<tr>
+<td><code>viewID</code></td>
+<td style="text-align:right">yes</td>
+<td>Stable View (<code>destination.*</code>) ID.</td>
+</tr>
+<tr>
+<td><code>seatID</code></td>
+<td style="text-align:right">no</td>
+<td>Optional initial seat ID (Room seat or <code>overrides.customSeats</code> entry).</td>
+</tr>
+<tr>
+<td><code>dayCycleMode</code></td>
+<td style="text-align:right">no</td>
+<td><code>&quot;followSystem&quot;</code> (default) or <code>&quot;fixed&quot;</code>.</td>
+</tr>
+<tr>
+<td><code>fixedHour</code></td>
+<td style="text-align:right">no</td>
+<td>Finite solar hour in <code>[0, 24)</code>; requires <code>dayCycleMode: &quot;fixed&quot;</code>.</td>
+</tr>
+<tr>
+<td><code>thumbnail</code></td>
+<td style="text-align:right">no</td>
+<td>Optional package-relative JPEG or PNG image; counts toward image pixel budgets.</td>
+</tr>
+<tr>
+<td><code>localizations</code></td>
+<td style="text-align:right">no</td>
+<td>Language-keyed <code>{ &quot;title&quot;, &quot;description&quot; }</code> entries (at most 32 languages).</td>
+</tr>
+<tr>
+<td><code>overrides</code></td>
+<td style="text-align:right">no</td>
+<td>Sparse View/Room overrides (<code>viewAdjustments</code>, <code>roomLightsOn</code>, <code>roomLightingAdjustments</code>, <code>roomInteractiveStates</code>, <code>roomSoundAdjustments</code>, <code>roomAmbientAnimations</code>, <code>roomCapabilityOverrides</code>, <code>deskHidden</code>, up to 16 <code>customSeats</code>, and <code>roomMusicOverride</code>). Custom music audio (<code>.m4a</code>, <code>.aac</code>, <code>.mp3</code>, <code>.wav</code>, <code>.caf</code>) is limited to 32 MiB and must decode as playable audio.</td>
+</tr>
+</tbody>
+</table>
+</div>
 <h2 id="files-and-url-acquisition" tabindex="-1">Files and URL acquisition</h2>
-<p>For a View, the Imports page accepts one JPG, PNG, or HEIC from Photos, Files,
-or a direct public HTTPS URL. Locus normalizes an image to a Destination-only
-Package v2 payload and passes the transient package through the same validator
-and atomic installer. Files and URL also accept complete Package-v2 ZIPs for
-Views and Rooms, including combined packages when they contain the content kind
-selected by the visitor. Existing flat View/Room ZIPs remain accepted as
-compatibility inputs. A malformed archive that contains <code>locusplace.json</code> is
-rejected as an invalid complete package; it never falls back to the flat parser.
+<p>From <strong>Places › Imports</strong>, Locus accepts a 360° image (JPG, PNG, or HEIC from
+Photos, Files, or a public HTTPS URL) or any <code>.locusplace</code> / <code>.zip</code> archive
+(View, Room, Scene, or combined package) through a single unified import card
+and routes automatically from archive bytes and manifests. Existing flat View
+and Room ZIPs remain accepted as compatibility inputs. A malformed archive that
+contains <code>locusplace.json</code> is rejected as an invalid complete package; it never
+falls back to the flat parser.
 URL imports reject
 credentials, fragments, localhost, <code>.local</code>, and non-public DNS results. A
 hostname is resolved once per request, every
@@ -1342,11 +1504,11 @@ alignment, or device appearance.</p>
 record and refusing to publish unless this validator accepts the result:</p>
 <pre><code class="language-sh">python3 tools/pack_locusplace.py --current-app-version 1.4.4 MyEditablePlace MyPlace.zip
 </code></pre>
-<p>Generate real View-only, Room-only, and combined example archives into a
-temporary or ignored directory, then validate them:</p>
+<p>Generate real View-only, Room-only, combined, and Scene-only example archives
+into a temporary or ignored directory, then validate them:</p>
 <pre><code class="language-sh">python3 examples/locusplace/build_examples.py /tmp/locusplace-examples
 for package in /tmp/locusplace-examples/*.locusplace; do
-  python3 tools/validate_locusplace.py --current-app-version 1.4.4 &quot;$package&quot;
+  python3 tools/validate_locusplace.py --current-app-version 1.6.3 &quot;$package&quot;
 done
 </code></pre>
 <p>The examples are generated from source without downloading private assets or

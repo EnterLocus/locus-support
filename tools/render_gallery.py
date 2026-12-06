@@ -135,46 +135,113 @@ WITHHELD_COPY = {
 }
 
 FEATURE_COPY = {
-    "en": {"room-tv": "Room TV", "clouds": "Cloud sea", "particles": "Particles", "video": "Video", "room-animation": "Room animation", "water": "Water", "flowing-water": "Flowing water",
+    "en": {"room-tv": "Room TV", "clouds": "Cloud sea", "cloud-sea": "3D Cloud Sea", "repeatable-modules": "Repeatable modules", "atmospheric-mist": "Atmospheric mist", "particles": "Particles", "video": "Video", "room-animation": "Room animation", "water": "Water", "flowing-water": "Flowing water",
            "shore": "Shore", "midground": "3D midground", "day-night": "Day and night",
            "procedural-sky": "Procedural sky", "celestial": "Celestial bodies", "sound": "Spatial sound",
            "music": "Music", "light-layers": "Light layers", "baked-irradiance": "Baked irradiance",
            "interactive-states": "Interactive states", "generated-furniture": "Generated furniture"},
-    "zh-Hans": {"room-tv": "Room 电视", "clouds": "云海", "particles": "粒子效果", "video": "视频", "room-animation": "Room 动画", "water": "水面", "flowing-water": "流水",
+    "zh-Hans": {"room-tv": "Room 电视", "clouds": "云海", "cloud-sea": "3D 体积云海", "repeatable-modules": "可重复建筑模块", "atmospheric-mist": "大气雾化", "particles": "粒子效果", "video": "视频", "room-animation": "Room 动画", "water": "水面", "flowing-water": "流水",
                 "shore": "海岸", "midground": "3D 中景", "day-night": "昼夜", "procedural-sky": "程序化天空",
                 "celestial": "天体", "sound": "空间音效", "music": "音乐", "light-layers": "光照层",
                 "baked-irradiance": "烘焙辐照度光照", "interactive-states": "交互状态",
                 "generated-furniture": "AI 生成家具"},
-    "zh-Hant": {"room-tv": "Room 電視", "clouds": "雲海", "particles": "粒子效果", "video": "影片", "room-animation": "Room 動畫", "water": "水面", "flowing-water": "流水",
+    "zh-Hant": {"room-tv": "Room 電視", "clouds": "雲海", "cloud-sea": "3D 體積雲海", "repeatable-modules": "可重複建築模組", "atmospheric-mist": "大氣霧化", "particles": "粒子效果", "video": "影片", "room-animation": "Room 動畫", "water": "水面", "flowing-water": "流水",
                 "shore": "海岸", "midground": "3D 中景", "day-night": "晝夜", "procedural-sky": "程序化天空",
                 "celestial": "天體", "sound": "空間音效", "music": "音樂", "light-layers": "光照層",
                 "baked-irradiance": "烘焙輻照度光照", "interactive-states": "互動狀態",
                 "generated-furniture": "AI 生成家具"},
-    "ja": {"room-tv": "Room テレビ", "clouds": "雲海", "particles": "パーティクル", "video": "動画", "room-animation": "Room アニメーション", "water": "水面", "flowing-water": "流れる水",
+    "ja": {"room-tv": "Room テレビ", "clouds": "雲海", "cloud-sea": "3D 雲海", "repeatable-modules": "反復モジュール", "atmospheric-mist": "大気ミスト", "particles": "パーティクル", "video": "動画", "room-animation": "Room アニメーション", "water": "水面", "flowing-water": "流れる水",
            "shore": "海岸", "midground": "3D ミッドグラウンド", "day-night": "昼と夜", "procedural-sky": "プロシージャルな空",
            "celestial": "天体", "sound": "空間サウンド", "music": "音楽", "light-layers": "ライトレイヤー",
            "baked-irradiance": "ベイク済みイラディアンス", "interactive-states": "インタラクティブ状態",
            "generated-furniture": "AI 生成の家具"},
-    "ko": {"room-tv": "Room TV", "clouds": "운해", "particles": "파티클", "video": "동영상", "room-animation": "Room 애니메이션", "water": "수면", "flowing-water": "흐르는 물",
+    "ko": {"room-tv": "Room TV", "clouds": "운해", "cloud-sea": "3D 볼류메트릭 운해", "repeatable-modules": "반복 모듈", "atmospheric-mist": "대기 안개", "particles": "파티클", "video": "동영상", "room-animation": "Room 애니메이션", "water": "수면", "flowing-water": "흐르는 물",
            "shore": "해안", "midground": "3D 중경", "day-night": "낮과 밤", "procedural-sky": "절차적 하늘",
            "celestial": "천체", "sound": "공간 사운드", "music": "음악", "light-layers": "조명 레이어",
            "baked-irradiance": "베이크된 조도 라이트맵", "interactive-states": "인터랙티브 상태",
            "generated-furniture": "AI 생성 가구"},
-    "de": {"room-tv": "Raum-TV", "clouds": "Wolkenmeer", "particles": "Partikel", "video": "Video", "room-animation": "Raumanimation", "water": "Wasser", "flowing-water": "Fließendes Wasser",
+    "de": {"room-tv": "Raum-TV", "clouds": "Wolkenmeer", "cloud-sea": "3D-Wolkenmeer", "repeatable-modules": "Wiederholbare Module", "atmospheric-mist": "Atmosphärischer Nebel", "particles": "Partikel", "video": "Video", "room-animation": "Raumanimation", "water": "Wasser", "flowing-water": "Fließendes Wasser",
            "shore": "Küste", "midground": "3D-Mittelgrund", "day-night": "Tag und Nacht",
            "procedural-sky": "Prozeduraler Himmel", "celestial": "Himmelskörper", "sound": "Raumklang",
            "music": "Musik", "light-layers": "Lichtebenen", "baked-irradiance": "Gebackene Beleuchtungsstärke",
            "interactive-states": "Interaktive Zustände", "generated-furniture": "KI-generierte Möbel"},
-    "fr": {"room-tv": "TV de Room", "clouds": "Mer de nuages", "particles": "Particules", "video": "Vidéo", "room-animation": "Animation de Room", "water": "Eau", "flowing-water": "Eau courante",
+    "fr": {"room-tv": "TV de Room", "clouds": "Mer de nuages", "cloud-sea": "Mer de nuages 3D", "repeatable-modules": "Modules répétables", "atmospheric-mist": "Brume atmosphérique", "particles": "Particules", "video": "Vidéo", "room-animation": "Animation de Room", "water": "Eau", "flowing-water": "Eau courante",
            "shore": "Rivage", "midground": "Plan intermédiaire 3D", "day-night": "Jour et nuit",
            "procedural-sky": "Ciel procédural", "celestial": "Corps célestes", "sound": "Son spatial",
            "music": "Musique", "light-layers": "Calques lumineux", "baked-irradiance": "Éclairement cuit",
            "interactive-states": "États interactifs", "generated-furniture": "Mobilier généré par IA"},
-    "es": {"room-tv": "TV de Room", "clouds": "Mar de nubes", "particles": "Partículas", "video": "Vídeo", "room-animation": "Animación de Room", "water": "Agua", "flowing-water": "Agua en movimiento",
+    "es": {"room-tv": "TV de Room", "clouds": "Mar de nubes", "cloud-sea": "Mar de nubes 3D", "repeatable-modules": "Módulos repetibles", "atmospheric-mist": "Niebla atmosférica", "particles": "Partículas", "video": "Vídeo", "room-animation": "Animación de Room", "water": "Agua", "flowing-water": "Agua en movimiento",
            "shore": "Orilla", "midground": "Plano medio 3D", "day-night": "Día y noche",
            "procedural-sky": "Cielo procedural", "celestial": "Cuerpos celestes", "sound": "Sonido espacial",
            "music": "Música", "light-layers": "Capas de luz", "baked-irradiance": "Irradiancia horneada",
            "interactive-states": "Estados interactivos", "generated-furniture": "Muebles generados con IA"},
+}
+
+SCENE_COPY = {
+    "en": {"scenes": "Scenes", "scene": "Scene", "scene_series": "Scene Series", "scene_count": "{count} scenes",
+           "scene_intro": "Curated Room and View pairings you can open in Locus 1.7 or download as pure-recipe .locusplace templates.",
+           "paired_room": "Room", "paired_view": "View", "room_portal": "Room Portal",
+           "fixed_time": "Fixed time · {hour}", "download_heading": "Scene package",
+           "download_label": "Scene recipe (.locusplace)",
+           "download_note": "Pure-recipe Scene template. Does not consume Free Room or View import slots.",
+           "members": "Scenes in this series", "back_scenes": "Back to Scenes",
+           "guide_link": "How Scenes work", "create_link": "Make your own Scene"},
+    "zh-Hans": {"scenes": "场景", "scene": "场景", "scene_series": "场景系列", "scene_count": "{count} 个场景",
+                "scene_intro": "精选房间与景观搭配，可在 Locus 1.7 中直接体验，或下载为纯配方 .locusplace 模板。",
+                "paired_room": "房间", "paired_view": "景观", "room_portal": "房间传送门",
+                "fixed_time": "固定时间 · {hour}", "download_heading": "场景包下载",
+                "download_label": "场景配方（.locusplace）",
+                "download_note": "纯配方场景模板，不占用免费房间或景观导入配额。",
+                "members": "此系列中的场景", "back_scenes": "返回场景",
+                "guide_link": "如何使用场景", "create_link": "创作你自己的场景"},
+    "zh-Hant": {"scenes": "場景", "scene": "場景", "scene_series": "場景系列", "scene_count": "{count} 個場景",
+                "scene_intro": "精選房間與景觀搭配，可在 Locus 1.7 中直接體驗，或下載為純配方 .locusplace 範本。",
+                "paired_room": "房間", "paired_view": "景觀", "room_portal": "房間傳送門",
+                "fixed_time": "固定時間 · {hour}", "download_heading": "場景套件下載",
+                "download_label": "場景配方（.locusplace）",
+                "download_note": "純配方場景範本，不佔用免費房間或景觀匯入配額。",
+                "members": "此系列中的場景", "back_scenes": "返回場景",
+                "guide_link": "如何使用場景", "create_link": "創作你自己的場景"},
+    "ja": {"scenes": "シーン", "scene": "シーン", "scene_series": "シーンシリーズ", "scene_count": "{count} 件のシーン",
+           "scene_intro": "Locus 1.7 で開いたり、純レシピの .locusplace テンプレートとしてダウンロードできるルームとビューの組み合わせ。",
+           "paired_room": "ルーム", "paired_view": "ビュー", "room_portal": "ルームポータル",
+           "fixed_time": "固定時刻 · {hour}", "download_heading": "シーンパッケージ",
+           "download_label": "シーンレシピ（.locusplace）",
+           "download_note": "純レシピのシーンテンプレートです。無料のルーム / ビューのインポート枠を消費しません。",
+           "members": "このシリーズのシーン", "back_scenes": "シーンに戻る",
+           "guide_link": "シーンの使い方", "create_link": "独自のシーンを作る"},
+    "ko": {"scenes": "씬", "scene": "씬", "scene_series": "씬 시리즈", "scene_count": "{count}개의 씬",
+           "scene_intro": "Locus 1.7에서 바로 열거나 순수 레시피 .locusplace 템플릿으로 다운로드할 수 있는 룸과 뷰 조합입니다.",
+           "paired_room": "룸", "paired_view": "뷰", "room_portal": "룸 포털",
+           "fixed_time": "고정 시각 · {hour}", "download_heading": "씬 패키지",
+           "download_label": "씬 레시피 (.locusplace)",
+           "download_note": "순수 레시피 씬 템플릿이며 무료 룸/뷰 가져오기 한도를 소모하지 않습니다.",
+           "members": "이 시리즈의 씬", "back_scenes": "씬으로 돌아가기",
+           "guide_link": "씬 사용 방법", "create_link": "나만의 씬 만들기"},
+    "de": {"scenes": "Szenen", "scene": "Szene", "scene_series": "Szenen-Serie", "scene_count": "{count} Szenen",
+           "scene_intro": "Kuratierte Room- und View-Kombinationen für Locus 1.7 — direkt nutzbar oder als reine Rezept-Vorlage (.locusplace) zum Herunterladen.",
+           "paired_room": "Room", "paired_view": "View", "room_portal": "Room Portal",
+           "fixed_time": "Feste Uhrzeit · {hour}", "download_heading": "Szenen-Paket",
+           "download_label": "Szenen-Rezept (.locusplace)",
+           "download_note": "Reine Rezept-Vorlage. Verbraucht keine kostenlosen Room- oder View-Importplätze.",
+           "members": "Szenen in dieser Serie", "back_scenes": "Zurück zu Szenen",
+           "guide_link": "So funktionieren Szenen", "create_link": "Eigene Szene erstellen"},
+    "fr": {"scenes": "Scènes", "scene": "Scène", "scene_series": "Série de scènes", "scene_count": "{count} scènes",
+           "scene_intro": "Associations Room et View sélectionnées pour Locus 1.7, prêtes à ouvrir ou à télécharger comme modèles .locusplace.",
+           "paired_room": "Room", "paired_view": "View", "room_portal": "Room Portal",
+           "fixed_time": "Heure fixe · {hour}", "download_heading": "Paquet de scène",
+           "download_label": "Recette de scène (.locusplace)",
+           "download_note": "Modèle de scène purement déclaratif. Ne consomme aucun quota gratuit d’importation de Room ou de View.",
+           "members": "Scènes de cette série", "back_scenes": "Retour aux Scènes",
+           "guide_link": "Utiliser les Scènes", "create_link": "Créer votre propre Scène"},
+    "es": {"scenes": "Escenas", "scene": "Escena", "scene_series": "Serie de escenas", "scene_count": "{count} escenas",
+           "scene_intro": "Combinaciones seleccionadas de Room y View para Locus 1.7, listas para abrir o descargar como plantillas .locusplace.",
+           "paired_room": "Room", "paired_view": "View", "room_portal": "Room Portal",
+           "fixed_time": "Hora fija · {hour}", "download_heading": "Paquete de escena",
+           "download_label": "Receta de escena (.locusplace)",
+           "download_note": "Plantilla de escena de receta pura. No consume cupos gratuitos de importación de Room o View.",
+           "members": "Escenas de esta serie", "back_scenes": "Volver a Escenas",
+           "guide_link": "Cómo usar Escenas", "create_link": "Crear tu propia Escena"},
 }
 
 SERIES_COPY = {
@@ -449,9 +516,129 @@ def series_card(item: dict, members: list[dict], kind: str, locale: str) -> str:
     return f'''<article class="gallery-card gallery-series-card" data-gallery-series-card data-type="{esc(kind)}"><a href="{path}"><div class="gallery-series-collage" aria-hidden="true">{covers}</div><div class="gallery-card-copy"><span class="gallery-preview-note">{esc(c["series"])}</span><h3>{esc(item["title"])}</h3><p>{esc(item.get("description", c["series_intro"]))}</p></div></a></article>'''
 
 
-def gallery_page(manifest: dict, locale: str, examples: dict | None = None) -> str:
+def format_hour(hour: float) -> str:
+    whole = int(hour) % 24
+    minutes = int(round((hour - int(hour)) * 60)) % 60
+    return f"{whole:02d}:{minutes:02d}"
+
+
+def format_size_short(count: int, locale: str) -> str:
+    if count < 100_000:
+        kb = max(1, round(count / 1024))
+        return f"{kb} KB"
+    return format_bytes(count, locale)
+
+
+def scene_card(scene: dict, locale: str, series_titles: list[str] | None = None,
+               return_series: str | None = None) -> str:
+    c = COPY[locale]
+    sc = SCENE_COPY[locale]
+    search = ' '.join(term for term in [
+        scene["title"], scene.get("description", ""), scene.get("roomTitle", ""),
+        scene.get("viewTitle", ""), *(series_titles or [])
+    ] if term).lower()
+    path = locale_url(f'/gallery/scene/{quote(scene["slug"])}/', locale)
+    if return_series:
+        path += "?series=" + quote(return_series, safe="")
+    img = image_markup(scene["image"], scene["title"]) if scene.get("image") else ""
+    badges_html = (f'<span class="gallery-badge">{esc(sc["scene"])}</span>'
+                   f'<span class="gallery-badge {"warm" if scene["access"] == "supporter" else ""}">{esc(c[scene["access"]])}</span>')
+    if scene.get("dayCycleMode") == "fixed" and scene.get("fixedHour") is not None:
+        badges_html += f'<span class="gallery-badge">{esc(sc["fixed_time"].format(hour=format_hour(scene["fixedHour"])))}</span>'
+    return f'''<article class="gallery-card" data-gallery-scene-card data-access="{esc(scene["access"])}" data-example="true" data-search="{esc(search)}"><a href="{path}">{img}<div class="gallery-card-copy"><span class="gallery-preview-note">{esc(sc["scene"])}</span><h3>{esc(scene["title"])}</h3><p>{esc(scene.get("description", ""))}</p><div class="gallery-badges">{badges_html}</div></div></a></article>'''
+
+
+def scene_series_card(item: dict, members: list[dict], locale: str) -> str:
+    sc = SCENE_COPY[locale]
+    path = locale_url(f'/gallery/scene-series/{quote(item["id"])}/', locale)
+    cover_members = [m for m in card_cover_members(item, members) if m.get("image")]
+    covers = ''.join(image_markup(m["image"], m["title"], css_class="gallery-collage-image") for m in cover_members)
+    return f'''<article class="gallery-card gallery-series-card" data-gallery-scene-series-card><a href="{path}"><div class="gallery-series-collage" aria-hidden="true">{covers}</div><div class="gallery-card-copy"><span class="gallery-preview-note">{esc(sc["scene_series"])}</span><h3>{esc(item["title"])}</h3><p>{esc(item.get("description", sc["scene_intro"]))}</p></div></a></article>'''
+
+
+def scene_page(scene: dict, places_by_id: dict, scenes_manifest: dict, locale: str) -> str:
+    c = COPY[locale]
+    sc = SCENE_COPY[locale]
+    ec = EXAMPLE_COPY[locale]
+    room = places_by_id.get(scene.get("roomID")) if scene.get("roomID") else None
+    view = places_by_id.get(scene["viewID"])
+    pair_links = []
+    if room:
+        rl = localize(room, locale)
+        pair_links.append(f'<a href="{locale_url("/gallery/place/" + quote(room["slug"]) + "/", locale)}">{esc(sc["paired_room"])}: {esc(rl["title"])}</a>')
+    else:
+        pair_links.append(f'<span>{esc(sc["paired_room"])}: {esc(sc["room_portal"])}</span>')
+    if view:
+        vl = localize(view, locale)
+        pair_links.append(f'<a href="{locale_url("/gallery/place/" + quote(view["slug"]) + "/", locale)}">{esc(sc["paired_view"])}: {esc(vl["title"])}</a>')
+    series = [localize(item, locale) for item in scenes_manifest.get("series", []) if scene["id"] in item.get("members", [])]
+    memberships = ''.join(
+        f'<a href="{locale_url("/gallery/scene-series/" + quote(item["id"]) + "/", locale)}">{esc(item["title"])}</a>'
+        for item in series)
+    membership_markup = f'<div class="gallery-membership"><span>{esc(SERIES_COPY[locale])}</span>{memberships}</div>' if memberships else ''
+    pair_markup = f'<div class="gallery-membership">{"".join(pair_links)}</div>'
+    badge_items = [
+        f'<span class="gallery-badge">{esc(sc["scene"])}</span>',
+        f'<span class="gallery-badge {"warm" if scene["access"] == "supporter" else ""}">{esc(c[scene["access"]])}</span>',
+    ]
+    if scene.get("dayCycleMode") == "fixed" and scene.get("fixedHour") is not None:
+        badge_items.append(f'<span class="gallery-badge">{esc(sc["fixed_time"].format(hour=format_hour(scene["fixedHour"])))}</span>')
+    dl = scene["download"]
+    dl_meta = " · ".join([
+        dl["contentVersion"],
+        format_size_short(dl["byteCount"], locale),
+        ec["minimum"].format(version="1.7.0").replace("Locus ", "Locus\u00a0"),
+    ])
+    license_link = (f'<a class="gallery-example-license" href="{locale_url("/asset-rights/#example-license", locale)}">'
+                    f'{esc(ec["license"])}</a>')
+    download_section = (
+        f'<section class="gallery-example" data-gallery-example="{esc(scene["exampleID"])}" aria-labelledby="example-files">'
+        f'<h2 class="gallery-example-heading" id="example-files">{esc(sc["download_heading"])}</h2>'
+        f'<ul class="gallery-example-files"><li><a class="gallery-example-file" href="{esc(dl["url"])}" download="{esc(dl["fileName"])}">'
+        f'<span class="gallery-example-name">{esc(sc["download_label"])}</span>'
+        f'<span class="gallery-example-meta">{esc(dl_meta)}</span>{DOWNLOAD_ICON}</a></li></ul>'
+        f'<p class="gallery-example-note">{esc(sc["download_note"])}</p>'
+        f'{license_link}</section>'
+    )
+    hero = f'<figure class="gallery-detail-media">{image_markup(scene["image"], scene["title"], "eager", "gallery-detail-image")}</figure>' if scene.get("image") else ''
+    return_options = [{"id": item["id"],
+                       "url": locale_url("/gallery/scene-series/" + quote(item["id"]) + "/", locale),
+                       "label": SERIES_BACK_COPY[locale].format(title=item["title"])} for item in series]
+    return_data = esc(json.dumps(return_options, ensure_ascii=False))
+    body = (f'<div class="gallery-detail">{hero}<section class="gallery-detail-copy">'
+            f'<p class="kicker">{esc(sc["scene"])}</p><h1>{esc(scene["title"])}</h1>'
+            f'<p>{esc(scene.get("description", ""))}</p>'
+            f'<div class="gallery-meta">{"".join(badge_items)}</div>'
+            f'{pair_markup}{membership_markup}'
+            f'<p>{esc(c["available"].format(version="1.7.0"))}</p>'
+            f'<a class="gallery-cta" href="{APP_STORE}">{esc(c["get_app"])}</a>'
+            f'<a class="gallery-back" data-gallery-back data-gallery-return-options="{return_data}" href="{locale_url("/gallery/#scenes", locale)}">← {esc(sc["back_scenes"])}</a>'
+            f'{download_section}</section></div>')
+    return document(locale, f'{scene["title"]} — {sc["scenes"]} — Locus', scene.get("description", ""), f'/gallery/scene/{quote(scene["slug"])}/', body)
+
+
+def scene_series_page(item: dict, scenes: list[dict], locale: str) -> str:
+    sc = SCENE_COPY[locale]
+    by_id = {s["id"]: s for s in scenes}
+    members = [by_id[mid] for mid in item.get("members", []) if mid in by_id]
+    cover_img = next((m["image"] for m in members if m.get("image")), None)
+    hero = f'<figure class="gallery-detail-media">{image_markup(cover_img, item["title"], "eager")}</figure>' if cover_img else ''
+    cards = "".join(scene_card(m, locale, return_series=item["id"]) for m in members)
+    body = (f'<div class="gallery-detail"><section class="gallery-detail-copy">'
+            f'<p class="kicker">{esc(sc["scene_series"])}</p><h1>{esc(item["title"])}</h1>'
+            f'<p>{esc(item.get("description", sc["scene_intro"]))}</p>'
+            f'<a class="gallery-back" href="{locale_url("/gallery/#scenes", locale)}">← {esc(sc["back_scenes"])}</a>'
+            f'</section>{hero}</div>'
+            f'<section class="gallery-series-members"><div class="gallery-section-heading"><h2>{esc(sc["members"])}</h2></div>'
+            f'<div class="gallery-grid">{cards}</div></section>')
+    return document(locale, f'{item["title"]} — {sc["scene_series"]} — Locus', item.get("description", sc["scene_intro"]), f'/gallery/scene-series/{quote(item["id"])}/', body)
+
+
+def gallery_page(manifest: dict, locale: str, examples: dict | None = None,
+                 scenes_manifest: dict | None = None) -> str:
     c = COPY[locale]
     e = EXAMPLE_COPY[locale]
+    sc = SCENE_COPY[locale]
     by_place, extras = place_examples.match(manifest, examples or place_examples.empty_manifest())
     places = [localize(place, locale) for place in manifest["places"]]
     series = [localize(item, locale) for item in manifest.get("series", [])]
@@ -486,7 +673,44 @@ def gallery_page(manifest: dict, locale: str, examples: dict | None = None) -> s
         extra_section = (f'<section class="gallery-section gallery-more-examples" data-gallery-more-examples hidden '
                          f'aria-labelledby="more-examples-heading"><div class="gallery-section-heading"><h2 id="more-examples-heading">'
                          f'{esc(e["more"])}</h2></div><div class="gallery-example-grid">{extra_cards}</div></section>')
-    body = f'''<div class="gallery-page" data-gallery><header class="gallery-header"><p class="kicker">{esc(c["eyebrow"])}</p><h1>{esc(c["title"])}</h1><p>{esc(c["intro"])}</p><nav class="gallery-mode-tabs" aria-label="{esc(c["filters"])}"><button type="button" data-gallery-mode data-value="all">{esc(c["all_places"])}</button><button type="button" data-gallery-mode data-value="view">{esc(c["views"])}</button><button type="button" data-gallery-mode data-value="room">{esc(c["rooms"])}</button></nav></header><div class="gallery-filters" data-gallery-filters aria-label="{esc(c["filters"])}"><label class="gallery-search-label">{esc(c["search"])}<input data-gallery-search type="search" placeholder="{esc(c["search_hint"])}" autocomplete="off"></label><div class="gallery-filter-group"><button class="gallery-filter" type="button" data-gallery-filter="access" data-value="all">{esc(c["all_access"])}</button><button class="gallery-filter" type="button" data-gallery-filter="access" data-value="free">{esc(c["free"])}</button><button class="gallery-filter" type="button" data-gallery-filter="access" data-value="supporter">{esc(c["supporter"])}</button></div><div class="gallery-filter-group"><button class="gallery-filter" type="button" data-gallery-filter="animated" data-value="true">{esc(c["animated"])}</button><button class="gallery-filter" type="button" data-gallery-filter="sound" data-value="true">{esc(c["sound"])}</button>{example_filter}</div><button class="gallery-reset" type="button" data-gallery-reset>{esc(c["reset"])}</button></div><section class="gallery-section" data-gallery-places aria-labelledby="places-heading"><div class="gallery-section-heading"><h2 id="places-heading">{esc(c["places"])}</h2><p data-gallery-status data-gallery-count="{esc(c["count"])}" aria-live="polite"></p></div><div class="gallery-grid">{"".join(cards)}</div><div class="gallery-empty" data-gallery-empty hidden><h2>{esc(c["empty_title"])}</h2><p>{esc(c["empty_copy"])}</p><button class="gallery-reset" type="button" data-gallery-reset>{esc(c["reset"])}</button></div></section>{extra_section}</div>'''
+    scenes_tab = ''
+    scenes_section = ''
+    if scenes_manifest and scenes_manifest.get("scenes"):
+        scenes_tab = f'<button type="button" data-gallery-mode data-value="scene">{esc(sc["scenes"])}</button>'
+        localized_scenes = [localize(item, locale) for item in scenes_manifest["scenes"]]
+        scene_by_id = {item["id"]: item for item in localized_scenes}
+        scene_series_list = [localize(item, locale) for item in scenes_manifest.get("series", [])]
+        source_scene_series = {item["id"]: item for item in scenes_manifest.get("series", [])}
+        scene_member_series = {item["id"]: [] for item in localized_scenes}
+        s_cards = []
+        claimed_scenes = set()
+        for item in scene_series_list:
+            members = [scene_by_id[mid] for mid in item.get("members", []) if mid in scene_by_id]
+            if not members:
+                continue
+            src_s = source_scene_series[item["id"]]
+            st = list(dict.fromkeys([src_s["title"], item["title"],
+                      *(v["title"] for v in src_s.get("localizations", {}).values() if v.get("title"))]))
+            for m in members:
+                scene_member_series[m["id"]].extend(st)
+                claimed_scenes.add(m["id"])
+            s_cards.append(scene_series_card(item, members, locale))
+        for s_item in localized_scenes:
+            s_cards.append(scene_card(s_item, locale, scene_member_series.get(s_item["id"])))
+        scenes_links = (f'<div class="gallery-membership">'
+                        f'<a href="{locale_url("/scenes/", locale)}">{esc(sc["guide_link"])}</a>'
+                        f'<a href="{locale_url("/make-a-scene/", locale)}">{esc(sc["create_link"])}</a>'
+                        f'</div>')
+        scenes_section = (
+            f'<section class="gallery-section" id="scenes" data-gallery-scenes hidden aria-labelledby="scenes-heading">'
+            f'<div class="gallery-section-heading"><h2 id="scenes-heading">{esc(sc["scenes"])}</h2>'
+            f'<p data-gallery-scenes-status data-gallery-count="{esc(sc["scene_count"])}" aria-live="polite"></p></div>'
+            f'<p style="color:var(--muted);margin:0 0 1rem;max-width:680px">{esc(sc["scene_intro"])}</p>'
+            f'{scenes_links}'
+            f'<div class="gallery-grid">{"".join(s_cards)}</div>'
+            f'</section>'
+        )
+    body = f'''<div class="gallery-page" data-gallery><header class="gallery-header"><p class="kicker">{esc(c["eyebrow"])}</p><h1>{esc(c["title"])}</h1><p>{esc(c["intro"])}</p><nav class="gallery-mode-tabs" aria-label="{esc(c["filters"])}"><button type="button" data-gallery-mode data-value="all">{esc(c["all_places"])}</button><button type="button" data-gallery-mode data-value="view">{esc(c["views"])}</button><button type="button" data-gallery-mode data-value="room">{esc(c["rooms"])}</button>{scenes_tab}</nav></header><div class="gallery-filters" data-gallery-filters aria-label="{esc(c["filters"])}"><label class="gallery-search-label">{esc(c["search"])}<input data-gallery-search type="search" placeholder="{esc(c["search_hint"])}" autocomplete="off"></label><div class="gallery-filter-group"><button class="gallery-filter" type="button" data-gallery-filter="access" data-value="all">{esc(c["all_access"])}</button><button class="gallery-filter" type="button" data-gallery-filter="access" data-value="free">{esc(c["free"])}</button><button class="gallery-filter" type="button" data-gallery-filter="access" data-value="supporter">{esc(c["supporter"])}</button></div><div class="gallery-filter-group"><button class="gallery-filter" type="button" data-gallery-filter="animated" data-value="true">{esc(c["animated"])}</button><button class="gallery-filter" type="button" data-gallery-filter="sound" data-value="true">{esc(c["sound"])}</button>{example_filter}</div><button class="gallery-reset" type="button" data-gallery-reset>{esc(c["reset"])}</button></div><section class="gallery-section" data-gallery-places aria-labelledby="places-heading"><div class="gallery-section-heading"><h2 id="places-heading">{esc(c["places"])}</h2><p data-gallery-status data-gallery-count="{esc(c["count"])}" aria-live="polite"></p></div><div class="gallery-grid">{"".join(cards)}</div><div class="gallery-empty" data-gallery-empty hidden><h2>{esc(c["empty_title"])}</h2><p>{esc(c["empty_copy"])}</p><button class="gallery-reset" type="button" data-gallery-reset>{esc(c["reset"])}</button></div></section>{scenes_section}{extra_section}</div>'''
     return document(locale, f'{c["gallery"]} — Locus', c["intro"], '/gallery/', body)
 
 
@@ -589,11 +813,14 @@ def build(root: Path, output: Path, catalogs: dict | None = None, translator=Non
     if manifest.get('formatVersion') != 1:
         raise ValueError('gallery.json must use formatVersion 1')
     examples = place_examples.load(root / 'data' / 'place-examples.json')
+    scenes_source = root / 'data' / 'gallery-scenes.json'
+    scenes_manifest = json.loads(scenes_source.read_text(encoding='utf-8')) if scenes_source.is_file() else None
     by_place, _extras = place_examples.match(manifest, examples)
+    places_by_id = {place['id']: place for place in manifest['places']}
     paths = ['/gallery/']
     for locale in LOCALES:
         (output / ('' if locale == 'en' else locale) / 'gallery' / 'index.html').parent.mkdir(parents=True, exist_ok=True)
-        page = gallery_page(manifest, locale, examples)
+        page = gallery_page(manifest, locale, examples, scenes_manifest)
         if translator:
             page = translator(page, Path('gallery/index.html'), locale, catalogs[locale])
         (output / ('' if locale == 'en' else locale) / 'gallery' / 'index.html').write_text(page, encoding='utf-8')
@@ -616,4 +843,24 @@ def build(root: Path, output: Path, catalogs: dict | None = None, translator=Non
                 page = translator(page, Path('gallery/series') / item['id'] / 'index.html', locale, catalogs[locale])
             target.write_text(page, encoding='utf-8')
             if locale == 'en': paths.append(path)
+        if scenes_manifest and scenes_manifest.get('scenes'):
+            localized_scenes = [localize(scene, locale) for scene in scenes_manifest['scenes']]
+            for scene in localized_scenes:
+                path = f'/gallery/scene/{quote(scene["slug"])}/'
+                target = output / ('' if locale == 'en' else locale) / 'gallery' / 'scene' / scene['slug'] / 'index.html'
+                target.parent.mkdir(parents=True, exist_ok=True)
+                page = scene_page(scene, places_by_id, scenes_manifest, locale)
+                if translator:
+                    page = translator(page, Path('gallery/scene') / scene['slug'] / 'index.html', locale, catalogs[locale])
+                target.write_text(page, encoding='utf-8')
+                if locale == 'en': paths.append(path)
+            for item in [localize(sr, locale) for sr in scenes_manifest.get('series', [])]:
+                path = f'/gallery/scene-series/{quote(item["id"])}/'
+                target = output / ('' if locale == 'en' else locale) / 'gallery' / 'scene-series' / item['id'] / 'index.html'
+                target.parent.mkdir(parents=True, exist_ok=True)
+                page = scene_series_page(item, localized_scenes, locale)
+                if translator:
+                    page = translator(page, Path('gallery/scene-series') / item['id'] / 'index.html', locale, catalogs[locale])
+                target.write_text(page, encoding='utf-8')
+                if locale == 'en': paths.append(path)
     add_sitemap_urls(output, paths)

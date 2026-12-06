@@ -273,3 +273,24 @@ View. Instead declare the Room's exact indoor/outdoor relationship in
   operable doors, louvers, emissive glow beds, and `particleEffects` across 2–8
   states from 3D pinch cycling and **Current Place › Room Features**; see
   [Room interactive states](room-interactive-states.md).
+- **Luminaire-linked ambient animations (`ambientAnimations[].luminaireGroupID`, 1.6.3+ / Locus 1.7.0+):**
+  bind an ambient Room animation to a `lighting.luminaireGroups` ID so revolving
+  fixtures or beams follow that luminaire group's on/off switch.
+
+---
+
+## 8. Monumental Rooms: repeatable modules and atmospheric mist (1.6.3+ / Locus 1.7.0+)
+
+- **`repeatableModules` (`locus.room.repeatable-modules.v1`):** instance up to
+  16 reusable `.usdz` assemblies (colonnade bays, bridges, arches, towers)
+  across up to 256 poses per module (512 total poses) while loading each module
+  USDZ once and sharing mesh, texture, and baked-irradiance memory across poses.
+  Set `shadowCutoffMeters` (default `30.0` m) so distant bays automatically skip
+  directional shadow rasterization to hold 90 FPS, and bind per-module
+  `bakedIndirect` / `luminaireBindings` to the Room's `lighting.luminaireGroups`.
+- **`atmosphericMist` (`locus.room.atmospheric-mist.v1`):** blend distant opaque
+  base-Room and module geometry into the active View's horizon/cloud haze in
+  world space (`startDistanceMeters`, `endDistanceMeters`, optional `maxOpacity`,
+  `curveExponent`, `horizonHeightMeters`, `heightFalloffMeters`, `tint`,
+  `tintStrength`). See the
+  [field reference](https://enterlocus.com/reference/locus-asset-format/#3d-cloud-sea-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163).

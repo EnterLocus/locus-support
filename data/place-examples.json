@@ -790,6 +790,175 @@
       },
       "source": null,
       "notes": "Large-scale 1600 m parallax alpine valley View with 3D midground terrain and procedural star sky."
+    },
+    {
+      "packageID": "space.christmas-cabin-living-room",
+      "kind": "room",
+      "title": "Christmas Cabin Living Room",
+      "license": "LicenseRef-EnterLocus-Example",
+      "features": [
+        "light-layers",
+        "baked-irradiance",
+        "generated-furniture"
+      ],
+      "package": {
+        "contentVersion": "1.4.3",
+        "minimumAppVersion": "1.5.2",
+        "fileName": "space.christmas-cabin-living-room-1.4.3.locusplace",
+        "url": "https://media.enterlocus.net/examples/space.christmas-cabin-living-room/space.christmas-cabin-living-room-1.4.3.locusplace",
+        "byteCount": 58066242,
+        "sha256": "f2e4deda87b98ecbff196b62def66594488f3b45c3e8d2708c14bd1f19ebb2c1"
+      },
+      "source": {
+        "sourceVersion": "1.4.3",
+        "blenderVersion": "5.3.0",
+        "fileName": "space.christmas-cabin-living-room-source-1.4.3.zip",
+        "url": "https://media.enterlocus.net/examples/space.christmas-cabin-living-room/space.christmas-cabin-living-room-source-1.4.3.zip",
+        "byteCount": 34927321,
+        "sha256": "e6b84e837adab5c49815caacfe7d661a496abbf656e62c504ae6b326012d49ec"
+      },
+      "notes": "Cozy timber holiday cabin with scanned PBR surfaces, 4-layer baked irradiance lighting, and Hide Desk workspace."
+    },
+    {
+      "packageID": "space.coastal-pergola-patio",
+      "kind": "room",
+      "title": "Limestone Pergola",
+      "license": "LicenseRef-EnterLocus-Example",
+      "features": [
+        "sound",
+        "light-layers",
+        "baked-irradiance",
+        "interactive-states",
+        "particles",
+        "generated-furniture"
+      ],
+      "package": {
+        "contentVersion": "2.0.1",
+        "minimumAppVersion": "1.5.2",
+        "fileName": "space.coastal-pergola-patio-2.0.1.locusplace",
+        "url": "https://media.enterlocus.net/examples/space.coastal-pergola-patio/space.coastal-pergola-patio-2.0.1.locusplace",
+        "byteCount": 37161526,
+        "sha256": "cdfcfea3cc33432f481ee5fc85d418d6af5a9c2030f7607ca9960c78a2239621"
+      },
+      "source": {
+        "sourceVersion": "2.0.1",
+        "blenderVersion": "5.3.0",
+        "fileName": "space.coastal-pergola-patio-source-2.0.1.zip",
+        "url": "https://media.enterlocus.net/examples/space.coastal-pergola-patio/space.coastal-pergola-patio-source-2.0.1.zip",
+        "byteCount": 36361085,
+        "sha256": "88e79b1787e84eb194b61f9f89f9c086a924be9c736ccfee3628d9f8001fb418"
+      },
+      "notes": "Floating two-tier Mediterranean limestone sky terrace with cedar pergola, live hearth flames, and 2-layer baked irradiance lighting."
+    },
+    {
+      "packageID": "space.moon-viewing-tea-deck",
+      "kind": "room",
+      "title": "Moonlit Tea Deck",
+      "license": "LicenseRef-EnterLocus-Example",
+      "features": [
+        "sound",
+        "light-layers",
+        "baked-irradiance",
+        "generated-furniture"
+      ],
+      "package": {
+        "contentVersion": "1.0.2",
+        "minimumAppVersion": "1.5.2",
+        "fileName": "space.moon-viewing-tea-deck-1.0.2.locusplace",
+        "url": "https://media.enterlocus.net/examples/space.moon-viewing-tea-deck/space.moon-viewing-tea-deck-1.0.2.locusplace",
+        "byteCount": 23917149,
+        "sha256": "2134a88bc7ee8476555a0da3edf10962fc4fa06218103e5dd53531df282f9478"
+      },
+      "source": {
+        "sourceVersion": "1.0.2",
+        "blenderVersion": "5.3.0",
+        "fileName": "space.moon-viewing-tea-deck-source-1.0.2.zip",
+        "url": "https://media.enterlocus.net/examples/space.moon-viewing-tea-deck/space.moon-viewing-tea-deck-source-1.0.2.zip",
+        "byteCount": 24271752,
+        "sha256": "897c9c1f983abc50c38288e5354618fc13061c3b6245699119c640e89f23bc01"
+      },
+      "notes": "Open-air Japanese tsukimi-dai tea deck with karesansui gravel garden, tsukubai water trickle audio, and baked irradiance washi lanterns."
+    },
+    {
+      "packageID": "space.cloud-promenade-terrace",
+      "kind": "room",
+      "title": "Cloud Promenade Terrace",
+      "license": "LicenseRef-EnterLocus-Example",
+      "features": [
+        "light-layers",
+        "baked-irradiance",
+        "repeatable-modules",
+        "atmospheric-mist",
+        "generated-furniture"
+      ],
+      "package": {
+        "contentVersion": "2.0.10",
+        "minimumAppVersion": "1.6.3",
+        "fileName": "space.cloud-promenade-terrace-2.0.10.locusplace",
+        "url": "https://media.enterlocus.net/examples/space.cloud-promenade-terrace/space.cloud-promenade-terrace-2.0.10.locusplace",
+        "byteCount": 58761685,
+        "sha256": "b91788707fa4f04713911238238be5410b30f42f051ae88b064d8e6b07d350ad"
+      },
+      "source": {
+        "sourceVersion": "2.0.10",
+        "blenderVersion": "5.3.0",
+        "fileName": "space.cloud-promenade-terrace-source-2.0.10.zip",
+        "url": "https://media.enterlocus.net/examples/space.cloud-promenade-terrace/space.cloud-promenade-terrace-source-2.0.10.zip",
+        "byteCount": 60738884,
+        "sha256": "4f846e1a73f707130090e4a71faca3d0927028f33284c4ccc4df2ab96800494b"
+      },
+      "notes": "Monumental curved celestial palace with 3-tier repeatableModules colonnade instancing and world-space atmosphericMist (Locus 1.7.0+)."
+    },
+    {
+      "packageID": "space.lighthouse-lantern-room",
+      "kind": "room",
+      "title": "Lighthouse Lantern Room",
+      "license": "LicenseRef-EnterLocus-Example",
+      "features": [
+        "room-animation",
+        "light-layers",
+        "baked-irradiance",
+        "interactive-states",
+        "generated-furniture"
+      ],
+      "package": {
+        "contentVersion": "1.0.8",
+        "minimumAppVersion": "1.6.3",
+        "fileName": "space.lighthouse-lantern-room-1.0.8.locusplace",
+        "url": "https://media.enterlocus.net/examples/space.lighthouse-lantern-room/space.lighthouse-lantern-room-1.0.8.locusplace",
+        "byteCount": 32644089,
+        "sha256": "bcc0a35e50f55eaafbc41acec4ecd0e5ece9c75c63482d109eec2e1439f44942"
+      },
+      "source": {
+        "sourceVersion": "1.0.8",
+        "blenderVersion": "5.3.0",
+        "fileName": "space.lighthouse-lantern-room-source-1.0.8.zip",
+        "url": "https://media.enterlocus.net/examples/space.lighthouse-lantern-room/space.lighthouse-lantern-room-source-1.0.8.zip",
+        "byteCount": 30124629,
+        "sha256": "2e5e9adbb62820466c23441aedd91078a8c7e753d8f6728159bae3d843c6a6d1"
+      },
+      "notes": "Monumental coastal stone lighthouse with revolving first-order Fresnel lens, luminaire-linked ambient animation, and clockwork drive (Locus 1.7.0+)."
+    },
+    {
+      "packageID": "destination.celestial-cloud-sea",
+      "kind": "view",
+      "title": "Celestial Cloud Sea",
+      "license": "LicenseRef-EnterLocus-Example",
+      "features": [
+        "cloud-sea",
+        "day-night",
+        "procedural-sky"
+      ],
+      "package": {
+        "contentVersion": "1.0.4",
+        "minimumAppVersion": "1.6.3",
+        "fileName": "destination.celestial-cloud-sea-1.0.4.locusplace",
+        "url": "https://media.enterlocus.net/examples/destination.celestial-cloud-sea/destination.celestial-cloud-sea-1.0.4.locusplace",
+        "byteCount": 195680,
+        "sha256": "d5fbe5af694fb0958d6818c59e9f5743dcef473cc0fb4e355b6fba953958acb8"
+      },
+      "source": null,
+      "notes": "Original pure 3D volumetric Cloud Sea View with 24-hour sunPath lighting and live Cloud Altitude/Coverage controls (Locus 1.7.0+)."
     }
   ]
 }

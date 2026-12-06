@@ -1,0 +1,2411 @@
+{
+  "formatVersion": 1,
+  "scenes": [
+    {
+      "id": "official.christmas-snowy-valley-sunrise",
+      "slug": "christmas-snowy-valley-sunrise",
+      "exampleID": "scene.example-christmas-snowy-valley-sunrise",
+      "title": "Christmas Sunrise",
+      "description": "A golden winter sun rising over the wide snowy alpine ridge and glacier peaks, filling the timber cabin with warm morning light.",
+      "roomID": "space.christmas-cabin-living-room",
+      "viewID": "destination.snowy-alpine-ridge",
+      "roomTitle": "Christmas Cabin Living Room",
+      "viewTitle": "Snowy Alpine Ridge",
+      "seatID": "seat.hearth-armchair",
+      "dayCycleMode": "fixed",
+      "fixedHour": 6.5,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-39fdde59f954b02b290f6a15f8730a05a2c0387667f1a331c7aca6537b5441fb.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "39fdde59f954b02b290f6a15f8730a05a2c0387667f1a331c7aca6537b5441fb"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "圣诞日出",
+          "description": "金色冬日朝阳从开阔的阿尔卑斯雪岭升起，暖色晨光洒进圣诞木屋客厅。"
+        },
+        "zh-Hant": {
+          "title": "聖誕日出",
+          "description": "金色冬日朝陽從開闊的阿爾卑斯雪嶺升起，暖色晨光灑進聖誕木屋客廳。"
+        },
+        "ja": {
+          "title": "クリスマス・日の出",
+          "description": "広大な雪のアルプス尾根から昇る金色の朝日が、クリスマスの山小屋を暖かく包みます。"
+        },
+        "ko": {
+          "title": "크리스마스 일출",
+          "description": "탁 트인 설봉 능선 너머로 떠오르는 황금빛 아침 해가 오두막을 따뜻하게 물들입니다."
+        },
+        "de": {
+          "title": "Weihnachten · Morgenrot",
+          "description": "Goldene Wintersonne steigt über dem weiten verschneiten Alpenkamm auf und flutet die Hütte mit Morgenlicht."
+        },
+        "fr": {
+          "title": "Noël · Lever du soleil",
+          "description": "Un soleil d’hiver doré se lève sur la vaste crête alpine enneigée et réchauffe le chalet."
+        },
+        "es": {
+          "title": "Navidad · Amanecer",
+          "description": "Un sol invernal dorado asoma sobre la amplia cresta alpina nevada e inunda la cabaña de luz cálida."
+        }
+      },
+      "download": {
+        "fileName": "scene.example-christmas-snowy-valley-sunrise-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-christmas-snowy-valley-sunrise/scene.example-christmas-snowy-valley-sunrise-1.0.0.locusplace",
+        "byteCount": 324862,
+        "sha256": "f02b8a84d79dffb393e5d7b7c4a65a8bbb1452fd1c0e1ab9eb20d8775e7d2cc6",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.christmas-snowy-valley-day",
+      "slug": "christmas-snowy-valley-day",
+      "exampleID": "scene.example-christmas-snowy-valley-day",
+      "title": "Snowy Christmas Day",
+      "description": "Crisp winter daylight streaming across the snow-covered spruce valley into the festive timber cabin.",
+      "roomID": "space.christmas-cabin-living-room",
+      "viewID": "destination.snowy-pine-valley",
+      "roomTitle": "Christmas Cabin Living Room",
+      "viewTitle": "Snowy Pine Valley",
+      "seatID": "seat.living-sofa",
+      "dayCycleMode": "fixed",
+      "fixedHour": 11.5,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-2427c2cf9d40ecad71dcc2ecb437e40515a4b23cfd9d198fd30d1cb2f4b6e04e.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "2427c2cf9d40ecad71dcc2ecb437e40515a4b23cfd9d198fd30d1cb2f4b6e04e"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "雪日圣诞木屋",
+          "description": "冬日晴光照亮窗外积雪松林，清透柔和地洒进圣诞木屋客厅。"
+        },
+        "zh-Hant": {
+          "title": "雪日聖誕木屋",
+          "description": "冬日晴光照亮窗外積雪松林，清透柔和地灑進聖誕木屋客廳。"
+        },
+        "ja": {
+          "title": "雪のクリスマス・昼",
+          "description": "冬の澄んだ陽光が雪のモミ林を照らし、クリスマスの山小屋に差し込みます。"
+        },
+        "ko": {
+          "title": "눈 내리는 크리스마스 낮",
+          "description": "맑은 겨울 햇살이 눈 덮인 소나무 계곡을 비추며 아늑한 크리스마스 오두막으로 스며듭니다."
+        },
+        "de": {
+          "title": "Weihnachten · Tag",
+          "description": "Klares Wintertageslicht fällt über das verschneite Tannental in das festliche Holzhaus."
+        },
+        "fr": {
+          "title": "Chalet de Noël · Jour",
+          "description": "La lumière claire de l’hiver illumine la vallée enneigée face au salon du chalet."
+        },
+        "es": {
+          "title": "Navidad · Día",
+          "description": "Luz invernal clara sobre el valle nevado vista desde el cálido salón navideño."
+        }
+      },
+      "download": {
+        "fileName": "scene.example-christmas-snowy-valley-day-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-christmas-snowy-valley-day/scene.example-christmas-snowy-valley-day-1.0.0.locusplace",
+        "byteCount": 329904,
+        "sha256": "b6af7883ea673ce4bd14e8a71c96a500d4e008d7b28fa99ac9a6df8091da30f4",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.christmas-snowy-valley",
+      "slug": "christmas-snowy-valley",
+      "exampleID": "scene.example-christmas-snowy-valley",
+      "title": "Snowy Christmas Night",
+      "description": "A clear starry winter night over the snow-covered spruce valley, paired with the crackling hearth and twinkling Christmas tree lights.",
+      "roomID": "space.christmas-cabin-living-room",
+      "viewID": "destination.snowy-pine-valley",
+      "roomTitle": "Christmas Cabin Living Room",
+      "viewTitle": "Snowy Pine Valley",
+      "seatID": "seat.living-sofa",
+      "dayCycleMode": "fixed",
+      "fixedHour": 20,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-e71bc01b16d67dffb7ea01f5f0f91f55bcafd5966da28fc08fbaab0a6c84f458.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "e71bc01b16d67dffb7ea01f5f0f91f55bcafd5966da28fc08fbaab0a6c84f458"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "雪夜圣诞木屋",
+          "description": "窗外晴朗星空映照雪松山谷，屋内壁炉暖火与圣诞树串灯交织出冬夜暖意。"
+        },
+        "zh-Hant": {
+          "title": "雪夜聖誕木屋",
+          "description": "窗外晴朗星空映照雪松山谷，屋內壁爐暖火與聖誕樹串燈交織出冬夜暖意。"
+        },
+        "ja": {
+          "title": "雪のクリスマス・夜",
+          "description": "澄んだ星空が雪のモミ林を照らし、暖炉の炎とクリスマスツリーの灯りが室内を包みます。"
+        },
+        "ko": {
+          "title": "눈 내리는 크리스마스 밤",
+          "description": "맑은 겨울 밤하늘의 별빛과 설송 계곡, 실내 벽난로와 반짝이는 트리 불빛이 어우러집니다."
+        },
+        "de": {
+          "title": "Weihnachten · Nacht",
+          "description": "Klarer Sternenhimmel über dem verschneiten Tal, drinnen Kaminfeuer und funkelnde Lichterketten."
+        },
+        "fr": {
+          "title": "Chalet de Noël · Nuit",
+          "description": "Nuit étoilée et ciel dégagé sur les sapins enneigés, cheminée ardente et sapin illuminé."
+        },
+        "es": {
+          "title": "Navidad · Noche",
+          "description": "Noche estrellada y despejada sobre el bosque nevado junto a la chimenea y el árbol iluminado."
+        }
+      },
+      "download": {
+        "fileName": "scene.example-christmas-snowy-valley-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-christmas-snowy-valley/scene.example-christmas-snowy-valley-1.0.0.locusplace",
+        "byteCount": 309450,
+        "sha256": "91f40f641b7b7e14bf926e02920f73b4cfc00b4766b80a4142459fa6b6e0521f",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.christmas-snowy-valley-moon",
+      "slug": "christmas-snowy-valley-moon",
+      "exampleID": "scene.example-christmas-snowy-valley-moon",
+      "title": "Christmas Moonlit Night",
+      "description": "A crisp winter full moon hanging over the moonlit snowy alpine peaks, watched from the warm hearth armchair beside the Christmas tree.",
+      "roomID": "space.christmas-cabin-living-room",
+      "viewID": "destination.snowy-alpine-ridge",
+      "roomTitle": "Christmas Cabin Living Room",
+      "viewTitle": "Snowy Alpine Ridge",
+      "seatID": "seat.hearth-armchair",
+      "dayCycleMode": "fixed",
+      "fixedHour": 21,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-a1b3db2b696b2eea403c92a11a5fa9c410ac3a2e04e17e68f331f7305abe8b79.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "a1b3db2b696b2eea403c92a11a5fa9c410ac3a2e04e17e68f331f7305abe8b79"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "圣诞月夜",
+          "description": "倚坐温暖壁炉扶手椅，望向澄澈冬夜里悬于雪峰冰川之上的皎洁满月与星空。"
+        },
+        "zh-Hant": {
+          "title": "聖誕月夜",
+          "description": "倚坐溫暖壁爐扶手椅，望向澄澈冬夜裡懸於雪峰冰川之上的皎潔滿月與星空。"
+        },
+        "ja": {
+          "title": "クリスマス・月夜",
+          "description": "暖炉そばのアームチェアから、雪山の稜線上に輝く冬の満月と澄んだ星空を望みます。"
+        },
+        "ko": {
+          "title": "크리스마스 달밤",
+          "description": "따뜻한 벽난로 안락의자에서 설봉 능선 위로 뜬 겨울 보름달과 맑은 별밤을 바라봅니다."
+        },
+        "de": {
+          "title": "Weihnachten · Mondnacht",
+          "description": "Vom warmen Kaminsessel aus blickst du zum klaren Wintervollmond über den verschneiten Alpengipfeln."
+        },
+        "fr": {
+          "title": "Noël · Clair de lune",
+          "description": "Depuis le fauteuil près de la cheminée, admirez la pleine lune d’hiver au-dessus des sommets enneigés."
+        },
+        "es": {
+          "title": "Navidad · Luna llena",
+          "description": "Desde el sillón junto a la chimenea, contempla la luna llena brillando sobre las cumbres nevadas."
+        }
+      },
+      "download": {
+        "fileName": "scene.example-christmas-snowy-valley-moon-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-christmas-snowy-valley-moon/scene.example-christmas-snowy-valley-moon-1.0.0.locusplace",
+        "byteCount": 249437,
+        "sha256": "7d08104f69b41993cf788e9aa4114007223fddb7edd3af2af7c3968a7611659f",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.christmas-snowy-valley-aurora",
+      "slug": "christmas-snowy-valley-aurora",
+      "exampleID": "scene.example-christmas-snowy-valley-aurora",
+      "title": "Christmas Aurora",
+      "description": "Shimmering northern lights sweeping across the winter sky above the warmly glowing Christmas cabin, viewed from an elevated snowy hillside outside.",
+      "roomID": "space.christmas-cabin-living-room",
+      "viewID": "destination.snowy-pine-valley",
+      "roomTitle": "Christmas Cabin Living Room",
+      "viewTitle": "Snowy Pine Valley",
+      "seatID": "scene-seat.aurora-overlook",
+      "dayCycleMode": "fixed",
+      "fixedHour": 22,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-7e67dca5a45235e511ae560032a0aa68ed87c249776a02fa8b5d3c3a8fefda09.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "7e67dca5a45235e511ae560032a0aa68ed87c249776a02fa8b5d3c3a8fefda09"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "圣诞极光",
+          "description": "立于屋外高处雪坡，隔着暖光闪耀的圣诞木屋仰望漫天舞动的翡翠绿极光。"
+        },
+        "zh-Hant": {
+          "title": "聖誕極光",
+          "description": "立於屋外高處雪坡，隔著暖光閃耀的聖誕木屋仰望漫天舞動的翡翠綠極光。"
+        },
+        "ja": {
+          "title": "クリスマス・オーロラ",
+          "description": "雪の丘から、暖かく灯るクリスマス山小屋越しに冬空へ舞うオーロラを望みます。"
+        },
+        "ko": {
+          "title": "크리스마스 오로라",
+          "description": "눈 덮인 언덕에서 따뜻하게 불 켜진 크리스마스 오두막 너머 밤하늘을 수놓는 오로라를 감상합니다."
+        },
+        "de": {
+          "title": "Weihnachten · Polarlicht",
+          "description": "Vom verschneiten Hang blickst du über die warm leuchtende Weihnachtshütte zu den tanzenden Polarlichtern."
+        },
+        "fr": {
+          "title": "Noël · Aurore",
+          "description": "Depuis la pente enneigée, contemplez les aurores boréales au-dessus du chalet de Noël illuminé."
+        },
+        "es": {
+          "title": "Navidad · Aurora",
+          "description": "Desde la ladera nevada, contempla las auroras boreales sobre la cálida cabaña navideña iluminada."
+        }
+      },
+      "download": {
+        "fileName": "scene.example-christmas-snowy-valley-aurora-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-christmas-snowy-valley-aurora/scene.example-christmas-snowy-valley-aurora-1.0.0.locusplace",
+        "byteCount": 219987,
+        "sha256": "e52021424d306721da7dbcf7727f6b30331d98a810bcb24dddaafcca958a08ed",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.lighthouse-shore",
+      "slug": "lighthouse-shore",
+      "exampleID": "scene.example-lighthouse-shore",
+      "title": "Lighthouse Lantern Room · Crescent Shore",
+      "description": "Lighthouse Lantern Room paired with Crescent Shore.",
+      "roomID": "space.lighthouse-lantern-room",
+      "viewID": "destination.sunlit-bay",
+      "roomTitle": "Lighthouse Lantern Room",
+      "viewTitle": "Crescent Shore",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-9d04d15e6b3fc5d93926fcd84324987ae9690abb38afa812ddc074490d13e703.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "9d04d15e6b3fc5d93926fcd84324987ae9690abb38afa812ddc074490d13e703"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "灯塔顶层灯室 · 月牙海岸"
+        },
+        "zh-Hant": {
+          "title": "燈塔頂層燈室 · 月牙海岸"
+        },
+        "ja": {
+          "title": "灯台の灯室 · 三日月の海岸"
+        },
+        "ko": {
+          "title": "등대 랜턴 룸 · 초승달 해안"
+        },
+        "de": {
+          "title": "Leuchtturm-Laternenraum · Sichelküste"
+        },
+        "fr": {
+          "title": "Lanterne du Phare · Rivage en croissant"
+        },
+        "es": {
+          "title": "Linterna del Faro · Costa de la Media Luna"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-lighthouse-shore-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-lighthouse-shore/scene.example-lighthouse-shore-1.0.0.locusplace",
+        "byteCount": 216031,
+        "sha256": "82f639a9bdbe4d1a086adbca5f7d4b3bcbf0c2743b117dfe7ecc92d7bcc739f0",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.hilltop-sunset-cliff",
+      "slug": "hilltop-sunset-cliff",
+      "exampleID": "scene.example-hilltop-sunset-cliff",
+      "title": "Hilltop Villa · Floating Above a Seaside Cliff",
+      "description": "Hilltop Villa paired with Floating Above a Seaside Cliff.",
+      "roomID": "space.hilltop-villa",
+      "viewID": "destination.floating-coastal-cliff",
+      "roomTitle": "Hilltop Villa",
+      "viewTitle": "Floating Above a Seaside Cliff",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-2d9c35b1d680595994d2846d44fb5a64ffe6f91d452fc53833193a73b6f959c1.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "2d9c35b1d680595994d2846d44fb5a64ffe6f91d452fc53833193a73b6f959c1"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "山顶别墅 · 海崖上方"
+        },
+        "zh-Hant": {
+          "title": "山頂別墅 · 海崖上方"
+        },
+        "ja": {
+          "title": "丘の上のヴィラ · 海辺の断崖の上に浮かんで"
+        },
+        "ko": {
+          "title": "언덕 위의 빌라 · 해안 절벽 위에 떠서"
+        },
+        "de": {
+          "title": "Villa auf dem Hügel · Über einer Meeresklippe schwebend"
+        },
+        "fr": {
+          "title": "Villa sur la colline · En suspension au-dessus d’une falaise côtière"
+        },
+        "es": {
+          "title": "Villa en la colina · Flotando sobre un acantilado costero"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-hilltop-sunset-cliff-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-hilltop-sunset-cliff/scene.example-hilltop-sunset-cliff-1.0.0.locusplace",
+        "byteCount": 213789,
+        "sha256": "1d6005dfc8c94141414ed1634a9bbf734c4ccf52f13d383352b67e85ac135507",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.atrium-autumn-hill",
+      "slug": "atrium-autumn-hill",
+      "exampleID": "scene.example-atrium-autumn-hill",
+      "title": "Atrium Loft · Autumn Hill View",
+      "description": "Atrium Loft paired with Autumn Hill View.",
+      "roomID": "space.atrium-loft",
+      "viewID": "destination.autumn-hill-view",
+      "roomTitle": "Atrium Loft",
+      "viewTitle": "Autumn Hill View",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-1653cc0972b34823aebb77523f5a010069d38878a623edf3b86258f8732195f7.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "1653cc0972b34823aebb77523f5a010069d38878a623edf3b86258f8732195f7"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "中庭阁楼 · 秋日山丘景观"
+        },
+        "zh-Hant": {
+          "title": "中庭閣樓 · 秋日山丘景觀"
+        },
+        "ja": {
+          "title": "アトリウム・ロフト · 秋の丘の眺め"
+        },
+        "ko": {
+          "title": "아트리움 로프트 · 가을 언덕 전망"
+        },
+        "de": {
+          "title": "Atrium-Loft · Herbstlicher Hügelblick"
+        },
+        "fr": {
+          "title": "Loft avec atrium · Vue sur les collines d’automne"
+        },
+        "es": {
+          "title": "Loft con atrio · Vista de las colinas otoñales"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-atrium-autumn-hill-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-atrium-autumn-hill/scene.example-atrium-autumn-hill-1.0.0.locusplace",
+        "byteCount": 217008,
+        "sha256": "f8a6677350bc03882f07ba3b005812a8401d80c006852f5e3950ca5a9ca85767",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.illustrated-harbor",
+      "slug": "illustrated-harbor",
+      "exampleID": "scene.example-illustrated-harbor",
+      "title": "Illustrated Harbor Cottage · Illustrated Harbor",
+      "description": "Illustrated Harbor Cottage paired with Illustrated Harbor.",
+      "roomID": "space.illustrated-harbor-cottage",
+      "viewID": "destination.illustrated-harbor",
+      "roomTitle": "Illustrated Harbor Cottage",
+      "viewTitle": "Illustrated Harbor",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-c16eac365eacaacd79f1edb881a95e08b10966279f81a76aa33de2e907254cbb.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "c16eac365eacaacd79f1edb881a95e08b10966279f81a76aa33de2e907254cbb"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "插画海港小屋 · 插画海港"
+        },
+        "zh-Hant": {
+          "title": "插畫海港小屋 · 插畫海港"
+        },
+        "ja": {
+          "title": "手描きの港のコテージ · 手描きの港"
+        },
+        "ko": {
+          "title": "그림 속 항구의 코티지 · 그림 속 항구"
+        },
+        "de": {
+          "title": "Häuschen am gemalten Hafen · Gemalter Hafen"
+        },
+        "fr": {
+          "title": "Cottage du port illustré · Port illustré"
+        },
+        "es": {
+          "title": "Casita del puerto ilustrado · Puerto ilustrado"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-illustrated-harbor-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-illustrated-harbor/scene.example-illustrated-harbor-1.0.0.locusplace",
+        "byteCount": 177973,
+        "sha256": "7034d1dc0d6d4f25720336d9252f906cd7562d953dac86456df14fa29db95a0d",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.alpine-scriptorium",
+      "slug": "alpine-scriptorium",
+      "exampleID": "scene.example-alpine-scriptorium",
+      "title": "Alpine Scriptorium · Alpine Ridge",
+      "description": "Alpine Scriptorium paired with Alpine Ridge.",
+      "roomID": "space.alpine-scriptorium",
+      "viewID": "destination.alpine-ridge",
+      "roomTitle": "Alpine Scriptorium",
+      "viewTitle": "Alpine Ridge",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-f2ce817540df64b820a42ae76da3cf128db87a2f5befb0b4668964436ed20475.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "f2ce817540df64b820a42ae76da3cf128db87a2f5befb0b4668964436ed20475"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "阿尔卑斯写经室 · 阿尔卑斯山脊"
+        },
+        "zh-Hant": {
+          "title": "阿爾卑斯寫經室 · 阿爾卑斯山脊"
+        },
+        "ja": {
+          "title": "アルプスの写字室 · アルプスの稜線"
+        },
+        "ko": {
+          "title": "알프스 필사실 · 알프스 능선"
+        },
+        "de": {
+          "title": "Alpines Skriptorium · Alpenkamm"
+        },
+        "fr": {
+          "title": "Scriptorium alpin · Crête des Alpes"
+        },
+        "es": {
+          "title": "Scriptorium alpino · Cresta alpina"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-alpine-scriptorium-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-alpine-scriptorium/scene.example-alpine-scriptorium-1.0.0.locusplace",
+        "byteCount": 349365,
+        "sha256": "8a4b938b0dcc989897d7a33de4d6e2ec91ec5c81e409469499170d300e74f738",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.skyline-tokyo-night",
+      "slug": "skyline-tokyo-night",
+      "exampleID": "scene.example-skyline-tokyo-night",
+      "title": "Skyline Office · Midnight Metropolis",
+      "description": "Skyline Office paired with Midnight Metropolis.",
+      "roomID": "space.skyline-office",
+      "viewID": "destination.deep-night-future-city",
+      "roomTitle": "Skyline Office",
+      "viewTitle": "Midnight Metropolis",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-0505ced0087d89e4406d04ae3df86c9271e770f6062fc5ceca8bcc44c2efd882.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "0505ced0087d89e4406d04ae3df86c9271e770f6062fc5ceca8bcc44c2efd882"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "天际线办公室 · 午夜都会"
+        },
+        "zh-Hant": {
+          "title": "天際線辦公室 · 午夜都會"
+        },
+        "ja": {
+          "title": "スカイライン・オフィス · 真夜中のメトロポリス"
+        },
+        "ko": {
+          "title": "스카이라인 오피스 · 한밤의 메트로폴리스"
+        },
+        "de": {
+          "title": "Skyline-Büro · Metropole um Mitternacht"
+        },
+        "fr": {
+          "title": "Bureau Skyline · Métropole de minuit"
+        },
+        "es": {
+          "title": "Oficina Skyline · Metrópolis de medianoche"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-skyline-tokyo-night-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-skyline-tokyo-night/scene.example-skyline-tokyo-night-1.0.0.locusplace",
+        "byteCount": 223463,
+        "sha256": "1eef98cac59fc317d8efff6d033a79b250dc01fb5f516bdbee3b331eabdce1ef",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.midnight-1997-city",
+      "slug": "midnight-1997-city",
+      "exampleID": "scene.example-midnight-1997-city",
+      "title": "Midnight 1997 Bedroom · Tokyo Night Overlook",
+      "description": "Midnight 1997 Bedroom paired with Tokyo Night Overlook.",
+      "roomID": "space.midnight-1997-bedroom",
+      "viewID": "destination.tokyo-night-overlook",
+      "roomTitle": "Midnight 1997 Bedroom",
+      "viewTitle": "Tokyo Night Overlook",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-ec3d9821ce381ce040cd6ae9e081349d3c838e44a7eb548cf8dc07a94c8f2ef8.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "ec3d9821ce381ce040cd6ae9e081349d3c838e44a7eb548cf8dc07a94c8f2ef8"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "1997 午夜卧室 · 东京夜景观景台"
+        },
+        "zh-Hant": {
+          "title": "1997 午夜臥室 · 東京夜景觀景台"
+        },
+        "ja": {
+          "title": "ミッドナイト 1997 ベッドルーム · 東京の夜景展望"
+        },
+        "ko": {
+          "title": "1997년 자정의 침실 · 도쿄 야경 전망"
+        },
+        "de": {
+          "title": "Schlafzimmer – Mitternacht 1997 · Nächtlicher Ausblick über Tokio"
+        },
+        "fr": {
+          "title": "Chambre — Minuit 1997 · Belvédère nocturne sur Tokyo"
+        },
+        "es": {
+          "title": "Dormitorio — Medianoche de 1997 · Mirador nocturno de Tokio"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-midnight-1997-city-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-midnight-1997-city/scene.example-midnight-1997-city-1.0.0.locusplace",
+        "byteCount": 158063,
+        "sha256": "cccfdb8451aa9d02beeb8fdd5d0783f1e554bb222d2878751dd482e3dc8c2b2c",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.lakeside-cabin-shore",
+      "slug": "lakeside-cabin-shore",
+      "exampleID": "scene.example-lakeside-cabin-shore",
+      "title": "Lakeside Cabin · Alpine Lakeshore",
+      "description": "Lakeside Cabin paired with Alpine Lakeshore.",
+      "roomID": "space.lakeside-cabin",
+      "viewID": "destination.lakeshore-water-lab",
+      "roomTitle": "Lakeside Cabin",
+      "viewTitle": "Alpine Lakeshore",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-8b63ede66daa20e6286d298c10f2c744fef62c2e105e349fc7bba5b00c5b3e1f.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "8b63ede66daa20e6286d298c10f2c744fef62c2e105e349fc7bba5b00c5b3e1f"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "湖畔木屋 · 高山湖岸"
+        },
+        "zh-Hant": {
+          "title": "湖畔木屋 · 高山湖岸"
+        },
+        "ja": {
+          "title": "湖畔のキャビン · 高山の湖畔"
+        },
+        "ko": {
+          "title": "호숫가 오두막 · 알프스 호숫가"
+        },
+        "de": {
+          "title": "Hütte am See · Alpensee-Ufer"
+        },
+        "fr": {
+          "title": "Cabane au bord du lac · Rive d’un lac alpin"
+        },
+        "es": {
+          "title": "Cabaña junto al lago · Orilla de un lago alpino"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-lakeside-cabin-shore-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-lakeside-cabin-shore/scene.example-lakeside-cabin-shore-1.0.0.locusplace",
+        "byteCount": 275179,
+        "sha256": "588b501f1512c48090f60ce692ca0a9032a9abb91312b39b7bc62052318492fb",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.sunlit-cafe-cloud-sea",
+      "slug": "sunlit-cafe-cloud-sea",
+      "exampleID": "scene.example-sunlit-cafe-cloud-sea",
+      "title": "Olive & Oak Café · Above the Clouds",
+      "description": "Olive & Oak Café paired with Above the Clouds.",
+      "roomID": "space.sunlit-cafe",
+      "viewID": "destination.cloud-sea-level",
+      "roomTitle": "Olive & Oak Café",
+      "viewTitle": "Above the Clouds",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-fc2abaad2fa0efd41da084ab8a9a86bc5568c615154ca558607a375f6f81058e.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "fc2abaad2fa0efd41da084ab8a9a86bc5568c615154ca558607a375f6f81058e"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "橄榄与橡木咖啡馆 · 云海"
+        },
+        "zh-Hant": {
+          "title": "橄欖與橡木咖啡館 · 雲海"
+        },
+        "ja": {
+          "title": "オリーブ＆オーク・カフェ · 雲海"
+        },
+        "ko": {
+          "title": "올리브 & 오크 카페 · 구름 바다"
+        },
+        "de": {
+          "title": "Olive & Oak Café · Wolkenmeer"
+        },
+        "fr": {
+          "title": "Café Olive & Oak · Mer de nuages"
+        },
+        "es": {
+          "title": "Café Olive & Oak · Mar de nubes"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-sunlit-cafe-cloud-sea-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-sunlit-cafe-cloud-sea/scene.example-sunlit-cafe-cloud-sea-1.0.0.locusplace",
+        "byteCount": 209942,
+        "sha256": "2c4e8386f1ba2e87942ae337972b242a5e16bc4bdcc4f778a7256a9ebcb35da5",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.cloud-garden",
+      "slug": "cloud-garden",
+      "exampleID": "scene.example-cloud-garden",
+      "title": "Cloud Garden Cabin · Cloud Garden Isles",
+      "description": "Cloud Garden Cabin paired with Cloud Garden Isles.",
+      "roomID": "space.cloud-garden-cabin",
+      "viewID": "destination.cloud-garden-isles",
+      "roomTitle": "Cloud Garden Cabin",
+      "viewTitle": "Cloud Garden Isles",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-5ba8072f86027ea3bac2942a7837466cd8afa98a37d02eed4d3a2582c8499ed1.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "5ba8072f86027ea3bac2942a7837466cd8afa98a37d02eed4d3a2582c8499ed1"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "云上花园小屋 · 云上花园浮岛"
+        },
+        "zh-Hant": {
+          "title": "雲上花園小屋 · 雲上花園浮島"
+        },
+        "ja": {
+          "title": "雲の庭のキャビン · 雲の庭の浮島"
+        },
+        "ko": {
+          "title": "구름 정원 오두막 · 구름 정원 섬"
+        },
+        "de": {
+          "title": "Wolkengarten-Hütte · Wolkengarten-Inseln"
+        },
+        "fr": {
+          "title": "Cabane du jardin des nuages · Îles du jardin des nuages"
+        },
+        "es": {
+          "title": "Cabaña del jardín de nubes · Islas del jardín de nubes"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-cloud-garden-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-cloud-garden/scene.example-cloud-garden-1.0.0.locusplace",
+        "byteCount": 138574,
+        "sha256": "820a4afaf2cfc5c1b6285771ed6578a03d8cc0d8f229f39ed7a0a79966e49dd9",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.root-library",
+      "slug": "root-library",
+      "exampleID": "scene.example-root-library",
+      "title": "Root Library · Ancient Forest",
+      "description": "Root Library paired with Ancient Forest.",
+      "roomID": "space.root-library",
+      "viewID": "destination.ancient-forest",
+      "roomTitle": "Root Library",
+      "viewTitle": "Ancient Forest",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-2f1fb8c7e80e9fcadfb2d86157c69f37579802a6d9313a031496ea6eb9126941.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "2f1fb8c7e80e9fcadfb2d86157c69f37579802a6d9313a031496ea6eb9126941"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "树根图书馆 · 远古森林"
+        },
+        "zh-Hant": {
+          "title": "樹根圖書館 · 遠古森林"
+        },
+        "ja": {
+          "title": "根の図書館 · 太古の森"
+        },
+        "ko": {
+          "title": "뿌리 도서관 · 태고의 숲"
+        },
+        "de": {
+          "title": "Wurzelbibliothek · Urwald"
+        },
+        "fr": {
+          "title": "Bibliothèque des racines · Forêt ancienne"
+        },
+        "es": {
+          "title": "Biblioteca de raíces · Bosque ancestral"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-root-library-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-root-library/scene.example-root-library-1.0.0.locusplace",
+        "byteCount": 160989,
+        "sha256": "481f1fa4f271fe5a08b43760bb9e76fb6c8c50d60a9118e03ce408fc03a582bc",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.layered-lodge",
+      "slug": "layered-lodge",
+      "exampleID": "scene.example-layered-lodge",
+      "title": "Layered Lodge · Jungle Terraces",
+      "description": "Layered Lodge paired with Jungle Terraces.",
+      "roomID": "space.layered-lodge",
+      "viewID": "destination.jungle-terraces",
+      "roomTitle": "Layered Lodge",
+      "viewTitle": "Jungle Terraces",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-b53403674215a341a9dd4dfd95d10ca8641928c11ad2586a366d507bfe78cec4.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "b53403674215a341a9dd4dfd95d10ca8641928c11ad2586a366d507bfe78cec4"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "层叠小屋 · 丛林梯田"
+        },
+        "zh-Hant": {
+          "title": "層疊小屋 · 叢林梯田"
+        },
+        "ja": {
+          "title": "段重ねのロッジ · ジャングルの段丘"
+        },
+        "ko": {
+          "title": "층층 로지 · 정글 테라스"
+        },
+        "de": {
+          "title": "Terrassenlodge · Dschungelterrassen"
+        },
+        "fr": {
+          "title": "Lodge en terrasses · Terrasses de la jungle"
+        },
+        "es": {
+          "title": "Refugio escalonado · Terrazas de la jungla"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-layered-lodge-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-layered-lodge/scene.example-layered-lodge-1.0.0.locusplace",
+        "byteCount": 156648,
+        "sha256": "53851bb7f3d4ce2d69e97e59956952b2243d55ef9cd99c70001878825926226d",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.starship-black-hole",
+      "slug": "starship-black-hole",
+      "exampleID": "scene.example-starship-black-hole",
+      "title": "Observation Deck · Event Horizon: Disc",
+      "description": "Observation Deck paired with Event Horizon: Disc.",
+      "roomID": "space.starship-observation-deck",
+      "viewID": "destination.black-hole-hover",
+      "roomTitle": "Observation Deck",
+      "viewTitle": "Event Horizon: Disc",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-3f42a3dbe8c0473cfe1b825c22ea01d46f19cd935dcdd1693a11c9fc45052e14.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "3f42a3dbe8c0473cfe1b825c22ea01d46f19cd935dcdd1693a11c9fc45052e14"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "观景甲板 · 事件视界：盘面"
+        },
+        "zh-Hant": {
+          "title": "觀景甲板 · 事件視界：盤面"
+        },
+        "ja": {
+          "title": "展望デッキ · 事象の地平線：円盤"
+        },
+        "ko": {
+          "title": "전망 갑판 · 사건의 지평선: 원반"
+        },
+        "de": {
+          "title": "Aussichtsdeck · Ereignishorizont: Scheibe"
+        },
+        "fr": {
+          "title": "Pont d'observation · Horizon : le disque"
+        },
+        "es": {
+          "title": "Cubierta de observación · Horizonte de sucesos: el disco"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-starship-black-hole-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-starship-black-hole/scene.example-starship-black-hole-1.0.0.locusplace",
+        "byteCount": 307156,
+        "sha256": "896176f86baf8f3190b787a5b45f6b52dbf6868941ce29ac7aa38dd218b71202",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.free-capsule-low-orbit",
+      "slug": "free-capsule-low-orbit",
+      "exampleID": "scene.example-free-capsule-low-orbit",
+      "title": "Free Capsule · Low Orbit Earth",
+      "description": "Free Capsule paired with Low Orbit Earth.",
+      "roomID": "space.free-capsule",
+      "viewID": "destination.low-orbit-earth",
+      "roomTitle": "Free Capsule",
+      "viewTitle": "Low Orbit Earth",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-5108acc29c52ec976e119e25c59123b1e7aced1f878ec2e9558cb7fc80ff2c74.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "5108acc29c52ec976e119e25c59123b1e7aced1f878ec2e9558cb7fc80ff2c74"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "自由舱 · 低轨道地球"
+        },
+        "zh-Hant": {
+          "title": "自由艙 · 低軌道地球"
+        },
+        "ja": {
+          "title": "フリーカプセル · 低軌道から見る地球"
+        },
+        "ko": {
+          "title": "프리 캡슐 · 저궤도에서 본 지구"
+        },
+        "de": {
+          "title": "Freie Kapsel · Erde aus niedriger Umlaufbahn"
+        },
+        "fr": {
+          "title": "Capsule libre · La Terre depuis une orbite basse"
+        },
+        "es": {
+          "title": "Cápsula libre · La Tierra desde la órbita baja"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-free-capsule-low-orbit-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-free-capsule-low-orbit/scene.example-free-capsule-low-orbit-1.0.0.locusplace",
+        "byteCount": 211399,
+        "sha256": "a0454a5b5493f9ad428888d34dca0276860e2796338b296ce9533088d4326a04",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.orbital-saturn",
+      "slug": "orbital-saturn",
+      "exampleID": "scene.example-orbital-saturn",
+      "title": "Orbital Lounge · Saturn from Space",
+      "description": "Orbital Lounge paired with Saturn from Space.",
+      "roomID": "space.orbital-lounge-fan",
+      "viewID": "destination.saturn-from-space",
+      "roomTitle": "Orbital Lounge",
+      "viewTitle": "Saturn from Space",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-4b2bb6ee3da4b3973b5391aa8dc7f68cf7705d8c14e272fc99dd8e895d69a396.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "4b2bb6ee3da4b3973b5391aa8dc7f68cf7705d8c14e272fc99dd8e895d69a396"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "轨道休息室 · 太空中的土星"
+        },
+        "zh-Hant": {
+          "title": "軌道休息室 · 太空中的土星"
+        },
+        "ja": {
+          "title": "オービタル・ラウンジ · 宇宙から見た土星"
+        },
+        "ko": {
+          "title": "궤도 라운지 · 우주에서 바라본 토성"
+        },
+        "de": {
+          "title": "Orbitale Lounge · Saturn aus dem All"
+        },
+        "fr": {
+          "title": "Salon orbital · Saturne depuis l’espace"
+        },
+        "es": {
+          "title": "Salón orbital · Saturno desde el espacio"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-orbital-saturn-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-orbital-saturn/scene.example-orbital-saturn-1.0.0.locusplace",
+        "byteCount": 181648,
+        "sha256": "425a8d9e99520897eec2e7a13c4f9ce1580a5afa0450cb1c386134816bbfbd7b",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.cloud-promenade-celestial",
+      "slug": "cloud-promenade-celestial",
+      "exampleID": "scene.example-cloud-promenade-celestial",
+      "title": "Cloud Promenade Terrace · Celestial Cloud Sea",
+      "description": "Cloud Promenade Terrace paired with Celestial Cloud Sea.",
+      "roomID": "space.cloud-promenade-terrace",
+      "viewID": "destination.celestial-cloud-sea",
+      "roomTitle": "Cloud Promenade Terrace",
+      "viewTitle": "Celestial Cloud Sea",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-3e842714bfd32db366c5dfa81acbd2b5c6ecfe4183cde5d985f7c6c7ed7dc061.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "3e842714bfd32db366c5dfa81acbd2b5c6ecfe4183cde5d985f7c6c7ed7dc061"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "云阙长廊 · 天境云海"
+        },
+        "zh-Hant": {
+          "title": "雲闕長廊 · 天境雲海"
+        },
+        "ja": {
+          "title": "雲闕の回廊テラス · 天境の雲海"
+        },
+        "ko": {
+          "title": "운궐 회랑 테라스 · 천경 운해"
+        },
+        "de": {
+          "title": "Wolkenpromenade-Terrasse · Himmlisches Wolkenmeer"
+        },
+        "fr": {
+          "title": "Terrasse de la Promenade des Nuages · Mer de nuages céleste"
+        },
+        "es": {
+          "title": "Terraza del Paseo de las Nubes · Mar de nubes celestial"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-cloud-promenade-celestial-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-cloud-promenade-celestial/scene.example-cloud-promenade-celestial-1.0.0.locusplace",
+        "byteCount": 183589,
+        "sha256": "2d290f9130a0189682ee30e1beb6ae5b997db9d52711ee84f8a07899372e1089",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.cloud-archive-celestial",
+      "slug": "cloud-archive-celestial",
+      "exampleID": "scene.example-cloud-archive-celestial",
+      "title": "Cloud Archive Rotunda · Celestial Cloud Sea",
+      "description": "Cloud Archive Rotunda paired with Celestial Cloud Sea.",
+      "roomID": "space.cloud-archive-rotunda",
+      "viewID": "destination.celestial-cloud-sea",
+      "roomTitle": "Cloud Archive Rotunda",
+      "viewTitle": "Celestial Cloud Sea",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-d634eecfbf015701a1968226dfc5ef7e8818e819238f1e0e393021d638d6614b.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "d634eecfbf015701a1968226dfc5ef7e8818e819238f1e0e393021d638d6614b"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "凌霄藏云阁 · 天境云海"
+        },
+        "zh-Hant": {
+          "title": "凌霄藏雲閣 · 天境雲海"
+        },
+        "ja": {
+          "title": "凌霄・雲海蔵書閣 · 天境の雲海"
+        },
+        "ko": {
+          "title": "능소 장운각 · 천경 운해"
+        },
+        "de": {
+          "title": "Wolkenarchiv-Rotunde · Himmlisches Wolkenmeer"
+        },
+        "fr": {
+          "title": "Rotonde des Archives Célestes · Mer de nuages céleste"
+        },
+        "es": {
+          "title": "Rotonda del Archivo Celestial · Mar de nubes celestial"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-cloud-archive-celestial-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-cloud-archive-celestial/scene.example-cloud-archive-celestial-1.0.0.locusplace",
+        "byteCount": 227420,
+        "sha256": "0bec7bd2937fd7f86becce253f09223752f29d47f787cefcff27f1c0bd9e0c6e",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.jade-observatory-celestial",
+      "slug": "jade-observatory-celestial",
+      "exampleID": "scene.example-jade-observatory-celestial",
+      "title": "Jade Celestial Observatory · Celestial Cloud Sea",
+      "description": "Jade Celestial Observatory paired with Celestial Cloud Sea.",
+      "roomID": "space.jade-celestial-observatory",
+      "viewID": "destination.celestial-cloud-sea",
+      "roomTitle": "Jade Celestial Observatory",
+      "viewTitle": "Celestial Cloud Sea",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-6a881ec4b180e71b32acf6e0caaa68aaaaa056c9764174930850411a2765c4b6.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "6a881ec4b180e71b32acf6e0caaa68aaaaa056c9764174930850411a2765c4b6"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "观星玉坛 · 天境云海"
+        },
+        "zh-Hant": {
+          "title": "觀星玉壇 · 天境雲海"
+        },
+        "ja": {
+          "title": "白玉観星壇 · 天境の雲海"
+        },
+        "ko": {
+          "title": "백옥 관성단 · 천경 운해"
+        },
+        "de": {
+          "title": "Jade-Sternwarte über den Wolken · Himmlisches Wolkenmeer"
+        },
+        "fr": {
+          "title": "Observatoire Céleste de Jade · Mer de nuages céleste"
+        },
+        "es": {
+          "title": "Observatorio Celestial de Jade · Mar de nubes celestial"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-jade-observatory-celestial-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-jade-observatory-celestial/scene.example-jade-observatory-celestial-1.0.0.locusplace",
+        "byteCount": 215055,
+        "sha256": "4bad97b4b0b6b11c81d1434fc031aec881bcfe396bc0ebd4df218e1a34010a65",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.starlight-campsite-canyon",
+      "slug": "starlight-campsite-canyon",
+      "exampleID": "scene.example-starlight-campsite-canyon",
+      "title": "Starlight Camp · Starlight Pine Canyon",
+      "description": "Starlight Camp paired with Starlight Pine Canyon.",
+      "roomID": "space.starlight-campsite",
+      "viewID": "destination.starlight-pine-canyon",
+      "roomTitle": "Starlight Camp",
+      "viewTitle": "Starlight Pine Canyon",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-068a2c753639c9a5173d97eed5795c5c941ac6a6da550f0cdc07f3cfb962e19b.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "068a2c753639c9a5173d97eed5795c5c941ac6a6da550f0cdc07f3cfb962e19b"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "星空营地 · 星海松谷"
+        },
+        "zh-Hant": {
+          "title": "星空營地 · 星海松谷"
+        },
+        "ja": {
+          "title": "星空キャンプ · 星海の松渓谷"
+        },
+        "ko": {
+          "title": "별빛 캠프 · 별빛 소나무 협곡"
+        },
+        "de": {
+          "title": "Sternenlicht-Camp · Sternenlicht-Kiefern-Canyon"
+        },
+        "fr": {
+          "title": "Camp sous les étoiles · Canyon des pins étoilé"
+        },
+        "es": {
+          "title": "Campamento estelar · Cañón de pinos estrellado"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-starlight-campsite-canyon-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-starlight-campsite-canyon/scene.example-starlight-campsite-canyon-1.0.0.locusplace",
+        "byteCount": 227940,
+        "sha256": "6012645bd2da2762769d48b4414215972fabc08d1185c5e4e3583ac7ae73b938",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.open-air-cinema-ridge",
+      "slug": "open-air-cinema-ridge",
+      "exampleID": "scene.example-open-air-cinema-ridge",
+      "title": "Open-Air Cinema · Moonlit Silvergrass Ridge",
+      "description": "Open-Air Cinema paired with Moonlit Silvergrass Ridge.",
+      "roomID": "space.open-air-cinema",
+      "viewID": "destination.moonlit-silvergrass-ridge",
+      "roomTitle": "Open-Air Cinema",
+      "viewTitle": "Moonlit Silvergrass Ridge",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-c8415651ffaf77634215e0355ccf25467cf7a482d66b2d21700c9fecf17fb198.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "c8415651ffaf77634215e0355ccf25467cf7a482d66b2d21700c9fecf17fb198"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "露天影院 · 月下芒草山脊"
+        },
+        "zh-Hant": {
+          "title": "露天電影院 · 月下芒草山脊"
+        },
+        "ja": {
+          "title": "オープンエアシネマ · 月夜のすすき尾根"
+        },
+        "ko": {
+          "title": "야외 시네마 · 달빛 억새 능선"
+        },
+        "de": {
+          "title": "Freiluftkino · Silbergras-Grat im Mondlicht"
+        },
+        "fr": {
+          "title": "Cinéma en plein air · Crête aux herbes d’argent sous la lune"
+        },
+        "es": {
+          "title": "Cine al aire libre · Cresta de hierba plateada bajo la luna"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-open-air-cinema-ridge-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-open-air-cinema-ridge/scene.example-open-air-cinema-ridge-1.0.0.locusplace",
+        "byteCount": 171636,
+        "sha256": "59ee3de6d47137ee095e2f4e6929e9131102c828605cd72e6f8d5205b57e1c4e",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.open-air-onsen-alpine",
+      "slug": "open-air-onsen-alpine",
+      "exampleID": "scene.example-open-air-onsen-alpine",
+      "title": "Hinoki Onsen · Snowy Alpine Ridge",
+      "description": "Hinoki Onsen paired with Snowy Alpine Ridge.",
+      "roomID": "space.open-air-onsen",
+      "viewID": "destination.snowy-alpine-ridge",
+      "roomTitle": "Hinoki Onsen",
+      "viewTitle": "Snowy Alpine Ridge",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-656079062b0a945eab6a66b777ba8f511b82642934255d7c236d7d707f610597.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "656079062b0a945eab6a66b777ba8f511b82642934255d7c236d7d707f610597"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "桧木露天温泉 · 雪峰松岭"
+        },
+        "zh-Hant": {
+          "title": "檜木露天溫泉 · 雪峰松嶺"
+        },
+        "ja": {
+          "title": "檜の露天風呂 · 雪峰と松の尾根"
+        },
+        "ko": {
+          "title": "히노키 노천 온천 · 설봉 소나무 능선"
+        },
+        "de": {
+          "title": "Hinoki-Onsen · Verschneiter Alpenkamm"
+        },
+        "fr": {
+          "title": "Onsen en hinoki · Crête alpine enneigée"
+        },
+        "es": {
+          "title": "Onsen de hinoki · Cresta alpina nevada"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-open-air-onsen-alpine-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-open-air-onsen-alpine/scene.example-open-air-onsen-alpine-1.0.0.locusplace",
+        "byteCount": 323240,
+        "sha256": "51b56fa8baf25b6c24533911610cf86211aa795845aa7fb1024ceb07d8a0f12e",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.sunken-firepit-moonlit-bay",
+      "slug": "sunken-firepit-moonlit-bay",
+      "exampleID": "scene.example-sunken-firepit-moonlit-bay",
+      "title": "Sunken Firepit · Moonlit Bay",
+      "description": "Sunken Firepit paired with Moonlit Bay.",
+      "roomID": "space.sunken-firepit-lounge",
+      "viewID": "destination.moonlit-bay",
+      "roomTitle": "Sunken Firepit",
+      "viewTitle": "Moonlit Bay",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-fa547111c9a47413797abc05cf06600163e7ae1d452f23f04006a8c5fb605837.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "fa547111c9a47413797abc05cf06600163e7ae1d452f23f04006a8c5fb605837"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "下沉火塘 · 海边月湾"
+        },
+        "zh-Hant": {
+          "title": "下沉火塘 · 海邊月灣"
+        },
+        "ja": {
+          "title": "サンクン・ファイヤーピット · 月明かりの入り江"
+        },
+        "ko": {
+          "title": "선큰 파이어핏 · 달빛 만"
+        },
+        "de": {
+          "title": "Versenkte Feuerstelle · Mondlichtbucht"
+        },
+        "fr": {
+          "title": "Brasero encastré · Baie au clair de lune"
+        },
+        "es": {
+          "title": "Fogata hundida · Bahía a la luz de la luna"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-sunken-firepit-moonlit-bay-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-sunken-firepit-moonlit-bay/scene.example-sunken-firepit-moonlit-bay-1.0.0.locusplace",
+        "byteCount": 161838,
+        "sha256": "e87feb43a1ed9224fed872dfddd5aff1039a8399842caa593217a24182157ff2",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.canopy-stargazing-lake",
+      "slug": "canopy-stargazing-lake",
+      "exampleID": "scene.example-canopy-stargazing-lake",
+      "title": "Canopy Overlook · Alpine Lake Under the Milky Way",
+      "description": "Canopy Overlook paired with Alpine Lake Under the Milky Way.",
+      "roomID": "space.canopy-stargazing-deck",
+      "viewID": "destination.milky-way-alpine-lake",
+      "roomTitle": "Canopy Overlook",
+      "viewTitle": "Alpine Lake Under the Milky Way",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-66795371eac051a4dd468017cd23c9b3f65b3821d8fff1527e5e67511c22cb77.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "66795371eac051a4dd468017cd23c9b3f65b3821d8fff1527e5e67511c22cb77"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "树冠观景台 · 银河下的高山湖"
+        },
+        "zh-Hant": {
+          "title": "樹冠觀景台 · 銀河下的高山湖"
+        },
+        "ja": {
+          "title": "樹冠の展望デッキ · 天の川の下の高山湖"
+        },
+        "ko": {
+          "title": "수관 전망 데크 · 은하수 아래의 알프스 호수"
+        },
+        "de": {
+          "title": "Baumkronen-Aussicht · Alpensee unter der Milchstraße"
+        },
+        "fr": {
+          "title": "Belvédère de la canopée · Lac alpin sous la Voie lactée"
+        },
+        "es": {
+          "title": "Mirador del dosel · Lago alpino bajo la Vía Láctea"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-canopy-stargazing-lake-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-canopy-stargazing-lake/scene.example-canopy-stargazing-lake-1.0.0.locusplace",
+        "byteCount": 256583,
+        "sha256": "30a768ec0de7bf7db94032c59f0a35a53b3d0326ced67d3cea892e2936ed223a",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.moon-viewing-tea-lake",
+      "slug": "moon-viewing-tea-lake",
+      "exampleID": "scene.example-moon-viewing-tea-lake",
+      "title": "Moonlit Tea Deck · Silverpine Night Lake",
+      "description": "Moonlit Tea Deck paired with Silverpine Night Lake.",
+      "roomID": "space.moon-viewing-tea-deck",
+      "viewID": "destination.silverpine-night-lake",
+      "roomTitle": "Moonlit Tea Deck",
+      "viewTitle": "Silverpine Night Lake",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-e98bc3c3bf55bbc67bd74fb5cbae68bd8b4ac65c441d872a43e43e6a1f870d4c.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "e98bc3c3bf55bbc67bd74fb5cbae68bd8b4ac65c441d872a43e43e6a1f870d4c"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "月见茶台 · 银松夜湖"
+        },
+        "zh-Hant": {
+          "title": "月見茶台 · 銀松夜湖"
+        },
+        "ja": {
+          "title": "月見の茶台 · シルバーパインの夜の湖"
+        },
+        "ko": {
+          "title": "달맞이 다실 데크 · 실버파인의 밤 호수"
+        },
+        "de": {
+          "title": "Mondschein-Teedeck · Silberkiefernsee bei Nacht"
+        },
+        "fr": {
+          "title": "Terrasse de thé au clair de lune · Lac des pins argentés de nuit"
+        },
+        "es": {
+          "title": "Terraza de té a la luz de la luna · Lago de pinos plateados de noche"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-moon-viewing-tea-lake-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-moon-viewing-tea-lake/scene.example-moon-viewing-tea-lake-1.0.0.locusplace",
+        "byteCount": 192724,
+        "sha256": "ba6629306e495fe8fdb5f2ae727f732b12a366aa263dd1bfe9aba256a6b3f46e",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.coastal-pergola-bay",
+      "slug": "coastal-pergola-bay",
+      "exampleID": "scene.example-coastal-pergola-bay",
+      "title": "Limestone Pergola · Tropical Shallow Bay",
+      "description": "Limestone Pergola paired with Tropical Shallow Bay.",
+      "roomID": "space.coastal-pergola-patio",
+      "viewID": "destination.tropical-shallow-bay",
+      "roomTitle": "Limestone Pergola",
+      "viewTitle": "Tropical Shallow Bay",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-9f7201cc70ad72321c0ed34de10f5c46fbe1d828e72169cd9a7249d0f15869c0.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "9f7201cc70ad72321c0ed34de10f5c46fbe1d828e72169cd9a7249d0f15869c0"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "海畔凉廊 · 热带浅水湾"
+        },
+        "zh-Hant": {
+          "title": "海畔涼廊 · 熱帶淺水灣"
+        },
+        "ja": {
+          "title": "海辺のパーゴラ · 熱帯の浅い湾"
+        },
+        "ko": {
+          "title": "해변 퍼걸러 · 열대의 얕은 만"
+        },
+        "de": {
+          "title": "Kalkstein-Pergola · Tropische Flachwasserbucht"
+        },
+        "fr": {
+          "title": "Pergola de calcaire · Baie tropicale peu profonde"
+        },
+        "es": {
+          "title": "Pérgola de caliza · Bahía tropical de aguas poco profundas"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-coastal-pergola-bay-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-coastal-pergola-bay/scene.example-coastal-pergola-bay-1.0.0.locusplace",
+        "byteCount": 239714,
+        "sha256": "2f8541369e7e5bc35458bd117dd0db1463040d498f7caecfe687b52965726498",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.courtyard-golden-hills",
+      "slug": "courtyard-golden-hills",
+      "exampleID": "scene.example-courtyard-golden-hills",
+      "title": "Courtyard Gallery · Golden Gate Hills",
+      "description": "Courtyard Gallery paired with Golden Gate Hills.",
+      "roomID": "space.courtyard-gallery",
+      "viewID": "destination.golden-gate-hills",
+      "roomTitle": "Courtyard Gallery",
+      "viewTitle": "Golden Gate Hills",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-cd75f3c03913cda67d44f5967065037ff39cf17bc37aa84ca7f6860de13c1bfa.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "cd75f3c03913cda67d44f5967065037ff39cf17bc37aa84ca7f6860de13c1bfa"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "庭院画廊 · 金门山丘"
+        },
+        "zh-Hant": {
+          "title": "庭院畫廊 · 金門山丘"
+        },
+        "ja": {
+          "title": "中庭のギャラリー · ゴールデンゲートの丘"
+        },
+        "ko": {
+          "title": "안뜰 갤러리 · 골든 게이트 언덕"
+        },
+        "de": {
+          "title": "Hofgalerie · Golden-Gate-Hügel"
+        },
+        "fr": {
+          "title": "Galerie autour d’une cour · Collines de Golden Gate"
+        },
+        "es": {
+          "title": "Galería del patio · Colinas de Golden Gate"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-courtyard-golden-hills-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-courtyard-golden-hills/scene.example-courtyard-golden-hills-1.0.0.locusplace",
+        "byteCount": 227389,
+        "sha256": "d906c064e38dce6098dee868494af3aac8ff848d37506620f43c838c7d67f5b8",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.horizon-cloud-sea",
+      "slug": "horizon-cloud-sea",
+      "exampleID": "scene.example-horizon-cloud-sea",
+      "title": "Horizon Atelier · Above the Clouds",
+      "description": "Horizon Atelier paired with Above the Clouds.",
+      "roomID": "space.horizon-atelier",
+      "viewID": "destination.cloud-sea-level",
+      "roomTitle": "Horizon Atelier",
+      "viewTitle": "Above the Clouds",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-d2fdec15f327acbe73684bb0132b6bba5c0c8c0e1717a0b26737f6fae0448fc3.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "d2fdec15f327acbe73684bb0132b6bba5c0c8c0e1717a0b26737f6fae0448fc3"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "天际工作室 · 云海"
+        },
+        "zh-Hant": {
+          "title": "天際工作室 · 雲海"
+        },
+        "ja": {
+          "title": "ホライズン・アトリエ · 雲海"
+        },
+        "ko": {
+          "title": "호라이즌 아틀리에 · 구름 바다"
+        },
+        "de": {
+          "title": "Horizont-Atelier · Wolkenmeer"
+        },
+        "fr": {
+          "title": "Atelier Horizon · Mer de nuages"
+        },
+        "es": {
+          "title": "Taller Horizonte · Mar de nubes"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-horizon-cloud-sea-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-horizon-cloud-sea/scene.example-horizon-cloud-sea-1.0.0.locusplace",
+        "byteCount": 228585,
+        "sha256": "2902aa1717f83b7729bf90035e712672ff981bbb3fa0da7f5039fd3e75c88de3",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.tidal-veranda-bay",
+      "slug": "tidal-veranda-bay",
+      "exampleID": "scene.example-tidal-veranda-bay",
+      "title": "Tidal Veranda · Tropical Shallow Bay",
+      "description": "Tidal Veranda paired with Tropical Shallow Bay.",
+      "roomID": "space.tidal-veranda",
+      "viewID": "destination.tropical-shallow-bay",
+      "roomTitle": "Tidal Veranda",
+      "viewTitle": "Tropical Shallow Bay",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-face1b7078d78e3ae06a50c3b0c2ac04dd9cf6d6fde6454a8ff90d391c3fb923.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "face1b7078d78e3ae06a50c3b0c2ac04dd9cf6d6fde6454a8ff90d391c3fb923"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "潮汐游廊 · 热带浅水湾"
+        },
+        "zh-Hant": {
+          "title": "潮汐遊廊 · 熱帶淺水灣"
+        },
+        "ja": {
+          "title": "海辺のベランダ · 熱帯の浅い湾"
+        },
+        "ko": {
+          "title": "바닷가 베란다 · 열대의 얕은 만"
+        },
+        "de": {
+          "title": "Gezeitenveranda · Tropische Flachwasserbucht"
+        },
+        "fr": {
+          "title": "Véranda des marées · Baie tropicale peu profonde"
+        },
+        "es": {
+          "title": "Porche de las mareas · Bahía tropical de aguas poco profundas"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-tidal-veranda-bay-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-tidal-veranda-bay/scene.example-tidal-veranda-bay-1.0.0.locusplace",
+        "byteCount": 252589,
+        "sha256": "a61b525e5dbf9fdd7288a6b7b4982fde4adceb45637517409a3c3f558b2aa83d",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.sunlit-cafe-sunrise",
+      "slug": "sunlit-cafe-sunrise",
+      "exampleID": "scene.example-sunlit-cafe-sunrise",
+      "title": "Olive & Oak Café · Spruit Sunrise",
+      "description": "Olive & Oak Café paired with Spruit Sunrise.",
+      "roomID": "space.sunlit-cafe",
+      "viewID": "destination.spruit-sunrise",
+      "roomTitle": "Olive & Oak Café",
+      "viewTitle": "Spruit Sunrise",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-8eb514475ef2842612a98e054186f5959a57ff325a4a96a9f173266b9efe92b1.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "8eb514475ef2842612a98e054186f5959a57ff325a4a96a9f173266b9efe92b1"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "橄榄与橡木咖啡馆 · 小溪日出"
+        },
+        "zh-Hant": {
+          "title": "橄欖與橡木咖啡館 · 小溪日出"
+        },
+        "ja": {
+          "title": "オリーブ＆オーク・カフェ · スプルイトの日の出"
+        },
+        "ko": {
+          "title": "올리브 & 오크 카페 · 스프루이트 일출"
+        },
+        "de": {
+          "title": "Olive & Oak Café · Sonnenaufgang am Spruit"
+        },
+        "fr": {
+          "title": "Café Olive & Oak · Lever de soleil à Spruit"
+        },
+        "es": {
+          "title": "Café Olive & Oak · Amanecer en Spruit"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-sunlit-cafe-sunrise-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-sunlit-cafe-sunrise/scene.example-sunlit-cafe-sunrise-1.0.0.locusplace",
+        "byteCount": 203829,
+        "sha256": "007da3aff84fca8c4adcfc442174a470d2b25104c619edab74df44ac431a78ec",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.old-town-cafe-winter",
+      "slug": "old-town-cafe-winter",
+      "exampleID": "scene.example-old-town-cafe-winter",
+      "title": "Old Town Café · Winter Valley Lights",
+      "description": "Old Town Café paired with Winter Valley Lights.",
+      "roomID": "space.old-town-cafe",
+      "viewID": "destination.winter-valley-lights",
+      "roomTitle": "Old Town Café",
+      "viewTitle": "Winter Valley Lights",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-748798b1c501d4768f0d40683bf4639c8693daeaac14843f00c63f25d511b29e.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "748798b1c501d4768f0d40683bf4639c8693daeaac14843f00c63f25d511b29e"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "老城咖啡馆 · 冬日山谷灯火"
+        },
+        "zh-Hant": {
+          "title": "老城咖啡館 · 冬日山谷燈火"
+        },
+        "ja": {
+          "title": "オールドタウン・カフェ · 冬の谷の灯り"
+        },
+        "ko": {
+          "title": "구시가지 카페 · 겨울 계곡의 불빛"
+        },
+        "de": {
+          "title": "Altstadtcafé · Lichter im Wintertal"
+        },
+        "fr": {
+          "title": "Café de la vieille ville · Lumières de la vallée en hiver"
+        },
+        "es": {
+          "title": "Café del casco antiguo · Luces del valle invernal"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-old-town-cafe-winter-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-old-town-cafe-winter/scene.example-old-town-cafe-winter-1.0.0.locusplace",
+        "byteCount": 162820,
+        "sha256": "905f6c7118e7befce50394d27f1e0a116867910080a305f526aa22bc9e199d19",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.aegean-tropical-bay",
+      "slug": "aegean-tropical-bay",
+      "exampleID": "scene.example-aegean-tropical-bay",
+      "title": "Aegean Terrace Estate · White Sand Atoll",
+      "description": "Aegean Terrace Estate paired with White Sand Atoll.",
+      "roomID": "space.aegean-terrace-estate",
+      "viewID": "destination.white-sand-atoll",
+      "roomTitle": "Aegean Terrace Estate",
+      "viewTitle": "White Sand Atoll",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-043bdabdc02a91caddd792ee39c04ae8ba078480b3a2700b0c0fcccee3f30ec6.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "043bdabdc02a91caddd792ee39c04ae8ba078480b3a2700b0c0fcccee3f30ec6"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "爱琴海层叠露台庄园 · 白沙环礁"
+        },
+        "zh-Hant": {
+          "title": "愛琴海層疊露台莊園 · 白沙環礁"
+        },
+        "ja": {
+          "title": "エーゲ海のテラス邸宅 · 白砂の環礁"
+        },
+        "ko": {
+          "title": "에게해 테라스 저택 · 백사장 환초"
+        },
+        "de": {
+          "title": "Anwesen mit Ägäis-Terrassen · Atoll mit weißem Sand"
+        },
+        "fr": {
+          "title": "Domaine en terrasses sur l'Égée · Atoll de sable blanc"
+        },
+        "es": {
+          "title": "Finca de terrazas del Egeo · Atolón de arena blanca"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-aegean-tropical-bay-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-aegean-tropical-bay/scene.example-aegean-tropical-bay-1.0.0.locusplace",
+        "byteCount": 344593,
+        "sha256": "66bc7c9832cf5422afa6e65d06d6f1eb5131c28277e92904e6230563b4c7d824",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.japanese-mansion-autumn",
+      "slug": "japanese-mansion-autumn",
+      "exampleID": "scene.example-japanese-mansion-autumn",
+      "title": "Maple Courtyard House · Autumn River Valley",
+      "description": "Maple Courtyard House paired with Autumn River Valley.",
+      "roomID": "space.japanese-courtyard-mansion",
+      "viewID": "destination.autumn-river-valley",
+      "roomTitle": "Maple Courtyard House",
+      "viewTitle": "Autumn River Valley",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-6a0c155eb924f6282ac79ea55e93fb4fdb5508d8bcdeee4b81abc585be0105b1.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "6a0c155eb924f6282ac79ea55e93fb4fdb5508d8bcdeee4b81abc585be0105b1"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "枫庭之家 · 秋日河谷"
+        },
+        "zh-Hant": {
+          "title": "楓庭之家 · 秋日河谷"
+        },
+        "ja": {
+          "title": "楓の中庭の家 · 秋の川の谷"
+        },
+        "ko": {
+          "title": "단풍나무 중정의 집 · 가을 강 계곡"
+        },
+        "de": {
+          "title": "Haus am Ahornhof · Herbstliches Flusstal"
+        },
+        "fr": {
+          "title": "Maison du patio à l'érable · Vallée fluviale d’automne"
+        },
+        "es": {
+          "title": "Casa del patio del arce · Valle fluvial de otoño"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-japanese-mansion-autumn-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-japanese-mansion-autumn/scene.example-japanese-mansion-autumn-1.0.0.locusplace",
+        "byteCount": 241963,
+        "sha256": "7e109dc34fcf1dcf9411417624b097ff09ff44460302d54cbbaaa4ed4bd44fd0",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.pacific-palapa-cliff",
+      "slug": "pacific-palapa-cliff",
+      "exampleID": "scene.example-pacific-palapa-cliff",
+      "title": "Pacific Palapa House · Floating Above a Seaside Cliff",
+      "description": "Pacific Palapa House paired with Floating Above a Seaside Cliff.",
+      "roomID": "space.pacific-palapa-house",
+      "viewID": "destination.floating-coastal-cliff",
+      "roomTitle": "Pacific Palapa House",
+      "viewTitle": "Floating Above a Seaside Cliff",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-f63429d5c8e212697670d6427c6c8daebef139acfc0932a064e2e6b9c0a4995d.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "f63429d5c8e212697670d6427c6c8daebef139acfc0932a064e2e6b9c0a4995d"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "太平洋崖畔棕榈顶庄园 · 海崖上方"
+        },
+        "zh-Hant": {
+          "title": "太平洋崖畔棕櫚頂莊園 · 海崖上方"
+        },
+        "ja": {
+          "title": "太平洋のパラパ邸宅 · 海辺の断崖の上に浮かんで"
+        },
+        "ko": {
+          "title": "태평양 팔라파 저택 · 해안 절벽 위에 떠서"
+        },
+        "de": {
+          "title": "Palapa-Haus am Pazifik · Über einer Meeresklippe schwebend"
+        },
+        "fr": {
+          "title": "Maison palapa du Pacifique · En suspension au-dessus d’une falaise côtière"
+        },
+        "es": {
+          "title": "Casa Palapa del Pacífico · Flotando sobre un acantilado costero"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-pacific-palapa-cliff-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-pacific-palapa-cliff/scene.example-pacific-palapa-cliff-1.0.0.locusplace",
+        "byteCount": 235317,
+        "sha256": "207481e40b6610d4772e770210d59676e077ca9b8d1942e820ac2ec1877f6506",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.crossbeam-pine-valley",
+      "slug": "crossbeam-pine-valley",
+      "exampleID": "scene.example-crossbeam-pine-valley",
+      "title": "Crossbeam House · Pine Valley",
+      "description": "Crossbeam House paired with Pine Valley.",
+      "roomID": "space.crossbeam-house",
+      "viewID": "destination.pine-valley",
+      "roomTitle": "Crossbeam House",
+      "viewTitle": "Pine Valley",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-4e4f47ce5e26a9c801582deb27e2f5d49b5a5976e371856c18f0f131ac14998d.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "4e4f47ce5e26a9c801582deb27e2f5d49b5a5976e371856c18f0f131ac14998d"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "叠梁居 · 松林山谷"
+        },
+        "zh-Hant": {
+          "title": "疊梁居 · 松林山谷"
+        },
+        "ja": {
+          "title": "交差梁の家 · 松の谷"
+        },
+        "ko": {
+          "title": "교차 보의 집 · 소나무 계곡"
+        },
+        "de": {
+          "title": "Haus der Kreuzbalken · Kieferntal"
+        },
+        "fr": {
+          "title": "Maison aux poutres croisées · Vallée des pins"
+        },
+        "es": {
+          "title": "Casa de vigas cruzadas · Valle de los pinos"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-crossbeam-pine-valley-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-crossbeam-pine-valley/scene.example-crossbeam-pine-valley-1.0.0.locusplace",
+        "byteCount": 240226,
+        "sha256": "6d6f0494d9f17c6a3fb907500128537ff2bccbc5bd9e6657be8af951081d68c4",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.cascade-waterfall-valley",
+      "slug": "cascade-waterfall-valley",
+      "exampleID": "scene.example-cascade-waterfall-valley",
+      "title": "Cascade House · Morning in the Giant Waterfall Valley",
+      "description": "Cascade House paired with Morning in the Giant Waterfall Valley.",
+      "roomID": "space.cascade-house",
+      "viewID": "destination.giant-waterfall-valley",
+      "roomTitle": "Cascade House",
+      "viewTitle": "Morning in the Giant Waterfall Valley",
+      "seatID": null,
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-c0072b93d8770cd600b2fecc64508aede623fdddfbfa6363ec2372f3f539c88e.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "c0072b93d8770cd600b2fecc64508aede623fdddfbfa6363ec2372f3f539c88e"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "title": "叠水山居 · 巨瀑山谷的清晨"
+        },
+        "zh-Hant": {
+          "title": "疊水山居 · 巨瀑山谷的清晨"
+        },
+        "ja": {
+          "title": "カスケード・ハウス · 巨大な滝の谷の朝"
+        },
+        "ko": {
+          "title": "캐스케이드 하우스 · 거대한 폭포 계곡의 아침"
+        },
+        "de": {
+          "title": "Kaskadenhaus · Morgen im Tal der Riesenwasserfälle"
+        },
+        "fr": {
+          "title": "Maison Cascade · Matin dans la vallée des cascades géantes"
+        },
+        "es": {
+          "title": "Casa Cascada · Mañana en el valle de las cascadas gigantes"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-cascade-waterfall-valley-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-cascade-waterfall-valley/scene.example-cascade-waterfall-valley-1.0.0.locusplace",
+        "byteCount": 255948,
+        "sha256": "4eae424796e0df01f41fff535b1701dccbb72549e04f8def6b509b71ffe466ae",
+        "minimumAppVersion": "1.6.3",
+        "contentVersion": "1.0.0"
+      }
+    }
+  ],
+  "series": [
+    {
+      "id": "seasonal-christmas",
+      "title": "Christmas",
+      "description": "Five winter moods in the Christmas cabin — golden sunrise, bright snow day, starry night, full moon, and northern lights.",
+      "kind": "seasonal",
+      "members": [
+        "official.christmas-snowy-valley-sunrise",
+        "official.christmas-snowy-valley-day",
+        "official.christmas-snowy-valley",
+        "official.christmas-snowy-valley-moon",
+        "official.christmas-snowy-valley-aurora"
+      ],
+      "cover": [
+        "official.christmas-snowy-valley-sunrise",
+        "official.christmas-snowy-valley",
+        "official.christmas-snowy-valley-day"
+      ],
+      "localizations": {
+        "zh-Hans": {
+          "title": "圣诞季",
+          "description": "圣诞木屋的五种冬日氛围：金色日出、晴雪白昼、星空雪夜、满月与极光。"
+        },
+        "zh-Hant": {
+          "title": "聖誕季",
+          "description": "聖誕木屋的五種冬日氛圍：金色日出、晴雪白晝、星空雪夜、滿月與極光。"
+        },
+        "ja": {
+          "title": "クリスマス",
+          "description": "朝日、雪の昼、星空、満月、オーロラまで、5つのクリスマス山小屋シーン。"
+        },
+        "ko": {
+          "title": "크리스마스",
+          "description": "일출, 눈 내리는 낮, 별밤, 보름달, 오로라까지 5가지 크리스마스 오두막 씬."
+        },
+        "de": {
+          "title": "Weihnachten",
+          "description": "Fünf Winterstimmungen in der Weihnachtshütte: Morgenrot, Tag, Sternennacht, Vollmond und Polarlicht."
+        },
+        "fr": {
+          "title": "Noël",
+          "description": "Cinq ambiances d’hiver au chalet : lever du soleil, jour enneigé, nuit étoilée, pleine lune et aurore."
+        },
+        "es": {
+          "title": "Navidad",
+          "description": "Cinco atmósferas navideñas en la cabaña: amanecer, día nevado, noche estrellada, luna llena y aurora."
+        }
+      }
+    },
+    {
+      "id": "cloud-palaces",
+      "title": "Cloud Palaces",
+      "description": "Soaring white-jade pavilions paired with the endless Celestial Cloud Sea.",
+      "kind": "curated",
+      "members": [
+        "official.cloud-promenade-celestial",
+        "official.cloud-archive-celestial",
+        "official.jade-observatory-celestial"
+      ],
+      "cover": [
+        "official.cloud-promenade-celestial",
+        "official.cloud-archive-celestial",
+        "official.jade-observatory-celestial"
+      ],
+      "localizations": {
+        "zh-Hans": {
+          "title": "云上天宫",
+          "description": "悬浮于无垠天际云海之上的汉白玉仙宫官配组合。"
+        },
+        "zh-Hant": {
+          "title": "雲上天宮",
+          "description": "懸浮於無垠天際雲海之上的漢白玉仙宮官配組合。"
+        },
+        "ja": {
+          "title": "雲上の天宮",
+          "description": "果てしない天界の雲海と対になる白玉の宮殿コレクション。"
+        },
+        "ko": {
+          "title": "구름 위 천궁",
+          "description": "끝없는 천공 운해와 짝을 이루는 백옥 궁전 컬렉션."
+        },
+        "de": {
+          "title": "Wolkenpaläste",
+          "description": "Weiße Jadepavillons hoch über dem endlosen Wolkenmeer."
+        },
+        "fr": {
+          "title": "Palais des nuages",
+          "description": "Pavillons de jade blanc associés à l’infinie mer de nuages céleste."
+        },
+        "es": {
+          "title": "Palacios en las nubes",
+          "description": "Pabellones de jade blanco emparejados con el infinito mar de nubes celestial."
+        }
+      }
+    },
+    {
+      "id": "open-air-scenes",
+      "title": "Open Air",
+      "description": "Sky-open decks, terraces, and campsites paired with their signature vistas.",
+      "kind": "curated",
+      "members": [
+        "official.starlight-campsite-canyon",
+        "official.open-air-cinema-ridge",
+        "official.open-air-onsen-alpine",
+        "official.sunken-firepit-moonlit-bay",
+        "official.canopy-stargazing-lake",
+        "official.moon-viewing-tea-lake",
+        "official.coastal-pergola-bay"
+      ],
+      "cover": [
+        "official.starlight-campsite-canyon",
+        "official.open-air-cinema-ridge",
+        "official.open-air-onsen-alpine"
+      ],
+      "localizations": {
+        "zh-Hans": {
+          "title": "露天秘境",
+          "description": "敞向天空的露台、营地与观景平台官配组合。"
+        },
+        "zh-Hant": {
+          "title": "露天秘境",
+          "description": "敞向天空的露臺、營地與觀景平台官配組合。"
+        },
+        "ja": {
+          "title": "オープンエア",
+          "description": "空へと開かれたテラスやキャンプサイトと象徴的な景観のペア。"
+        },
+        "ko": {
+          "title": "오픈 에어",
+          "description": "하늘로 열린 테라스와 캠핑 데크에 어울리는 대표 풍경 조합."
+        },
+        "de": {
+          "title": "Unter freiem Himmel",
+          "description": "Offene Terrassen, Decks und Camps mit passenden Ausblicken."
+        },
+        "fr": {
+          "title": "À ciel ouvert",
+          "description": "Terrasses et campements ouverts sur le ciel avec leurs panoramas dédiés."
+        },
+        "es": {
+          "title": "Al aire libre",
+          "description": "Terrazas y plataformas abiertas al cielo con sus vistas ideales."
+        }
+      }
+    },
+    {
+      "id": "low-poly-worlds",
+      "title": "Low Poly Worlds",
+      "description": "Handcrafted low-poly cabins paired with their matching stylized worlds.",
+      "kind": "curated",
+      "members": [
+        "official.cloud-garden",
+        "official.root-library",
+        "official.layered-lodge"
+      ],
+      "cover": [
+        "official.cloud-garden",
+        "official.root-library",
+        "official.layered-lodge"
+      ],
+      "localizations": {
+        "zh-Hans": {
+          "title": "低多边形世界",
+          "description": "成套低多边形小屋与其专属风格化景观。"
+        },
+        "zh-Hant": {
+          "title": "低多邊形世界",
+          "description": "成套低多邊形小屋與其專屬風格化景觀。"
+        },
+        "ja": {
+          "title": "ローポリの世界",
+          "description": "対になるローポリの小屋と幻想的な風景のセット。"
+        },
+        "ko": {
+          "title": "로우 폴리 월드",
+          "description": "서로 짝을 이루는 로우 폴리 오두막과 풍경 조합."
+        },
+        "de": {
+          "title": "Low-Poly-Welten",
+          "description": "Aufeinander abgestimmte Low-Poly-Hütten und stilisierte Welten."
+        },
+        "fr": {
+          "title": "Mondes low poly",
+          "description": "Cabanes low poly associées à leurs paysages assortis."
+        },
+        "es": {
+          "title": "Mundos low poly",
+          "description": "Cabañas low poly emparejadas con sus mundos estilizados."
+        }
+      }
+    },
+    {
+      "id": "space-voyages",
+      "title": "Space Voyages",
+      "description": "Orbital cabins and starship decks looking out into deep space.",
+      "kind": "curated",
+      "members": [
+        "official.starship-black-hole",
+        "official.free-capsule-low-orbit",
+        "official.orbital-saturn"
+      ],
+      "cover": [
+        "official.starship-black-hole",
+        "official.free-capsule-low-orbit",
+        "official.orbital-saturn"
+      ],
+      "localizations": {
+        "zh-Hans": {
+          "title": "深空航行",
+          "description": "轨道舱与星舰甲板望向宇宙奇观的官方搭配。"
+        },
+        "zh-Hant": {
+          "title": "深空航行",
+          "description": "軌道艙與星艦甲板望向宇宙奇觀的官方搭配。"
+        },
+        "ja": {
+          "title": "宇宙航海",
+          "description": "軌道キャビンや宇宙船デッキから深宇宙を望む公式ペア。"
+        },
+        "ko": {
+          "title": "우주 항해",
+          "description": "궤도 선실과 우주선 전망대에서 깊은 우주를 바라보는 조합."
+        },
+        "de": {
+          "title": "Weltraumreisen",
+          "description": "Orbitalkabinen und Raumschiffdecks mit Blick in die Tiefen des Alls."
+        },
+        "fr": {
+          "title": "Voyages spatiaux",
+          "description": "Cabines orbitales et ponts de vaisseau tournés vers l’espace profond."
+        },
+        "es": {
+          "title": "Viajes espaciales",
+          "description": "Cabinas orbitales y cubiertas espaciales frente al cosmos."
+        }
+      }
+    },
+    {
+      "id": "classic-retreats",
+      "title": "Classic Retreats",
+      "description": "Signature rooms, cafés, and estates paired with curated landscapes.",
+      "kind": "curated",
+      "members": [
+        "official.courtyard-golden-hills",
+        "official.horizon-cloud-sea",
+        "official.tidal-veranda-bay",
+        "official.sunlit-cafe-sunrise",
+        "official.old-town-cafe-winter",
+        "official.aegean-tropical-bay",
+        "official.japanese-mansion-autumn",
+        "official.pacific-palapa-cliff",
+        "official.crossbeam-pine-valley",
+        "official.cascade-waterfall-valley"
+      ],
+      "cover": [
+        "official.aegean-tropical-bay",
+        "official.japanese-mansion-autumn",
+        "official.sunlit-cafe-sunrise"
+      ],
+      "localizations": {
+        "zh-Hans": {
+          "title": "经典空间",
+          "description": "经典房间、咖啡馆与庄园的精选窗景搭配。"
+        },
+        "zh-Hant": {
+          "title": "經典空間",
+          "description": "經典房間、咖啡館與莊園的精選窗景搭配。"
+        },
+        "ja": {
+          "title": "クラシック空間",
+          "description": "定番の部屋・カフェ・邸宅と厳選された風景の組み合わせ。"
+        },
+        "ko": {
+          "title": "클래식 공간",
+          "description": "대표 객실, 카페, 저택에 어울리는 엄선된 풍경 조합."
+        },
+        "de": {
+          "title": "Klassische Rückzugsorte",
+          "description": "Beliebte Räume, Cafés und Anwesen mit abgestimmten Landschaften."
+        },
+        "fr": {
+          "title": "Refuges classiques",
+          "description": "Pièces emblématiques, cafés et villas associés à leurs paysages."
+        },
+        "es": {
+          "title": "Refugios clásicos",
+          "description": "Espacios clásicos, cafés y residencias con paisajes seleccionados."
+        }
+      }
+    }
+  ]
+}

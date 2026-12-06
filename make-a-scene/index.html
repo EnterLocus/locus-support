@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Make your own Scene — Locus Tutorial</title>
+  <meta name="description" content="Author, validate, live-preview with Locus Studio, and package reusable Locus Scenes in .locusplace format with custom seats, solar time, lighting overrides, and Room Music.">
+  <meta property="og:title" content="Make your own Scene — Locus Tutorial"><meta property="og:description" content="Package reusable Room and View presets, custom viewpoints, lighting recipes, and music loops as .locusplace Scenes."><meta property="og:type" content="website"><meta property="og:url" content="https://enterlocus.com/make-a-scene/"><meta property="og:image" content="https://enterlocus.com/assets/promo/locus-1.7-hero-poster.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/assets/promo/locus-1.7-hero-poster.jpg">
+  <link rel="canonical" href="https://enterlocus.com/make-a-scene/"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="/assets/search.css"><script type="module" src="/assets/search.js"></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><a class="brand" href="../" aria-label="Locus home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Locus</span></a><nav aria-label="Primary navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a aria-current="page" href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><button class="search-trigger" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button></nav></header>
+  <main data-pagefind-body id="main" class="page-main tutorial-page">
+    <header class="page-header"><p class="kicker">Creator guide · 10 minutes</p><h1>Make your own Scene.</h1><p>Turn a Room and View pairing—plus your seat, time of day, lamp balance, cloud settings, and optional music—into a tiny, shareable <code>.locusplace</code> archive that anyone on Locus 1.7 can import.</p><span class="status">Requires Locus 1.7.0 (protocol 1.6.3) or later</span></header>
+
+    <nav class="tutorial-toc" aria-label="On this page"><strong>On this page</strong><a href="#shapes">Choose a Scene shape</a><a href="#structure">Directory layout and manifests</a><a href="#pack">Pack, validate, and preview</a><a href="#ai-skill">Author with an AI agent</a><a href="#downloads">Templates and reference</a></nav>
+
+    <section class="doc-section" id="shapes">
+      <h2>Choose a Scene shape</h2>
+      <div class="link-grid">
+        <div class="link-card static-card"><strong>Pure-recipe Scene</strong><span>References built-in, Official Library, or previously imported Room and View IDs. Often under 50 KB and never uses Free Room/View import slots.</span></div>
+        <div class="link-card static-card"><strong>Light-asset Scene</strong><span>Adds a custom card thumbnail and/or a seamless original Room Music loop (up to 32 MiB) alongside the recipe.</span></div>
+        <div class="link-card static-card"><strong>Scene collection</strong><span>Packages several moods (such as Sunrise, Day, Sunset, and Night) in one updateable <code>.locusplace</code>.</span></div>
+        <div class="link-card static-card"><strong>Combined package</strong><span>Bundles your own custom Room and/or View inside the same archive as turnkey Scenes.</span></div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="structure">
+      <h2>Directory layout and manifests</h2>
+      <p>Create a folder with <code>locusplace.json</code> at its root and one directory per Scene under <code>catalog/scenes/&lt;scene-id&gt;/</code>:</p>
+      <pre><code>MyScene/
+├── locusplace.json
+└── catalog/
+    └── scenes/
+        └── scene.golden-cloud-study/
+            ├── scene.json
+            ├── provenance.json
+            ├── thumbnail.jpg      # optional preview card
+            └── music.m4a          # optional Room Music loop (&lt;= 32 MiB)</code></pre>
+
+      <h3>1. Package envelope (`locusplace.json`)</h3>
+      <pre><code>{
+  "formatVersion": 1,
+  "packageID": "scene.golden-cloud-study",
+  "contentVersion": "1.0.0",
+  "minimumAppVersion": "1.6.3",
+  "contents": {
+    "destinationIDs": [],
+    "spaceIDs": [],
+    "experienceIDs": [],
+    "sceneIDs": ["scene.golden-cloud-study"]
+  }
+}</code></pre>
+
+      <h3>2. Scene manifest (`scene.json`)</h3>
+      <p>Omit <code>roomID</code> (or set it to <code>null</code>) for a <strong>Room Portal</strong> Scene. Browse built-in and Official Library Room/View IDs in the <a href="../gallery/">Locus Gallery</a>.</p>
+      <pre><code>{
+  "formatVersion": 1,
+  "id": "scene.golden-cloud-study",
+  "title": "Golden Hour Above the Clouds",
+  "description": "Warm sunset light in Horizon Atelier overlooking the 3D cloud sea.",
+  "provenance": "provenance.json",
+  "roomID": "space.horizon-atelier",
+  "viewID": "destination.celestial-cloud-sea",
+  "seatID": "scene-seat.terrace-corner",
+  "dayCycleMode": "fixed",
+  "fixedHour": 17.5,
+  "thumbnail": "thumbnail.jpg",
+  "localizations": {
+    "zh-Hans": {
+      "title": "云海金色黄昏",
+      "description": "黄昏暖光洒满云海之上的地平线画室。"
+    }
+  },
+  "overrides": {
+    "roomLightsOn": true,
+    "viewAdjustments": {
+      "viewDirectionOffsetDegrees": 15.0,
+      "sunlightTemperatureKelvinOverride": 2600,
+      "capabilityOverrides": {
+        "groups": {
+          "cloudSea": { "numbers": { "altitudeMeters": -22.0 } }
+        }
+      }
+    },
+    "customSeats": [
+      {
+        "id": "scene-seat.terrace-corner",
+        "title": "Terrace Corner",
+        "positionMeters": [1.4, 0.0, -1.8],
+        "yawDegrees": -20.0,
+        "eyeHeightMeters": 1.2,
+        "allowsOutsideRoom": false
+      }
+    ]
+  }
+}</code></pre>
+      <p>Add a standard <code>provenance.json</code> beside <code>scene.json</code> recording creator, rights/license, credits, and AI disclosure (see <a href="../schemas/provenance-v1.schema.json">provenance schema</a>).</p>
+    </section>
+
+    <section class="doc-section" id="pack">
+      <h2>Pack, validate, and preview live</h2>
+      <p>Clone <a href="https://github.com/EnterLocus/locus-support">EnterLocus/locus-support</a> on your Mac, then pack and validate your Scene archive:</p>
+      <pre><code>python3 tools/pack_locusplace.py --current-app-version 1.7.0 MyScene scene.golden-cloud-study.locusplace
+python3 tools/validate_locusplace.py --current-app-version 1.7.0 --json scene.golden-cloud-study.locusplace</code></pre>
+      <p>Copy the validated <code>.locusplace</code> file into your <a href="../locus-studio/">Locus Studio</a> preview folder to stream it live to a paired Apple Vision Pro over your local network—or share the file directly for one-tap import in <strong>Places → Imports</strong>.</p>
+    </section>
+
+    <section class="doc-section" id="ai-skill">
+      <h2>Author with an AI coding agent</h2>
+      <p>The public <a href="https://github.com/EnterLocus/locus-support/tree/main/.agents/skills/build-a-locus-scene"><code>build-a-locus-scene</code> skill</a> (Apache-2.0) teaches coding agents the complete Scene v1 schema, sparse View/Room overrides, custom seats, custom music constraints, validation, and atomic Locus Studio live preview.</p>
+    </section>
+
+    <section class="doc-section" id="downloads">
+      <h2>Templates and reference</h2>
+      <div class="link-grid">
+        <a class="link-card" href="../gallery/#scenes"><strong>Download official Scene examples</strong><span>Inspect working pure-recipe Scene <code>.locusplace</code> archives from the Gallery.</span></a>
+        <a class="link-card" href="../schemas/locusplace-scene-v1.schema.json"><strong>Scene v1 JSON Schema</strong><span>Machine-readable schema for <code>scene.json</code>, custom seats, and music overrides.</span></a>
+        <a class="link-card" href="../reference/locusplace-format/#scenes-catalogscenesscene-idscenejson-app-163"><strong>Complete Package v2 Scene spec</strong><span>Full field table, dependency behavior, and validation rules.</span></a>
+        <a class="link-card" href="../locus-studio/"><strong>Preview with Locus Studio</strong><span>Stream Rooms, Views, and Scenes live from your Mac to Apple Vision Pro.</span></a>
+      </div>
+    </section>
+
+    <nav class="tutorial-pagination" aria-label="Tutorial navigation"><a href="../scenes/"><span>Previous</span><strong>Use Scenes in Locus</strong></a><a href="../locus-studio/"><span>Next</span><strong>Preview with Locus Studio</strong></a></nav>
+  </main>
+  <footer><div><span class="brand-footer">Locus</span><span>Locus for Apple Vision Pro.</span></div><nav aria-label="Footer navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><a href="https://github.com/EnterLocus/locus-support/issues/new?template=bug.yml">Report a Bug</a></nav></footer>
+</body>
+</html>

@@ -1,8 +1,2706 @@
 {
   "formatVersion": 1,
-  "appVersion": "1.6.1",
-  "catalogGeneration": "88359609-f6a0-4a04-bfb3-1780694392f3",
+  "appVersion": "1.7.0",
+  "catalogGeneration": "af8fbcfe-b08d-4f3d-aa9d-eeea442be870",
   "places": [
+    {
+      "id": "destination.snowy-alpine-ridge",
+      "slug": "snowy-alpine-ridge",
+      "type": "view",
+      "title": "Snowy Alpine Ridge",
+      "description": "Crisp snowdrifts, volcanic basalt outcrops, and snow-dusted evergreens crown an elevated mountain ridge overlooking sweeping alpine peaks, opening in blue-hour winter twilight with full 24-hour daylight and starry night skies.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-7489504be6b02d0a99f1f6c4f82fb10829df65bc0bcdffbdde8d4f65351088e5.jpg",
+        "width": 1024,
+        "height": 512,
+        "sha256": "7489504be6b02d0a99f1f6c4f82fb10829df65bc0bcdffbdde8d4f65351088e5"
+      },
+      "access": "free",
+      "animated": true,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "OpenAI GPT Image 2.5 Sunburst; Fab / Quixel Megascans / Poly Haven CC0; ElevenLabs Sound Effects; Blender Procedural",
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.1.0",
+      "addedAt": "2026-12-01T07:20:00Z",
+      "updatedAt": "2026-12-06T03:20:00Z",
+      "searchTerms": [
+        "View",
+        "Snow",
+        "Alpine",
+        "Ridge",
+        "Mountain",
+        "Winter",
+        "Pine",
+        "Spruce",
+        "Evergreen",
+        "Basalt",
+        "Onsen",
+        "Twilight",
+        "Day Night",
+        "3D"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Verschneiter Alpenkamm",
+          "description": "Frischer Schnee, dunkle Basaltfelsen und verschneite Fichten krönen einen hochgelegenen Bergkamm vor weiten Alpengipfeln – mit blauer Winterdämmerung zum Start sowie vollem 24-Stunden-Sonnen- und Sternenzyklus.",
+          "searchTerms": [
+            "Schnee",
+            "Alpen",
+            "Bergkamm",
+            "Winter",
+            "Kiefer",
+            "Fichte",
+            "Gipfel",
+            "Basalt",
+            "Dämmerung",
+            "Tag und Nacht"
+          ]
+        },
+        "en": {
+          "title": "Snowy Alpine Ridge",
+          "description": "Crisp snowdrifts, volcanic basalt outcrops, and snow-dusted evergreens crown an elevated mountain ridge overlooking sweeping alpine peaks, opening in blue-hour winter twilight with full 24-hour daylight and starry night skies.",
+          "searchTerms": [
+            "View",
+            "Snow",
+            "Alpine",
+            "Ridge",
+            "Mountain",
+            "Winter",
+            "Pine",
+            "Spruce",
+            "Evergreen",
+            "Basalt",
+            "Onsen",
+            "Twilight",
+            "Day Night",
+            "3D"
+          ]
+        },
+        "es": {
+          "title": "Cresta alpina nevada",
+          "description": "Nieve fresca, afloramientos de basalto oscuro y coníferas nevadas coronan una cresta frente a majestuosos picos alpinos, iniciando en la hora azul invernal con ciclo completo de sol y estrellas de 24 horas.",
+          "searchTerms": [
+            "Nieve",
+            "Alpes",
+            "Cresta",
+            "Invierno",
+            "Pino",
+            "Abeto",
+            "Montaña",
+            "Basalto",
+            "Crepúsculo",
+            "Día y noche"
+          ]
+        },
+        "fr": {
+          "title": "Crête alpine enneigée",
+          "description": "Neige fraîche, affleurements de basalte sombre et conifères enneigés couronnent une crête face aux sommets alpins, s’ouvrant à l’heure bleue hivernale avec un cycle complet du soleil et des étoiles sur 24 heures.",
+          "searchTerms": [
+            "Neige",
+            "Alpes",
+            "Crête",
+            "Hiver",
+            "Pin",
+            "Épicéa",
+            "Sommet",
+            "Basalte",
+            "Crépuscule",
+            "Jour et nuit"
+          ]
+        },
+        "ja": {
+          "title": "雪峰と松の尾根",
+          "description": "清らかな雪原、玄武岩の岩肌、雪をかぶった針葉樹が連なる高台の尾根から雄大な雪山を望みます。ブルーアワーの夕暮れから晴天の正午、満天の星空まで24時間の光を体験できます。",
+          "searchTerms": [
+            "雪山",
+            "雪峰",
+            "尾根",
+            "冬",
+            "松林",
+            "アルプス",
+            "露天風呂",
+            "温泉",
+            "夕暮れ",
+            "昼夜",
+            "自然"
+          ]
+        },
+        "ko": {
+          "title": "설봉 소나무 능선",
+          "description": "하얀 설원과 현무암 바위, 눈이 내려앉은 침엽수림이 어우러진 높은 산등성이에서 웅장한 설산을 조망합니다. 푸른 겨울 황혼으로 시작해 24시간 햇살과 별밤을 모두 경험할 수 있습니다.",
+          "searchTerms": [
+            "설산",
+            "설봉",
+            "능선",
+            "겨울",
+            "눈",
+            "소나무",
+            "알프스",
+            "온천",
+            "황혼",
+            "낮과 밤",
+            "자연"
+          ]
+        },
+        "zh-Hans": {
+          "title": "雪峰松岭",
+          "description": "洁净积雪、火山玄武岩露头与挂雪常青松林环抱高地观景山脊，远眺巍峨雪峰与冬日幽谷；默认以静谧冬季蓝调黄昏开场，支持完整 24 小时晴雪正午、落日余晖与璀璨星空。",
+          "searchTerms": [
+            "雪峰",
+            "松岭",
+            "雪山",
+            "山脊",
+            "冬天",
+            "冬季",
+            "松林",
+            "雪景",
+            "温泉",
+            "玄武岩",
+            "黄昏",
+            "日夜",
+            "全景",
+            "自然"
+          ]
+        },
+        "zh-Hant": {
+          "title": "雪峰松嶺",
+          "description": "潔淨積雪、火山玄武岩露頭與掛雪常青松林環抱高地觀景山脊，遠眺巍峨雪峰與冬日幽谷；預設以靜謐冬季藍調黃昏開場，支援完整 24 小時晴雪正午、落日餘暉與璀璨星空。",
+          "searchTerms": [
+            "雪峰",
+            "松嶺",
+            "雪山",
+            "山脊",
+            "冬天",
+            "冬季",
+            "松林",
+            "雪景",
+            "溫泉",
+            "玄武岩",
+            "黃昏",
+            "日夜",
+            "全景",
+            "自然"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.celestial-cloud-sea",
+      "slug": "celestial-cloud-sea",
+      "type": "view",
+      "title": "Celestial Cloud Sea",
+      "description": "An endless, sunlit 3D sea of billowing clouds stretching to every horizon beneath a 24-hour sky.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-617fc346bcb83589a1e00240e98b42f46b722b676cd6b41ccdfc446324ebee4b.jpg",
+        "width": 1024,
+        "height": 512,
+        "sha256": "617fc346bcb83589a1e00240e98b42f46b722b676cd6b41ccdfc446324ebee4b"
+      },
+      "access": "free",
+      "animated": true,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": false,
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.0.4",
+      "addedAt": "2026-12-04T15:15:00Z",
+      "updatedAt": "2026-12-04T15:15:00Z",
+      "searchTerms": [
+        "Clouds",
+        "Cloud Sea",
+        "3D Clouds",
+        "Day & Night",
+        "Sky",
+        "Fantasy",
+        "Celestial"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Himmlisches Wolkenmeer",
+          "description": "Ein endloses, sonnenbeschienenes 3D-Wolkenmeer bis an jeden Horizont unter einem 24-Stunden-Himmel.",
+          "searchTerms": [
+            "Clouds",
+            "Cloud Sea",
+            "3D Clouds",
+            "Day & Night",
+            "Sky",
+            "Fantasy",
+            "Celestial"
+          ]
+        },
+        "en": {
+          "title": "Celestial Cloud Sea",
+          "description": "An endless, sunlit 3D sea of billowing clouds stretching to every horizon beneath a 24-hour sky.",
+          "searchTerms": [
+            "Clouds",
+            "Cloud Sea",
+            "3D Clouds",
+            "Day & Night",
+            "Sky",
+            "Fantasy",
+            "Celestial"
+          ]
+        },
+        "es": {
+          "title": "Mar de nubes celestial",
+          "description": "Un mar infinito de nubes 3D iluminadas por el sol hasta cada horizonte bajo un cielo de 24 horas.",
+          "searchTerms": [
+            "Clouds",
+            "Cloud Sea",
+            "3D Clouds",
+            "Day & Night",
+            "Sky",
+            "Fantasy",
+            "Celestial"
+          ]
+        },
+        "fr": {
+          "title": "Mer de nuages céleste",
+          "description": "Une mer de nuages 3D ensoleillée à perte de vue jusqu’à chaque horizon, sous un ciel évoluant sur 24 heures.",
+          "searchTerms": [
+            "Clouds",
+            "Cloud Sea",
+            "3D Clouds",
+            "Day & Night",
+            "Sky",
+            "Fantasy",
+            "Celestial"
+          ]
+        },
+        "ja": {
+          "title": "天境の雲海",
+          "description": "24時間の空の下、地平線の果てまで広がる立体3D雲海。どんな空間にも自在に合わせられます。",
+          "searchTerms": [
+            "Clouds",
+            "Cloud Sea",
+            "3D Clouds",
+            "Day & Night",
+            "Sky",
+            "Fantasy",
+            "Celestial"
+          ]
+        },
+        "ko": {
+          "title": "천경 운해",
+          "description": "24시간 하늘 아래 수평선 끝까지 펼쳐진 입체 3D 운해로, 어떤 공간과도 자연스럽게 어우러집니다.",
+          "searchTerms": [
+            "Clouds",
+            "Cloud Sea",
+            "3D Clouds",
+            "Day & Night",
+            "Sky",
+            "Fantasy",
+            "Celestial"
+          ]
+        },
+        "zh-Hans": {
+          "title": "天境云海",
+          "description": "无垠翻涌的 3D 立体云海与 24 小时天光，纯净自然，可自由搭配任意建筑空间。",
+          "searchTerms": [
+            "Clouds",
+            "Cloud Sea",
+            "3D Clouds",
+            "Day & Night",
+            "Sky",
+            "Fantasy",
+            "Celestial"
+          ]
+        },
+        "zh-Hant": {
+          "title": "天境雲海",
+          "description": "無垠翻湧的 3D 立體雲海與 24 小時天光，純淨自然，可自由搭配任意建築空間。",
+          "searchTerms": [
+            "Clouds",
+            "Cloud Sea",
+            "3D Clouds",
+            "Day & Night",
+            "Sky",
+            "Fantasy",
+            "Celestial"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.cloud-archive-rotunda",
+      "slug": "cloud-archive-rotunda",
+      "type": "room",
+      "title": "Cloud Archive Rotunda",
+      "description": "Step inside a soaring circular Tang and Song celestial library floating above billowing 3D clouds. Three curved tiers of dark-nanmu scroll shelves glow with warm recessed gallery coves behind eight 14.6-metre veined white-jade columns, crowned by a gilded octagonal caisson dome with an open sky oculus, a floating circular silk palace chandelier, and a panoramic North cloud veranda.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-28f5ca548c298d84b67089c67161445f93c596602b6e13a50298b0625cabfce3.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "28f5ca548c298d84b67089c67161445f93c596602b6e13a50298b0625cabfce3"
+      },
+      "access": "supporter",
+      "animated": false,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.3",
+      "addedAt": "2026-12-04T15:15:00Z",
+      "updatedAt": "2026-12-04T15:15:00Z",
+      "searchTerms": [
+        "library",
+        "archive",
+        "rotunda",
+        "books",
+        "scrolls",
+        "study",
+        "Chinese palace",
+        "Tang",
+        "Song",
+        "white marble",
+        "jade",
+        "cloud sea",
+        "caisson dome",
+        "chandelier",
+        "mezzanine",
+        "colonnade",
+        "monumental",
+        "scholar desk"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Wolkenarchiv-Rotunde",
+          "description": "Betreten Sie eine monumentale runde Himmelsbibliothek hoch über einem 3D-Wolkenmeer. Drei geschwungene Etagen voller Schriftrollen und Folianten leuchten hinter acht 14,6 m hohen weißen Marmorsäulen unter einer vergoldeten achteckigen Kassettendecke mit offenem Himmelsokulus.",
+          "searchTerms": [
+            "Bibliothek",
+            "Archiv",
+            "Rotunde",
+            "Wolkenmeer",
+            "weißer Marmor",
+            "Kassettendecke",
+            "Kronleuchter",
+            "Schreibtisch"
+          ]
+        },
+        "en": {
+          "title": "Cloud Archive Rotunda",
+          "description": "Step inside a soaring circular Tang and Song celestial library floating above billowing 3D clouds. Three curved tiers of dark-nanmu scroll shelves glow with warm recessed gallery coves behind eight 14.6-metre veined white-jade columns, crowned by a gilded octagonal caisson dome with an open sky oculus, a floating circular silk palace chandelier, and a panoramic North cloud veranda.",
+          "searchTerms": [
+            "library",
+            "archive",
+            "rotunda",
+            "books",
+            "scrolls",
+            "study",
+            "Chinese palace",
+            "Tang",
+            "Song",
+            "white marble",
+            "jade",
+            "cloud sea",
+            "caisson dome",
+            "chandelier",
+            "mezzanine",
+            "colonnade",
+            "monumental",
+            "scholar desk"
+          ]
+        },
+        "es": {
+          "title": "Rotonda del Archivo Celestial",
+          "description": "Adéntrate en una majestuosa biblioteca circular suspendida sobre un mar de nubes 3D. Tres niveles curvos de estanterías de madera oscura brillan tras ocho columnas de mármol blanco de 14,6 m bajo una cúpula octogonal dorada abierta al cielo.",
+          "searchTerms": [
+            "biblioteca",
+            "archivo",
+            "rotonda",
+            "mar de nubes",
+            "mármol blanco",
+            "cúpula",
+            "escritorio",
+            "galería"
+          ]
+        },
+        "fr": {
+          "title": "Rotonde des Archives Célestes",
+          "description": "Entrez dans une majestueuse bibliothèque circulaire suspendue au-dessus des nuages 3D. Trois niveaux courbés de rayonnages en bois sombre s'illuminent derrière huit colonnes de marbre blanc de 14,6 m sous une coupole octogonale dorée ouverte sur le ciel.",
+          "searchTerms": [
+            "bibliothèque",
+            "archives",
+            "rotonde",
+            "mer de nuages",
+            "marbre blanc",
+            "coupole",
+            "lustre",
+            "bureau"
+          ]
+        },
+        "ja": {
+          "title": "凌霄・雲海蔵書閣",
+          "description": "果てしない3D雲海の上にそびえる円形の白玉天宮図書館。三層の楠木書棚が琥珀色の間接光に照らされ、8本の高さ14.6mの白大理石柱が八角藻井と開放天窓を支えます。",
+          "searchTerms": [
+            "蔵書閣",
+            "図書館",
+            "書斎",
+            "雲海",
+            "白玉",
+            "回廊",
+            "藻井",
+            "宮灯",
+            "唐宋"
+          ]
+        },
+        "ko": {
+          "title": "능소 장운각",
+          "description": "끝없는 3D 운해 위에 자리한 웅장한 원형 백옥 장서각. 은은한 호박빛 간접 조명이 3층 곡선 서가를 비추고, 14.6m 백옥 기둥 여덟 개가 팔각 금박 천장과 천창을 떠받칩니다.",
+          "searchTerms": [
+            "장서각",
+            "도서관",
+            "서재",
+            "운해",
+            "백옥",
+            "회랑",
+            "조우정",
+            "궁등",
+            "당송"
+          ]
+        },
+        "zh-Hans": {
+          "title": "凌霄藏云阁",
+          "description": "步入凌驾无垠立体云海之上的圆形汉白玉天宫藏书阁。三层深色楠木环弧书墙与白玉回廊层层叠起，藏入每层檐下的琥珀暗槽灯映照万卷典籍；八根14.6米通天白玉柱托起八角鎏金藻井与直通星汉的露天天窗，悬空环形宫灯洒下温润辉光，北侧150°全景无遮云海与左右翼弧廊尽收眼底。",
+          "searchTerms": [
+            "凌霄藏云阁",
+            "藏书阁",
+            "图书馆",
+            "书房",
+            "藻井",
+            "云阙",
+            "天宫",
+            "云海",
+            "汉白玉",
+            "楠木",
+            "古籍",
+            "书墙",
+            "二层回廊",
+            "环形宫灯",
+            "唐宋",
+            "古风",
+            "巨构"
+          ]
+        },
+        "zh-Hant": {
+          "title": "凌霄藏雲閣",
+          "description": "步入凌駕無垠立體雲海之上的圓形漢白玉天宮藏書閣。三層深色楠木環弧書牆與白玉迴廊層層疊起，藏入每層簷下的琥珀暗槽燈映照萬卷典籍；八根14.6公尺通天白玉柱托起八角鎏金藻井與直通星漢的露天天窗，北側150°全景雲海盡收眼底。",
+          "searchTerms": [
+            "凌霄藏雲閣",
+            "藏書閣",
+            "圖書館",
+            "書房",
+            "藻井",
+            "雲闕",
+            "天宮",
+            "雲海",
+            "漢白玉",
+            "楠木",
+            "古籍",
+            "書牆",
+            "二層迴廊",
+            "環形宮燈",
+            "唐宋"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.jade-celestial-observatory",
+      "slug": "jade-celestial-observatory",
+      "type": "room",
+      "title": "Jade Celestial Observatory",
+      "description": "Step onto a circular Tang and Song white-jade observatory floating above billowing 3D clouds. Under an open zenith sky, a 4.8-metre antique-bronze armillary sphere rotates serenely above a stepped marble dais and concentric jade-mirror water ring, framed by a curved 18-metre veined white-marble portico with warm amber palace lanterns receding into the mist.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-72cca44522066c852991969726824b13c51ed0a35adc83165f8a50be3f26f7eb.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "72cca44522066c852991969726824b13c51ed0a35adc83165f8a50be3f26f7eb"
+      },
+      "access": "supporter",
+      "animated": false,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.3",
+      "addedAt": "2026-12-04T15:15:00Z",
+      "updatedAt": "2026-12-04T15:15:00Z",
+      "searchTerms": [
+        "observatory",
+        "armillary sphere",
+        "stargazing",
+        "Milky Way",
+        "Chinese palace",
+        "Tang",
+        "Song",
+        "white marble",
+        "jade",
+        "cloud sea",
+        "reflecting pool",
+        "curved colonnade",
+        "celestial",
+        "lanterns",
+        "monumental"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Jade-Sternwarte über den Wolken",
+          "description": "Betreten Sie eine kreisförmige weiße Jade-Sternwarte hoch über einem endlosen 3D-Wolkenmeer. Unter offenem Zenit dreht sich eine 4,8 m hohe antike Bronze-Armillarsphäre über einem gestuften Marmorsockel und einem stillen Spiegelwasser-Ring.",
+          "searchTerms": [
+            "Sternwarte",
+            "Armillarsphäre",
+            "Milchstraße",
+            "Wolkenmeer",
+            "weißer Marmor",
+            "Palast",
+            "Laternen"
+          ]
+        },
+        "en": {
+          "title": "Jade Celestial Observatory",
+          "description": "Step onto a circular Tang and Song white-jade observatory floating above billowing 3D clouds. Under an open zenith sky, a 4.8-metre antique-bronze armillary sphere rotates serenely above a stepped marble dais and concentric jade-mirror water ring, framed by a curved 18-metre veined white-marble portico with warm amber palace lanterns receding into the mist.",
+          "searchTerms": [
+            "observatory",
+            "armillary sphere",
+            "stargazing",
+            "Milky Way",
+            "Chinese palace",
+            "Tang",
+            "Song",
+            "white marble",
+            "jade",
+            "cloud sea",
+            "reflecting pool",
+            "curved colonnade",
+            "celestial",
+            "lanterns",
+            "monumental"
+          ]
+        },
+        "es": {
+          "title": "Observatorio Celestial de Jade",
+          "description": "Adéntrate en un observatorio circular de jade blanco suspendido sobre nubes 3D. Bajo un cielo abierto, una esfera armilar de bronce antiguo de 4,8 m gira serenamente sobre un estrado escalonado y un anillo de agua espejo rodeado de un pórtico curvo iluminado con faroles ámbar.",
+          "searchTerms": [
+            "observatorio",
+            "esfera armilar",
+            "Vía Láctea",
+            "mar de nubes",
+            "mármol blanco",
+            "jade",
+            "faroles"
+          ]
+        },
+        "fr": {
+          "title": "Observatoire Céleste de Jade",
+          "description": "Entrez dans un sanctuaire circulaire en jade blanc suspendu au-dessus des nuages 3D. Sous un ciel zénithal ouvert, une sphère armillaire en bronze antique de 4,8 m pivote sereinement au centre d'un anneau d'eau miroir, encadrée par un portique courbé aux lanternes ambrées.",
+          "searchTerms": [
+            "observatoire",
+            "sphère armillaire",
+            "Voie lactée",
+            "mer de nuages",
+            "marbre blanc",
+            "jade",
+            "lanternes"
+          ]
+        },
+        "ja": {
+          "title": "白玉観星壇",
+          "description": "果てしない3D雲海の上に広がる円形の白玉天球観測壇。開け放たれた天頂の下、中央の白玉基壇上で4.8mの古銅渾天儀が優美に回転し、周囲の静かな水鏡池に星空と琥珀色の宮灯を映し出します。",
+          "searchTerms": [
+            "観星壇",
+            "渾天儀",
+            "天体観測",
+            "天の川",
+            "雲海",
+            "白玉",
+            "水鏡",
+            "回廊",
+            "宮灯"
+          ]
+        },
+        "ko": {
+          "title": "백옥 관성단",
+          "description": "끝없는 3D 운해 위에 자리한 원형 백옥 관성단. 탁 트인 천정 아래 중앙 백옥 기단 위에서 4.8m 청동 혼천의가 우아하게 회전하며, 고요한 원형 수경 연못에 은하수와 호박빛 궁등이 비칩니다.",
+          "searchTerms": [
+            "관성단",
+            "혼천의",
+            "별자리",
+            "은하수",
+            "운해",
+            "백옥",
+            "수경",
+            "회랑",
+            "궁등"
+          ]
+        },
+        "zh-Hans": {
+          "title": "观星玉坛",
+          "description": "步入悬浮于无垠立体云海之上的圆形汉白玉天宫观星坛。头顶彻底敞开直面银河星海，中央六级白玉高台上4.8米古铜浑天仪三层谐波缓缓运转，倒映于环绕的静水玉镜池中；左后方18米高通天白玉弧廊与暖琥珀宫灯一路旋入云雾天际，前景设临云观星案几与雕玉长榻。",
+          "searchTerms": [
+            "观星玉坛",
+            "浑天仪",
+            "观星",
+            "银河",
+            "云阙",
+            "天宫",
+            "云海",
+            "汉白玉",
+            "水镜",
+            "弧形长廊",
+            "唐宋",
+            "古风",
+            "宫灯",
+            "巨构"
+          ]
+        },
+        "zh-Hant": {
+          "title": "觀星玉壇",
+          "description": "步入懸浮於無垠立體雲海之上的圓形漢白玉天宮觀星壇。頭頂徹底敞開直面銀河星海，中央六級白玉高台上4.8公尺古銅渾天儀三層諧波緩緩運轉，倒映於環繞的靜水玉鏡池中；左後方18公尺高通天白玉弧廊與暖琥珀宮燈一路旋入雲霧天際。",
+          "searchTerms": [
+            "觀星玉壇",
+            "渾天儀",
+            "觀星",
+            "銀河",
+            "雲闕",
+            "天宮",
+            "雲海",
+            "漢白玉",
+            "水鏡",
+            "弧形長廊",
+            "唐宋",
+            "古風",
+            "宮燈"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.coastal-pergola-patio",
+      "slug": "coastal-pergola-patio",
+      "type": "room",
+      "title": "Limestone Pergola",
+      "description": "A floating Mediterranean limestone sky terrace suspended 13 meters above the landscape beneath an open-slatted red cedar pergola, with airy bronze balustrades, an outdoor hearth, oak dining table, sky-edge chair, and a floating stone stair to a lower viewing balcony.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-0ed2bbd56663271f28239dafe6a99adf969c93283143f1e2f4a312e405334295.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "0ed2bbd56663271f28239dafe6a99adf969c93283143f1e2f4a312e405334295"
+      },
+      "access": "free",
+      "animated": false,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "2.0.1",
+      "addedAt": "2026-12-01T07:14:00Z",
+      "updatedAt": "2026-12-02T07:35:00Z",
+      "searchTerms": [
+        "Room",
+        "Limestone",
+        "Pergola",
+        "Floating",
+        "Sky",
+        "Terrace",
+        "Patio",
+        "Balcony",
+        "Fireplace",
+        "Outdoor",
+        "Mediterranean",
+        "Dining",
+        "Olive",
+        "Lemon"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Kalkstein-Pergola",
+          "description": "Dreizehn Meter über dem Boden auf einem geschichteten, schwebenden Kalksteinfelsen mit frei treibenden Felsfragmenten und hängenden Ranken. Luftige Bronze-Travertin-Geländer eröffnen weite Tiefblicke vom Eichen-Arbeitstisch, Kaminsofa, Panorama-Loungesessel und dem tieferen schwebenden Aussichtsbalkon.",
+          "searchTerms": [
+            "Raum",
+            "Kalkstein",
+            "Pergola",
+            "Schwebend",
+            "Terrasse",
+            "Balkon",
+            "Kamin",
+            "Außenbereich",
+            "Mediterran"
+          ]
+        },
+        "es": {
+          "title": "Pérgola de caliza",
+          "description": "Suspendida a 13 metros sobre el paisaje sobre un risco invertido de caliza estratificada con fragmentos flotantes y enredaderas colgantes. Las barandillas abiertas de bronce despejan las vistas desde la mesa de roble, el sofá junto al fuego, el sillón panorámico y el balcón aéreo inferior.",
+          "searchTerms": [
+            "Espacio",
+            "Caliza",
+            "Pérgola",
+            "Flotante",
+            "Terraza",
+            "Balcón",
+            "Chimenea",
+            "Exterior",
+            "Mediterráneo"
+          ]
+        },
+        "fr": {
+          "title": "Pergola de calcaire",
+          "description": "Suspendue à 13 mètres au-dessus du paysage sur un piton calcaire stratifié inversé accompagné d'éclats rocheux flottants et de lianes retombantes. Des balustrades aériennes en bronze ouvrent une vue plongeante depuis la table en chêne, le canapé au feu, le fauteuil panoramique et le balcon inférieur en porte-à-faux.",
+          "searchTerms": [
+            "Pièce",
+            "Calcaire",
+            "Pergola",
+            "Flottant",
+            "Terrasse",
+            "Balcon",
+            "Cheminée",
+            "Extérieur",
+            "Méditerranéen"
+          ]
+        },
+        "ja": {
+          "title": "海辺のパーゴラ",
+          "description": "層状の石灰岩岩盤と浮遊岩片の上に地上13mの高さで浮かぶ空中パーゴラテラス。開放的なブロンズ手すり越しに眼下の絶景を見渡せ、オークのダイニングデスク、暖炉前のチークソファ、前縁のスカイチェア、そして浮遊石段で降りる下層スカイバルコニーを楽しめます。",
+          "searchTerms": [
+            "ルーム",
+            "パーゴラ",
+            "石灰岩",
+            "浮遊",
+            "空中テラス",
+            "バルコニー",
+            "暖炉",
+            "アウトドア",
+            "ダイニング",
+            "オリーブ"
+          ]
+        },
+        "ko": {
+          "title": "해변 퍼걸러",
+          "description": "층상 석회암 암반과 부유 암석 조각 위에 지상 13m 높이로 떠오른 공중 테라스입니다. 탁 트인 브론즈 난간 너머로 아래 풍경이 펼쳐지며, 오크 다이닝 데스크, 벽난로 티크 소파, 전면 스카이 체어와 부유 석계단 아래 하부 스카이 발코니 라운저를 제공합니다.",
+          "searchTerms": [
+            "룸",
+            "퍼걸러",
+            "석회암",
+            "부유",
+            "스카이",
+            "테라스",
+            "발코니",
+            "벽난로",
+            "야외",
+            "다이닝"
+          ]
+        },
+        "zh-Hans": {
+          "title": "海畔凉廊",
+          "description": "整座地中海石灰岩露台完全离地悬浮于13米高空，下方雕琢层理分明的倒置石灰岩绝壁、古典拱肋、垂挂橄榄藤蔓与凌空浮石。开敞红雪松花架与通透青铜栏杆让视野直落下方山海云海，设有橡木餐桌兼工作桌、炉畔柚木沙发、前缘观景椅，并经悬浮石阶步入低2.55米的悬挑下层空中观景阳台。",
+          "searchTerms": [
+            "房间",
+            "凉廊",
+            "石灰岩",
+            "悬浮",
+            "空中露台",
+            "阳台",
+            "花架",
+            "壁炉",
+            "户外",
+            "地中海",
+            "餐桌",
+            "橄榄树"
+          ]
+        },
+        "zh-Hant": {
+          "title": "海畔涼廊",
+          "description": "整座地中海石灰岩露台完全離地懸浮於13公尺高空，下方雕琢層理分明的倒置石灰岩絕壁、古典拱肋、垂掛橄欖藤蔓與凌空浮石。開敞紅雪松花架與通透青銅欄杆讓視野直落下方山海雲海，設有橡木餐桌兼工作桌、爐畔柚木沙發、前緣觀景椅，並經懸浮石階步入低2.55公尺的懸挑下層空中觀景陽台。",
+          "searchTerms": [
+            "房間",
+            "涼廊",
+            "石灰岩",
+            "懸浮",
+            "空中露台",
+            "陽台",
+            "花架",
+            "壁爐",
+            "戶外",
+            "地中海",
+            "餐桌",
+            "橄欖樹"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.moon-viewing-tea-deck",
+      "slug": "moon-viewing-tea-deck",
+      "type": "room",
+      "title": "Moonlit Tea Deck",
+      "description": "An open-air floating dark-cypress tea deck (tsukimi-dai) over calm water, with a recessed Zen karesansui gravel garden, carved granite tsukubai basin, low walnut tea table, charcoal zabuton cushions, and handmade washi lanterns.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-ee5effc6a8722bbc08e08bdd8ba7b0da0b20340f2191faa250c3bec261d2325c.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "ee5effc6a8722bbc08e08bdd8ba7b0da0b20340f2191faa250c3bec261d2325c"
+      },
+      "access": "free",
+      "animated": false,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.2",
+      "addedAt": "2026-12-02T05:20:00Z",
+      "searchTerms": [
+        "Room",
+        "Moon-Viewing",
+        "Tea Deck",
+        "Japanese",
+        "Zen",
+        "Tsukimi",
+        "Tsukubai",
+        "Karesansui",
+        "Open-Air",
+        "Floating Deck",
+        "Lanterns",
+        "Washi",
+        "Zabuton",
+        "Meditation"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Mondschein-Teedeck",
+          "description": "Betreten Sie ein völlig offenes Mondschau-Deck aus dunklem Zypressenholz über ruhigem Wasser mit freiem Rundumblick. Ein eingelassener Karesansui-Kiesgarten mit moosigen Steinen und einem plätschernden Bambus-Tsukubai ergänzt den niedrigen Walnuss-Teetisch, anthrazitfarbene Zabuton-Kissen und handgefertigte Washi-Bodenlaternen.",
+          "searchTerms": [
+            "Raum",
+            "Teedeck",
+            "Mondschau",
+            "Zen",
+            "Karesansui",
+            "Tsukubai",
+            "Washi",
+            "Laternen",
+            "Holzdeck"
+          ]
+        },
+        "es": {
+          "title": "Terraza de té a la luz de la luna",
+          "description": "Descubre una terraza japonesa de ciprés oscuro totalmente abierta al cielo sobre aguas serenas. Junto a un jardín seco karesansui de grava rastrillada, piedras con musgo y una fuente tsukubai de bambú, una mesa baja de nogal oscuro con cojines zabuton de lino carbón se baña en la cálida luz de tres faroles artesanales de papel washi.",
+          "searchTerms": [
+            "Espacio",
+            "Terraza de té",
+            "Luna",
+            "Zen",
+            "Karesansui",
+            "Tsukubai",
+            "Washi",
+            "Faroles"
+          ]
+        },
+        "fr": {
+          "title": "Terrasse de thé au clair de lune",
+          "description": "Avancez sur une terrasse japonaise en cyprès sombre entièrement ouverte sur le ciel et l'eau calme. À côté d'un jardin sec karesansui de gravier ratissé, de pierres moussues et d'un bassin tsukubai en granit au filet d'eau paisible, une table basse en noyer et des coussins zabuton en lin anthracite s'illuminent à la lueur de lanternes en papier washi.",
+          "searchTerms": [
+            "Pièce",
+            "Terrasse de thé",
+            "Clair de lune",
+            "Zen",
+            "Karesansui",
+            "Tsukubai",
+            "Washi",
+            "Lanternes"
+          ]
+        },
+        "ja": {
+          "title": "月見の茶台",
+          "description": "穏やかな水面の上に佇む、屋根も壁もない深色檜の月見台。視界を遮らない低い手摺の内側に、白川砂の紋様と苔むした景石、竹筧から水が注ぐ蹲踞を埋め込みました。中央には低い黒胡桃の茶卓と炭色リネンの座布団、手漉き和紙の行灯が穏やかな灯りを落とします。",
+          "searchTerms": [
+            "ルーム",
+            "月見台",
+            "露天",
+            "茶席",
+            "枯山水",
+            "蹲踞",
+            "和紙",
+            "行灯",
+            "座布団",
+            "和風"
+          ]
+        },
+        "ko": {
+          "title": "달맞이 다실 데크",
+          "description": "잔잔한 물 위에 고요히 떠 있는 100% 개방형 다크 히노키 달맞이 데크입니다. 시야를 가리지 않는 낮은 난간 안쪽에 이끼 낀 정원석과 갈퀴질한 백자갈, 대나무 물받이 쓰쿠바이 수반을 품었으며, 낮은 호두나무 찻상과 차콜 리넨 방석 위로 수제 와시 바닥등이 은은한 빛을 드리웁니다.",
+          "searchTerms": [
+            "룸",
+            "달맞이",
+            "노천",
+            "다실",
+            "데크",
+            "선정원",
+            "쓰쿠바이",
+            "한지등",
+            "방석"
+          ]
+        },
+        "zh-Hans": {
+          "title": "月见茶台",
+          "description": "步入悬于静水之上的全露天深色桧木月见茶台，四周低矮木栏不遮视线，尽揽360度月色与水天。左隅内嵌枯山水白砂涟漪、青苔景石与细流潺潺的石雕蹲踞竹笕；台心陈设极简黑胡桃矮茶几、炭灰亚麻坐垫与手作粗陶茶具，三盏手工和纸行灯在木板上洒下温润微光。",
+          "searchTerms": [
+            "房间",
+            "月见",
+            "水榭",
+            "露天茶台",
+            "日式",
+            "枯山水",
+            "蹲踞",
+            "和纸灯",
+            "坐垫",
+            "茶席",
+            "静思",
+            "露天",
+            "赏月",
+            "木平台"
+          ]
+        },
+        "zh-Hant": {
+          "title": "月見茶台",
+          "description": "步入懸於靜水之上的全露天深色檜木月見茶台，四周低矮木欄不遮視線，盡攬360度月色與水天。左隅內嵌枯山水白砂漣漪、青苔景石與細流潺潺的石雕蹲踞竹筧；台心陳設極簡黑胡桃矮茶几、炭灰亞麻坐墊與手作粗陶茶具，三盞手工和紙行燈在木板上灑下溫潤微光。",
+          "searchTerms": [
+            "房間",
+            "月見",
+            "水榭",
+            "露天茶台",
+            "日式",
+            "枯山水",
+            "蹲踞",
+            "和紙燈",
+            "坐墊",
+            "茶席",
+            "靜思",
+            "露天",
+            "賞月",
+            "木平台"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.starlight-pine-canyon",
+      "slug": "starlight-pine-canyon",
+      "type": "view",
+      "title": "Starlight Pine Canyon",
+      "description": "Towering conifers cling to steep granite canyon walls dropping into a deep mountain valley beneath crisp alpine stars and the Milky Way, with full 24-hour daylight, golden hour, and starry night lighting.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-4dfb7db6135a72ced979e65ad2fd3746895ca31959d3ab1ec45122d2ffb32102.jpg",
+        "width": 1024,
+        "height": 512,
+        "sha256": "4dfb7db6135a72ced979e65ad2fd3746895ca31959d3ab1ec45122d2ffb32102"
+      },
+      "access": "free",
+      "animated": true,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "OpenAI GPT Image 2.5 Sunburst; Fab / Quixel Megascans / Poly Haven CC0; ElevenLabs Sound Effects; Blender Procedural",
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.0.1",
+      "addedAt": "2026-12-01T12:00:00Z",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "searchTerms": [
+        "View",
+        "Starlight",
+        "Stars",
+        "Milky Way",
+        "Night",
+        "Stargazing",
+        "Pine",
+        "Canyon",
+        "Forest",
+        "Mountain",
+        "Valley",
+        "Granite",
+        "Cliff",
+        "Alpine",
+        "Day Night",
+        "3D"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Sternenlicht-Kiefern-Canyon",
+          "description": "Steile Granitwände und dichte Kiefern- und Fichtenwälder fallen in ein tiefes Bergtal ab, gekrönt von klarer alpiner Sternennacht samt Milchstraße sowie vollem 24-Stunden-Sonnenlauf.",
+          "searchTerms": [
+            "Sterne",
+            "Milchstraße",
+            "Nacht",
+            "Kiefern",
+            "Schlucht",
+            "Canyon",
+            "Berge",
+            "Tal",
+            "Granit",
+            "Wald",
+            "Tag und Nacht"
+          ]
+        },
+        "en": {
+          "title": "Starlight Pine Canyon",
+          "description": "Towering conifers cling to steep granite canyon walls dropping into a deep mountain valley beneath crisp alpine stars and the Milky Way, with full 24-hour daylight, golden hour, and starry night lighting.",
+          "searchTerms": [
+            "View",
+            "Starlight",
+            "Stars",
+            "Milky Way",
+            "Night",
+            "Stargazing",
+            "Pine",
+            "Canyon",
+            "Forest",
+            "Mountain",
+            "Valley",
+            "Granite",
+            "Cliff",
+            "Alpine",
+            "Day Night",
+            "3D"
+          ]
+        },
+        "es": {
+          "title": "Cañón de pinos estrellado",
+          "description": "Paredes de granito y densos bosques de pinos caen hacia un valle alpino profundo bajo un cielo estrellado con la Vía Láctea, además de mediodía claro y atardecer dorado de 24 horas.",
+          "searchTerms": [
+            "Estrellas",
+            "Vía Láctea",
+            "Noche",
+            "Pinos",
+            "Cañón",
+            "Bosque",
+            "Montaña",
+            "Valle",
+            "Granito",
+            "Día y noche"
+          ]
+        },
+        "fr": {
+          "title": "Canyon des pins étoilé",
+          "description": "Des parois de granit et des forêts de pins plongent vers une vallée alpine profonde sous un ciel étoilé limpide et la Voie lactée, avec un cycle complet du soleil sur 24 heures.",
+          "searchTerms": [
+            "Étoiles",
+            "Voie lactée",
+            "Nuit",
+            "Pins",
+            "Canyon",
+            "Forêt",
+            "Montagne",
+            "Vallée",
+            "Granit",
+            "Jour et nuit"
+          ]
+        },
+        "ja": {
+          "title": "星海の松渓谷",
+          "description": "険しい花崗岩の崖と深いトウヒ・松の森が渓谷へ落ち込み、澄んだ高山の星空と天の川が広がります。明るい昼間から黄金の夕暮れまで24時間変化します。",
+          "searchTerms": [
+            "星空",
+            "天の川",
+            "星観察",
+            "夜",
+            "松林",
+            "渓谷",
+            "山脈",
+            "崖",
+            "森林",
+            "昼夜",
+            "自然"
+          ]
+        },
+        "ko": {
+          "title": "별빛 소나무 협곡",
+          "description": "가파른 화강암 절벽과 울창한 소나무 숲이 깊은 계곡 아래로 펼쳐지고, 맑은 고산의 별빛과 은하수에서 화창한 한낮과 황금빛 노을까지 24시간 자연스럽게 이어집니다.",
+          "searchTerms": [
+            "별빛",
+            "은하수",
+            "별밤",
+            "밤하늘",
+            "소나무",
+            "협곡",
+            "계곡",
+            "산맥",
+            "절벽",
+            "숲",
+            "낮과 밤",
+            "자연"
+          ]
+        },
+        "zh-Hans": {
+          "title": "星海松谷",
+          "description": "嶙峋花岗岩崖壁与苍翠冷杉松林向深谷垂落，远方层叠山脊在清澈高海拔银河星空下绵延展开，同时支持明朗正午与金色日落 24 小时自然变幻。",
+          "searchTerms": [
+            "星空",
+            "银河",
+            "观星",
+            "夜晚",
+            "松林",
+            "松谷",
+            "峡谷",
+            "山谷",
+            "高山",
+            "悬崖",
+            "森林",
+            "日夜",
+            "自然",
+            "3D"
+          ]
+        },
+        "zh-Hant": {
+          "title": "星海松谷",
+          "description": "嶙峋花崗岩崖壁與蒼翠冷杉松林向深谷垂落，遠方層疊山脊在清澈高海拔銀河星空下綿延展開，同時支援明朗正午與金色日落 24 小時自然變幻。",
+          "searchTerms": [
+            "星空",
+            "銀河",
+            "觀星",
+            "夜晚",
+            "松林",
+            "松谷",
+            "峽谷",
+            "山谷",
+            "高山",
+            "懸崖",
+            "森林",
+            "日夜",
+            "自然",
+            "3D"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.open-air-onsen",
+      "slug": "open-air-onsen",
+      "type": "room",
+      "title": "Hinoki Onsen",
+      "description": "An open-air Japanese hinoki cedar deck stepping down into a dark volcanic basalt geothermal soaking pool framed by snowy volcanic outcrops and alpine winter foliage, with a bamboo kakehi water spout, glowing carved granite lanterns, a ryokan tatami resting platform with dark-oak zaisu floor chair and zabuton cushions, a hinoki bath bucket and stool, and a minimalist tea table.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-7654195b772402a164e3c7e21b30f94e621677c6226dbddeb89a572c0e84ece9.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "7654195b772402a164e3c7e21b30f94e621677c6226dbddeb89a572c0e84ece9"
+      },
+      "access": "free",
+      "animated": false,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.1",
+      "addedAt": "2026-12-01T07:20:00Z",
+      "searchTerms": [
+        "onsen",
+        "hot spring",
+        "rotenburo",
+        "ryokan",
+        "tatami",
+        "zaisu",
+        "spa",
+        "bath",
+        "japanese",
+        "hinoki",
+        "cedar",
+        "snow",
+        "winter",
+        "basalt",
+        "lantern",
+        "outdoor",
+        "open air",
+        "relax"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Hinoki-Onsen",
+          "description": "Eine offene japanische Hinoki-Holzterrasse mit eingelassenem Basalt-Thermalbecken inmitten verschneiter Vulkanfelsen und alpiner Winterflora, ausgestattet mit Bambus-Wasserspeier, Granitlaternen, Tatami-Ruhebank mit Zaisu-Bodenstuhl, Hinoki-Badeeimer und niedrigem Teetisch.",
+          "searchTerms": [
+            "Onsen",
+            "Therme",
+            "Quelle",
+            "Ryokan",
+            "Tatami",
+            "Zaisu",
+            "Japanisch",
+            "Hinoki",
+            "Basalt",
+            "Schnee",
+            "Winter",
+            "Laterne",
+            "Entspannung"
+          ]
+        },
+        "en": {
+          "title": "Hinoki Onsen",
+          "description": "An open-air Japanese hinoki cedar deck stepping down into a dark volcanic basalt geothermal soaking pool framed by snowy volcanic outcrops and alpine winter foliage, with a bamboo kakehi water spout, glowing carved granite lanterns, a ryokan tatami resting platform with dark-oak zaisu floor chair and zabuton cushions, a hinoki bath bucket and stool, and a minimalist tea table.",
+          "searchTerms": [
+            "onsen",
+            "hot spring",
+            "rotenburo",
+            "ryokan",
+            "tatami",
+            "zaisu",
+            "spa",
+            "bath",
+            "japanese",
+            "hinoki",
+            "cedar",
+            "snow",
+            "winter",
+            "basalt",
+            "lantern",
+            "outdoor",
+            "open air",
+            "relax"
+          ]
+        },
+        "es": {
+          "title": "Onsen de hinoki",
+          "description": "Una terraza japonesa de cedro hinoki que desciende a una poza termal de basalto oscuro rodeada de rocas volcánicas nevadas y flora alpina invernal, con caño de bambú, linternas de granito, plataforma de tatami con silla zaisu, cubo de baño hinoki y mesa baja de té.",
+          "searchTerms": [
+            "onsen",
+            "aguas termales",
+            "ryokan",
+            "tatami",
+            "zaisu",
+            "spa",
+            "baño",
+            "japonés",
+            "hinoki",
+            "nieve",
+            "invierno",
+            "linterna",
+            "relax"
+          ]
+        },
+        "fr": {
+          "title": "Onsen en hinoki",
+          "description": "Une terrasse japonaise en cèdre hinoki ouvrant sur un bain thermal en basalte sombre entouré de rochers volcaniques enneigés et de flore alpine hivernale, avec bec d'eau en bambou, lanternes en granit, plateforme tatami et chaise zaisu, seau de bain en hinoki et table basse.",
+          "searchTerms": [
+            "onsen",
+            "source chaude",
+            "ryokan",
+            "tatami",
+            "zaisu",
+            "spa",
+            "bain",
+            "japonais",
+            "hinoki",
+            "neige",
+            "hiver",
+            "lanterne",
+            "détente"
+          ]
+        },
+        "ja": {
+          "title": "檜の露天風呂",
+          "description": "雪を頂いた火山岩と冬の高山植物に抱かれた檜のウッドデッキから、黒い玄武岩の露天温泉へとつながる雪見風呂。竹の筧の静かな湯音、御影石の雪見灯籠、い草畳の腰掛け台と座椅子・座布団、銅タガの檜湯桶と風呂椅子、ミニマルな茶卓を備えます。",
+          "searchTerms": [
+            "温泉",
+            "露天風呂",
+            "雪見風呂",
+            "旅館",
+            "畳",
+            "座椅子",
+            "檜",
+            "和風",
+            "灯籠",
+            "竹",
+            "冬",
+            "リラックス",
+            "湯治"
+          ]
+        },
+        "ko": {
+          "title": "히노키 노천 온천",
+          "description": "눈 쌓인 화산 현무암과 겨울 고산 식물이 어우러진 일본식 히노키 데크와 노천 온천탕. 대나무 물길, 화강암 설견 석등, 천연 다다미 평상과 원목 좌식 의자·방석, 구리 띠 히노키 통·목욕 의자, 미니멀 티테이블을 갖추었습니다.",
+          "searchTerms": [
+            "온천",
+            "노천탕",
+            "료칸",
+            "다다미",
+            "좌식",
+            "히노키",
+            "일본식",
+            "눈",
+            "겨울",
+            "석등",
+            "대나무",
+            "휴식",
+            "야외"
+          ]
+        },
+        "zh-Hans": {
+          "title": "桧木露天温泉",
+          "description": "全开放式日式桧木雪松露台与下沉式暗色火山玄武岩温泉汤池，四周延展覆雪火山岩坡与冬日高山植被，配手制青竹引水口、双座花岗岩雪见灯笼、和式榻榻米休憩台与深色橡木座椅子、铜箍桧木汤桶与极简桧木茶桌。",
+          "searchTerms": [
+            "温泉",
+            "露天温泉",
+            "秘境",
+            "汤池",
+            "日式",
+            "旅馆",
+            "榻榻米",
+            "座椅子",
+            "桧木",
+            "雪景",
+            "冬日",
+            "石灯笼",
+            "竹筒",
+            "放松",
+            "户外"
+          ]
+        },
+        "zh-Hant": {
+          "title": "檜木露天溫泉",
+          "description": "全開放式日式檜木露台與下沉式暗色火山玄武岩溫泉湯池，四周延展覆雪火山岩坡與冬日高山植被，配手製青竹引水口、雙座花崗岩雪見燈籠、和式榻榻米休憩台與深色橡木座椅子、銅箍檜木湯桶與極簡檜木茶桌。",
+          "searchTerms": [
+            "溫泉",
+            "露天溫泉",
+            "秘境",
+            "湯池",
+            "日式",
+            "旅館",
+            "榻榻米",
+            "座椅子",
+            "檜木",
+            "雪景",
+            "冬日",
+            "石燈籠",
+            "竹筒",
+            "放鬆",
+            "戶外"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.open-air-cinema",
+      "slug": "open-air-cinema",
+      "type": "room",
+      "title": "Open-Air Cinema",
+      "description": "A hillside cedar-and-basalt open-air cinema terrace with a freestanding cinema screen, curved rattan sofa, double daybeds, warm festoon lights and a raised director's desk.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-59e8f008352fb39f25a29d4829105e718a99870d3bfa946f5c9e7d4282c800dd.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "59e8f008352fb39f25a29d4829105e718a99870d3bfa946f5c9e7d4282c800dd"
+      },
+      "access": "supporter",
+      "animated": false,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.1",
+      "addedAt": "2026-11-25T02:43:48Z",
+      "updatedAt": "2026-12-01T07:19:00Z",
+      "searchTerms": [
+        "cinema",
+        "theater",
+        "movie",
+        "outdoor",
+        "rooftop",
+        "terrace",
+        "screen",
+        "tv",
+        "deck",
+        "night",
+        "string lights",
+        "lounge"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Freiluftkino",
+          "description": "Eine Open-Air-Kinoterrasse aus Zedernholz und Basalt mit freistehender Kinoleinwand, geschwungenem Rattansofa, Doppel-Daybeds, warmen Lichterketten und erhöhtem Regietisch.",
+          "searchTerms": [
+            "Kino",
+            "Freiluftkino",
+            "Terrasse",
+            "Leinwand",
+            "Fernseher",
+            "Lichterkette",
+            "Lounge",
+            "Nacht",
+            "Outdoor"
+          ]
+        },
+        "en": {
+          "title": "Open-Air Cinema",
+          "description": "A hillside cedar-and-basalt open-air cinema terrace with a freestanding cinema screen, curved rattan sofa, double daybeds, warm festoon lights and a raised director's desk.",
+          "searchTerms": [
+            "cinema",
+            "theater",
+            "movie",
+            "outdoor",
+            "rooftop",
+            "terrace",
+            "screen",
+            "tv",
+            "deck",
+            "night",
+            "string lights",
+            "lounge"
+          ]
+        },
+        "es": {
+          "title": "Cine al aire libre",
+          "description": "Una terraza de cine al aire libre de cedro y basalto con gran pantalla independiente, sofá curvo de ratán, tumbonas dobles, guirnaldas de luz cálida y escritorio elevado.",
+          "searchTerms": [
+            "cine",
+            "aire libre",
+            "terraza",
+            "pantalla",
+            "televisor",
+            "guirnaldas",
+            "salón",
+            "noche",
+            "exterior"
+          ]
+        },
+        "fr": {
+          "title": "Cinéma en plein air",
+          "description": "Une terrasse de cinéma en plein air en cèdre et basalte avec grand écran indépendant, canapé incurvé en rotin, doubles lits de jour, guirlandes chaudes et bureau surélevé.",
+          "searchTerms": [
+            "cinéma",
+            "plein air",
+            "terrasse",
+            "écran",
+            "télévision",
+            "guirlande",
+            "salon",
+            "nuit",
+            "extérieur"
+          ]
+        },
+        "ja": {
+          "title": "オープンエアシネマ",
+          "description": "シダー材と玄武岩で仕立てた丘上の屋外シネマテラス。大型シネマスクリーン、曲線ソファ、ペアデイベッド、温かなストリングライト、高台のディレクターデスクを備えます。",
+          "searchTerms": [
+            "シネマ",
+            "映画館",
+            "屋外",
+            "テラス",
+            "スクリーン",
+            "テレビ",
+            "ストリングライト",
+            "ラウンジ",
+            "夜景"
+          ]
+        },
+        "ko": {
+          "title": "야외 시네마",
+          "description": "삼나무 데크와 현무암 플랜터로 완성한 언덕 위 야외 시네마 테라스. 독립형 대형 스크린, 곡선 라탄 소파, 더블 데이베드, 따뜻한 스트링 조명과 디렉터 데스크를 갖추었습니다.",
+          "searchTerms": [
+            "시네마",
+            "영화관",
+            "야외",
+            "테라스",
+            "스크린",
+            "TV",
+            "스트링 조명",
+            "라운지",
+            "야경"
+          ]
+        },
+        "zh-Hans": {
+          "title": "露天影院",
+          "description": "雪松木与玄武岩打造的半山露天影院露台，配独立影院大银幕、弧形藤编沙发、双人躺椅、暖光串灯与高台导演书桌。",
+          "searchTerms": [
+            "露天影院",
+            "电影院",
+            "影院",
+            "露台",
+            "户外",
+            "大银幕",
+            "电视",
+            "串灯",
+            "夜景",
+            "观影"
+          ]
+        },
+        "zh-Hant": {
+          "title": "露天電影院",
+          "description": "雪松木與玄武岩打造的半山露天電影院露台，配有獨立影院大銀幕、弧形藤編沙發、雙人躺椅、暖光串燈與高台導演書桌。",
+          "searchTerms": [
+            "露天電影院",
+            "電影院",
+            "影院",
+            "露台",
+            "戶外",
+            "大銀幕",
+            "電視",
+            "串燈",
+            "夜景",
+            "觀影"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.starlight-campsite",
+      "slug": "starlight-campsite",
+      "type": "room",
+      "title": "Starlight Camp",
+      "description": "An elevated cedar glamping deck surrounded by mossy alpine rocks, ferns and dwarf pines, with a glowing canvas expedition tent, crackling campfire, director's chairs and a folding oak writing desk.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-860a007937f0210839bf2444bb51500a897f11b203449c10fbf32bdddef4c1d9.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "860a007937f0210839bf2444bb51500a897f11b203449c10fbf32bdddef4c1d9"
+      },
+      "access": "free",
+      "animated": false,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.3",
+      "addedAt": "2026-11-25T02:40:29Z",
+      "updatedAt": "2026-12-01T07:18:00Z",
+      "searchTerms": [
+        "Room",
+        "Starlight Camp",
+        "Campsite",
+        "Camping",
+        "Campfire",
+        "Tent",
+        "Cedar Deck",
+        "Outdoor",
+        "Open Air",
+        "Stars",
+        "Fire",
+        "Alpine"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Sternenlicht-Camp",
+          "description": "Eine erhöhte Glamping-Terrasse aus Zedernholz, umgeben von moosigen Granitfelsen, Alpenfarnen, Heidekraut und Zwergkiefern. Neben einem offenen Canvas-Expeditionszelt mit Steppmatte und Messinglaterne knistert ein Lagerfeuer auf einer Schieferplatte, flankiert von zwei Eichen-Regiestühlen und einem klappbaren Eichen-Schreibtisch mit Blick in die Sterne.",
+          "searchTerms": [
+            "Raum",
+            "Camp",
+            "Lagerfeuer",
+            "Zelt",
+            "Glamping",
+            "Sterne",
+            "Holzdeck",
+            "Alpen"
+          ]
+        },
+        "en": {
+          "title": "Starlight Camp",
+          "description": "An elevated cedar glamping deck surrounded by mossy alpine rocks, ferns and dwarf pines, with a glowing canvas expedition tent, crackling campfire, director's chairs and a folding oak writing desk.",
+          "searchTerms": [
+            "Room",
+            "Starlight Camp",
+            "Campsite",
+            "Camping",
+            "Campfire",
+            "Tent",
+            "Cedar Deck",
+            "Outdoor",
+            "Open Air",
+            "Stars",
+            "Fire",
+            "Alpine"
+          ]
+        },
+        "es": {
+          "title": "Campamento estelar",
+          "description": "Una terraza elevada de glamping en madera de cedro rodeada de rocas graníticas musgosas, helechos alpinos, brezo y pinos enanos. Una tienda de expedición de lona con colchoneta acolchada brilla junto a una hoguera sobre pizarra, dos sillas plegables de director con mantas de punto y un escritorio plegable de roble frente al cielo estrellado.",
+          "searchTerms": [
+            "Espacio",
+            "Campamento",
+            "Hoguera",
+            "Tienda",
+            "Glamping",
+            "Estrellas",
+            "Plataforma",
+            "Alpino"
+          ]
+        },
+        "fr": {
+          "title": "Camp sous les étoiles",
+          "description": "Une terrasse de glamping surélevée en cèdre, nichée parmi les blocs granitiques moussus, les fougères alpines, la bruyère et les pins nains. Une tente d'expédition en toile chaude éclaire la plateforme auprès d'un feu de camp crépitant sur ardoise, de deux fauteuils de metteur en scène et d'un bureau pliant en chêne face au ciel étoilé.",
+          "searchTerms": [
+            "Pièce",
+            "Campement",
+            "Feu de camp",
+            "Tente",
+            "Glamping",
+            "Étoiles",
+            "Terrasse",
+            "Alpin"
+          ]
+        },
+        "ja": {
+          "title": "星空キャンプ",
+          "description": "苔むした花崗岩や高山シダ、ヒース、矮性松に囲まれたシダー材のグランピングデッキ。キルティングの寝具とランタンが灯る帆布テントの傍らで、石張りの炉に焚き火が揺らめき、ニットブランケットを掛けたキャンプチェアと星空を望む折りたたみオークデスクが並びます。",
+          "searchTerms": [
+            "ルーム",
+            "キャンプ",
+            "焚き火",
+            "テント",
+            "グランピング",
+            "星空",
+            "デッキ",
+            "アウトドア"
+          ]
+        },
+        "ko": {
+          "title": "별빛 캠프",
+          "description": "이끼 낀 화강암과 고산 고사리, 헤더, 난쟁이 소나무로 둘러싸인 고상 삼나무 글램핑 데크입니다. 포근한 침구와 랜턴이 빛나는 캔버스 텐트 옆 슬레이트 화로에서 모닥불이 타오르고, 니트 담요가 걸린 캠핑 의자와 별빛 지평선을 향한 접이식 오크 책상이 놓여 있습니다.",
+          "searchTerms": [
+            "룸",
+            "캠핑",
+            "캠프사이트",
+            "모닥불",
+            "텐트",
+            "글램핑",
+            "별빛",
+            "데크"
+          ]
+        },
+        "zh-Hans": {
+          "title": "星空营地",
+          "description": "架设在苔藓花岗岩、高山蕨类、石楠与矮松之间的雪松木露营平台。敞开的帆布探险帐篷内铺着温暖绗缝睡垫与营地灯，中央石板火塘燃着立体篝火，一侧摆放披着针织毯的橡木帆布营地椅与面朝星空的简洁折叠橡木写字桌。",
+          "searchTerms": [
+            "房间",
+            "星空营地",
+            "露营",
+            "篝火",
+            "帐篷",
+            "木平台",
+            "户外",
+            "星空",
+            "火焰",
+            "高山"
+          ]
+        },
+        "zh-Hant": {
+          "title": "星空營地",
+          "description": "架設在苔蘚花崗岩、高山蕨類、石楠與矮松之間的雪松木露營平台。敞開的帆布探險帳篷內鋪著溫暖絎縫睡墊與營地燈，中央石板火塘燃著立體營火，一側擺放披著針織毯的橡木帆布營地椅與面朝星空的簡潔折疊橡木寫字桌。",
+          "searchTerms": [
+            "房間",
+            "星空營地",
+            "露營",
+            "營火",
+            "帳篷",
+            "木平台",
+            "戶外",
+            "星空",
+            "火焰",
+            "高山"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.canopy-stargazing-deck",
+      "slug": "canopy-stargazing-deck",
+      "type": "room",
+      "title": "Canopy Overlook",
+      "description": "An elevated cantilevered cedar observation deck beneath an open starry zenith, with a vintage brass refractor telescope, blackened-oak lounge chairs, warm overhead string lights, and a cantilevered study desk.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-40708e1006056e30ccc431be6bd8097442796b4b2b1be448aebbe9d925312b0c.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "40708e1006056e30ccc431be6bd8097442796b4b2b1be448aebbe9d925312b0c"
+      },
+      "access": "free",
+      "animated": false,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.2",
+      "addedAt": "2026-12-01T07:16:00Z",
+      "searchTerms": [
+        "Room",
+        "Canopy Overlook",
+        "Deck",
+        "Treetop",
+        "Stargazing",
+        "Timber",
+        "Outdoor",
+        "Open Air",
+        "Forest",
+        "Desk",
+        "Lounge",
+        "Night"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Baumkronen-Aussicht",
+          "description": "Betreten Sie eine auf schlanken geschwärzten Stahlträgern auskragende Rotzedern-Terrasse unter völlig offenem Nachthimmel. Warme Edison-Lichterketten spannen sich hoch zwischen den Eckstützen über geschwärzten Eichen-Loungesesseln mit Wollplaids, einem runden Schiefertisch, einem polierten Messingteleskop auf Mahagonistativ und einem aufgeräumten freitragenden Schreibtisch mit Messing-Kuppellampe.",
+          "searchTerms": [
+            "Raum",
+            "Sterne",
+            "Terrasse",
+            "Teleskop",
+            "Aussichtsdeck",
+            "Freiluft",
+            "Schreibtisch",
+            "Lichterkette"
+          ]
+        },
+        "en": {
+          "title": "Canopy Overlook",
+          "description": "An elevated cantilevered cedar observation deck beneath an open starry zenith, with a vintage brass refractor telescope, blackened-oak lounge chairs, warm overhead string lights, and a cantilevered study desk.",
+          "searchTerms": [
+            "Room",
+            "Canopy Overlook",
+            "Deck",
+            "Treetop",
+            "Stargazing",
+            "Timber",
+            "Outdoor",
+            "Open Air",
+            "Forest",
+            "Desk",
+            "Lounge",
+            "Night"
+          ]
+        },
+        "es": {
+          "title": "Mirador del dosel",
+          "description": "Sal a una plataforma panorámica de cedro rojo aceitado suspendida sobre esbeltas cerchas de acero ennegrecido bajo un cielo completamente abierto. Guirnaldas cálidas Edison cruzan entre las columnas de esquina sobre sillones de roble ennegrecido con mantas de lana, una mesa circular de pizarra, un telescopio de latón pulido sobre trípode de caoba y un escritorio despejado con lámpara de cúpula de latón.",
+          "searchTerms": [
+            "sala",
+            "estrellas",
+            "terraza",
+            "mirador",
+            "telescopio",
+            "exterior",
+            "escritorio",
+            "guirnaldas"
+          ]
+        },
+        "fr": {
+          "title": "Belvédère de la canopée",
+          "description": "Avancez sur une plateforme d'observation en cèdre rouge huilé suspendue sur de fines poutres en acier noirci sous un zénith grand ouvert. Des guirlandes Edison ambrées s'élancent entre les colonnes d'angle au-dessus de fauteuils en chêne noirci drapés de plaids en laine, d'une table basse en ardoise, d'une lunette en laiton poli sur trépied acajou et d'un bureau dégagé à lampe dôme en laiton.",
+          "searchTerms": [
+            "pièce",
+            "étoiles",
+            "terrasse",
+            "télescope",
+            "observatoire",
+            "plein air",
+            "bureau",
+            "guirlande"
+          ]
+        },
+        "ja": {
+          "title": "樹冠の展望デッキ",
+          "description": "細身の黒鋼トラスに支えられた片持ち式のレッドシダー展望デッキ。屋根のない開けた夜空のもと、四隅の鉄骨柱に掛かるエジソンストリングライトが、ウールスローを掛けた黒オークのラウンジチェア、円形スレートテーブル、マホガニー三脚の真鍮屈折望遠鏡、真鍮ドームランプ付きの片持ち書斎デスクを温かく照らします。",
+          "searchTerms": [
+            "ルーム",
+            "星空",
+            "テラス",
+            "デッキ",
+            "望遠鏡",
+            "天体観測",
+            "屋外",
+            "デスク",
+            "ストリングライト"
+          ]
+        },
+        "ko": {
+          "title": "수관 전망 데크",
+          "description": "날렵한 블랙 스틸 트러스 위에 떠 있는 시더우드 캔틸레버 전망 데크입니다. 지붕 없이 열린 밤하늘 아래 네 모서리 철골 기둥에 걸린 에디슨 스트링 조명이 오트밀 울 블랭킷이 걸린 블랙 오크 라운지 체어, 원형 슬레이트 테이블, 마호가니 삼각대 위의 황동 굴절 망원경, 그리고 황동 돔 램프가 놓인 깔끔한 캔틸레버 책상을 따뜻하게 비춥니다.",
+          "searchTerms": [
+            "룸",
+            "별빛",
+            "전망대",
+            "데크",
+            "망원경",
+            "천문",
+            "야외",
+            "책상",
+            "스트링 조명"
+          ]
+        },
+        "zh-Hans": {
+          "title": "树冠观景台",
+          "description": "踏上由纤细熏黑工字钢与斜撑桁架悬挑架空的红雪松观星露台，头顶是毫无遮挡的整片天顶星空。温暖的琥珀色爱迪生串灯高悬于四角钢柱之间，柔和照亮披着燕麦色羊毛毯的编绳休闲椅、深色圆形板岩茶几、红木三脚架上的抛光黄铜折射望远镜，以及台面清爽留白、配拉丝黄铜圆罩台灯的悬挑书桌。",
+          "searchTerms": [
+            "房间",
+            "悬空树冠露台",
+            "观星",
+            "露台",
+            "望远镜",
+            "星空",
+            "户外",
+            "悬挑",
+            "书桌",
+            "串灯"
+          ]
+        },
+        "zh-Hant": {
+          "title": "樹冠觀景台",
+          "description": "踏上由纖細燻黑工字鋼與斜撐桁架懸挑架空的紅雪松觀星露台，頭頂是毫無遮擋的整片天頂星空。溫暖的琥珀色愛迪生串燈高懸於四角鋼柱之間，柔和照亮披著燕麥色羊毛毯的編繩休閒椅、深色圓形板岩茶几、紅木三腳架上的拋光黃銅折射望遠鏡，以及桌面清爽留白、配拉絲黃銅圓罩檯燈的懸挑書桌。",
+          "searchTerms": [
+            "房間",
+            "懸空樹冠露台",
+            "觀星",
+            "露台",
+            "望遠鏡",
+            "星空",
+            "戶外",
+            "懸挑",
+            "書桌",
+            "串燈"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.sunken-firepit-lounge",
+      "slug": "sunken-firepit-lounge",
+      "type": "room",
+      "title": "Sunken Firepit",
+      "description": "An open-air honed travertine and microcement rooftop lounge centered on a circular sunken conversation pit, glowing volcanic bowl firepit, calm infinity reflecting pool, and sunset bar counter.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-3098cd64da9f90029dfbb6f1e8b26a96cce7f5ba67e1677efba3a6718e97bfab.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "3098cd64da9f90029dfbb6f1e8b26a96cce7f5ba67e1677efba3a6718e97bfab"
+      },
+      "access": "supporter",
+      "animated": false,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.2",
+      "addedAt": "2026-12-01T07:15:00Z",
+      "searchTerms": [
+        "Room",
+        "Sunken Firepit",
+        "Firepit",
+        "Rooftop",
+        "Terrace",
+        "Lounge",
+        "Fire",
+        "Travertine",
+        "Bar",
+        "Pool",
+        "Outdoor",
+        "Open Air"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Versenkte Feuerstelle",
+          "description": "Eine offene Luxus-Dachterrasse aus römischem Travertin und warmem Sand-Mikrozement. Im Zentrum leuchtet eine versunkene Sitzgrube mit rundum laufenden Leinensofas, verborgener Stufenbeleuchtung und einer Basalt-Feuerschale, umrahmt von einem ruhigen Infinity-Spiegelbecken, Daybed und einer Bar mit Sattellederhockern.",
+          "searchTerms": [
+            "Raum",
+            "Feuerstelle",
+            "Dachterrasse",
+            "Lounge",
+            "Terrasse",
+            "Infinity-Pool",
+            "Bar",
+            "Open-Air"
+          ]
+        },
+        "en": {
+          "title": "Sunken Firepit",
+          "description": "An open-air honed travertine and microcement rooftop lounge centered on a circular sunken conversation pit, glowing volcanic bowl firepit, calm infinity reflecting pool, and sunset bar counter.",
+          "searchTerms": [
+            "Room",
+            "Sunken Firepit",
+            "Firepit",
+            "Rooftop",
+            "Terrace",
+            "Lounge",
+            "Fire",
+            "Travertine",
+            "Bar",
+            "Pool",
+            "Outdoor",
+            "Open Air"
+          ]
+        },
+        "es": {
+          "title": "Fogata hundida",
+          "description": "Una terraza de lujo al aire libre en travertino romano y microcemento arena cálido. Su foso circular hundido rodea un brasero de basalto oscuro con llamas en tiempo real, iluminación oculta en peldaños y zócalo, espejo de agua infinito en forma de U, cama balinesa y barra con taburetes de cuero.",
+          "searchTerms": [
+            "Espacio",
+            "Hoguera",
+            "Azotea",
+            "Salón",
+            "Terraza",
+            "Piscina infinita",
+            "Barra",
+            "Aire libre"
+          ]
+        },
+        "fr": {
+          "title": "Brasero encastré",
+          "description": "Une terrasse panoramique à ciel ouvert en travertin romain et microciment sable chaud. Son salon circulaire encastré réunit des banquettes en lin crème éclairées en sous-face autour d'un brasero en basalte noir, bordé d'un bassin miroir à débordement, d'un lit de repos et d'un comptoir bar à tabourets en cuir.",
+          "searchTerms": [
+            "Pièce",
+            "Brasero",
+            "Toit-terrasse",
+            "Salon",
+            "Terrasse",
+            "Bassin",
+            "Bar",
+            "Plein air"
+          ]
+        },
+        "ja": {
+          "title": "サンクン・ファイヤーピット",
+          "description": "屋根のない開放的なトラバーチンとサンドカラーのマイクロセメント屋上ラウンジ。間接照明が灯る円形サンクンソファの中央に玄武岩ボウル型のファイアピットが揺らめき、鏡面のインフィニティ水盤、デイベッド、サドルレザーのスツール付きバーカウンターが水平線を望みます。",
+          "searchTerms": [
+            "ルーム",
+            "ファイアピット",
+            "屋上",
+            "ラウンジ",
+            "テラス",
+            "インフィニティプール",
+            "バー",
+            "屋外"
+          ]
+        },
+        "ko": {
+          "title": "선큰 파이어핏",
+          "description": "지붕이 없는 로마 트래버틴과 따뜻한 샌드 마이크로시멘트 루프탑 테라스입니다. 간접조명이 감도는 원형 선큰 라운지 중앙의 현무암 파이어핏에서 불꽃이 타오르며, 잔잔한 U자형 인피니티 수반과 데이베드, 안장가죽 스툴이 놓인 바 카운터가 수평선을 마주합니다.",
+          "searchTerms": [
+            "룸",
+            "파이어핏",
+            "루프탑",
+            "라운지",
+            "테라스",
+            "인피니티풀",
+            "바",
+            "야외"
+          ]
+        },
+        "zh-Hans": {
+          "title": "下沉火塘",
+          "description": "无顶露天的罗马洞石与暖沙微水泥奢华天台，中央下沉圆形围合沙发配暖白隐形阶梯与底座灯带、实时火焰玄武岩火塘及柴火噼啪声；外围环绕静谧U形无边镜面水池，左侧配胡桃木户外躺榻，右侧悬挑石材吧台配鞍皮高脚凳与黄铜台灯。",
+          "searchTerms": [
+            "房间",
+            "下沉火塘",
+            "天台",
+            "酒廊",
+            "火盆",
+            "露台",
+            "无边水池",
+            "洞石",
+            "吧台",
+            "户外"
+          ]
+        },
+        "zh-Hant": {
+          "title": "下沉火塘",
+          "description": "無頂露天的羅馬洞石與暖沙微水泥奢華天台，中央下沉圓形圍合沙發配暖白隱形階梯與底座燈帶、即時火焰玄武岩火塘及柴火噼啪聲；外圍環繞靜謐U形無邊鏡面水池，左側配胡桃木戶外躺榻，右側懸挑石材吧台配鞍皮高腳凳與黃銅檯燈。",
+          "searchTerms": [
+            "房間",
+            "下沉火塘",
+            "天台",
+            "酒廊",
+            "火盆",
+            "露台",
+            "無邊水池",
+            "洞石",
+            "吧台",
+            "戶外"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.lighthouse-lantern-room",
+      "slug": "lighthouse-lantern-room",
+      "type": "room",
+      "title": "Lighthouse Lantern Room",
+      "description": "A monumental 38.5-meter coastal stone lighthouse rising from a dressed granite keeper's terrace, with an operable ground keeper's door, a five-turn perimeter spiral staircase past four circular brass portholes, and a sunlit glazed lantern room around a glowing antique Fresnel lens.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-51ed236818ea8929a7e896dc3ac57952f16464198a6c38a3969348d82e69a850.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "51ed236818ea8929a7e896dc3ac57952f16464198a6c38a3969348d82e69a850"
+      },
+      "access": "free",
+      "animated": false,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.8",
+      "addedAt": "2026-11-25T03:09:13Z",
+      "updatedAt": "2026-11-25T03:09:13Z",
+      "searchTerms": [
+        "Room",
+        "Lighthouse",
+        "Lantern Room",
+        "Fresnel Lens",
+        "Ocean",
+        "Coastal",
+        "Spiral Staircase",
+        "Porthole",
+        "Desk",
+        "Overlook"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Leuchtturm-Laternenraum",
+          "description": "Ein monumentaler 38,5 Meter hoher Küstenleuchtturm aus Stein auf einer Granitterrasse: mit begehbarer Bogen-Eichentür und Bank im Erdgeschoss, fünfgeschossiger Wendeltreppe vorbei an vier Messingbullaugen und rundum verglastem Laternenraum rund um eine warm glühende Fresnellinse.",
+          "searchTerms": [
+            "Raum",
+            "Leuchtturm",
+            "Laterne",
+            "Fresnellinse",
+            "Küste",
+            "Meer",
+            "Wendeltreppe",
+            "Bullauge",
+            "Schreibtisch"
+          ]
+        },
+        "es": {
+          "title": "Linterna del Faro",
+          "description": "Un monumental faro costero de piedra de 38,5 metros sobre una terraza de granito labrado: puerta arqueada practicable de roble y banco en la planta baja, escalera de caracol de cinco vueltas junto a cuatro ojos de buey de latón y sala acristalada panorámica en torno a una cálida lente Fresnel.",
+          "searchTerms": [
+            "sala",
+            "faro",
+            "linterna",
+            "lente Fresnel",
+            "costa",
+            "océano",
+            "escalera de caracol",
+            "ojo de buey",
+            "escritorio"
+          ]
+        },
+        "fr": {
+          "title": "Lanterne du Phare",
+          "description": "Un phare côtier monumental de 38,5 mètres dressé sur une terrasse en granit taillé : porte cintrée en chêne ouvrante et banquette au rez-de-chaussée, escalier en colimaçon de cinq volées longeant quatre hublots en laiton et lanterne panoramique vitrée autour d'une lentille de Fresnel chaleureuse.",
+          "searchTerms": [
+            "pièce",
+            "phare",
+            "lanterne",
+            "lentille de Fresnel",
+            "côte",
+            "océan",
+            "escalier",
+            "hublot",
+            "bureau"
+          ]
+        },
+        "ja": {
+          "title": "灯台の灯室",
+          "description": "精巧な花崗岩のテラスにそびえる高さ 38.5 メートルの石造り灯台。地上階の開閉できるオーク材のアーチ扉とベンチから、4 つの真鍮丸窓を巡る 5 周の螺旋階段を登ると、アンティークのフレネルレンズが温かく灯る全面ガラス張りの灯室が広がります。",
+          "searchTerms": [
+            "部屋",
+            "灯台",
+            "灯室",
+            "フレネルレンズ",
+            "海",
+            "海岸",
+            "螺旋階段",
+            "丸窓",
+            "デスク",
+            "展望"
+          ]
+        },
+        "ko": {
+          "title": "등대 랜턴 룸",
+          "description": "정교한 화강암 테라스 위에 우뚝 솟은 38.5미터 해안 석조 등대. 여닫이 오크 아치형 출입문과 1층 홀 벤치, 4개의 황동 현창을 지나는 5회전 나선형 계단 꼭대기에 은은한 프레넬 렌즈를 품은 파노라마 유리 랜턴 룸이 펼쳐집니다.",
+          "searchTerms": [
+            "공간",
+            "등대",
+            "랜턴 룸",
+            "프레넬 렌즈",
+            "바다",
+            "해안",
+            "나선형 계단",
+            "현창",
+            "책상",
+            "전망"
+          ]
+        },
+        "zh-Hans": {
+          "title": "灯塔顶层灯室",
+          "description": "矗立于精砌花岗岩守塔人平台上的 38.5 米海岸石砌灯塔：底层设可开关橡木拱门与门厅长椅，五圈沿壁旋转楼梯串联四扇贯墙黄铜舷窗，顶层全景玻璃灯室环绕温润发光的复古菲涅耳透镜。",
+          "searchTerms": [
+            "房间",
+            "灯塔",
+            "灯室",
+            "菲涅耳透镜",
+            "海景",
+            "海岸",
+            "螺旋楼梯",
+            "舷窗",
+            "书桌",
+            "观海"
+          ]
+        },
+        "zh-Hant": {
+          "title": "燈塔頂層燈室",
+          "description": "矗立於精砌花崗岩守塔人平台上的 38.5 公尺海岸石砌燈塔：底層設可開關橡木拱門與門廳長椅，五圈沿壁旋轉樓梯串聯四扇貫牆黃銅舷窗，頂層全景玻璃燈室環繞溫潤發光的復古菲涅耳透鏡。",
+          "searchTerms": [
+            "房間",
+            "燈塔",
+            "燈室",
+            "菲涅耳透鏡",
+            "海景",
+            "海岸",
+            "旋轉樓梯",
+            "舷窗",
+            "書桌",
+            "觀海"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.cloud-promenade-terrace",
+      "slug": "cloud-promenade-terrace",
+      "type": "room",
+      "title": "Cloud Promenade Terrace",
+      "description": "Step onto a curved Tang and Song white-jade terrace suspended above billowing 3D clouds. Soaring 21-metre honed white-marble columns and dark-timber double eaves open wide to the horizon, anchored by a serene raked-sand dry garden with a Taihu scholar's stone triad, gnarled welcoming bonsai pine, and carved marble lantern, alongside antique palace lanterns curving into the vanishing point.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-c5ec325f7953eafd85bee2a087686a01a055e9dec0069817a1fed1abb3be0361.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "c5ec325f7953eafd85bee2a087686a01a055e9dec0069817a1fed1abb3be0361"
+      },
+      "access": "free",
+      "animated": false,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "2.0.10",
+      "addedAt": "2026-11-25T02:52:15Z",
+      "updatedAt": "2026-11-25T02:52:15Z",
+      "searchTerms": [
+        "Chinese palace",
+        "Tang",
+        "Song",
+        "infinite colonnade",
+        "curved colonnade",
+        "cloud sea",
+        "terrace",
+        "celestial",
+        "white marble",
+        "jade",
+        "double eaves",
+        "antique lanterns",
+        "zen garden",
+        "dry garden",
+        "bonsai",
+        "taihu stone",
+        "scholar rock",
+        "monumental"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Wolkenpromenade-Terrasse",
+          "description": "Betreten Sie eine weit geschwungene weiße Jadeterrasse hoch über dem 3D-Wolkenmeer: 21 m hohe Säulen aus weißem Marmor und klassische doppelte Traufen öffnen den Blick in den Sternenhimmel, während ein ruhiger Jade-Trockengarten mit Taihu-Gelehrtenstein-Triade, einem knorrigen Kiefern-Bonsai, Marmor-Gartenlaterne und geharkten Sandwellen sowie antike Laternen endlos bis zum Horizont schwingen.",
+          "searchTerms": [
+            "Palast",
+            "Kolonnade",
+            "Wolkenmeer",
+            "weißer Marmor",
+            "Terrasse",
+            "Laternen",
+            "Bonsai",
+            "Trockengarten",
+            "Taihu-Stein"
+          ]
+        },
+        "en": {
+          "title": "Cloud Promenade Terrace",
+          "description": "Step onto a curved Tang and Song white-jade terrace suspended above billowing 3D clouds. Soaring 21-metre honed white-marble columns and dark-timber double eaves open wide to the horizon, anchored by a serene raked-sand dry garden with a Taihu scholar's stone triad, gnarled welcoming bonsai pine, and carved marble lantern, alongside antique palace lanterns curving into the vanishing point.",
+          "searchTerms": [
+            "Chinese palace",
+            "Tang",
+            "Song",
+            "infinite colonnade",
+            "curved colonnade",
+            "cloud sea",
+            "terrace",
+            "celestial",
+            "white marble",
+            "jade",
+            "double eaves",
+            "antique lanterns",
+            "zen garden",
+            "dry garden",
+            "bonsai",
+            "taihu stone",
+            "scholar rock",
+            "monumental"
+          ]
+        },
+        "es": {
+          "title": "Terraza del Paseo de las Nubes",
+          "description": "Recorre una grandiosa terraza curva de mármol blanco suspendida sobre nubes 3D: monumentales columnas blancas de 21 m y refinados dobles aleros abren el cielo estrellado mientras un sereno patio seco de jade con tríada de rocas Taihu, bonsái de pino esculpido, farol de jardín en mármol y ondas de arena rastrillada acompaña los faroles antiguos hasta el horizonte.",
+          "searchTerms": [
+            "palacio",
+            "columnata infinita",
+            "mármol blanco",
+            "mar de nubes",
+            "terraza",
+            "jardín seco",
+            "bonsái",
+            "roca Taihu",
+            "faroles"
+          ]
+        },
+        "fr": {
+          "title": "Terrasse de la Promenade des Nuages",
+          "description": "Avancez sur une vaste terrasse incurvée en jade blanc suspendue au-dessus des nuages 3D : colonnes monumentales de 21 m et double avant-toit ouvrent le ciel étoilé, tandis qu'une cour sèche de jade sereine mêlant triade de rochers Taihu, pin bonsaï noueux, lanterne de jardin en marbre et vagues de sable ratissé accompagne les lanternes antiques jusqu'à l'horizon.",
+          "searchTerms": [
+            "palais",
+            "colonnade infinie",
+            "marbre blanc",
+            "mer de nuages",
+            "terrasse",
+            "jardin sec",
+            "bonsaï",
+            "rocher Taihu",
+            "lanternes"
+          ]
+        },
+        "ja": {
+          "title": "雲闕の回廊テラス",
+          "description": "果てしない3D雲海の上に広がる壮大な弧状白玉テラス。高さ21mの白大理石巨柱と深色組木の二重軒が星空と地平線を広く開き、余白の砂紋に太湖石三尊石・古松盆栽・白玉石灯籠が調和する枯山水玉庭と蓮華欄干、古雅な六角宮灯の列が遥か消失点まで連なります。",
+          "searchTerms": [
+            "雲海",
+            "無限回廊",
+            "天宮",
+            "宮殿",
+            "唐宋",
+            "白玉",
+            "二重軒",
+            "枯山水",
+            "三尊石",
+            "盆栽",
+            "宮灯"
+          ]
+        },
+        "ko": {
+          "title": "운궐 회랑 테라스",
+          "description": "끝없는 3D 운해 위에 떠 있는 웅장한 곡선 백옥 테라스. 21m 백옥 기둥과 고목 두공의 이중 처마 위로 밤하늘과 구름 바다가 탁 트여 있으며, 태호석 삼존석과 고송 분재·백옥 석등이 고요한 모래 물결 위에 놓인 고산수 정원과 연꽃 난간, 육각 궁등 행렬이 지평선 소실점까지 끝없이 이어집니다.",
+          "searchTerms": [
+            "운해",
+            "무한 회랑",
+            "천궁",
+            "궁전",
+            "당송",
+            "백옥",
+            "이중 처마",
+            "고산수",
+            "태호석",
+            "분재",
+            "궁등"
+          ]
+        },
+        "zh-Hans": {
+          "title": "云阙长廊",
+          "description": "步入凌驾无垠立体云海之上的弧形唐宋天宫玉台。逾二十米通天汉白玉巨柱与深色楠木斗拱撑起精炼双层重檐，将漫天星月与云霞完整敞开；中央汉白玉祥云枯山水玉庭以留白砂纹映衬太湖石三尊石、苍劲迎客古松与雕玉石灯，外层汉白玉平台与莲花栏杆伴随弧形大回廊一路绵延至远方视觉消失点，入夜时门廊高处一排中式古朴宫灯次第点亮。",
+          "searchTerms": [
+            "云阙",
+            "云海",
+            "无限长廊",
+            "天宫",
+            "天庭",
+            "唐宋",
+            "古风",
+            "中式建筑",
+            "汉白玉",
+            "白柱",
+            "双层重檐",
+            "露台",
+            "宫灯",
+            "枯山水",
+            "太湖石",
+            "三尊石",
+            "古松",
+            "巨构"
+          ]
+        },
+        "zh-Hant": {
+          "title": "雲闕長廊",
+          "description": "步入凌駕無垠立體雲海之上的弧形唐宋天宮玉台。逾二十公尺通天漢白玉巨柱與深色楠木斗拱撐起精煉雙層重簷，將漫天星月與雲霞完整敞開；中央漢白玉祥雲枯山水玉庭以留白砂紋映襯太湖石三尊石、蒼勁迎客古松與雕玉石燈，外層漢白玉平台與蓮花欄杆伴隨弧形大迴廊一路綿延至遠方視覺消失點，入夜時門廊高處一排中式古樸宮燈次第點亮。",
+          "searchTerms": [
+            "雲闕",
+            "雲海",
+            "無限長廊",
+            "天宮",
+            "天庭",
+            "唐宋",
+            "古風",
+            "中式建築",
+            "漢白玉",
+            "白柱",
+            "雙層重簷",
+            "露台",
+            "宮燈",
+            "枯山水",
+            "太湖石",
+            "三尊石",
+            "古松"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.snowy-pine-valley",
+      "slug": "snowy-pine-valley",
+      "type": "view",
+      "title": "Snowy Pine Valley",
+      "description": "Snow-laden Norway spruces and drifted alpine snowfields frame a sweeping mountain valley, opening in blue-hour winter twilight with full 24-hour sun and starry night cycles.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-136fef64f044736133540431bdefb09a839d7ba15f557c1508efbb1c92c8aa7d.jpg",
+        "width": 1280,
+        "height": 640,
+        "sha256": "136fef64f044736133540431bdefb09a839d7ba15f557c1508efbb1c92c8aa7d"
+      },
+      "access": "free",
+      "animated": true,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "OpenAI GPT Image 2.5 Sunburst; Fab / Quixel Megascans / Poly Haven CC0; ElevenLabs Sound Effects; Blender Procedural",
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.0.2",
+      "addedAt": "2026-11-25T00:40:00Z",
+      "updatedAt": "2026-11-25T00:40:00Z",
+      "searchTerms": [
+        "View",
+        "Snow",
+        "Winter",
+        "Pine",
+        "Spruce",
+        "Forest",
+        "Alpine",
+        "Mountain",
+        "Valley",
+        "Christmas",
+        "Holiday",
+        "Twilight",
+        "Day Night",
+        "3D"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Verschneites Kiefern-Tal",
+          "description": "Schneebeladene Fichten und sanfte Schneeverwehungen rahmen ein weites Alpental – mit blauer Winterdämmerung zum Start sowie vollem 24-Stunden-Sonnen- und Sternenhimmelzyklus.",
+          "searchTerms": [
+            "Schnee",
+            "Winter",
+            "Kiefer",
+            "Fichte",
+            "Wald",
+            "Alpen",
+            "Berg",
+            "Tal",
+            "Weihnachten",
+            "Dämmerung",
+            "Tag und Nacht"
+          ]
+        },
+        "en": {
+          "title": "Snowy Pine Valley",
+          "description": "Snow-laden Norway spruces and drifted alpine snowfields frame a sweeping mountain valley, opening in blue-hour winter twilight with full 24-hour sun and starry night cycles.",
+          "searchTerms": [
+            "View",
+            "Snow",
+            "Winter",
+            "Pine",
+            "Spruce",
+            "Forest",
+            "Alpine",
+            "Mountain",
+            "Valley",
+            "Christmas",
+            "Holiday",
+            "Twilight",
+            "Day Night",
+            "3D"
+          ]
+        },
+        "es": {
+          "title": "Valle de pinos nevado",
+          "description": "Abetos cargados de nieve y suaves laderas blancas enmarcan un amplio valle alpino, iniciando en la hora azul invernal con ciclo completo de sol y cielo estrellado de 24 horas.",
+          "searchTerms": [
+            "Nieve",
+            "Invierno",
+            "Pino",
+            "Abeto",
+            "Bosque",
+            "Alpes",
+            "Montaña",
+            "Valle",
+            "Navidad",
+            "Crepúsculo",
+            "Día y noche"
+          ]
+        },
+        "fr": {
+          "title": "Vallée des pins enneigée",
+          "description": "Des épicéas chargés de neige et des congères encadrent une vaste vallée alpine, s’ouvrant à l’heure bleue hivernale avec un cycle complet du soleil et des étoiles sur 24 heures.",
+          "searchTerms": [
+            "Neige",
+            "Hiver",
+            "Pin",
+            "Épicéa",
+            "Forêt",
+            "Alpes",
+            "Montagne",
+            "Vallée",
+            "Noël",
+            "Crépuscule",
+            "Jour et nuit"
+          ]
+        },
+        "ja": {
+          "title": "雪松の渓谷",
+          "description": "雪をまとったトウヒの森と雪原が広大な冬の渓谷を囲み、ブルーアワーの夕暮れから晴天の雪山、星空の夜まで24時間の光の変化を映し出します。",
+          "searchTerms": [
+            "雪景色",
+            "冬",
+            "松林",
+            "トウヒ",
+            "雪山",
+            "渓谷",
+            "クリスマス",
+            "ホリデー",
+            "夕暮れ",
+            "昼夜",
+            "自然"
+          ]
+        },
+        "ko": {
+          "title": "설송 계곡",
+          "description": "눈이 소복이 쌓인 가문비나무 숲과 설원이 탁 트인 겨울 계곡을 감싸며, 푸른 겨울 황혼으로 시작해 24시간 햇살과 별밤을 모두 경험할 수 있습니다.",
+          "searchTerms": [
+            "설경",
+            "겨울",
+            "눈",
+            "소나무",
+            "가문비나무",
+            "설산",
+            "계곡",
+            "크리스마스",
+            "연말",
+            "황혼",
+            "낮과 밤",
+            "자연"
+          ]
+        },
+        "zh-Hans": {
+          "title": "雪松山谷",
+          "description": "挂满积雪的挪威云杉与起伏雪坡环抱开阔雪山山谷，默认以静谧冬季蓝调黄昏开场，支持完整 24 小时冬日阳光、落日余晖与星空夜景。",
+          "searchTerms": [
+            "雪景",
+            "冬天",
+            "冬季",
+            "松林",
+            "云杉",
+            "雪山",
+            "山谷",
+            "圣诞",
+            "节日",
+            "黄昏",
+            "日夜",
+            "全景",
+            "自然"
+          ]
+        },
+        "zh-Hant": {
+          "title": "雪松山谷",
+          "description": "掛滿積雪的挪威雲杉與起伏雪坡環抱開闊雪山山谷，預設以靜謐冬季藍調黃昏開場，支援完整 24 小時冬日陽光、落日餘暉與星空夜景。",
+          "searchTerms": [
+            "雪景",
+            "冬天",
+            "冬季",
+            "松林",
+            "雲杉",
+            "雪山",
+            "山谷",
+            "聖誕",
+            "節日",
+            "黃昏",
+            "日夜",
+            "全景",
+            "自然"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.christmas-cabin-living-room",
+      "slug": "christmas-cabin-living-room",
+      "type": "room",
+      "title": "Christmas Cabin Living Room",
+      "description": "A warm timber holiday cabin living room with a glowing stone hearth, twinkling Christmas tree, and panoramic snowy winter views.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-169523499cb9defa7b06517332ed3643a0db4ab9f0ff7d065de83008ccd80146.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "169523499cb9defa7b06517332ed3643a0db4ab9f0ff7d065de83008ccd80146"
+      },
+      "access": "free",
+      "animated": false,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.4.3",
+      "addedAt": "2026-11-23T01:51:00Z",
+      "updatedAt": "2026-11-23T22:29:23Z",
+      "searchTerms": [
+        "Room",
+        "Cabin",
+        "Christmas",
+        "Holiday",
+        "Fireplace",
+        "Winter",
+        "Tree",
+        "Cozy",
+        "Snow",
+        "Desk"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Weihnachts-Blockhütte",
+          "description": "Ein warmes hölzernes Hütten-Wohnzimmer mit glühendem Steinkamin, funkelndem Weihnachtsbaum und Panoramablick auf verschneite Winterlandschaften.",
+          "searchTerms": [
+            "Raum",
+            "Hütte",
+            "Weihnachten",
+            "Feiertag",
+            "Kamin",
+            "Winter",
+            "Tannenbaum",
+            "Gemütlich",
+            "Schnee",
+            "Schreibtisch"
+          ]
+        },
+        "en": {
+          "title": "Christmas Cabin Living Room",
+          "description": "A warm timber holiday cabin living room with a glowing stone hearth, twinkling Christmas tree, and panoramic snowy winter views.",
+          "searchTerms": [
+            "Room",
+            "Cabin",
+            "Christmas",
+            "Holiday",
+            "Fireplace",
+            "Winter",
+            "Tree",
+            "Cozy",
+            "Snow",
+            "Desk"
+          ]
+        },
+        "es": {
+          "title": "Salón de cabaña navideña",
+          "description": "Un cálido salón de cabaña de madera con chimenea de piedra encendida, árbol de Navidad iluminado y ventanales panorámicos hacia paisajes invernales nevados.",
+          "searchTerms": [
+            "Sala",
+            "Cabaña",
+            "Navidad",
+            "Fiestas",
+            "Chimenea",
+            "Invierno",
+            "Árbol",
+            "Acogedor",
+            "Nieve",
+            "Escritorio"
+          ]
+        },
+        "fr": {
+          "title": "Salon de chalet de Noël",
+          "description": "Un chaleureux salon de chalet en bois avec cheminée en pierre, sapin de Noël scintillant et fenêtres panoramiques sur les paysages d’hiver enneigés.",
+          "searchTerms": [
+            "Pièce",
+            "Chalet",
+            "Noël",
+            "Fêtes",
+            "Cheminée",
+            "Hiver",
+            "Sapin",
+            "Chaleureux",
+            "Neige",
+            "Bureau"
+          ]
+        },
+        "ja": {
+          "title": "クリスマスキャビンのリビング",
+          "description": "暖かな石造りの暖炉、きらめくクリスマスツリー、そして雪景色を一望する大きな窓を備えた木造キャビンのリビングルーム。",
+          "searchTerms": [
+            "ルーム",
+            "キャビン",
+            "クリスマス",
+            "ホリデー",
+            "暖炉",
+            "冬",
+            "ツリー",
+            "居心地",
+            "雪",
+            "机"
+          ]
+        },
+        "ko": {
+          "title": "크리스마스 캐빈 거실",
+          "description": "따뜻하게 타오르는 석조 벽난로, 반짝이는 크리스마스 트리, 파노라마 설경 창문을 갖춘 아늑한 목조 캐빈 거실입니다.",
+          "searchTerms": [
+            "룸",
+            "캐빈",
+            "크리스마스",
+            "연말",
+            "벽난로",
+            "겨울",
+            "트리",
+            "아늑함",
+            "눈",
+            "책상"
+          ]
+        },
+        "zh-Hans": {
+          "title": "圣诞木屋客厅",
+          "description": "一间温暖的节日木屋客厅，拥有熊熊燃烧的石砌壁炉、点缀暖灯的圣诞树与全景雪景窗。",
+          "searchTerms": [
+            "房间",
+            "木屋",
+            "圣诞",
+            "节日",
+            "壁炉",
+            "冬天",
+            "圣诞树",
+            "温馨",
+            "雪景",
+            "书桌"
+          ]
+        },
+        "zh-Hant": {
+          "title": "聖誕木屋客廳",
+          "description": "一間溫暖的節日木屋客廳，擁有熊熊燃燒的石砌壁爐、點綴暖燈的聖誕樹與全景雪景窗。",
+          "searchTerms": [
+            "房間",
+            "木屋",
+            "聖誕",
+            "節日",
+            "壁爐",
+            "冬天",
+            "聖誕樹",
+            "溫馨",
+            "雪景",
+            "書桌"
+          ]
+        }
+      }
+    },
     {
       "id": "destination.moonlit-bay",
       "slug": "moonlit-bay",
@@ -142,10 +2840,10 @@
       "title": "Alpine Ridge",
       "description": "A sunlit grass ridge above deep conifer valleys, with snow-covered peaks stretching across the horizon under a blue sky.",
       "image": {
-        "url": "https://media.enterlocus.net/gallery/library-d19043f9fdde441100f5db04ebcd183db272eb4aa1601307fefac1ffcb746e81.jpg",
+        "url": "https://media.enterlocus.net/gallery/library-5908d606daee991080d63c3a5559fec74a748044d9e4fb9b87b38e0f0ba8345e.jpg",
         "width": 1024,
-        "height": 576,
-        "sha256": "d19043f9fdde441100f5db04ebcd183db272eb4aa1601307fefac1ffcb746e81"
+        "height": 512,
+        "sha256": "5908d606daee991080d63c3a5559fec74a748044d9e4fb9b87b38e0f0ba8345e"
       },
       "access": "free",
       "animated": true,
@@ -157,7 +2855,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.5.0",
+      "contentVersion": "1.5.1",
       "addedAt": "2026-11-18T23:50:03Z",
       "updatedAt": "2026-11-19T21:30:00Z",
       "searchTerms": [
@@ -274,10 +2972,10 @@
       "title": "Crescent Shore",
       "description": "A crescent-shaped beach with forested headlands. From daylight to starry night, surf washes over the sand.",
       "image": {
-        "url": "https://media.enterlocus.net/gallery/library-f9b581ccb8de1b5b39f41d2144f37cfdc9e33ac1e674778b911b6aefcef2e7ac.jpg",
+        "url": "https://media.enterlocus.net/gallery/library-12c11aeba292749b482e831e7598f75007b6221a2d041bbf4ed4753c8e26011c.jpg",
         "width": 1280,
-        "height": 720,
-        "sha256": "f9b581ccb8de1b5b39f41d2144f37cfdc9e33ac1e674778b911b6aefcef2e7ac"
+        "height": 640,
+        "sha256": "12c11aeba292749b482e831e7598f75007b6221a2d041bbf4ed4753c8e26011c"
       },
       "access": "free",
       "animated": true,
@@ -289,7 +2987,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.8.12",
+      "contentVersion": "1.8.13",
       "addedAt": "2026-11-11T09:34:12Z",
       "updatedAt": "2026-11-19T20:40:03Z",
       "searchTerms": [
@@ -884,10 +3582,10 @@
       "title": "Tropical Shallow Bay",
       "description": "Clear turquoise water reveals a pale sand bottom beneath low sandbars and distant islets, shifting from sunlit tropical skies through sunset to stars and the Milky Way.",
       "image": {
-        "url": "https://media.enterlocus.net/gallery/library-811d87c97e3c413145464bb31a9eaed2fe3306c5f59e0e97c4846936a4338aa8.jpg",
+        "url": "https://media.enterlocus.net/gallery/library-b23a5e59a036e0d219118fc9b82dadffe060faf7dea06cb06516b7c369ea75f7.jpg",
         "width": 1024,
         "height": 512,
-        "sha256": "811d87c97e3c413145464bb31a9eaed2fe3306c5f59e0e97c4846936a4338aa8"
+        "sha256": "b23a5e59a036e0d219118fc9b82dadffe060faf7dea06cb06516b7c369ea75f7"
       },
       "access": "free",
       "animated": true,
@@ -899,7 +3597,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.1.1",
+      "contentVersion": "1.1.2",
       "addedAt": "2026-10-02T20:38:24Z",
       "updatedAt": "2026-11-16T22:22:25Z",
       "searchTerms": [
@@ -1227,10 +3925,10 @@
       "title": "Chalk Dune Dawn",
       "description": "White gypsum dunes under an open sky. The sun rises over distant mountains, crosses the day and sets into a night of stars and the Milky Way.",
       "image": {
-        "url": "https://media.enterlocus.net/gallery/library-8036062ee7303a5b3d45ff8fd0b660979a8f9393e55daf418c70e90546128c33.jpg",
+        "url": "https://media.enterlocus.net/gallery/library-605cc8e89988939eed2164d80d8b8913b9947c3657b3e8d4b0faa9d964ef2e0d.jpg",
         "width": 1024,
         "height": 512,
-        "sha256": "8036062ee7303a5b3d45ff8fd0b660979a8f9393e55daf418c70e90546128c33"
+        "sha256": "605cc8e89988939eed2164d80d8b8913b9947c3657b3e8d4b0faa9d964ef2e0d"
       },
       "access": "free",
       "animated": true,
@@ -1242,7 +3940,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.4.0",
+      "contentVersion": "1.4.1",
       "addedAt": "2026-11-11T22:57:06Z",
       "updatedAt": "2026-11-15T05:06:00Z",
       "searchTerms": [
@@ -13382,6 +16080,7 @@
         }
       },
       "members": [
+        "destination.celestial-cloud-sea",
         "destination.cloud-sea-level",
         "destination.cloud-sea-morning",
         "destination.sunlit-cloud-walkway",
@@ -13740,6 +16439,146 @@
         "destination.jungle-terraces"
       ],
       "type": "view"
+    },
+    {
+      "id": "open-air",
+      "title": "Open Air",
+      "description": "Open-sky decks, gardens and retreats framed by nature.",
+      "localizations": {
+        "de": {
+          "description": "Offene Decks, Gärten und Rückzugsorte inmitten der Natur.",
+          "title": "Unter freiem Himmel"
+        },
+        "es": {
+          "description": "Terrazas abiertas, baños termales y refugios rodeados de naturaleza.",
+          "title": "Al aire libre"
+        },
+        "fr": {
+          "description": "Terrasses ouvertes, sources et refuges entourés de nature.",
+          "title": "En plein air"
+        },
+        "ja": {
+          "description": "自然の景色に開かれた露天デッキ、温泉、屋外のリトリート。",
+          "title": "オープンエア"
+        },
+        "ko": {
+          "description": "자연 풍경을 품은 야외 데크, 노천 온천, 그리고 휴식 공간.",
+          "title": "오픈 에어"
+        },
+        "zh-Hans": {
+          "description": "以自然风景为幕的露天露台、温泉与户外栖居之所。",
+          "title": "露天之间"
+        },
+        "zh-Hant": {
+          "description": "以自然風景為幕的露天露台、溫泉與戶外棲居之所。",
+          "title": "露天之間"
+        }
+      },
+      "members": [
+        "space.open-air-onsen",
+        "space.open-air-cinema",
+        "space.starlight-campsite",
+        "space.canopy-stargazing-deck",
+        "space.sunken-firepit-lounge",
+        "space.coastal-pergola-patio",
+        "space.moon-viewing-tea-deck"
+      ],
+      "type": "room",
+      "heroMember": "space.open-air-onsen",
+      "cover": [
+        "space.open-air-onsen",
+        "space.open-air-cinema",
+        "space.starlight-campsite"
+      ]
+    },
+    {
+      "id": "alpine-peaks",
+      "title": "Alpine Peaks",
+      "description": "High-altitude ridges, snow-laden pines, and deep mountain canyons across a full 24-hour sky.",
+      "localizations": {
+        "de": {
+          "description": "Hochalpine Grate, schneebedeckte Kiefernwälder und tiefe Bergschluchten im 24-Stunden-Tageslauf.",
+          "title": "Alpine Gipfel"
+        },
+        "es": {
+          "description": "Crestas de alta montaña, pinares nevados y profundos cañones bajo un cielo de 24 horas.",
+          "title": "Picos alpinos"
+        },
+        "fr": {
+          "description": "Crêtes d’altitude, forêts de pins enneigées et canyons profonds au fil d’un ciel de 24 heures.",
+          "title": "Sommets alpins"
+        },
+        "ja": {
+          "description": "高山の尾根、雪をまとった松林、深い星夜の渓谷を24時間の空の移ろいとともに。",
+          "title": "アルプスの峰々"
+        },
+        "ko": {
+          "description": "고산 능선과 눈 덮인 소나무 숲, 깊은 별빛 협곡에서 24시간 하늘의 변화를 마주하세요.",
+          "title": "알파인 설산"
+        },
+        "zh-Hans": {
+          "description": "雪山山脊、覆雪松林与深邃星夜峡谷，尽览 24 小时昼夜流转的高海拔自然景观。",
+          "title": "高山松岭"
+        },
+        "zh-Hant": {
+          "description": "雪山山脊、覆雪松林與深邃星夜峽谷，盡覽 24 小時晝夜流轉的高海拔自然景觀。",
+          "title": "高山松嶺"
+        }
+      },
+      "members": [
+        "destination.snowy-alpine-ridge",
+        "destination.snowy-pine-valley",
+        "destination.starlight-pine-canyon",
+        "destination.alpine-ridge"
+      ],
+      "type": "view",
+      "heroMember": "destination.snowy-alpine-ridge",
+      "cover": [
+        "destination.snowy-alpine-ridge",
+        "destination.snowy-pine-valley",
+        "destination.starlight-pine-canyon"
+      ]
+    },
+    {
+      "id": "cloud-palaces",
+      "title": "Cloud Palaces",
+      "description": "Soaring white-jade pavilions suspended above a sea of clouds.",
+      "localizations": {
+        "de": {
+          "description": "Weiße Jadepavillons hoch über einem Meer aus Wolken.",
+          "title": "Wolkenpaläste"
+        },
+        "es": {
+          "description": "Pabellones de jade blanco suspendidos sobre un mar de nubes.",
+          "title": "Palacios en las nubes"
+        },
+        "fr": {
+          "description": "Pavillons de jade blanc suspendus au-dessus d’une mer de nuages.",
+          "title": "Palais des nuages"
+        },
+        "ja": {
+          "description": "果てしない雲海の上に浮かぶ白玉の宮殿。",
+          "title": "雲上の天宮"
+        },
+        "ko": {
+          "description": "끝없는 운해 위에 떠 있는 백옥 궁전.",
+          "title": "구름 위 천궁"
+        },
+        "zh-Hans": {
+          "description": "悬浮于无垠云海之上的汉白玉仙宫。",
+          "title": "云上天宫"
+        },
+        "zh-Hant": {
+          "description": "懸浮於無垠雲海之上的漢白玉仙宮。",
+          "title": "雲上天宮"
+        }
+      },
+      "members": [
+        "space.cloud-promenade-terrace",
+        "space.cloud-archive-rotunda",
+        "space.jade-celestial-observatory"
+      ],
+      "type": "room"
     }
   ]
 }

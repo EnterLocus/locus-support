@@ -1063,6 +1063,61 @@ Two-eye depth, shimmer, performance and comfort for these effects still need
 review on Apple Vision Pro for each new View; Simulator captures do not
 establish them.
 
+### 3D Cloud Sea, repeatable modules, and atmospheric mist (Locus 1.7.0+, protocol 1.6.3)
+
+#### View `cloudSea` (`locus.view.cloud-sea.v1`)
+
+`destination.cloudSea` renders a continuous 360° volumetric cloud sea extending to the horizon beneath a View or paired Room. Requires `minimumAppVersion >= "1.6.3"`.
+
+```json
+{
+  "cloudSea": {
+    "version": 1,
+    "altitudeMeters": -28.0,
+    "reliefMeters": 22.0,
+    "shellHeightMeters": 6.0,
+    "shellCount": 5,
+    "windMetersPerSecond": 5.5,
+    "windTowardDegrees": 35.0,
+    "macroTileMeters": 340.0,
+    "detailTileMeters": 92.0,
+    "opacity": 0.96,
+    "silverLining": 1.35,
+    "selfShadow": 1.25,
+    "exposure": 1.08,
+    "cloudTint": [1.0, 0.99, 0.97],
+    "light": { "follow": "sun" }
+  }
+}
+```
+
+- **Required fields**: `version` (`1`), `altitudeMeters` (`[-250, 10]`), `reliefMeters` (`[2, 80]`), `windMetersPerSecond` (`[0, 40]`), `windTowardDegrees` (`[-180, 180]`).
+- **Optional tuning**: `shellHeightMeters` (`[0, 30]`, default `6.0`), `shellCount` (`0...6`, default `5`), `macroTileMeters` (`[80, 1200]`, default `340`), `detailTileMeters` (`[20, 400]`, default `92`), `opacity` (`[0.2, 1.0]`, default `0.96`), `silverLining` (`[0, 3.0]`, default `1.35`), `selfShadow` (`[0, 3.0]`, default `1.25`), `exposure` (`[0.3, 3.0]`, default `1.08`), `cloudTint` (`[r, g, b]` in `[0, 2]`).
+- **Optional `contact` heightfield**: `{ "path", "sizeMeters": [w, d], "centerMeters": [x, z], "heightRangeMeters": [minY, maxY] }` (`sizeMeters` in `[8, 4000]`, `centerMeters` in `[-4000, 4000]`, `heightRangeMeters` in `[-200, 200]` with `maxY > minY`, grayscale image `<= 2048 px`).
+- **Optional `light`**: `follow` (`"sun"`, `"moon"`, or `"none"`), fallback `azimuthDegrees` (`[-180, 180]`), `elevationDegrees` (`[-90, 90]`), `night` (`[0, 1]`), and linear RGB colors `color`, `skyZenith`, `skyHorizon`, `valleyTint` (each in `[0, 2]`).
+- **Coexistence**: cannot coexist with root `water`, `shore`, `midground.water`, painted `clouds`, `celestial`, `nearOrbit`, or `blackHole`. Coexists with `midground.path`, `sky` (`stars`, `moon`), `environment.sunPath`, `fireflies`, `pointLights`, sound, and any paired Room.
+
+#### View `weatherCloudsDefaultVisible`
+
+Optional boolean on `destination.json` (`true` or `false`, default `false`). Sets whether Locus's volumetric 3D weather clouds start visible for the View before the visitor adjusts **Current Place → Clouds**.
+
+#### Room `repeatableModules` (`locus.room.repeatable-modules.v1`)
+
+Instances up to `16` reusable `.usdz` assemblies across `1...256` poses per module (`<= 512` total poses per Room) while loading each module USDZ once and sharing mesh, texture, and baked-irradiance GPU memory across every pose. Requires `minimumAppVersion >= "1.6.3"`.
+
+- Each entry declares `id` (unique Package v2 identifier), `model` (package-relative `.usdz`), `poses` (`position` `[x, y, z]` in `[-2000, 2000]`, optional `yawDegrees` in `[-360, 360]` or mutually exclusive `rotationDegrees` `[rx, ry, rz]`, optional `scale` in `(0, 100]`, optional `castShadow` boolean), plus optional `shadowCutoffMeters` (`[0, 1000]`, default `30.0` m), `bakedIndirect` (`entities`, `mode`, `irradianceScale`, `image` or `layers` referencing Room `lighting.luminaireGroups`), and `luminaireBindings` (`1...16` `{ luminaireGroupID, entities }` entries disjoint from `bakedIndirect.entities`).
+
+#### Room `atmosphericMist` (`locus.room.atmospheric-mist.v1`)
+
+Blends distant opaque geometry in both `scene.usdz` and `repeatableModules` into the active View's horizon/cloud haze in world space. Requires `minimumAppVersion >= "1.6.3"`.
+
+- **Required**: `startDistanceMeters` (`[0, 1000]`) and `endDistanceMeters` (`> startDistanceMeters`, `<= 2000`).
+- **Optional**: `maxOpacity` (`[0, 1]`), `curveExponent` (`[0.25, 4.0]`), `horizonHeightMeters` (`[-500, 500]`), `heightFalloffMeters` (`(0, 500]`), `tint` (`[r, g, b]` in `[0, 2]`), and `tintStrength` (`[0, 1]`, requires `tint`).
+
+#### Room luminaire-linked ambient animations (`ambientAnimations[].luminaireGroupID`)
+
+An entry in Room `ambientAnimations` may optionally set `luminaireGroupID` to one of the Room's `lighting.luminaireGroups[].id` values so its motion tracks that luminaire group's on/off state. Requires `minimumAppVersion >= "1.6.3"`.
+
 ## Legacy/simple flat ZIP compatibility
 
 The flat format documented below remains accepted for simple imports and for

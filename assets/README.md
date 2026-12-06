@@ -534,3 +534,7 @@ SHA-256 values are pinned in `data/external-assets.json`.
 | Light &amp; Picture — View | 790 × 950 | `b7ae20240f3bb21780cf3f98731b2baae12053e3da0d16e49e038520b5c2d81a` |
 | Recline | 790 × 950 | `73f5f445a2fd3c3b58500a07601cfcb908afbdb8da31b2beb5eee3a03fe6eb07` |
 | Real Objects | 1655 × 1265 | `77d5bb3f79c6e9e113a98b6875c46216710ae1a8a581d8f018621b09a9829e96` |
+
+## Locus 1.7.0 homepage film and poster — December 5, 2026
+
+`promo/locus-1.7-film-1080p.mp4` (1920 × 1080 H.264/AAC, 30.0 s, 15,663,484 bytes, SHA-256 `45526d6d5a66f55bc77355185f450cd1209fbc0f088effd3c3623f918f4ce034`) is web-encoded with `+faststart` from the human-recorded Apple Vision Pro launch film `Dropbox/Locus Launch Media/v1.6.3/app-preview/01-rebuilt-rooms.mp4` and hosted as an immutable object at `https://media.enterlocus.net/promo/locus-1.7-film-1080p.mp4` (pinned in `data/external-assets.json`). `assets/promo/locus-1.7-hero-poster.jpg` (1920 × 1080 JPEG, SHA-256 `b34c8cc41072a3790a79a3fef35b349d5f532010eb2c54bc000a8ea02e95b08c`) is the frame at 00:03.6 from the same recording showing Horizon Atelier overlooking the mountain cloud sea.

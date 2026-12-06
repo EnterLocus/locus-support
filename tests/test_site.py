@@ -888,6 +888,8 @@ class PublicSiteTests(unittest.TestCase):
                 "5ec2def0e25de0ddb4ae4f13dc8d4d753bb2181f9b44bdbe9ad5224a5a1c8a93",
             "locus-1.4.2-transition-poster.jpg":
                 "fc9dee506d5428afcaceebfeba157b7c77c3aa788fca5e6174a025eb4f298020",
+            "locus-1.7-hero-poster.jpg":
+                "b34c8cc41072a3790a79a3fef35b349d5f532010eb2c54bc000a8ea02e95b08c",
         }
         promo_root = ROOT / "assets" / "promo"
         self.assertEqual({path.name for path in promo_root.iterdir()
@@ -900,10 +902,13 @@ class PublicSiteTests(unittest.TestCase):
         self.assertEqual(parser.videos, [])
         self.assertEqual(parser.sources, [])
         self.assertEqual(parser.tracks, [])
-        self.assertIn('href="https://www.youtube.com/watch?v=NJuKWTs2BRw"', homepage)
+        self.assertIn('href="https://media.enterlocus.net/promo/locus-1.7-film-1080p.mp4"', homepage)
+        self.assertIn('data-promo-video="https://media.enterlocus.net/promo/locus-1.7-film-1080p.mp4"', homepage)
+        self.assertIn("./assets/promo/locus-1.7-hero-poster.jpg", homepage)
         self.assertNotIn("q7mVdPEqJ2o", homepage)
+        self.assertNotIn("NJuKWTs2BRw", homepage)
         self.assertIn('aria-label="Play Locus promotional video"', homepage)
-        self.assertIn("https://www.youtube.com/watch?v=NJuKWTs2BRw", parser.links)
+        self.assertIn("https://media.enterlocus.net/promo/locus-1.7-film-1080p.mp4", parser.links)
         self.assertNotIn("./assets/promo/locus-promo-31s.mp4", homepage)
         self.assertNotIn("Watch the video directly.", homepage)
         # The 1.2 hero film has no Apple Vision Pro desk section, so the
@@ -926,6 +931,7 @@ class PublicSiteTests(unittest.TestCase):
             "locus-1.1.1-promo-30s.mp4",
             "locus-1.1-whats-new-33s.mp4",
             "locus-1.1.3-promo-24s.mp4",
+            "locus-1.7-film-1080p.mp4",
         ]:
             with self.subTest(movie=movie_name):
                 movie = external_fixture("assets/promo/" + movie_name).read_bytes()
@@ -1161,15 +1167,34 @@ class PublicSiteTests(unittest.TestCase):
                     with self.subTest(page=str(path), locale=locale, source=source):
                         self.assertTrue(localization.has_translation(source, catalog))
 
+    def test_released_1_7_0_is_latest_and_connected(self):
+        article = (ROOT / "whats-new/1-7-0/index.html").read_text()
+        for phrase in ["Move", "Scenes", "3D Cloud Sea", "Locus Studio", "For authors"]:
+            self.assertIn(phrase, article)
+        self.assertIn("../1-6-1/", article)
+        previous = (ROOT / "whats-new/1-6-1/index.html").read_text()
+        self.assertIn("../1-7-0/", previous)
+        archive = (ROOT / "whats-new/index.html").read_text()
+        self.assertIn("Locus 1.7.0 · Latest", archive)
+        self.assertLess(archive.index('href="./1-7-0/"'), archive.index('href="./1-6-1/"'))
+        self.assertEqual(archive.count("· Latest"), 1)
+        self.assertIn("https://enterlocus.com/whats-new/1-7-0/", (ROOT / "sitemap.xml").read_text())
+        release_sources = localization._sources_in_html(article)
+        for locale in localization.TRANSLATED_LOCALES:
+            catalog = localization.load_catalog(ROOT, locale)
+            for source in release_sources:
+                with self.subTest(locale=locale, source=source):
+                    self.assertTrue(localization.has_translation(source, catalog))
+
     def test_released_1_6_1_is_latest_and_connected(self):
         article = (ROOT / "whats-new/1-6-1/index.html").read_text()
         self.assertIn("Adaptive Performance", article)
         self.assertIn("Room audio", article)
         self.assertIn("../1-6-0/", article)
+        self.assertIn("../1-7-0/", article)
         previous = (ROOT / "whats-new/1-6-0/index.html").read_text()
         self.assertIn("../1-6-1/", previous)
         archive = (ROOT / "whats-new/index.html").read_text()
-        self.assertIn("Locus 1.6.1 · Latest", archive)
         self.assertLess(archive.index('href="./1-6-1/"'), archive.index('href="./1-6-0/"'))
         self.assertEqual(archive.count("· Latest"), 1)
         self.assertIn("https://enterlocus.com/whats-new/1-6-1/", (ROOT / "sitemap.xml").read_text())
@@ -1227,10 +1252,10 @@ class PublicSiteTests(unittest.TestCase):
 
     def test_released_1_4_4_has_compact_entry_and_connected_article(self):
         homepage = (ROOT / "index.html").read_text()
-        self.assertIn('href="./whats-new/1-6-1/"', homepage)
-        self.assertIn("New in Locus 1.6.1", homepage)
+        self.assertIn('href="./whats-new/1-7-0/"', homepage)
+        self.assertIn("New in Locus 1.7.0", homepage)
         archive = (ROOT / "whats-new/index.html").read_text()
-        self.assertIn("Locus 1.6.1 · Latest", archive)
+        self.assertIn("Locus 1.7.0 · Latest", archive)
         self.assertLess(archive.index('href="./1-4-4/"'), archive.index('href="./1-4-3/"'))
         self.assertEqual(archive.count("· Latest"), 1)
         article = (ROOT / "whats-new/1-4-4/index.html").read_text()
@@ -1310,7 +1335,7 @@ class PublicSiteTests(unittest.TestCase):
         # Release stories remain in the archive; the homepage leads with Places.
         self.assertIn('id="whats-new"', homepage)
         self.assertIn('href="./whats-new/"', homepage)
-        self.assertIn('href="./whats-new/1-6-1/"', homepage)
+        self.assertIn('href="./whats-new/1-7-0/"', homepage)
         self.assertIn('id="places"', homepage)
         self.assertEqual(parser.videos, [])
 

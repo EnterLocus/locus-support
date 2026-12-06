@@ -75,7 +75,7 @@
 .gallery-back { display: inline-block; margin: 2.3rem 0 0; color: var(--accent); font-weight: 600; }
 .gallery-cta + .gallery-back { margin-left: .9rem; }
 .gallery-series-members { padding: 0 0 7rem; }
-.gallery-membership { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.15rem 0; }
+.gallery-membership { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; margin: 1.15rem 0; }
 .gallery-membership > span { color: var(--muted); font-size: .82rem; }
 .gallery-membership a { padding: .25rem 0; border-bottom: 1px solid var(--line); color: var(--accent); font-size: .78rem; font-weight: 600; text-decoration: none; }
 .gallery-credits { max-width: 760px; margin: 0 0 7rem; padding: 1.5rem 0; border-block: 1px solid var(--line); }

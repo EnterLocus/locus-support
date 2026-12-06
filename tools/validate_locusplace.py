@@ -230,6 +230,26 @@ VIEW_AMBIENT_ANIMATIONS_MINIMUM_APP = (1, 5, 2)
 # View `interactiveStates` (`locus.view.interactive-states.v1`). Mirrors
 # DestinationManifest.interactiveStatesMinimumAppVersion and runtime validation.
 VIEW_INTERACTIVE_STATES_MINIMUM_APP = (1, 5, 2)
+# Room `repeatableModules` (`locus.room.repeatable-modules.v1`, App 1.6.3+).
+# Mirrors SpacePackage.repeatableModulesMinimumAppVersion and runtime validation.
+REPEATABLE_MODULES_MINIMUM_APP = (1, 6, 3)
+REPEATABLE_MODULES_MAXIMUM = 16
+REPEATABLE_MODULE_MAX_POSES_PER_MODULE = 256
+REPEATABLE_MODULE_MAX_TOTAL_POSES = 512
+REPEATABLE_MODULE_MAX_SHADOW_CUTOFF_METERS = 1000.0
+REPEATABLE_MODULE_MAX_POSITION_METERS = 2000.0
+REPEATABLE_MODULE_MAX_SCALE = 100.0
+# Room `atmosphericMist` (`locus.room.atmospheric-mist.v1`, App 1.6.3+).
+# Mirrors SpacePackage.atmosphericMistMinimumAppVersion and runtime validation.
+ATMOSPHERIC_MIST_MINIMUM_APP = (1, 6, 3)
+# Room `ambientAnimations[].luminaireGroupID` (App 1.6.3+).
+LUMINAIRE_LINKED_ANIMATION_MINIMUM_APP = (1, 6, 3)
+ATMOSPHERIC_MIST_MAX_START_METERS = 1000.0
+ATMOSPHERIC_MIST_MAX_END_METERS = 2000.0
+ATMOSPHERIC_MIST_CURVE_EXPONENT_RANGE = (0.25, 4.0)
+ATMOSPHERIC_MIST_HORIZON_HEIGHT_RANGE = (-500.0, 500.0)
+ATMOSPHERIC_MIST_MAX_HEIGHT_FALLOFF_METERS = 500.0
+ATMOSPHERIC_MIST_TINT_RANGE = (0.0, 2.0)
 
 
 def requires_optional_view_openings_reader(spaces, experiences) -> bool:
@@ -3635,6 +3655,23 @@ def validate_payload(
                 bed_dimensions = archive_image_dimensions(archive, infos[bed_path], bed_path, allow_exr=False)
                 total_pixels = add_pixels(total_pixels, bed_dimensions, bed_path,
                     maximum_dimension=2048, maximum_total=TOTAL_IMAGE_PIXELS)
+        if "weatherCloudsDefaultVisible" in destination:
+            require(
+                type(destination["weatherCloudsDefaultVisible"]) is bool,
+                f"{base}.weatherCloudsDefaultVisible must be a boolean",
+            )
+        if "cloudSea" in destination:
+            from cloud_sea_contract import MINIMUM_APP as CLOUD_SEA_MINIMUM_APP
+            from cloud_sea_contract import validate_destination as validate_cloud_sea
+            require(parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= CLOUD_SEA_MINIMUM_APP,
+                    "cloudSea requires minimumAppVersion >= 1.6.3")
+            validate_cloud_sea(destination, require, field=base + ".cloudSea")
+            contact = destination["cloudSea"].get("contact")
+            if contact is not None:
+                contact_path = referenced_asset(base, contact["path"], "cloudSea.contact.path")
+                contact_dimensions = archive_image_dimensions(archive, infos[contact_path], contact_path, allow_exr=False)
+                total_pixels = add_pixels(total_pixels, contact_dimensions, contact_path,
+                    maximum_dimension=2048, maximum_total=TOTAL_IMAGE_PIXELS)
         gpu_texture = destination.get("gpuTexture")
         if gpu_texture is not None:
             from gpu_texture_sidecar import MINIMUM_APP as GPU_TEXTURE_MINIMUM_APP
@@ -4727,6 +4764,348 @@ def validate_payload(
                     manifest["minimumAppVersion"], "minimumAppVersion"),
                 texture_flow_names=texture_flow_names,
             )
+        repeatable_module_assets: list[str] = []
+        if "repeatableModules" in space:
+            require(
+                parse_version(manifest["minimumAppVersion"], "minimumAppVersion")
+                >= REPEATABLE_MODULES_MINIMUM_APP,
+                "repeatableModules requires minimumAppVersion >= 1.6.3",
+            )
+            luminaire_group_ids = {
+                group.get("id")
+                for group in (space.get("lighting") or {}).get("luminaireGroups", [])
+                if isinstance(group, dict)
+            }
+            modules = space["repeatableModules"]
+            require(
+                isinstance(modules, list)
+                and 1 <= len(modules) <= REPEATABLE_MODULES_MAXIMUM,
+                f"{base}.repeatableModules must be a non-empty array of at most "
+                f"{REPEATABLE_MODULES_MAXIMUM} entries",
+            )
+            seen_module_ids: set[str] = set()
+            total_poses = 0
+            for mod_index, module in enumerate(modules):
+                mod_ctx = f"{base}.repeatableModules[{mod_index}]"
+                require(isinstance(module, dict), f"{mod_ctx} must be an object")
+                exact_keys(
+                    module,
+                    required={"id", "model", "poses"},
+                    optional={
+                        "shadowCutoffMeters",
+                        "bakedIndirect",
+                        "luminaireBindings",
+                    },
+                    context=mod_ctx,
+                )
+                mod_id = module["id"]
+                require(valid_identifier(mod_id), f"{mod_ctx}.id is invalid")
+                require(mod_id not in seen_module_ids, f"{mod_ctx}.id is duplicated: {mod_id}")
+                seen_module_ids.add(mod_id)
+                mod_model_raw = module["model"]
+                mod_model_asset = referenced_asset(base, mod_model_raw, f"repeatableModules[{mod_index}].model")
+                require(
+                    mod_model_asset.lower().endswith(".usdz"),
+                    f"{mod_ctx}.model must be a .usdz asset",
+                )
+                repeatable_module_assets.append(mod_model_asset)
+                if "shadowCutoffMeters" in module:
+                    cutoff = module["shadowCutoffMeters"]
+                    require(
+                        is_finite_number(cutoff)
+                        and 0.0 <= cutoff <= REPEATABLE_MODULE_MAX_SHADOW_CUTOFF_METERS,
+                        f"{mod_ctx}.shadowCutoffMeters must be in [0, {REPEATABLE_MODULE_MAX_SHADOW_CUTOFF_METERS}]",
+                    )
+                mod_luminaire_entities: set[str] = set()
+                if "luminaireBindings" in module:
+                    bindings = module["luminaireBindings"]
+                    require(
+                        isinstance(bindings, list) and 1 <= len(bindings) <= 16,
+                        f"{mod_ctx}.luminaireBindings must be a non-empty array of at most 16 entries",
+                    )
+                    seen_binding_groups: set[str] = set()
+                    for bind_index, binding in enumerate(bindings):
+                        bind_ctx = f"{mod_ctx}.luminaireBindings[{bind_index}]"
+                        require(isinstance(binding, dict), f"{bind_ctx} must be an object")
+                        exact_keys(
+                            binding,
+                            required={"luminaireGroupID", "entities"},
+                            context=bind_ctx,
+                        )
+                        gid = binding["luminaireGroupID"]
+                        require(
+                            isinstance(gid, str)
+                            and gid in luminaire_group_ids
+                            and gid not in seen_binding_groups,
+                            f"{bind_ctx}.luminaireGroupID must reference a unique Room luminaire group",
+                        )
+                        seen_binding_groups.add(gid)
+                        ents = binding["entities"]
+                        require(isinstance(ents, list) and bool(ents), f"{bind_ctx}.entities must be a non-empty array")
+                        for ent in ents:
+                            require_text(ent, f"{bind_ctx}.entities", 200)
+                            require(
+                                ent not in mod_luminaire_entities,
+                                f"{bind_ctx}.entities contains duplicate entity {ent!r}",
+                            )
+                            mod_luminaire_entities.add(ent)
+                if "bakedIndirect" in module:
+                    mod_baked = module["bakedIndirect"]
+                    baked_ctx = f"{mod_ctx}.bakedIndirect"
+                    require(isinstance(mod_baked, dict), f"{baked_ctx} must be an object")
+                    exact_keys(
+                        mod_baked,
+                        required={"entities"},
+                        optional={"layers", "mode", "irradianceScale", "image"},
+                        context=baked_ctx,
+                    )
+                    b_ents = mod_baked["entities"]
+                    require(isinstance(b_ents, list) and bool(b_ents), f"{baked_ctx}.entities must be a non-empty array")
+                    seen_b_ents: set[str] = set()
+                    for ent in b_ents:
+                        require_text(ent, f"{baked_ctx}.entities", 200)
+                        require(ent not in seen_b_ents, f"{baked_ctx}.entities contains duplicate {ent!r}")
+                        require(
+                            ent not in mod_luminaire_entities,
+                            f"{baked_ctx}.entities must be disjoint from luminaireBindings.entities",
+                        )
+                        seen_b_ents.add(ent)
+                    b_mode = mod_baked.get("mode", "radiance")
+                    require(
+                        isinstance(b_mode, str) and b_mode in {"radiance", "irradiance"},
+                        f"{baked_ctx}.mode must be radiance or irradiance",
+                    )
+                    require_16bit_mod = False
+                    if b_mode == "irradiance":
+                        if "irradianceScale" in mod_baked:
+                            irr_scale = mod_baked["irradianceScale"]
+                            require(
+                                is_finite_number(irr_scale) and 0 < irr_scale <= 64,
+                                f"{baked_ctx}.irradianceScale must be in (0, 64]",
+                            )
+                            require_16bit_mod = float(irr_scale) > 1.0
+                        has_img = "image" in mod_baked
+                        has_layers = "layers" in mod_baked
+                        require(
+                            has_img != has_layers,
+                            f"{baked_ctx} with mode=irradiance requires either image or layers, not both",
+                        )
+                    else:
+                        require(
+                            "irradianceScale" not in mod_baked and "image" not in mod_baked,
+                            f"{baked_ctx}.irradianceScale and image require mode=irradiance",
+                        )
+                    allowed_mod_depths = (16,) if require_16bit_mod else (8, 16)
+                    if "image" in mod_baked:
+                        img_raw = mod_baked["image"]
+                        require(
+                            isinstance(img_raw, str) and img_raw.lower().endswith(".png"),
+                            f"{baked_ctx}.image must be a .png path",
+                        )
+                        img_asset = referenced_asset(base, img_raw, f"repeatableModules[{mod_index}].bakedIndirect.image")
+                        require(
+                            0 < infos[img_asset].file_size <= 64 * 1024 * 1024,
+                            f"{img_asset} exceeds the light layer image byte limit",
+                        )
+                        with archive.open(img_asset) as source:
+                            img_data = source.read()
+                        w, h, bd, ct = light_layer_png_info(img_data, img_asset)
+                        require(
+                            ct in (2, 6) and bd in allowed_mod_depths and w <= 4096 and h <= 4096,
+                            f"{img_asset} must be a valid RGB/RGBA PNG within 4096x4096",
+                        )
+                    if "layers" in mod_baked:
+                        b_layers = mod_baked["layers"]
+                        require(
+                            isinstance(b_layers, list) and 1 <= len(b_layers) <= 12,
+                            f"{baked_ctx}.layers must be a non-empty array of at most 12 entries",
+                        )
+                        seen_layer_groups: set[str] = set()
+                        seen_layer_imgs: set[str] = set()
+                        mod_layer_dims = None
+                        for l_index, layer in enumerate(b_layers):
+                            l_ctx = f"{baked_ctx}.layers[{l_index}]"
+                            require(isinstance(layer, dict), f"{l_ctx} must be an object")
+                            exact_keys(layer, required={"luminaireGroupID", "image"}, context=l_ctx)
+                            gid = layer["luminaireGroupID"]
+                            require(
+                                isinstance(gid, str)
+                                and gid in luminaire_group_ids
+                                and gid not in seen_layer_groups,
+                                f"{l_ctx}.luminaireGroupID must reference a unique Room luminaire group",
+                            )
+                            seen_layer_groups.add(gid)
+                            img_raw = layer["image"]
+                            require(
+                                isinstance(img_raw, str)
+                                and img_raw.lower().endswith(".png")
+                                and img_raw not in seen_layer_imgs,
+                                f"{l_ctx}.image must be a unique .png path",
+                            )
+                            seen_layer_imgs.add(img_raw)
+                            img_asset = referenced_asset(
+                                base, img_raw, f"repeatableModules[{mod_index}].bakedIndirect.layers[{l_index}].image"
+                            )
+                            require(
+                                0 < infos[img_asset].file_size <= 64 * 1024 * 1024,
+                                f"{img_asset} exceeds the light layer image byte limit",
+                            )
+                            with archive.open(img_asset) as source:
+                                img_data = source.read()
+                            w, h, bd, ct = light_layer_png_info(img_data, img_asset)
+                            require(
+                                ct in (2, 6) and bd in allowed_mod_depths and w <= 4096 and h <= 4096,
+                                f"{img_asset} must be a valid RGB/RGBA PNG within 4096x4096",
+                            )
+                            if mod_layer_dims is None:
+                                mod_layer_dims = (w, h)
+                            else:
+                                require(
+                                    mod_layer_dims == (w, h),
+                                    f"{baked_ctx}.layers images must share identical pixel dimensions",
+                                )
+                poses = module["poses"]
+                require(
+                    isinstance(poses, list)
+                    and 1 <= len(poses) <= REPEATABLE_MODULE_MAX_POSES_PER_MODULE,
+                    f"{mod_ctx}.poses must be a non-empty array of at most "
+                    f"{REPEATABLE_MODULE_MAX_POSES_PER_MODULE} entries",
+                )
+                total_poses += len(poses)
+                require(
+                    total_poses <= REPEATABLE_MODULE_MAX_TOTAL_POSES,
+                    f"{base}.repeatableModules total poses exceed {REPEATABLE_MODULE_MAX_TOTAL_POSES}",
+                )
+                for pose_index, pose in enumerate(poses):
+                    pose_ctx = f"{mod_ctx}.poses[{pose_index}]"
+                    require(isinstance(pose, dict), f"{pose_ctx} must be an object")
+                    exact_keys(
+                        pose,
+                        required={"position"},
+                        optional={"yawDegrees", "rotationDegrees", "scale", "castShadow"},
+                        context=pose_ctx,
+                    )
+                    pos = pose["position"]
+                    require_number_list(pos, 3, f"{pose_ctx}.position")
+                    require(
+                        all(-REPEATABLE_MODULE_MAX_POSITION_METERS <= v <= REPEATABLE_MODULE_MAX_POSITION_METERS for v in pos),
+                        f"{pose_ctx}.position out of bounds",
+                    )
+                    require(
+                        not ("yawDegrees" in pose and "rotationDegrees" in pose),
+                        f"{pose_ctx} cannot specify both yawDegrees and rotationDegrees",
+                    )
+                    if "yawDegrees" in pose:
+                        yaw = pose["yawDegrees"]
+                        require(
+                            is_finite_number(yaw) and -360.0 <= yaw <= 360.0,
+                            f"{pose_ctx}.yawDegrees must be in [-360, 360]",
+                        )
+                    if "rotationDegrees" in pose:
+                        rot = pose["rotationDegrees"]
+                        require_number_list(rot, 3, f"{pose_ctx}.rotationDegrees")
+                        require(
+                            all(-360.0 <= v <= 360.0 for v in rot),
+                            f"{pose_ctx}.rotationDegrees must be in [-360, 360]",
+                        )
+                    if "scale" in pose:
+                        sc = pose["scale"]
+                        require_number_list(sc, 3, f"{pose_ctx}.scale", positive=True)
+                        require(
+                            all(v <= REPEATABLE_MODULE_MAX_SCALE for v in sc),
+                            f"{pose_ctx}.scale exceeds maximum {REPEATABLE_MODULE_MAX_SCALE}",
+                        )
+                    if "castShadow" in pose:
+                        require(
+                            type(pose["castShadow"]) is bool,
+                            f"{pose_ctx}.castShadow must be a boolean",
+                        )
+        if any(
+            isinstance(item, dict) and item.get("luminaireGroupID") is not None
+            for item in (space.get("ambientAnimations") or [])
+        ):
+            require(
+                parse_version(manifest["minimumAppVersion"], "minimumAppVersion")
+                >= LUMINAIRE_LINKED_ANIMATION_MINIMUM_APP,
+                "ambientAnimations.luminaireGroupID requires minimumAppVersion >= 1.6.3",
+            )
+        if "atmosphericMist" in space:
+            require(
+                parse_version(manifest["minimumAppVersion"], "minimumAppVersion")
+                >= ATMOSPHERIC_MIST_MINIMUM_APP,
+                "atmosphericMist requires minimumAppVersion >= 1.6.3",
+            )
+            mist = space["atmosphericMist"]
+            mist_ctx = f"{base}.atmosphericMist"
+            require(isinstance(mist, dict), f"{mist_ctx} must be an object")
+            exact_keys(
+                mist,
+                required={"startDistanceMeters", "endDistanceMeters"},
+                optional={
+                    "maxOpacity",
+                    "curveExponent",
+                    "horizonHeightMeters",
+                    "heightFalloffMeters",
+                    "tint",
+                    "tintStrength",
+                },
+                context=mist_ctx,
+            )
+            start_d = mist["startDistanceMeters"]
+            end_d = mist["endDistanceMeters"]
+            require(
+                is_finite_number(start_d) and 0.0 <= start_d <= ATMOSPHERIC_MIST_MAX_START_METERS,
+                f"{mist_ctx}.startDistanceMeters must be in [0, {ATMOSPHERIC_MIST_MAX_START_METERS}]",
+            )
+            require(
+                is_finite_number(end_d) and start_d < end_d <= ATMOSPHERIC_MIST_MAX_END_METERS,
+                f"{mist_ctx}.endDistanceMeters must be > startDistanceMeters and <= {ATMOSPHERIC_MIST_MAX_END_METERS}",
+            )
+            if "maxOpacity" in mist:
+                max_op = mist["maxOpacity"]
+                require(
+                    is_finite_number(max_op) and 0.0 <= max_op <= 1.0,
+                    f"{mist_ctx}.maxOpacity must be in [0, 1]",
+                )
+            if "curveExponent" in mist:
+                exp = mist["curveExponent"]
+                lo, hi = ATMOSPHERIC_MIST_CURVE_EXPONENT_RANGE
+                require(
+                    is_finite_number(exp) and lo <= exp <= hi,
+                    f"{mist_ctx}.curveExponent must be in [{lo}, {hi}]",
+                )
+            if "horizonHeightMeters" in mist:
+                hh = mist["horizonHeightMeters"]
+                lo, hi = ATMOSPHERIC_MIST_HORIZON_HEIGHT_RANGE
+                require(
+                    is_finite_number(hh) and lo <= hh <= hi,
+                    f"{mist_ctx}.horizonHeightMeters must be in [{lo}, {hi}]",
+                )
+            if "heightFalloffMeters" in mist:
+                hf = mist["heightFalloffMeters"]
+                require(
+                    is_finite_number(hf) and 0.0 < hf <= ATMOSPHERIC_MIST_MAX_HEIGHT_FALLOFF_METERS,
+                    f"{mist_ctx}.heightFalloffMeters must be in (0, {ATMOSPHERIC_MIST_MAX_HEIGHT_FALLOFF_METERS}]",
+                )
+            if "tint" in mist:
+                tint = mist["tint"]
+                require_number_list(tint, 3, f"{mist_ctx}.tint")
+                lo, hi = ATMOSPHERIC_MIST_TINT_RANGE
+                require(
+                    all(lo <= v <= hi for v in tint),
+                    f"{mist_ctx}.tint components must be in [{lo}, {hi}]",
+                )
+                if "tintStrength" in mist:
+                    ts = mist["tintStrength"]
+                    require(
+                        is_finite_number(ts) and 0.0 <= ts <= 1.0,
+                        f"{mist_ctx}.tintStrength must be in [0, 1]",
+                    )
+            else:
+                require(
+                    "tintStrength" not in mist,
+                    f"{mist_ctx}.tintStrength requires tint",
+                )
         if "spatialAdaptation" in space:
             validate_spatial_adaptation(
                 space["spatialAdaptation"], teleport_ids,
@@ -4789,6 +5168,12 @@ def validate_payload(
                     actual[field] + collision_actual[field] <= limit,
                     f"combined Room USD {label} budget exceeded: {base}",
                 )
+        inspected_module_assets: set[str] = set()
+        for mod_asset in repeatable_module_assets:
+            if mod_asset in inspected_module_assets:
+                continue
+            inspected_module_assets.add(mod_asset)
+            validate_usdz(archive, infos[mod_asset], mod_asset)
 
     external_references = set()
     for experience_id, experience in packages["experiences"].items():

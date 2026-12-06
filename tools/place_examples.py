@@ -43,6 +43,7 @@ FEATURES = (
     'video', 'room-animation', 'water', 'flowing-water', 'shore', 'midground',
     'day-night', 'procedural-sky', 'celestial', 'sound', 'music', 'light-layers',
     'baked-irradiance', 'interactive-states', 'generated-furniture', 'clouds',
+    'cloud-sea', 'repeatable-modules', 'atmospheric-mist',
     'particles', 'room-tv',
 )
 KINDS = {'room', 'view'}

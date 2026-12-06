@@ -429,6 +429,8 @@ def main():
     parser.add_argument('--check', action='store_true', help='Check if the committed snapshot is current')
     parser.add_argument('--asset-output', type=Path,
                         help='Ignored directory for new immutable catalog thumbnails; never use assets/gallery')
+    parser.add_argument('--allow-unreleased-reader', action='store_true',
+                        help='Allow syncing a prepublished reader version before App Store release')
     args = parser.parse_args()
     profile = json.loads((ROOT / 'data/gallery-reader.json').read_text())
     release_previews = json.loads((ROOT / 'data/gallery-preview-releases.json').read_text())
@@ -445,7 +447,7 @@ def main():
         json.loads((ROOT / 'data/gallery-photos.json').read_text()), remote_gallery_asset)
     result = json.loads(fetch(APP_LOOKUP, 2 * 1024 * 1024))['results']
     shipped = next(x['version'] for x in result if x.get('trackId') == 6802168265)
-    if version(profile['appVersion']) > version(shipped):
+    if not args.allow_unreleased_reader and version(profile['appVersion']) > version(shipped):
         raise ValueError('Gallery profile is newer than the publicly available App')
     descriptor = json.loads(fetch(ORIGIN + 'catalog/v3/current.json', 1024 * 1024))
     if descriptor['environment'] != 'production' or descriptor['catalogProtocol'] != 3:

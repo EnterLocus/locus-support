@@ -75,7 +75,7 @@ def _rewrite_tag(part: str, relative: Path, locale: str, catalog: dict[str, str]
         if lower in ATTRIBUTE_NAMES or (tag == 'meta' and lower == 'content' and meta_copy in {
                 'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'}):
             value = _translated_value(value, catalog)
-        elif locale != 'en' and lower in {'href', 'src'}:
+        elif locale != 'en' and lower in {'href', 'src', 'poster'}:
             value = _local_url(value, relative, locale)
         return f'{name}={quote}{value}{quote}'
 

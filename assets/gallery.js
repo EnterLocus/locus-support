@@ -17,6 +17,10 @@
     const extras = [...app.querySelectorAll('[data-gallery-example-extra]')];
     const moreExamples = app.querySelector('[data-gallery-more-examples]');
     const placesSection = app.querySelector('[data-gallery-places]');
+    const scenesSection = app.querySelector('[data-gallery-scenes]');
+    const sceneCards = [...app.querySelectorAll('[data-gallery-scene-card]')];
+    const sceneSeriesCards = [...app.querySelectorAll('[data-gallery-scene-series-card]')];
+    const scenesStatus = app.querySelector('[data-gallery-scenes-status]');
     const toggles = new Set(['animated', 'sound', 'example']);
     const groups = new Map();
     const active = { type: 'all', access: 'all', animated: false, sound: false, example: false };
@@ -33,12 +37,27 @@
       });
     }
     for (const button of modeButtons) {
-      button.addEventListener('click', () => { active.type = button.dataset.value; render(); });
+      button.addEventListener('click', () => {
+        active.type = button.dataset.value;
+        if (active.type === 'scene') {
+          history.replaceState(history.state, '', location.pathname + location.search + '#scenes');
+        } else if (location.hash === '#scenes') {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+        render();
+      });
     }
     search?.addEventListener('input', render);
     resetters.forEach(button => button.addEventListener('click', reset));
     // `?examples` opens the Gallery with only downloadable examples shown.
     if (groups.has('example') && new URLSearchParams(location.search).has('examples')) active.example = true;
+    if (scenesSection && (location.hash === '#scenes' || new URLSearchParams(location.search).has('scenes'))) active.type = 'scene';
+    window.addEventListener('hashchange', () => {
+      if (scenesSection && location.hash === '#scenes' && active.type !== 'scene') {
+        active.type = 'scene';
+        render();
+      }
+    });
 
     function syncExampleURL() {
       const params = new URLSearchParams(location.search);
@@ -66,7 +85,36 @@
     }
 
     function render() {
-      const narrowed = Boolean((search?.value || '').trim()) || active.access !== 'all' || active.animated || active.sound || active.example;
+      const isSceneMode = active.type === 'scene' && Boolean(scenesSection);
+      const query = (search?.value || '').trim().toLocaleLowerCase();
+      const narrowed = Boolean(query) || active.access !== 'all' || active.animated || active.sound || active.example;
+      if (isSceneMode) {
+        placesSection.hidden = true;
+        if (moreExamples) moreExamples.hidden = true;
+        scenesSection.hidden = false;
+        const sceneNarrowed = Boolean(query) || active.access !== 'all';
+        let scenesVisible = 0;
+        sceneCards.forEach(card => {
+          const matchQuery = !query || card.dataset.search.includes(query);
+          const matchAccess = active.access === 'all' || card.dataset.access === active.access;
+          const show = matchQuery && matchAccess;
+          card.hidden = !show;
+          if (show) scenesVisible += 1;
+        });
+        sceneSeriesCards.forEach(card => { card.hidden = sceneNarrowed; });
+        if (scenesStatus) {
+          scenesStatus.textContent = scenesStatus.dataset.galleryCount.replace('{count}', String(scenesVisible));
+        }
+        for (const [group, groupButtons] of groups) {
+          groupButtons.forEach(button => {
+            const selected = toggles.has(group) ? active[group] : active[group] === button.dataset.value;
+            button.setAttribute('aria-pressed', String(selected));
+          });
+        }
+        modeButtons.forEach(button => button.setAttribute('aria-pressed', String(active.type === button.dataset.value)));
+        return;
+      }
+      if (scenesSection) scenesSection.hidden = true;
       if (narrowed !== previousNarrowed) {
         // Move the actual nodes so visual order and keyboard order agree.
         grid.replaceChildren(...(narrowed ? [...recentOrder, ...seriesCards] : foldedOrder));

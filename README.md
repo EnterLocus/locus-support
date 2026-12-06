@@ -90,8 +90,14 @@ use protocol floor `1.5.1` (Locus 1.6.0+) and Complete Package v2; Room baked
 irradiance lightmaps (`lighting.bakedIndirect.mode: "irradiance"`, bundled
 baker `.agents/skills/build-original-locus-room/scripts/bake_irradiance.py` and
 photometry audit `audit_lighting_photometry.py`) and View `ambientAnimations` /
-`interactiveStates` use protocol floor `1.5.2` (Locus 1.6.0+). See the
-[Complete Package v2 guide](reference/locusplace-format.md#room-interactive-states)
+`interactiveStates` use protocol floor `1.5.2` (Locus 1.6.0+). Locus 1.7.0+
+(protocol floor `1.6.3`) adds **Scenes** (`catalog/scenes/<id>/scene.json`,
+schema [`schemas/locusplace-scene-v1.schema.json`](schemas/locusplace-scene-v1.schema.json)
+and public skill [`.agents/skills/build-a-locus-scene/`](.agents/skills/build-a-locus-scene/SKILL.md)),
+View 3D volumetric `cloudSea` and `weatherCloudsDefaultVisible`, and Room
+`repeatableModules`, `atmosphericMist`, and luminaire-linked
+`ambientAnimations`. See the
+[Complete Package v2 guide](reference/locusplace-format.md#scenes-catalogscenesscene-idscenejson-app-163)
 and the skill's
 [Lighting and glass](.agents/skills/build-original-locus-room/references/lighting-and-glass.md)
 and [Room interactive states](.agents/skills/build-original-locus-room/references/room-interactive-states.md)
