@@ -15,6 +15,12 @@
     .studio-inline-icon { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -.16em; margin-inline: .12rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .studio-shortcut-table td:first-child { white-space: nowrap; width: 34%; }
     .bar-icon-card .studio-kbd { margin-left: .35rem; font-size: .72rem; }
+    .studio-download-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
+    .studio-download-btn { display: inline-flex; align-items: center; gap: .75rem; min-height: 46px; padding: .65rem 1.35rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: .92rem; font-weight: 500; text-decoration: none; transition: transform .16s ease, opacity .16s ease; }
+    .studio-download-btn:hover { opacity: .9; transform: translateY(-1px); }
+    .studio-download-btn:active { transform: translateY(0); }
+    .studio-download-btn span { font-size: 1rem; line-height: 1; }
+    .studio-download-meta { color: var(--muted); font-size: .84rem; }
   </style>
 </head>
 <body>
@@ -25,6 +31,10 @@
       <p class="kicker">Creator workbench · macOS</p>
       <h1>Preview and iterate with Locus Studio.</h1>
       <p>Locus Studio is the native macOS RealityKit companion for building Rooms, Views, and Scenes. Preview AI-generated builds at full fidelity, author and export portable Scene packages, circle issues into structured agent feedback, and stream live Temporary previews to Apple Vision Pro without manual re-imports.</p>
+      <div class="studio-download-row">
+        <a class="studio-download-btn" href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.0-b12/LocusStudio-1.0-b12.dmg">Download Locus Studio (.dmg) <span aria-hidden="true">↓</span></a>
+        <span class="studio-download-meta">Apple Silicon · macOS 27+ · Signed &amp; notarized DMG</span>
+      </div>
     </header>
 
     <nav class="tutorial-toc" aria-label="On this page">
