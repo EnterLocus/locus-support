@@ -44,6 +44,10 @@
         },
         "experienceIDs": {
           "$ref": "#/$defs/identifiers"
+        },
+        "sceneIDs": {
+          "$ref": "#/$defs/identifiers",
+          "description": "Optional unique Scene IDs owned by the ZIP (`catalog/scenes/<id>/scene.json`). Requires minimumAppVersion >= 1.6.3 when non-empty."
         }
       }
     },

@@ -73,7 +73,14 @@ COLLECTIONS = {
     "destinations": ("destinationIDs", "destination.json"),
     "spaces": ("spaceIDs", "space.json"),
     "experiences": ("experienceIDs", "experience.json"),
+    "scenes": ("sceneIDs", "scene.json"),
 }
+SCENE_MINIMUM_APP = (1, 6, 3)
+SCENE_TITLE_MAX = 80
+SCENE_DESCRIPTION_MAX = 200
+SCENE_MAX_CUSTOM_SEATS = 16
+SCENE_MAX_CUSTOM_AUDIO_BYTES = 32 * 1024 * 1024
+SCENE_AUDIO_EXTENSIONS = frozenset({"m4a", "aac", "mp3", "wav", "caf"})
 IDENTIFIER_CHARS = frozenset(
     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-"
 )
@@ -351,10 +358,13 @@ def validate_envelope(data: bytes, current_app_version: str) -> dict[str, Any]:
     exact_keys(
         contents,
         required={"destinationIDs", "spaceIDs", "experienceIDs"},
+        optional={"sceneIDs"},
         context="contents",
     )
     all_ids = []
-    for field in ("destinationIDs", "spaceIDs", "experienceIDs"):
+    for field in ("destinationIDs", "spaceIDs", "experienceIDs", "sceneIDs"):
+        if field == "sceneIDs" and field not in contents:
+            continue
         values = contents[field]
         require(isinstance(values, list), f"contents.{field} must be an array")
         require(all(valid_identifier(item) for item in values), f"contents.{field} has invalid ID")
@@ -3149,7 +3159,7 @@ def validate_payload(
     sun_heuristic_findings = []
     contents = manifest["contents"]
     declared = {
-        collection: set(contents[field])
+        collection: set(contents.get(field) or [])
         for collection, (field, _) in COLLECTIONS.items()
     }
     for path in infos:
@@ -3173,8 +3183,9 @@ def validate_payload(
             require(path in infos, f"missing Package-v2 manifest: {path}")
             value = json_cache.get(path)
             require(value is not None, f"Package-v2 manifest was not decoded: {path}")
-            require(type(value.get("formatVersion")) is int and value["formatVersion"] == 2,
-                    f"{path} must use Package-v2")
+            expected_version = 1 if collection == "scenes" else 2
+            require(type(value.get("formatVersion")) is int and value["formatVersion"] == expected_version,
+                    f"{path} must use formatVersion {expected_version}")
             require(value.get("id") == package_id, f"{path} has mismatched ID")
             require_text(value.get("title"), f"{path}.title", 10_000)
             packages[collection][package_id] = value
@@ -4834,6 +4845,111 @@ def validate_payload(
             + ".".join(map(str, OPTIONAL_VIEW_OPENINGS_MINIMUM_APP)),
         )
 
+    if packages["scenes"]:
+        require(
+            parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= SCENE_MINIMUM_APP,
+            "scenes require minimumAppVersion >= " + ".".join(map(str, SCENE_MINIMUM_APP)),
+        )
+    for scene_id, scene in packages["scenes"].items():
+        base_dir = f"catalog/scenes/{scene_id}"
+        base = f"{base_dir}/scene.json"
+        require_text(scene.get("title"), f"{base}.title", SCENE_TITLE_MAX)
+        description = scene.get("description")
+        if description is not None:
+            require(isinstance(description, str), f"{base}.description must be a string")
+            if description:
+                require_text(description, f"{base}.description", SCENE_DESCRIPTION_MAX)
+        room_id = scene.get("roomID")
+        if room_id is not None:
+            require(valid_identifier(room_id), f"{base}.roomID is invalid")
+            if room_id not in packages["spaces"]:
+                external_references.add(room_id)
+        view_id = scene.get("viewID")
+        require(valid_identifier(view_id), f"{base}.viewID is invalid")
+        if view_id not in packages["destinations"]:
+            external_references.add(view_id)
+        seat_id = scene.get("seatID")
+        if seat_id is not None:
+            require(valid_identifier(seat_id), f"{base}.seatID is invalid")
+        day_cycle_mode = scene.get("dayCycleMode")
+        if day_cycle_mode is not None:
+            require(day_cycle_mode in {"followSystem", "fixed"}, f"{base}.dayCycleMode is invalid")
+        fixed_hour = scene.get("fixedHour")
+        if fixed_hour is not None:
+            require(is_finite_number(fixed_hour) and 0 <= fixed_hour < 24,
+                    f"{base}.fixedHour must be in [0, 24)")
+            if day_cycle_mode is not None:
+                require(day_cycle_mode == "fixed",
+                        f"{base}.fixedHour requires dayCycleMode=fixed")
+        provenance_rel = scene.get("provenance")
+        require(provenance_rel is not None, f"{base}.provenance is required")
+        provenance_path = referenced_asset(base_dir, provenance_rel, "provenance")
+        require(infos[provenance_path].file_size <= PROVENANCE_BYTES,
+                f"provenance budget exceeded: {provenance_path}")
+        validate_provenance(
+            decoded_member(archive, infos[provenance_path], provenance_path),
+            provenance_path,
+        )
+        if scene.get("thumbnail") is not None:
+            thumb_path = referenced_asset(base_dir, scene["thumbnail"], "thumbnail")
+            dimensions = archive_image_dimensions(
+                archive, infos[thumb_path], thumb_path, allow_exr=False)
+            total_pixels = add_pixels(
+                total_pixels, dimensions, thumb_path,
+                maximum_dimension=IMAGE_DIMENSION, maximum_total=TOTAL_IMAGE_PIXELS,
+            )
+        overrides = scene.get("overrides")
+        if overrides is not None:
+            require(isinstance(overrides, dict), f"{base}.overrides must be an object")
+            custom_seats = overrides.get("customSeats")
+            if custom_seats is not None:
+                require(isinstance(custom_seats, list) and len(custom_seats) <= SCENE_MAX_CUSTOM_SEATS,
+                        f"{base}.overrides.customSeats exceeds limit")
+                seen_seat_ids: set[str] = set()
+                for seat_index, seat in enumerate(custom_seats):
+                    seat_ctx = f"{base}.overrides.customSeats[{seat_index}]"
+                    require(isinstance(seat, dict), f"{seat_ctx} must be an object")
+                    sid = seat.get("id")
+                    require(valid_identifier(sid), f"{seat_ctx}.id is invalid")
+                    require(sid not in seen_seat_ids, f"{seat_ctx}.id is duplicated: {sid}")
+                    seen_seat_ids.add(sid)
+                    require_text(seat.get("title"), f"{seat_ctx}.title", SCENE_TITLE_MAX)
+                    pos = seat.get("positionMeters")
+                    require(isinstance(pos, list) and len(pos) == 3 and all(is_finite_number(v) for v in pos),
+                            f"{seat_ctx}.positionMeters must be 3 finite numbers")
+                    yaw = seat.get("yawDegrees", 0)
+                    require(is_finite_number(yaw), f"{seat_ctx}.yawDegrees must be finite")
+                    eye_h = seat.get("eyeHeightMeters", 1.2)
+                    require(is_finite_number(eye_h) and 0.3 <= eye_h <= 3.0,
+                            f"{seat_ctx}.eyeHeightMeters must be in [0.3, 3.0]")
+            music = overrides.get("roomMusicOverride")
+            if music is not None:
+                require(isinstance(music, dict), f"{base}.overrides.roomMusicOverride must be an object")
+                mode = music.get("mode")
+                require(mode in {"off", "track", "custom"}, f"{base}.overrides.roomMusicOverride.mode is invalid")
+                if mode == "off":
+                    require(music.get("trackID") is None and music.get("path") is None,
+                            f"{base}.overrides.roomMusicOverride off mode must not set trackID or path")
+                elif mode == "track":
+                    track_id = music.get("trackID")
+                    require(isinstance(track_id, str) and "/" in track_id and music.get("path") is None,
+                            f"{base}.overrides.roomMusicOverride.trackID must be <spaceID>/<sourceID>")
+                else:
+                    require(music.get("trackID") is None,
+                            f"{base}.overrides.roomMusicOverride custom mode must not set trackID")
+                    audio_rel = music.get("path")
+                    audio_path = referenced_asset(base_dir, audio_rel, "overrides.roomMusicOverride.path")
+                    ext = PurePosixPath(audio_path).suffix.lstrip(".").lower()
+                    require(ext in SCENE_AUDIO_EXTENSIONS,
+                            f"{base}.overrides.roomMusicOverride.path has unsupported audio extension: {ext}")
+                    audio_size = infos[audio_path].file_size
+                    require(0 < audio_size <= SCENE_MAX_CUSTOM_AUDIO_BYTES,
+                            f"{base}.overrides.roomMusicOverride.path exceeds 32 MiB audio budget")
+                    gain = music.get("gain")
+                    if gain is not None:
+                        require(is_finite_number(gain) and 0 <= gain <= 1,
+                                f"{base}.overrides.roomMusicOverride.gain must be in [0, 1]")
+
     payload_files = set(infos) - {"locusplace.json"}
     unreferenced = sorted(payload_files - referenced_files)
     require(
@@ -4859,6 +4975,7 @@ def validate_payload(
         "views": len(packages["destinations"]),
         "rooms": len(packages["spaces"]),
         "experiences": len(packages["experiences"]),
+        "scenes": len(packages["scenes"]),
         "externalReferences": sorted(external_references),
         "warnings": warnings,
         "sunHeuristicFindings": sun_heuristic_findings,
@@ -5033,11 +5150,13 @@ def main(argv: list[str] | None = None) -> int:
     if arguments.json:
         print(json.dumps(summary, indent=2, sort_keys=True))
     else:
+        scene_count = summary.get("scenes", 0)
+        scene_suffix = f", {scene_count} Scene" if scene_count else ""
         print(
             "VALID "
             f"{summary['packageID']}@{summary['contentVersion']} "
             f"({summary['views']} View, {summary['rooms']} Room, "
-            f"{summary['experiences']} Experience)"
+            f"{summary['experiences']} Experience{scene_suffix})"
         )
         for warning in summary["warnings"]:
             print("WARNING: " + warning, file=sys.stderr)

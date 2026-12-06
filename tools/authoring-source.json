@@ -1,18 +1,23 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "efdd49f9bbf3914e729de1939a143cde1a54da3b",
+  "sourceCommit": "c3bdce7564457b52eaac01328f712f840c65e502",
   "files": [
     {
       "source": "scripts/pack_locusplace.py",
       "target": "tools/pack_locusplace.py",
-      "sourceSHA256": "4c5e63d53c20d4569ab088ae3a08cd8e22880b4e31ea33193820b5e5a0446fe9"
+      "sourceSHA256": "1384885361b32e0d6b710fd9d8e92c3e425600588013b4e24f041934a5023bbd"
     },
     {
       "source": "scripts/validate_locusplace.py",
       "target": "tools/validate_locusplace.py",
-      "sourceSHA256": "3c076ae80cc97eecbdbb20ae1ff5a4613b2d7110922eb2da06a0197c27cbcec6",
-      "publicSHA256": "65eb685ea396be88b614238dd507f24525ab15f6f9a309844b8a59fd83136033",
+      "sourceSHA256": "ee72f54361e0f9ea89bd818e83fa17177bc3d73f9cd0f81758d13563952ceca6",
+      "publicSHA256": "ed3e69c5d7997379033aae9046acabdfb31e5004c33faa07b88f30cafa8a9e9f",
       "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check"
+    },
+    {
+      "source": "scripts/locus_preview.py",
+      "target": "tools/locus_preview.py",
+      "sourceSHA256": "a1dc98cbf252540fc6720f02e4b502cd0368bcb653f956ffc89ecacb45dba102"
     },
     {
       "source": "scripts/black_hole_view.py",
@@ -132,7 +137,12 @@
     {
       "source": "docs/schemas/locusplace-v1.schema.json",
       "target": "schemas/locusplace-v1.schema.json",
-      "sourceSHA256": "fe38b78f773e8788447619c3f2a2925f960413e36828f3cacf230bc42acf9e53"
+      "sourceSHA256": "fc97f17115431bc40b39484993cc89bebf38d469e9882218b9227db93ce72f9c"
+    },
+    {
+      "source": "docs/schemas/locusplace-scene-v1.schema.json",
+      "target": "schemas/locusplace-scene-v1.schema.json",
+      "sourceSHA256": "260e28d6300944eb62e39ab6209928e6ac01e5637326c39b530da4a27abeee42"
     },
     {
       "source": "docs/schemas/locusplace-provenance-v1.schema.json",
@@ -172,7 +182,7 @@
     {
       "source": "scripts/validate_locus_asset.py",
       "target": "tools/validate_locus_asset.py",
-      "sourceSHA256": "d1f5d573b24e73d995e17f00bdad9f850d74e870069f652d9a7f567dd3a7d2b8",
+      "sourceSHA256": "b1fe9f7dbd1d41c0c87372987af891dfc789d20d75314741964f61ee86378fc3",
       "publicSHA256": "9c7d4fc5d963934a96e1531b41a23a484dd0ab4894bb142a068cddc0e907ab43",
       "adaptation": "Standalone public Swift USD binding inspection"
     }
