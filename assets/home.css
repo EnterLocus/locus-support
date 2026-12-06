@@ -55,6 +55,7 @@
 /* Featured Locus Studio for Mac section: light warm stone ground alternating between dark Create and Closing. */
 .home-page .studio { background:#eae8e1; color:#20231e; --bg:#eae8e1; --ink:#20231e; --line-strong:#a5a79e; padding-block:92px 56px; }
 .home-page .studio .eyebrow { color:#59634e; margin-bottom:14px; }
+.home-page .studio .heading-aside { max-width:480px; }
 .home-page .studio .heading-aside p { color:#45493f; }
 .home-page .studio-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; margin-top:20px; }
 .home-page .studio-actions .link { margin-top:0; }
