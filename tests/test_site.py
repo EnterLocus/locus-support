@@ -890,6 +890,8 @@ class PublicSiteTests(unittest.TestCase):
                 "fc9dee506d5428afcaceebfeba157b7c77c3aa788fca5e6174a025eb4f298020",
             "locus-1.7-hero-poster.jpg":
                 "b34c8cc41072a3790a79a3fef35b349d5f532010eb2c54bc000a8ea02e95b08c",
+            "locus-1.7-scenes-poster.jpg":
+                "a6d88594a0e3ea513f5db5daa2a4174b4803bd7a51b0f92661c8906af49fc2a9",
         }
         promo_root = ROOT / "assets" / "promo"
         self.assertEqual({path.name for path in promo_root.iterdir()
@@ -902,13 +904,12 @@ class PublicSiteTests(unittest.TestCase):
         self.assertEqual(parser.videos, [])
         self.assertEqual(parser.sources, [])
         self.assertEqual(parser.tracks, [])
-        self.assertIn('href="https://media.enterlocus.net/promo/locus-1.7-film-1080p.mp4"', homepage)
-        self.assertIn('data-promo-video="https://media.enterlocus.net/promo/locus-1.7-film-1080p.mp4"', homepage)
+        self.assertIn('href="https://www.youtube.com/watch?v=dcDC2-QCoPQ"', homepage)
         self.assertIn("./assets/promo/locus-1.7-hero-poster.jpg", homepage)
         self.assertNotIn("q7mVdPEqJ2o", homepage)
         self.assertNotIn("NJuKWTs2BRw", homepage)
         self.assertIn('aria-label="Play Locus promotional video"', homepage)
-        self.assertIn("https://media.enterlocus.net/promo/locus-1.7-film-1080p.mp4", parser.links)
+        self.assertIn("https://www.youtube.com/watch?v=dcDC2-QCoPQ", parser.links)
         self.assertNotIn("./assets/promo/locus-promo-31s.mp4", homepage)
         self.assertNotIn("Watch the video directly.", homepage)
         # The 1.2 hero film has no Apple Vision Pro desk section, so the
@@ -1171,6 +1172,8 @@ class PublicSiteTests(unittest.TestCase):
         article = (ROOT / "whats-new/1-7-0/index.html").read_text()
         for phrase in ["Move", "Scenes", "3D Cloud Sea", "Locus Studio", "For authors"]:
             self.assertIn(phrase, article)
+        self.assertIn('data-youtube-id="hVtAMKOGhj0"', article)
+        self.assertIn("https://www.youtube.com/watch?v=hVtAMKOGhj0", article)
         self.assertIn("../1-6-1/", article)
         previous = (ROOT / "whats-new/1-6-1/index.html").read_text()
         self.assertIn("../1-7-0/", previous)
