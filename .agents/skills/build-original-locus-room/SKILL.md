@@ -254,11 +254,28 @@ A passing archive remains narrower evidence than physical-device acceptance.
 
 ## 4. Check the exact archive on Apple Vision Pro and iterate
 
-The creator imports the exact checked Package v2 archive from Files or a direct
-HTTPS URL on a physical Apple Vision Pro. In **Preview in 3D**, inspect the
-full model, materials, bounds, and thumbnail relationship. Pair the Room with
-a View, enter Virtual Space, and check actual appearance, scale, reach,
-readability, comfort, and lighting in the intended conditions.
+After `tools/check_room.py` passes, **by default always** drop an atomic
+real-file copy via APFS zero-copy clone (`cp -c <src> <dir>/.<package-id>.tmp
+|| cp <src> <dir>/.<package-id>.tmp; mv -f <dir>/.<package-id>.tmp
+<dir>/<package-id>.locusplace`) into Locus Studio's drop folder
+(`~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/<package-id>.locusplace`
+when installed, else `~/LocusPreview/<package-id>.locusplace`; overridable via
+`LOCUS_PREVIEW_DIR`). **Never** use `ln -s` pointing outside the container
+(macOS App Sandbox blocks external symlinks with `EPERM`, causing Locus Studio
+to mark the preview card `invalid`). Locus Studio
+(<https://enterlocus.com/locus-studio/>) watches that folder for instant
+desktop 3D preview, live streaming to paired Apple Vision Pro headsets (Locus
+1.6.3+) and remote Macs, and writes structured review rounds back to
+`<preview-dir>/_feedback/<package-id>/latest.json`. Skip only if the creator
+explicitly opts out; the preview drop folder is purely disposable and never a
+source input.
+
+Alternatively (or on earlier Locus versions), the creator imports the exact
+checked Package v2 archive from Files or a direct HTTPS URL on a physical Apple
+Vision Pro. In **Preview in 3D**, inspect the full model, materials, bounds,
+and thumbnail relationship. Pair the Room with a View, enter Virtual Space, and
+check actual appearance, scale, reach, readability, comfort, and lighting in
+the intended conditions.
 
 Try every declared seat: its forward view, full surround, headroom, footroom,
 focal point, clipping, facing direction, and usable path. For every desk-backed

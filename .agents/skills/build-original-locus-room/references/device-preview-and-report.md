@@ -8,7 +8,22 @@ Simulator.
 
 ## Preview on device
 
-1. Import the Package v2 archive from Files or a direct HTTPS URL.
+1. **Default Mac Live Preview (Locus Studio, Locus 1.6.3+):** After passing
+   `tools/check_room.py`, drop an atomic real-file copy via APFS zero-copy
+   clone (`cp -c <src> <dir>/.<package-id>.tmp || cp <src> <dir>/.<package-id>.tmp;
+   mv -f <dir>/.<package-id>.tmp <dir>/<package-id>.locusplace` — **never**
+   `ln -s` pointing outside the App Sandbox, which Locus Studio rejects as
+   `invalid`) into
+   `~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/<package-id>.locusplace`
+   when Locus Studio is installed, else `~/LocusPreview/<package-id>.locusplace`
+   (overridable via `LOCUS_PREVIEW_DIR`). Locus Studio
+   (<https://enterlocus.com/locus-studio/>) previews it live on Mac, streams it
+   to paired Apple Vision Pro headsets (**Imports → Preview from Mac** with the
+   6-digit PIN), and drops creator markup rounds back into
+   `<preview-dir>/_feedback/<package-id>/latest.json` (the preview drop folder
+   is disposable and never a build input). On earlier Locus versions or without
+   local Wi-Fi preview, import the exact `.locusplace` archive from Files or a
+   direct HTTPS URL.
 2. Open the Room card's **Preview in 3D** and inspect the full model, its
    materials, bounds, and thumbnail relationship.
 3. Pair it with a View and enter Virtual Space.
