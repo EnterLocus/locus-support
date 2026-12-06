@@ -29,7 +29,8 @@
 .home-page .closing-bottom .legal-note { font-size:9px; max-width:55ch; }
 @media(max-width:1100px) { .home-page.menu-open .site-header { left:0; width:100%; position:fixed; } }
 @media(max-width:639px) {
- .home-page .hero-foot .whats-new-latest { display:inline-flex; margin-top:10px; }
+ .home-page .hero-foot { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+ .home-page .hero-foot .whats-new-latest { display:inline-flex; margin-top:0; }
  .home-page .hero-foot>span { font-size:10px; }
  .home-page .actions .app-store-link { justify-content:center; width:max-content; }
  .home-page .actions .film-link { width:max-content; border:0; padding-left:0; }
@@ -45,3 +46,9 @@
 .home-page .closing nav a { color:#c3c6cc; }
 .home-page .closing nav a:hover { color:#f4f5f7; }
 .home-page .closing .legal-note { color:#969ca5; }
+.promo-video-dialog { padding:0; border:0; border-radius:16px; background:#000; width:min(92vw,1120px); max-width:none; overflow:hidden; position:relative; }
+.promo-video-dialog::backdrop { background:rgba(0,0,0,.82); backdrop-filter:blur(8px); }
+.promo-video-dialog video { display:block; width:100%; height:auto; max-height:86vh; background:#000; }
+.promo-video-close { position:absolute; top:12px; right:12px; z-index:2; width:40px; height:40px; border:1px solid rgba(255,255,255,.28); border-radius:999px; background:rgba(17,17,17,.72); color:#fff; font-size:24px; line-height:1; display:grid; place-items:center; }
+.promo-video-close:hover { background:rgba(17,17,17,.92); }
+.home-page .create-links { flex-wrap:wrap; gap:14px 28px; }

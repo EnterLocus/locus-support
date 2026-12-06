@@ -11,13 +11,18 @@
       "source": "scripts/validate_locusplace.py",
       "target": "tools/validate_locusplace.py",
       "sourceSHA256": "ee72f54361e0f9ea89bd818e83fa17177bc3d73f9cd0f81758d13563952ceca6",
-      "publicSHA256": "ed3e69c5d7997379033aae9046acabdfb31e5004c33faa07b88f30cafa8a9e9f",
+      "publicSHA256": "506c68f8451ef761aa5cfd9cc0add134944434e32db3098e5776ebf334c738a2",
       "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check"
     },
     {
       "source": "scripts/locus_preview.py",
       "target": "tools/locus_preview.py",
       "sourceSHA256": "a1dc98cbf252540fc6720f02e4b502cd0368bcb653f956ffc89ecacb45dba102"
+    },
+    {
+      "source": "scripts/cloud_sea_contract.py",
+      "target": "tools/cloud_sea_contract.py",
+      "sourceSHA256": "09c9d474ca90122de0a06efc56f91e9e970de92abbbe23c0f461e46926e3f8c9"
     },
     {
       "source": "scripts/black_hole_view.py",

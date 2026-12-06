@@ -747,6 +747,25 @@ python3 tools/validate_locusplace.py --current-app-version 1.6.0 MyView.locuspla
 See [View sky radius, midground animations, and interactive states](locus-asset-format/#view-sky-radius-midground-animations-and-interactive-states-locus-160-protocol-151152)
 for complete constraints.
 
+### 3D Cloud Sea, Room repeatable modules, and atmospheric mist (Locus 1.7.0+, protocol 1.6.3)
+
+Locus 1.7.0 (protocol floor `1.6.3`) adds four complete-package capabilities for large-scale Views and monumental Rooms:
+
+- **View `cloudSea`** (`locus.view.cloud-sea.v1`): continuous 360° volumetric 3D cloud sea with displaced base deck, layered feathering shells, 24-hour `sunPath` solar/lunar lighting, optional heightfield `contact` map around View midground, and live Cloud Altitude / Cloud Coverage / Solid Cloud Layer controls in Current Place. Cannot coexist with root `water`, `shore`, `midground.water`, painted `clouds`, `celestial`, `nearOrbit`, or `blackHole`.
+- **View `weatherCloudsDefaultVisible`**: optional boolean on `destination.json` selecting whether volumetric 3D weather clouds start visible for that View (defaults to `false` when omitted).
+- **Room `repeatableModules`** (`locus.room.repeatable-modules.v1`): instances up to 16 reusable USDZ assemblies across up to 256 poses per module (512 total poses) while sharing one mesh, texture, and baked-irradiance allocation per module, with automatic `shadowCutoffMeters` (default `30.0` m) shadow skipping on distant bays and optional per-module `bakedIndirect` and `luminaireBindings`.
+- **Room `atmosphericMist`** (`locus.room.atmospheric-mist.v1`): world-space distance-attenuated horizon mist (`startDistanceMeters`, `endDistanceMeters`, optional `maxOpacity`, `curveExponent`, `horizonHeightMeters`, `heightFalloffMeters`, `tint`, `tintStrength`) evaluated in Room shaders so distant colonnades and towers fade seamlessly into the active View sky.
+- **Room `ambientAnimations[].luminaireGroupID`**: optional luminaire group link so an ambient Room animation (such as a revolving lighthouse lamp or beam) tracks that luminaire group's on/off state.
+
+Validate archives using any of these capabilities against `1.7.0` (or the `1.6.3` protocol floor):
+
+```sh
+python3 tools/pack_locusplace.py --current-app-version 1.7.0 MyEditablePlace MyPlace.locusplace
+python3 tools/validate_locusplace.py --current-app-version 1.7.0 MyPlace.locusplace
+```
+
+See [3D Cloud Sea, repeatable modules, and atmospheric mist](locus-asset-format/#3d-cloud-sea-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163) in the field reference for every field, range, and coexistence rule.
+
 ## Required provenance
 
 Every imported Destination and Space points to a provenance JSON document.

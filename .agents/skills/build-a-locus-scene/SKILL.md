@@ -1,0 +1,187 @@
+---
+name: build-a-locus-scene
+description: Plan, compose, validate, preview, and package Locus Scenes (`catalog/scenes/<scene-id>/scene.json` in `.locusplace` archives, Locus 1.7.0 / protocol 1.6.3+) — pure-recipe Room + View pairings, Room Portal presets, fixed solar hours, sparse lighting/sky/cloud overrides, custom seats, optional custom Room Music loops, and multi-Scene or combined packages with live Locus Studio preview. Excludes building 3D Room geometry (`build-original-locus-room`) or View skyboxes (`build-a-view`).
+---
+
+# Build a Locus Scene
+
+Compose, validate, preview, and package reusable **Locus Scenes** inside a
+Package v2 `.locusplace` archive (Locus 1.7.0+, protocol floor `1.6.3`).
+
+A **Scene** pairs a **Room** (`roomID`, or omit/`null` for **Room Portal / Your
+Room**) with a **View** (`viewID`), plus an optional starting seat, solar time
+policy (`followSystem` or `fixed` hour), sparse lighting/sky/cloud/sound
+overrides, up to 16 custom seats, an optional custom Room Music loop, and a
+preview thumbnail.
+
+This public skill and its schemas/tools live in `EnterLocus/locus-support` under
+Apache-2.0. No private app source or internal catalog paths are required.
+
+## Why Scenes are lightweight and shareable
+
+- **Zero import-slot cost for pure-recipe and light-asset Scenes:** When a
+  `.locusplace` has `"destinationIDs": []` and `"spaceIDs": []`, importing it
+  does **not** consume Free Room/View import slots and has no Scene count cap.
+- **Graceful dependency resolution:** A Scene may reference built-in Rooms/Views
+  (such as `space.atrium-loft`, `space.courtyard-gallery`,
+  `space.horizon-atelier`, `destination.autumn-hill-view`), Official Library
+  IDs (browse IDs on <https://enterlocus.com/gallery/>), previously imported
+  custom Places, or custom Rooms/Views bundled inside the same `.locusplace`.
+  Missing Library dependencies offer normal **Download** / **Unlock** inside
+  **Places › Scenes** rather than failing import.
+- **Non-destructive overrides:** Everything inside `overrides` applies only
+  while the Scene is active and never overwrites the visitor's global Room or
+  View defaults.
+
+## Choose your Scene packaging shape
+
+| Shape | `contents` in `locusplace.json` | Typical size | When to use |
+|---|---|---|---|
+| **1. Pure-recipe Scene** | `sceneIDs: ["scene.<id>"]`, `spaceIDs: []`, `destinationIDs: []` | `< 50 KB` (or `~200 KB` with thumbnail) | Sharing a curated pairing of built-in, Library, or already-imported Room + View with time, lighting, seat, or cloud mood |
+| **2. Light-asset Scene** | `sceneIDs: ["scene.<id>"]`, optional `thumbnail.jpg` + `music.m4a` (`<= 32 MiB`) | `1–15 MB` | Same as above, adding a custom preview card image and/or seamless original Room Music loop |
+| **3. Scene collection** | `sceneIDs: ["scene.a", "scene.b", ...]` | `< 2 MB` | Shipping a multi-mood series (e.g., Sunrise / Day / Dusk / Night / Aurora of the same Room + View) under one updateable `packageID` |
+| **4. Combined package** | `sceneIDs` + `spaceIDs` and/or `destinationIDs` | Varies | Bundling your own custom Room and/or View together with one or more turnkey Scenes in a single `.locusplace` |
+
+## Minimal directory layout
+
+```text
+MyScene/
+├── locusplace.json
+└── catalog/
+    └── scenes/
+        └── scene.my-sunset-study/
+            ├── scene.json
+            ├── provenance.json
+            ├── thumbnail.jpg      # optional (recommended 16:9 JPEG/PNG)
+            └── music.m4a          # optional (<= 32 MiB when roomMusicOverride.mode == "custom")
+```
+
+### `locusplace.json` (minimum fields before packing)
+
+```json
+{
+  "formatVersion": 1,
+  "packageID": "scene.my-sunset-study",
+  "contentVersion": "1.0.0",
+  "minimumAppVersion": "1.6.3",
+  "contents": {
+    "destinationIDs": [],
+    "spaceIDs": [],
+    "experienceIDs": [],
+    "sceneIDs": ["scene.my-sunset-study"]
+  }
+}
+```
+
+`tools/pack_locusplace.py` computes `files` (exact paths, sizes, SHA-256) and
+`contentHash` automatically.
+
+### `catalog/scenes/<scene-id>/scene.json`
+
+Validate every field against `schemas/locusplace-scene-v1.schema.json`. Required
+fields are `formatVersion` (`1`), `id`, `title` (`1–80` chars), `provenance`,
+and `viewID`.
+
+```json
+{
+  "formatVersion": 1,
+  "id": "scene.my-sunset-study",
+  "title": "Golden Hour Above the Clouds",
+  "description": "Warm sunset light across Horizon Atelier above the 3D cloud sea.",
+  "provenance": "provenance.json",
+  "roomID": "space.horizon-atelier",
+  "viewID": "destination.celestial-cloud-sea",
+  "seatID": "scene-seat.terrace-corner",
+  "dayCycleMode": "fixed",
+  "fixedHour": 17.5,
+  "thumbnail": "thumbnail.jpg",
+  "localizations": {
+    "zh-Hans": {
+      "title": "云海金色黄昏",
+      "description": "黄昏暖光洒满云海之上的地平线画室。"
+    }
+  },
+  "overrides": {
+    "roomLightsOn": true,
+    "viewAdjustments": {
+      "viewDirectionOffsetDegrees": 15.0,
+      "sunlightTemperatureKelvinOverride": 2600,
+      "capabilityOverrides": {
+        "groups": {
+          "sunCycle": {
+            "numbers": { "sunElevation": 10.0, "goldenHour": 1.25 }
+          },
+          "cloudSea": {
+            "numbers": { "altitudeMeters": -22.0 }
+          }
+        }
+      }
+    },
+    "customSeats": [
+      {
+        "id": "scene-seat.terrace-corner",
+        "title": "Terrace Corner",
+        "positionMeters": [1.4, 0.0, -1.8],
+        "yawDegrees": -20.0,
+        "eyeHeightMeters": 1.2,
+        "allowsOutsideRoom": false
+      }
+    ]
+  }
+}
+```
+
+For the full list of `overrides` keys (`viewAdjustments`, `sunCycle`, `cloudSea`,
+`nightSky`, `roomLightsOn`, `roomLightingAdjustments`, `roomInteractiveStates`,
+`customSeats`, `roomMusicOverride`, `deskHidden`), read
+[Scene overrides reference](references/scene-overrides.md).
+
+## Pack, validate, and preview live
+
+1. **Generate the working synthetic example first** (optional sanity check):
+   ```sh
+   python3 examples/locusplace/build_examples.py /tmp/locusplace-examples
+   python3 tools/validate_locusplace.py --current-app-version 1.7.0 \
+     /tmp/locusplace-examples/scene-only.locusplace
+   ```
+2. **Pack your Scene directory** to an output path **outside** the source folder:
+   ```sh
+   python3 tools/pack_locusplace.py --current-app-version 1.7.0 \
+     /path/to/MyScene /path/to/output/scene.my-sunset-study.locusplace
+   ```
+3. **Validate** (checks JSON schema, `provenance.json`, thumbnail pixel limits,
+   custom audio playability and `<= 32 MiB` cap, and `minimumAppVersion >= 1.6.3`):
+   ```sh
+   python3 tools/validate_locusplace.py --current-app-version 1.7.0 --json \
+     /path/to/output/scene.my-sunset-study.locusplace
+   ```
+4. **Drop into Locus Studio Live Preview by default** (atomic APFS zero-copy
+   clone; never use `ln -s` outside the App Sandbox):
+   ```sh
+   PREVIEW_DIR="$HOME/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview"
+   [ -d "$PREVIEW_DIR" ] || PREVIEW_DIR="$HOME/LocusPreview"
+   mkdir -p "$PREVIEW_DIR"
+   cp -c /path/to/output/scene.my-sunset-study.locusplace "$PREVIEW_DIR/.scene.my-sunset-study.tmp" \
+     || cp /path/to/output/scene.my-sunset-study.locusplace "$PREVIEW_DIR/.scene.my-sunset-study.tmp"
+   mv -f "$PREVIEW_DIR/.scene.my-sunset-study.tmp" "$PREVIEW_DIR/scene.my-sunset-study.locusplace"
+   ```
+   Open [Locus Studio](https://enterlocus.com/locus-studio/) (or run
+   `python3 tools/locus_preview.py`) to live-stream to a paired Apple Vision Pro
+   and test lighting, horizon yaw, custom seat eye height, and audio comfort in
+   headset before sharing.
+
+## Common pitfalls to avoid
+
+- **`fixedHour` without `dayCycleMode: "fixed"`**: `fixedHour` is only valid
+  when `dayCycleMode` is `"fixed"` and must lie in `[0, 24)`.
+- **Missing `minimumAppVersion >= "1.6.3"`**: any archive with non-empty
+  `contents.sceneIDs` is rejected below `1.6.3`.
+- **Unlisted custom `seatID`**: if `seatID` points to a custom seat, that ID
+  must appear in `overrides.customSeats`; otherwise it must match a seat ID in
+  the referenced Room.
+- **Unlicensed custom music**: if you bundle `roomMusicOverride.mode: "custom"`,
+  record its origin and rights accurately in `provenance.json` and keep the file
+  `<= 32 MiB` (`.m4a` ALAC/AAC recommended for seamless loops).
+- **Overwriting global user preferences**: never ship instructions asking users
+  to alter Settings manually when the same look can be expressed cleanly inside
+  `scene.json` `overrides`.

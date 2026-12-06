@@ -206,3 +206,31 @@ class GallerySiteTests(unittest.TestCase):
             album = render_gallery.display_album(place, locale)
             self.assertEqual(album[0]["caption"], render_gallery.DISPLAY_ALBUM_COPY[locale]["cover"])
             self.assertEqual(album[1]["caption"], render_gallery.COPY[locale]["photos"])
+
+    def test_build_writes_localized_scene_and_scene_series_pages_with_downloads(self):
+        from tools import build_site, render_gallery
+        scenes_manifest = json.loads((ROOT / "data" / "gallery-scenes.json").read_text())
+        self.assertGreaterEqual(len(scenes_manifest["scenes"]), 40)
+        self.assertGreaterEqual(len(scenes_manifest["series"]), 6)
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            shutil.copyfile(ROOT / "sitemap.xml", output / "sitemap.xml")
+            catalogs = {locale: build_site.load_catalog(ROOT, locale) for locale in build_site.LOCALES}
+            render_gallery.build(ROOT, output, catalogs, build_site._translate_document)
+            first_scene = scenes_manifest["scenes"][0]
+            first_series = scenes_manifest["series"][0]
+            for locale in build_site.LOCALES:
+                prefix = output if locale == "en" else output / locale
+                gallery = (prefix / "gallery" / "index.html").read_text()
+                self.assertIn('data-gallery-mode', gallery)
+                self.assertIn('data-value="scene"', gallery)
+                self.assertIn(render_gallery.SCENE_COPY[locale]["scenes"], gallery)
+                scene_html = (prefix / "gallery" / "scene" / first_scene["slug"] / "index.html").read_text()
+                self.assertIn(first_scene["download"]["url"], scene_html)
+                self.assertIn(render_gallery.SCENE_COPY[locale]["download_label"], scene_html)
+                series_html = (prefix / "gallery" / "scene-series" / first_series["id"] / "index.html").read_text()
+                self.assertIn(first_scene["slug"], series_html if first_scene["id"] in first_series["members"] else "")
+            sitemap = (output / "sitemap.xml").read_text()
+            self.assertIn(f'https://enterlocus.com/gallery/scene/{first_scene["slug"]}/', sitemap)
+            self.assertIn(f'https://enterlocus.com/zh-Hans/gallery/scene/{first_scene["slug"]}/', sitemap)
+            self.assertIn(f'https://enterlocus.com/gallery/scene-series/{first_series["id"]}/', sitemap)

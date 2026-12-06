@@ -11,6 +11,7 @@ The following paths are licensed under the Apache License, Version 2.0:
 
 - `.agents/skills/build-original-locus-room/**`
 - `.agents/skills/build-a-view/**`
+- `.agents/skills/build-a-locus-scene/**`
 - `tools/**`
 - `tests/test_view_skill.py`
 - `tests/test_skybox.py`

@@ -30,7 +30,7 @@ asks for:
 | **1. Static 360° skybox** — concept base, restoration, 6-face enhancement, frequency-split merge, seam/wrap repair, native resolution & cost quotes | [Skybox workflow](references/skybox-workflow.md), [models and costs](references/models-and-cost.md), and [native resolution](references/resolution.md) |
 | **2. 3D midground & large-scale parallax** — `midground.usdz`, `skyRadiusMeters` (`80..1600`), 4-layer parallax (`< 150 m` real 3D + `>= 150 m` 3D-baked standees), terrain/foliage/rock/VRAM craft, `skyEntities`, `windSway`, `textureFlow`, `flowingWater`, View `ambientAnimations` & `interactiveStates` | [3D midground](references/midground-3d.md) |
 | **3. Realtime water & breaking surf** — painted waterline rules, `water` (`ocean`/`still`, `bed.deepening` & `macro`, `reflectionRegistration`, `contactCalibration`, `glow`), and computed `shore` (`1.4.9–1.4.11`, 4-edge bed taper, night horizon calibration) | [Water and shore](references/water-and-shore.md) |
-| **4. Sky, clouds & 24-hour daylight** — procedural night `sky` (`stars`, `milkyWay`, `moon`, `aurora`), painted `clouds`, and `environment.sunPath` (`daySky`, `panoramaGrade`, `light`, `panoramaBlend`, cloud-preserving dual masks) | [Sky, clouds, and daylight](references/sky-clouds-and-daylight.md) |
+| **4. Sky, clouds & 24-hour daylight** — procedural night `sky` (`stars`, `milkyWay`, `moon`, `aurora`), painted `clouds`, 3D volumetric `cloudSea` (`1.6.3+`), `weatherCloudsDefaultVisible`, and `environment.sunPath` (`daySky`, `panoramaGrade`, `light`, `panoramaBlend`, cloud-preserving dual masks) | [Sky, clouds, and daylight](references/sky-clouds-and-daylight.md) |
 | **5. Video, atmosphere & spatial sound** — looping `.mp4` panorama regions (`media` + `media.dayNight`), `fireflies`, `pointLights`, and View `sound` v1/v2 | [Video, atmosphere, and sound](references/video-atmosphere-and-sound.md) |
 | **6. Space & orbital profiles** — `blackHole`, `celestial` v1/v2 (`rings`, `advection`), and `nearOrbit` v1/v2 (`tiles`, `surface`, fallback proof) | [Space and black hole Views](references/space-and-black-hole.md) |
 | **Packaging & delivery** — Package v2 `.locusplace`, `thumbnail.jpg` vs `lighting-ibl.jpg`, `environment.condition`, ASTC KTX1 `gpuTextures`, `localizations`, validation & Apple Vision Pro check | [Package v2 delivery](references/package-v2-delivery.md) |
@@ -75,6 +75,10 @@ under `tools/` are CLIs versus importable Python helpers.
     `pointLights`, `environment.sunPath`, and `skyRadiusMeters`.
   - `shore` (`1.4.9+`) excludes root `water`, `midground.water`, space
     profiles, and any Room `ocean` region in the same package.
+  - `cloudSea` (`1.6.3+`, Locus 1.7.0+) excludes root `water`, `shore`,
+    `midground.water`, painted `clouds`, `celestial`, `nearOrbit`, and
+    `blackHole`; it coexists with `midground.path`, `sky`, `sunPath`,
+    `fireflies`, `pointLights`, sound, and any paired Room.
   - `environment.sunPath` (`1.3.0+`) requires `sunFreeSky: true` and a
     `sun-free-sky` provenance entry, and excludes `environment.directSun` and
     static `sunVisibility` bakes; `daySky` / `panoramaGrade` / `light` (`1.4.9+`)
