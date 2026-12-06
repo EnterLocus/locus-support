@@ -4333,6 +4333,11 @@
     "Room Music now pauses automatically while Room TV audio is playing, and TV playback stops immediately when switching Rooms.": "Raummusik pausiert jetzt automatisch, solange Ton vom Raum-TV läuft, und die TV-Wiedergabe stoppt sofort beim Wechseln des Raums.",
     "Inspect Rooms & Views natively on Mac, pair Apple Vision Pro or another Mac, and drop annotated feedback.": "Rooms und Views nativ auf dem Mac prüfen, mit Apple Vision Pro oder einem weiteren Mac koppeln und annotiertes Feedback ablegen.",
     "Preview & iterate with Locus Studio": "Vorschau und Iteration mit Locus Studio",
-    "macOS workbench": "macOS-Workbench"
+    "macOS workbench": "macOS-Workbench",
+    ", optional": ", optionale",
+    "Machine-readable Scene preset, custom seat, and Room Music override fields for Locus 1.6.3 and later.": "Maschinenlesbare Felder für Scene-Voreinstellungen, eigene Sitzplätze und Room-Music-Überschreibungen ab Locus 1.6.3.",
+    "Scene v1 schema": "Scene-v1-Schema",
+    "archive from the unified Imports card in Places.": "Archiv über die einheitliche Import-Karte in Places.",
+    "paths are required structure. Import any View, Room, Scene, or combined": "Pfade sind eine erforderliche Struktur. Importieren Sie beliebige View-, Room-, Scene- oder kombinierte"
   }
 }

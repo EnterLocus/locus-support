@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enterlocus.com/schemas/locusplace-scene-v1.schema.json",
+  "title": "Locus Scene manifest v1",
+  "description": "Manifest at catalog/scenes/<scene-id>/scene.json inside a .locusplace archive. Defines a reusable Scene preset (Room + View pairing, time policy, lighting/capability overrides, custom seats, and optional custom Room Music loop). Pure-recipe and light-asset Scenes do not consume Free Room/View import allowances.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "formatVersion",
+    "id",
+    "title",
+    "provenance",
+    "viewID"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/identifier",
+      "description": "Stable Scene ID; must equal its catalog/scenes/<id> directory name and entry in locusplace.json contents.sceneIDs."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "provenance": {
+      "$ref": "#/$defs/relativePath",
+      "description": "Package-relative path to provenance.json (same schema as Rooms and Views)."
+    },
+    "roomID": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/identifier"
+        }
+      ],
+      "description": "Optional Room (space.*) ID. Omit or set null for Room Portal (Your Room). May reference a Space in the same archive, built-in catalog, Official Library, or another installed import."
+    },
+    "viewID": {
+      "$ref": "#/$defs/identifier",
+      "description": "Required View (destination.*) ID. May reference a Destination in the same archive, built-in catalog, Official Library, or another installed import."
+    },
+    "seatID": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/identifier"
+        }
+      ],
+      "description": "Optional initial seat ID (either an authored Room seat or an overrides.customSeats entry)."
+    },
+    "dayCycleMode": {
+      "type": "string",
+      "enum": [
+        "followSystem",
+        "fixed"
+      ],
+      "default": "followSystem"
+    },
+    "fixedHour": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 24,
+      "description": "Solar hour in [0, 24) applied on sunPath Views when dayCycleMode is 'fixed'."
+    },
+    "thumbnail": {
+      "$ref": "#/$defs/relativePath",
+      "description": "Optional package-relative JPEG or PNG preview image."
+    },
+    "localizations": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$"
+      },
+      "maxProperties": 32,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "description": "Optional sparse View and Room settings applied while this Scene is active without overwriting global Room/View defaults.",
+      "properties": {
+        "viewAdjustments": {
+          "type": "object"
+        },
+        "viewSoundAdjustments": {
+          "type": "object"
+        },
+        "viewVideoPlaybackEnabled": {
+          "type": "boolean"
+        },
+        "roomLightsOn": {
+          "type": "boolean"
+        },
+        "roomLightingAdjustments": {
+          "type": "object"
+        },
+        "roomInteractiveStates": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "roomSoundAdjustments": {
+          "type": "object"
+        },
+        "roomAmbientAnimations": {
+          "type": "object"
+        },
+        "roomCapabilityOverrides": {
+          "type": "object"
+        },
+        "deskHidden": {
+          "type": "boolean"
+        },
+        "customSeats": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/customSeat"
+          }
+        },
+        "roomMusicOverride": {
+          "$ref": "#/$defs/roomMusicOverride"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+"
+    },
+    "customSeat": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "positionMeters"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "positionMeters": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "yawDegrees": {
+          "type": "number",
+          "default": 0
+        },
+        "eyeHeightMeters": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 3.0,
+          "default": 1.2
+        },
+        "allowsOutsideRoom": {
+          "type": "boolean",
+          "default": true
+        },
+        "localizations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "roomMusicOverride": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "track",
+            "custom"
+          ]
+        },
+        "trackID": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "localizations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Package-relative audio file (.m4a, .aac, .mp3, .wav, .caf; <= 32 MiB) when mode is 'custom'."
+        }
+      }
+    }
+  }
+}

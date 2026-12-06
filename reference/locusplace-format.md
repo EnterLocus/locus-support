@@ -6,10 +6,12 @@ URL for both View and Room imports. The older flat format in
 [`locus-asset-format.md`](locus-asset-format/) remains a compatibility input.
 
 A `.zip` or `.locusplace` file is one ordinary ZIP archive containing one or more
-Package-v2 Destinations (product name: Views), Spaces (Rooms), and Experiences.
-It is the secure publication and integrity envelope used by Locus itself and by
-feature-complete portable packages. The ZIP root contains `locusplace.json` and
-`catalog/` directly; do not put both inside another parent directory.
+Package-v2 Destinations (product name: Views), Spaces (Rooms), Experiences, and
+Scenes (curated Room + View presets with optional light assets).
+It is the secure publication and integrity envelope used by Locus itself, Locus
+Studio, and feature-complete portable packages. The ZIP root contains
+`locusplace.json` and `catalog/` directly; do not put both inside another parent
+directory.
 
 For ordinary authoring and iteration, package one independently managed View or
 Room per archive, with its own stable `packageID`. A View-only archive and a
@@ -37,7 +39,8 @@ reference-closure and minimum-version checks.
 Use this guide for the complete envelope and baseline manifests. The
 [field reference](locus-asset-format/) documents the optional View and Room
 capabilities, their assets, ranges, and minimum app versions. The
-[envelope schema](../schemas/locusplace-v1.schema.json) and
+[envelope schema](../schemas/locusplace-v1.schema.json),
+[Scene schema](../schemas/locusplace-scene-v1.schema.json), and
 [provenance schema](../schemas/provenance-v1.schema.json) describe JSON shape;
 the packer and validator also check file bytes and cross-field rules. A JSON
 Schema alone cannot validate an archive or prove that it will feel comfortable
@@ -54,9 +57,10 @@ also need NumPy and Pillow: `python3 -m pip install numpy pillow`.
 
 ```sh
 python3 examples/locusplace/build_examples.py /absolute/path/to/locusplace-examples
-python3 tools/validate_locusplace.py --current-app-version 1.4.4 /absolute/path/to/locusplace-examples/view-only.locusplace
-python3 tools/validate_locusplace.py --current-app-version 1.4.4 /absolute/path/to/locusplace-examples/room-only.locusplace
-python3 tools/validate_locusplace.py --current-app-version 1.4.4 /absolute/path/to/locusplace-examples/combined.locusplace
+python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/view-only.locusplace
+python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/room-only.locusplace
+python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/combined.locusplace
+python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/scene-only.locusplace
 ```
 
 The target directory must be absent or empty. These tiny synthetic examples
@@ -104,16 +108,22 @@ example.locusplace
     │   ├── space.json
     │   ├── provenance.json
     │   └── ...
-    └── experiences/<experience-id>/
-        └── experience.json
+    ├── experiences/<experience-id>/
+    │   └── experience.json
+    └── scenes/<scene-id>/
+        ├── scene.json
+        ├── provenance.json
+        ├── thumbnail.jpg        (optional)
+        └── music.m4a            (optional custom Room Music loop)
 ```
 
 Every non-directory member other than the root `locusplace.json` must be
 declared in `files`. Every declared file must exist. The archive may contain
-only the three known catalog collections, and every file must be inside a
-package ID declared by `contents`. Package-v2 manifests remain
-forward-compatible with unknown fields, but unknown envelope fields, unsupported format versions, collections and content
-modes fail closed. Provenance follows its published schema.
+only the four known catalog collections (`destinations`, `spaces`, `experiences`,
+`scenes`), and every file must be inside a package ID declared by `contents`.
+Package-v2 manifests remain forward-compatible with unknown fields, but unknown
+envelope fields, unsupported format versions, collections and content modes
+fail closed. Provenance follows its published schema.
 
 A View-only or Room-only archive installs reusable catalog content. Once the
 catalog resolves, Locus derives its default pairings: each View with Your Room,
@@ -181,6 +191,7 @@ ZIP CRC, and SHA-256.
 | `contents.destinationIDs` | yes | Unique View IDs owned by the ZIP; use `[]` when none. |
 | `contents.spaceIDs` | yes | Unique Room IDs owned by the ZIP; use `[]` when none. |
 | `contents.experienceIDs` | yes | Unique Experience IDs owned by the ZIP; use `[]` when none. |
+| `contents.sceneIDs` | no | Optional unique Scene IDs owned by the ZIP (`catalog/scenes/<id>/scene.json`). Omit or use `[]` when none. Requires `minimumAppVersion >= 1.6.3` when non-empty. |
 | `files` | yes | Complete generated inventory of every payload file, excluding `locusplace.json`. |
 | `files[].path` | yes | Canonical archive-relative `catalog/...` path. |
 | `files[].byteCount` | yes | Exact expanded byte count. |
@@ -827,16 +838,91 @@ and MP3 members.
 | USDZ texture dimension / total pixels | 16,384 px / 500 million |
 | Loaded Room geometry | 5 million triangles, 1,024 materials, 100,000 entities |
 
+## Scenes (`catalog/scenes/<scene-id>/scene.json`, App 1.6.3+)
+
+A **Scene** packages a curated Room + View (or Room Portal + View) preset
+together with optional light assets (thumbnail, custom seats, lighting / time /
+capability overrides, and an optional custom Room Music loop). Its machine-readable
+schema is [`locusplace-scene-v1.schema.json`](../schemas/locusplace-scene-v1.schema.json).
+
+- **Unified `.locusplace` envelope**: A Scene may ship standalone (pure recipe
+  or light assets referencing built-in, Official Library, or previously imported
+  Room/View IDs) or bundled in the same `.locusplace` alongside custom
+  `destinations/` and/or `spaces/`.
+- **Allowance / Quota**: Pure-recipe and light-asset Scenes (`destinationIDs: []`,
+  `spaceIDs: []`) do **not** consume Free Room/View import slots and have no
+  import count cap. When a `.locusplace` bundles a custom Room or View alongside
+  a Scene, only the bundled `spaceIDs` and `destinationIDs` count against Free
+  allowances.
+- **Dependencies**: Importing a Scene never fails merely because a referenced
+  `roomID` or `viewID` is not yet downloaded. In **Places › Scenes**, imported
+  Scenes appear in **Your Scenes** with an `Imported` badge: missing Official
+  Library dependencies offer the normal **Download** / **Unlock** action, and
+  missing custom third-party dependencies display as **Unavailable** until the
+  companion package is imported.
+- **Locus Studio authoring & live preview**: Locus Studio can create, edit,
+  preview, live-stream over LAN, and export `.locusplace` Scene packages directly.
+
+```json
+{
+  "formatVersion": 1,
+  "id": "scene.cozy-winter-evening",
+  "title": "Cozy Winter Evening",
+  "description": "Warm hearth glow overlooking a quiet twilight valley.",
+  "provenance": "provenance.json",
+  "roomID": "space.christmas-cabin-living-room",
+  "viewID": "destination.snowy-pine-valley",
+  "seatID": "scene-seat.fireside",
+  "dayCycleMode": "fixed",
+  "fixedHour": 19.5,
+  "thumbnail": "thumbnail.jpg",
+  "overrides": {
+    "roomLightsOn": true,
+    "customSeats": [
+      {
+        "id": "scene-seat.fireside",
+        "title": "Fireside",
+        "positionMeters": [0.1, 1.35, 0.4],
+        "yawDegrees": 0,
+        "eyeHeightMeters": 1.15,
+        "allowsOutsideRoom": false
+      }
+    ],
+    "roomMusicOverride": {
+      "mode": "custom",
+      "title": "Winter Piano",
+      "gain": 0.35,
+      "path": "music.m4a"
+    }
+  }
+}
+```
+
+| Field | Required | Meaning and validation |
+|---|---:|---|
+| `formatVersion` | yes | Integer `1`. |
+| `id` | yes | Stable Scene ID; equals its directory and `contents.sceneIDs` entry. |
+| `title` | yes | Non-empty display title, at most 80 characters. |
+| `description` | no | Optional short caption, at most 200 characters. |
+| `provenance` | yes | Package-relative path to `provenance.json` (same schema as Rooms/Views). |
+| `roomID` | no | Stable Room (`space.*`) ID; omit or `null` for Room Portal (`Your Room`). |
+| `viewID` | yes | Stable View (`destination.*`) ID. |
+| `seatID` | no | Optional initial seat ID (Room seat or `overrides.customSeats` entry). |
+| `dayCycleMode` | no | `"followSystem"` (default) or `"fixed"`. |
+| `fixedHour` | no | Finite solar hour in `[0, 24)`; requires `dayCycleMode: "fixed"`. |
+| `thumbnail` | no | Optional package-relative JPEG or PNG image; counts toward image pixel budgets. |
+| `localizations` | no | Language-keyed `{ "title", "description" }` entries (at most 32 languages). |
+| `overrides` | no | Sparse View/Room overrides (`viewAdjustments`, `roomLightsOn`, `roomLightingAdjustments`, `roomInteractiveStates`, `roomSoundAdjustments`, `roomAmbientAnimations`, `roomCapabilityOverrides`, `deskHidden`, up to 16 `customSeats`, and `roomMusicOverride`). Custom music audio (`.m4a`, `.aac`, `.mp3`, `.wav`, `.caf`) is limited to 32 MiB and must decode as playable audio. |
+
 ## Files and URL acquisition
 
-For a View, the Imports page accepts one JPG, PNG, or HEIC from Photos, Files,
-or a direct public HTTPS URL. Locus normalizes an image to a Destination-only
-Package v2 payload and passes the transient package through the same validator
-and atomic installer. Files and URL also accept complete Package-v2 ZIPs for
-Views and Rooms, including combined packages when they contain the content kind
-selected by the visitor. Existing flat View/Room ZIPs remain accepted as
-compatibility inputs. A malformed archive that contains `locusplace.json` is
-rejected as an invalid complete package; it never falls back to the flat parser.
+From **Places › Imports**, Locus accepts a 360° image (JPG, PNG, or HEIC from
+Photos, Files, or a public HTTPS URL) or any `.locusplace` / `.zip` archive
+(View, Room, Scene, or combined package) through a single unified import card
+and routes automatically from archive bytes and manifests. Existing flat View
+and Room ZIPs remain accepted as compatibility inputs. A malformed archive that
+contains `locusplace.json` is rejected as an invalid complete package; it never
+falls back to the flat parser.
 URL imports reject
 credentials, fragments, localhost, `.local`, and non-public DNS results. A
 hostname is resolved once per request, every
@@ -895,13 +981,13 @@ record and refusing to publish unless this validator accepts the result:
 python3 tools/pack_locusplace.py --current-app-version 1.4.4 MyEditablePlace MyPlace.zip
 ```
 
-Generate real View-only, Room-only, and combined example archives into a
-temporary or ignored directory, then validate them:
+Generate real View-only, Room-only, combined, and Scene-only example archives
+into a temporary or ignored directory, then validate them:
 
 ```sh
 python3 examples/locusplace/build_examples.py /tmp/locusplace-examples
 for package in /tmp/locusplace-examples/*.locusplace; do
-  python3 tools/validate_locusplace.py --current-app-version 1.4.4 "$package"
+  python3 tools/validate_locusplace.py --current-app-version 1.6.3 "$package"
 done
 ```
 

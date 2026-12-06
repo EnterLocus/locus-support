@@ -255,6 +255,45 @@ def experience_payload() -> dict[str, bytes]:
     }
 
 
+def scene_payload() -> dict[str, bytes]:
+    base = "catalog/scenes/scene.example-evening"
+    return {
+        f"{base}/scene.json": json_bytes(
+            {
+                "formatVersion": 1,
+                "id": "scene.example-evening",
+                "title": "Example Evening Scene",
+                "description": "A pure-recipe Scene preset with custom seat and lighting overrides.",
+                "provenance": "provenance.json",
+                "roomID": "space.example-room",
+                "viewID": "destination.example-view",
+                "seatID": "scene-seat.window-nook",
+                "dayCycleMode": "fixed",
+                "fixedHour": 19.5,
+                "thumbnail": "thumbnail.png",
+                "overrides": {
+                    "roomLightsOn": True,
+                    "customSeats": [
+                        {
+                            "id": "scene-seat.window-nook",
+                            "title": "Window Nook",
+                            "positionMeters": [0.0, 1.25, 0.2],
+                            "yawDegrees": 0,
+                            "eyeHeightMeters": 1.15,
+                            "allowsOutsideRoom": False,
+                        }
+                    ],
+                    "roomMusicOverride": {
+                        "mode": "off",
+                    },
+                },
+            }
+        ),
+        f"{base}/provenance.json": json_bytes(PROVENANCE),
+        f"{base}/thumbnail.png": panorama_png(),
+    }
+
+
 def content_hash(records: list[dict]) -> str:
     canonical = bytearray()
     for record in sorted(records, key=lambda item: item["path"]):
@@ -282,6 +321,8 @@ def build_archive(
     destination_ids: list[str],
     space_ids: list[str],
     experience_ids: list[str],
+    scene_ids: list[str] | None = None,
+    minimum_app_version: str = "1.0.0",
     payload: dict[str, bytes],
 ) -> None:
     if output.exists():
@@ -294,16 +335,19 @@ def build_archive(
         }
         for path, data in sorted(payload.items())
     ]
+    contents: dict[str, list[str]] = {
+        "destinationIDs": destination_ids,
+        "spaceIDs": space_ids,
+        "experienceIDs": experience_ids,
+    }
+    if scene_ids:
+        contents["sceneIDs"] = scene_ids
     envelope = {
         "formatVersion": 1,
         "packageID": package_id,
         "contentVersion": "1.0.0",
-        "minimumAppVersion": "1.0.0",
-        "contents": {
-            "destinationIDs": destination_ids,
-            "spaceIDs": space_ids,
-            "experienceIDs": experience_ids,
-        },
+        "minimumAppVersion": minimum_app_version,
+        "contents": contents,
         "files": records,
         "contentHash": content_hash(records),
     }
@@ -319,6 +363,7 @@ def build_examples(output_directory: Path) -> list[Path]:
         output_directory / "view-only.locusplace",
         output_directory / "room-only.locusplace",
         output_directory / "combined.locusplace",
+        output_directory / "scene-only.locusplace",
     ]
     if any(path.exists() for path in outputs):
         raise FileExistsError("refusing to overwrite an existing example archive")
@@ -326,6 +371,7 @@ def build_examples(output_directory: Path) -> list[Path]:
     view = destination_payload()
     room = room_payload()
     experience = experience_payload()
+    scene = scene_payload()
     build_archive(
         outputs[0],
         package_id="place.example-view-only",
@@ -349,6 +395,16 @@ def build_examples(output_directory: Path) -> list[Path]:
         space_ids=["space.example-room"],
         experience_ids=["experience.example-combined"],
         payload={**view, **room, **experience},
+    )
+    build_archive(
+        outputs[3],
+        package_id="place.example-scene-only",
+        destination_ids=[],
+        space_ids=[],
+        experience_ids=[],
+        scene_ids=["scene.example-evening"],
+        minimum_app_version="1.6.3",
+        payload=scene,
     )
     return outputs
 

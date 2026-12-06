@@ -211,6 +211,7 @@ def main(argv: list[str] | None = None) -> int:
         "VALID: "
         f"{summary['packageID']} {summary['contentVersion']} "
         f"({summary['views']} View, {summary['rooms']} Room, "
+        f"{summary.get('scenes', 0)} Scene, "
         f"{summary['experiences']} Experience) -> {arguments.output}"
     )
     return 0

@@ -4329,6 +4329,11 @@
     "Room Music now pauses automatically while Room TV audio is playing, and TV playback stops immediately when switching Rooms.": "房間電視播放音訊時會自動暫停房間音樂；切換房間時會立即停止電視播放。",
     "Inspect Rooms & Views natively on Mac, pair Apple Vision Pro or another Mac, and drop annotated feedback.": "在 Mac 上原生預覽 Room 與 View、配對 Apple Vision Pro 或另一台 Mac，並提交帶標註的回饋。",
     "Preview & iterate with Locus Studio": "使用 Locus Studio 預覽與迭代",
-    "macOS workbench": "macOS 工作台"
+    "macOS workbench": "macOS 工作台",
+    ", optional": "、可選的",
+    "Machine-readable Scene preset, custom seat, and Room Music override fields for Locus 1.6.3 and later.": "適用於 Locus 1.6.3 及更新版本的機器可讀 Scene 預設、自訂座位與 Room Music 覆寫欄位。",
+    "Scene v1 schema": "Scene v1 結構描述",
+    "archive from the unified Imports card in Places.": "封存檔。",
+    "paths are required structure. Import any View, Room, Scene, or combined": "路徑為必要結構。在 Places 的統一匯入卡片中匯入任意 View、Room、Scene 或組合"
   }
 }

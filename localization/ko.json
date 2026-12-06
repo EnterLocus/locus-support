@@ -4327,6 +4327,11 @@
     "Room Music now pauses automatically while Room TV audio is playing, and TV playback stops immediately when switching Rooms.": "룸 TV 오디오가 재생되는 동안 룸 음악이 자동으로 일시 정지되며, 룸을 전환하면 TV 재생이 즉시 중지됩니다.",
     "Inspect Rooms & Views natively on Mac, pair Apple Vision Pro or another Mac, and drop annotated feedback.": "Mac에서 Room과 View를 네이티브로 확인하고 Apple Vision Pro 또는 다른 Mac과 페어링해 주석 피드백을 전달합니다.",
     "Preview & iterate with Locus Studio": "Locus Studio로 미리보기 및 반복 개선",
-    "macOS workbench": "macOS 워크벤치"
+    "macOS workbench": "macOS 워크벤치",
+    ", optional": ", 선택적",
+    "Machine-readable Scene preset, custom seat, and Room Music override fields for Locus 1.6.3 and later.": "Locus 1.6.3 이상을 위한 기계 판독 가능 Scene 프리셋, 사용자 지정 좌석 및 Room Music 재정의 필드입니다.",
+    "Scene v1 schema": "Scene v1 스키마",
+    "archive from the unified Imports card in Places.": "아카이브를 가져올 수 있습니다.",
+    "paths are required structure. Import any View, Room, Scene, or combined": "경로는 필수 구조입니다. Places의 통합 가져오기 카드에서 모든 View, Room, Scene 또는 통합"
   }
 }
