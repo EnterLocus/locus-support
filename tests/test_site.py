@@ -1170,7 +1170,7 @@ class PublicSiteTests(unittest.TestCase):
 
     def test_released_1_7_0_is_latest_and_connected(self):
         article = (ROOT / "whats-new/1-7-0/index.html").read_text()
-        for phrase in ["Move", "Scenes", "3D Cloud Sea", "Locus Studio", "For authors"]:
+        for phrase in ["Move", "Scenes", "3D Clouds", "Locus Studio", "For authors", "Available now"]:
             self.assertIn(phrase, article)
         self.assertIn('data-youtube-id="hVtAMKOGhj0"', article)
         self.assertIn("https://www.youtube.com/watch?v=hVtAMKOGhj0", article)
