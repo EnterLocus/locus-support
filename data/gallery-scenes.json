@@ -2122,7 +2122,11 @@
       "id": "seasonal-christmas",
       "title": "Christmas",
       "description": "Five winter moods in the Christmas cabin — golden sunrise, bright snow day, starry night, full moon, and northern lights.",
-      "kind": "seasonal",
+      "cover": [
+        "official.christmas-snowy-valley-sunrise",
+        "official.christmas-snowy-valley",
+        "official.christmas-snowy-valley-day"
+      ],
       "members": [
         "official.christmas-snowy-valley-sunrise",
         "official.christmas-snowy-valley-day",
@@ -2130,39 +2134,34 @@
         "official.christmas-snowy-valley-moon",
         "official.christmas-snowy-valley-aurora"
       ],
-      "cover": [
-        "official.christmas-snowy-valley-sunrise",
-        "official.christmas-snowy-valley",
-        "official.christmas-snowy-valley-day"
-      ],
       "localizations": {
-        "zh-Hans": {
-          "title": "圣诞季",
-          "description": "圣诞木屋的五种冬日氛围：金色日出、晴雪白昼、星空雪夜、满月与极光。"
-        },
-        "zh-Hant": {
-          "title": "聖誕季",
-          "description": "聖誕木屋的五種冬日氛圍：金色日出、晴雪白晝、星空雪夜、滿月與極光。"
-        },
-        "ja": {
-          "title": "クリスマス",
-          "description": "朝日、雪の昼、星空、満月、オーロラまで、5つのクリスマス山小屋シーン。"
-        },
-        "ko": {
-          "title": "크리스마스",
-          "description": "일출, 눈 내리는 낮, 별밤, 보름달, 오로라까지 5가지 크리스마스 오두막 씬."
-        },
         "de": {
-          "title": "Weihnachten",
-          "description": "Fünf Winterstimmungen in der Weihnachtshütte: Morgenrot, Tag, Sternennacht, Vollmond und Polarlicht."
-        },
-        "fr": {
-          "title": "Noël",
-          "description": "Cinq ambiances d’hiver au chalet : lever du soleil, jour enneigé, nuit étoilée, pleine lune et aurore."
+          "description": "Fünf Winterstimmungen in der Weihnachtshütte: Morgenrot, Tag, Sternennacht, Vollmond und Polarlicht.",
+          "title": "Weihnachten"
         },
         "es": {
-          "title": "Navidad",
-          "description": "Cinco atmósferas navideñas en la cabaña: amanecer, día nevado, noche estrellada, luna llena y aurora."
+          "description": "Cinco atmósferas navideñas en la cabaña: amanecer, día nevado, noche estrellada, luna llena y aurora.",
+          "title": "Navidad"
+        },
+        "fr": {
+          "description": "Cinq ambiances d’hiver au chalet : lever du soleil, jour enneigé, nuit étoilée, pleine lune et aurore.",
+          "title": "Noël"
+        },
+        "ja": {
+          "description": "朝日、雪の昼、星空、満月、オーロラまで、5つのクリスマス山小屋シーン。",
+          "title": "クリスマス"
+        },
+        "ko": {
+          "description": "일출, 눈 내리는 낮, 별밤, 보름달, 오로라까지 5가지 크리스마스 오두막 씬.",
+          "title": "크리스마스"
+        },
+        "zh-Hans": {
+          "description": "圣诞木屋的五种冬日氛围：金色日出、晴雪白昼、星空雪夜、满月与极光。",
+          "title": "圣诞季"
+        },
+        "zh-Hant": {
+          "description": "聖誕木屋的五種冬日氛圍：金色日出、晴雪白晝、星空雪夜、滿月與極光。",
+          "title": "聖誕季"
         }
       }
     },
@@ -2170,45 +2169,44 @@
       "id": "cloud-palaces",
       "title": "Cloud Palaces",
       "description": "Soaring white-jade pavilions paired with the endless Celestial Cloud Sea.",
-      "kind": "curated",
-      "members": [
-        "official.cloud-promenade-celestial",
-        "official.cloud-archive-celestial",
-        "official.jade-observatory-celestial"
-      ],
       "cover": [
         "official.cloud-promenade-celestial",
         "official.cloud-archive-celestial",
         "official.jade-observatory-celestial"
       ],
+      "members": [
+        "official.cloud-promenade-celestial",
+        "official.cloud-archive-celestial",
+        "official.jade-observatory-celestial"
+      ],
       "localizations": {
-        "zh-Hans": {
-          "title": "云上天宫",
-          "description": "悬浮于无垠天际云海之上的汉白玉仙宫官配组合。"
-        },
-        "zh-Hant": {
-          "title": "雲上天宮",
-          "description": "懸浮於無垠天際雲海之上的漢白玉仙宮官配組合。"
-        },
-        "ja": {
-          "title": "雲上の天宮",
-          "description": "果てしない天界の雲海と対になる白玉の宮殿コレクション。"
-        },
-        "ko": {
-          "title": "구름 위 천궁",
-          "description": "끝없는 천공 운해와 짝을 이루는 백옥 궁전 컬렉션."
-        },
         "de": {
-          "title": "Wolkenpaläste",
-          "description": "Weiße Jadepavillons hoch über dem endlosen Wolkenmeer."
-        },
-        "fr": {
-          "title": "Palais des nuages",
-          "description": "Pavillons de jade blanc associés à l’infinie mer de nuages céleste."
+          "description": "Weiße Jadepavillons hoch über dem endlosen Wolkenmeer.",
+          "title": "Wolkenpaläste"
         },
         "es": {
-          "title": "Palacios en las nubes",
-          "description": "Pabellones de jade blanco emparejados con el infinito mar de nubes celestial."
+          "description": "Pabellones de jade blanco emparejados con el infinito mar de nubes celestial.",
+          "title": "Palacios en las nubes"
+        },
+        "fr": {
+          "description": "Pavillons de jade blanc associés à l’infinie mer de nuages céleste.",
+          "title": "Palais des nuages"
+        },
+        "ja": {
+          "description": "果てしない天界の雲海と対になる白玉の宮殿コレクション。",
+          "title": "雲上の天宮"
+        },
+        "ko": {
+          "description": "끝없는 천공 운해와 짝을 이루는 백옥 궁전 컬렉션.",
+          "title": "구름 위 천궁"
+        },
+        "zh-Hans": {
+          "description": "悬浮于无垠天际云海之上的汉白玉仙宫官配组合。",
+          "title": "云上天宫"
+        },
+        "zh-Hant": {
+          "description": "懸浮於無垠天際雲海之上的漢白玉仙宮官配組合。",
+          "title": "雲上天宮"
         }
       }
     },
@@ -2216,7 +2214,11 @@
       "id": "open-air-scenes",
       "title": "Open Air",
       "description": "Sky-open decks, terraces, and campsites paired with their signature vistas.",
-      "kind": "curated",
+      "cover": [
+        "official.starlight-campsite-canyon",
+        "official.open-air-cinema-ridge",
+        "official.open-air-onsen-alpine"
+      ],
       "members": [
         "official.starlight-campsite-canyon",
         "official.open-air-cinema-ridge",
@@ -2226,85 +2228,34 @@
         "official.moon-viewing-tea-lake",
         "official.coastal-pergola-bay"
       ],
-      "cover": [
-        "official.starlight-campsite-canyon",
-        "official.open-air-cinema-ridge",
-        "official.open-air-onsen-alpine"
-      ],
       "localizations": {
-        "zh-Hans": {
-          "title": "露天秘境",
-          "description": "敞向天空的露台、营地与观景平台官配组合。"
-        },
-        "zh-Hant": {
-          "title": "露天秘境",
-          "description": "敞向天空的露臺、營地與觀景平台官配組合。"
-        },
-        "ja": {
-          "title": "オープンエア",
-          "description": "空へと開かれたテラスやキャンプサイトと象徴的な景観のペア。"
-        },
-        "ko": {
-          "title": "오픈 에어",
-          "description": "하늘로 열린 테라스와 캠핑 데크에 어울리는 대표 풍경 조합."
-        },
         "de": {
-          "title": "Unter freiem Himmel",
-          "description": "Offene Terrassen, Decks und Camps mit passenden Ausblicken."
-        },
-        "fr": {
-          "title": "À ciel ouvert",
-          "description": "Terrasses et campements ouverts sur le ciel avec leurs panoramas dédiés."
+          "description": "Offene Terrassen, Decks und Camps mit passenden Ausblicken.",
+          "title": "Unter freiem Himmel"
         },
         "es": {
-          "title": "Al aire libre",
-          "description": "Terrazas y plataformas abiertas al cielo con sus vistas ideales."
-        }
-      }
-    },
-    {
-      "id": "low-poly-worlds",
-      "title": "Low Poly Worlds",
-      "description": "Handcrafted low-poly cabins paired with their matching stylized worlds.",
-      "kind": "curated",
-      "members": [
-        "official.cloud-garden",
-        "official.root-library",
-        "official.layered-lodge"
-      ],
-      "cover": [
-        "official.cloud-garden",
-        "official.root-library",
-        "official.layered-lodge"
-      ],
-      "localizations": {
-        "zh-Hans": {
-          "title": "低多边形世界",
-          "description": "成套低多边形小屋与其专属风格化景观。"
-        },
-        "zh-Hant": {
-          "title": "低多邊形世界",
-          "description": "成套低多邊形小屋與其專屬風格化景觀。"
-        },
-        "ja": {
-          "title": "ローポリの世界",
-          "description": "対になるローポリの小屋と幻想的な風景のセット。"
-        },
-        "ko": {
-          "title": "로우 폴리 월드",
-          "description": "서로 짝을 이루는 로우 폴리 오두막과 풍경 조합."
-        },
-        "de": {
-          "title": "Low-Poly-Welten",
-          "description": "Aufeinander abgestimmte Low-Poly-Hütten und stilisierte Welten."
+          "description": "Terrazas y plataformas abiertas al cielo con sus vistas ideales.",
+          "title": "Al aire libre"
         },
         "fr": {
-          "title": "Mondes low poly",
-          "description": "Cabanes low poly associées à leurs paysages assortis."
+          "description": "Terrasses et campements ouverts sur le ciel avec leurs panoramas dédiés.",
+          "title": "À ciel ouvert"
         },
-        "es": {
-          "title": "Mundos low poly",
-          "description": "Cabañas low poly emparejadas con sus mundos estilizados."
+        "ja": {
+          "description": "空へと開かれたテラスやキャンプサイトと象徴的な景観のペア。",
+          "title": "オープンエア"
+        },
+        "ko": {
+          "description": "하늘로 열린 테라스와 캠핑 데크에 어울리는 대표 풍경 조합.",
+          "title": "오픈 에어"
+        },
+        "zh-Hans": {
+          "description": "敞向天空的露台、营地与观景平台官配组合。",
+          "title": "露天秘境"
+        },
+        "zh-Hant": {
+          "description": "敞向天空的露臺、營地與觀景平台官配組合。",
+          "title": "露天秘境"
         }
       }
     },
@@ -2312,98 +2263,271 @@
       "id": "space-voyages",
       "title": "Space Voyages",
       "description": "Orbital cabins and starship decks looking out into deep space.",
-      "kind": "curated",
-      "members": [
-        "official.starship-black-hole",
-        "official.free-capsule-low-orbit",
-        "official.orbital-saturn"
-      ],
       "cover": [
         "official.starship-black-hole",
         "official.free-capsule-low-orbit",
         "official.orbital-saturn"
       ],
+      "members": [
+        "official.starship-black-hole",
+        "official.free-capsule-low-orbit",
+        "official.orbital-saturn"
+      ],
       "localizations": {
-        "zh-Hans": {
-          "title": "深空航行",
-          "description": "轨道舱与星舰甲板望向宇宙奇观的官方搭配。"
-        },
-        "zh-Hant": {
-          "title": "深空航行",
-          "description": "軌道艙與星艦甲板望向宇宙奇觀的官方搭配。"
-        },
-        "ja": {
-          "title": "宇宙航海",
-          "description": "軌道キャビンや宇宙船デッキから深宇宙を望む公式ペア。"
-        },
-        "ko": {
-          "title": "우주 항해",
-          "description": "궤도 선실과 우주선 전망대에서 깊은 우주를 바라보는 조합."
-        },
         "de": {
-          "title": "Weltraumreisen",
-          "description": "Orbitalkabinen und Raumschiffdecks mit Blick in die Tiefen des Alls."
-        },
-        "fr": {
-          "title": "Voyages spatiaux",
-          "description": "Cabines orbitales et ponts de vaisseau tournés vers l’espace profond."
+          "description": "Orbitalkabinen und Raumschiffdecks mit Blick in die Tiefen des Alls.",
+          "title": "Weltraumreisen"
         },
         "es": {
-          "title": "Viajes espaciales",
-          "description": "Cabinas orbitales y cubiertas espaciales frente al cosmos."
+          "description": "Cabinas orbitales y cubiertas espaciales frente al cosmos.",
+          "title": "Viajes espaciales"
+        },
+        "fr": {
+          "description": "Cabines orbitales et ponts de vaisseau tournés vers l’espace profond.",
+          "title": "Voyages spatiaux"
+        },
+        "ja": {
+          "description": "軌道キャビンや宇宙船デッキから深宇宙を望む公式ペア。",
+          "title": "宇宙航海"
+        },
+        "ko": {
+          "description": "궤도 선실과 우주선 전망대에서 깊은 우주를 바라보는 조합.",
+          "title": "우주 항해"
+        },
+        "zh-Hans": {
+          "description": "轨道舱与星舰甲板望向宇宙奇观的官方搭配。",
+          "title": "深空航行"
+        },
+        "zh-Hant": {
+          "description": "軌道艙與星艦甲板望向宇宙奇觀的官方搭配。",
+          "title": "深空航行"
         }
       }
     },
     {
-      "id": "classic-retreats",
-      "title": "Classic Retreats",
-      "description": "Signature rooms, cafés, and estates paired with curated landscapes.",
-      "kind": "curated",
-      "members": [
-        "official.courtyard-golden-hills",
-        "official.horizon-cloud-sea",
-        "official.tidal-veranda-bay",
-        "official.sunlit-cafe-sunrise",
-        "official.old-town-cafe-winter",
-        "official.aegean-tropical-bay",
-        "official.japanese-mansion-autumn",
-        "official.pacific-palapa-cliff",
-        "official.crossbeam-pine-valley",
-        "official.cascade-waterfall-valley"
-      ],
+      "id": "grand-estates",
+      "title": "Grand Estates",
+      "description": "Sunlit villas, coastal verandas, and courtyard mansions overlooking sea and valley.",
       "cover": [
         "official.aegean-tropical-bay",
         "official.japanese-mansion-autumn",
-        "official.sunlit-cafe-sunrise"
+        "official.pacific-palapa-cliff"
+      ],
+      "members": [
+        "official.aegean-tropical-bay",
+        "official.japanese-mansion-autumn",
+        "official.pacific-palapa-cliff",
+        "official.tidal-veranda-bay"
       ],
       "localizations": {
-        "zh-Hans": {
-          "title": "经典空间",
-          "description": "经典房间、咖啡馆与庄园的精选窗景搭配。"
-        },
-        "zh-Hant": {
-          "title": "經典空間",
-          "description": "經典房間、咖啡館與莊園的精選窗景搭配。"
-        },
-        "ja": {
-          "title": "クラシック空間",
-          "description": "定番の部屋・カフェ・邸宅と厳選された風景の組み合わせ。"
-        },
-        "ko": {
-          "title": "클래식 공간",
-          "description": "대표 객실, 카페, 저택에 어울리는 엄선된 풍경 조합."
-        },
         "de": {
-          "title": "Klassische Rückzugsorte",
-          "description": "Beliebte Räume, Cafés und Anwesen mit abgestimmten Landschaften."
-        },
-        "fr": {
-          "title": "Refuges classiques",
-          "description": "Pièces emblématiques, cafés et villas associés à leurs paysages."
+          "description": "Sonnige Villen, Küstenveranden und Hofanwesen mit Blick auf Meer und Tal.",
+          "title": "Anwesen & Villen"
         },
         "es": {
-          "title": "Refugios clásicos",
-          "description": "Espacios clásicos, cafés y residencias con paisajes seleccionados."
+          "description": "Villas soleadas, terrazas costeras y mansiones con vistas al mar y al valle.",
+          "title": "Villas y haciendas"
+        },
+        "fr": {
+          "description": "Villas ensoleillées, vérandas côtières et demeures à cour sur mer et vallée.",
+          "title": "Domaines & villas"
+        },
+        "ja": {
+          "description": "海辺や渓谷を望む陽光あふれるヴィラ、海辺のベランダ、中庭邸宅。",
+          "title": "邸宅とヴィラ"
+        },
+        "ko": {
+          "description": "바다와 계곡이 펼쳐지는 햇살 가득한 빌라와 정원 저택.",
+          "title": "대저택과 빌라"
+        },
+        "zh-Hans": {
+          "description": "面朝海湾与山谷的阳光别墅、海滨廊台与庭院大宅。",
+          "title": "庄园宅邸"
+        },
+        "zh-Hant": {
+          "description": "面朝海灣與山谷的陽光別墅、海濱廊台與庭院大宅。",
+          "title": "莊園宅邸"
+        }
+      }
+    },
+    {
+      "id": "at-the-cafe",
+      "title": "At the Café",
+      "description": "Warm window seats in sunlit and winter cafés from sunrise to above the clouds.",
+      "cover": [
+        "official.sunlit-cafe-cloud-sea",
+        "official.sunlit-cafe-sunrise",
+        "official.old-town-cafe-winter"
+      ],
+      "members": [
+        "official.sunlit-cafe-cloud-sea",
+        "official.sunlit-cafe-sunrise",
+        "official.old-town-cafe-winter"
+      ],
+      "localizations": {
+        "de": {
+          "description": "Gemütliche Fensterplätze in sonnigen und winterlichen Cafés bis über den Wolken.",
+          "title": "Im Café"
+        },
+        "es": {
+          "description": "Mesas junto a la ventana en cafés soleados e invernales, del amanecer a las nubes.",
+          "title": "En el café"
+        },
+        "fr": {
+          "description": "Tables près de la fenêtre dans des cafés ensoleillés ou hivernaux, jusqu’au-dessus des nuages.",
+          "title": "Au café"
+        },
+        "ja": {
+          "description": "朝焼けや冬の街並み、雲海を望む心地よいカフェの窓辺席。",
+          "title": "カフェのひととき"
+        },
+        "ko": {
+          "description": "아침 햇살, 겨울 마을, 운해 위까지 이어지는 아늑한 카페 창가 자리.",
+          "title": "카페에서"
+        },
+        "zh-Hans": {
+          "description": "从晨曦、冬夜小镇到云海之上的温暖咖啡馆窗边席位。",
+          "title": "咖啡馆时光"
+        },
+        "zh-Hant": {
+          "description": "從晨曦、冬夜小鎮到雲海之上的溫暖咖啡館窗邊席位。",
+          "title": "咖啡館時光"
+        }
+      }
+    },
+    {
+      "id": "low-poly-worlds",
+      "title": "Low Poly Worlds",
+      "description": "Handcrafted low-poly cabins paired with their matching stylized worlds.",
+      "cover": [
+        "official.cloud-garden",
+        "official.root-library",
+        "official.layered-lodge"
+      ],
+      "members": [
+        "official.cloud-garden",
+        "official.root-library",
+        "official.layered-lodge"
+      ],
+      "localizations": {
+        "de": {
+          "description": "Aufeinander abgestimmte Low-Poly-Hütten und stilisierte Welten.",
+          "title": "Low-Poly-Welten"
+        },
+        "es": {
+          "description": "Cabañas low poly emparejadas con sus mundos estilizados.",
+          "title": "Mundos low poly"
+        },
+        "fr": {
+          "description": "Cabanes low poly associées à leurs paysages assortis.",
+          "title": "Mondes low poly"
+        },
+        "ja": {
+          "description": "対になるローポリの小屋と幻想的な風景のセット。",
+          "title": "ローポリの世界"
+        },
+        "ko": {
+          "description": "서로 짝을 이루는 로우 폴리 오두막과 풍경 조합.",
+          "title": "로우 폴리 월드"
+        },
+        "zh-Hans": {
+          "description": "成套低多边形小屋与其专属风格化景观。",
+          "title": "低多边形世界"
+        },
+        "zh-Hant": {
+          "description": "成套低多邊形小屋與其專屬風格化景觀。",
+          "title": "低多邊形世界"
+        }
+      }
+    },
+    {
+      "id": "city-nights",
+      "title": "City Nights",
+      "description": "Late-night city lights from a high-rise skyline office and a nostalgic 1997 bedroom.",
+      "cover": [
+        "official.skyline-tokyo-night",
+        "official.midnight-1997-city"
+      ],
+      "members": [
+        "official.skyline-tokyo-night",
+        "official.midnight-1997-city"
+      ],
+      "localizations": {
+        "de": {
+          "description": "Nächtliche Stadtlichter aus dem Skyline-Büro und einem nostalgischen Zimmer von 1997.",
+          "title": "Großstadtnächte"
+        },
+        "es": {
+          "description": "Luces nocturnas desde una oficina en las alturas y una habitación retro de 1997.",
+          "title": "Noches de ciudad"
+        },
+        "fr": {
+          "description": "Lumières nocturnes depuis un bureau panoramique et une chambre rétro de 1997.",
+          "title": "Nuits urbaines"
+        },
+        "ja": {
+          "description": "高層スカイラインオフィスと懐かしい1997年の寝室から眺める夜景。",
+          "title": "都市の夜"
+        },
+        "ko": {
+          "description": "고층 스카이라인 오피스와 레트로 1997 침실에서 바라보는 도시 야경.",
+          "title": "도시의 밤"
+        },
+        "zh-Hans": {
+          "description": "高层天际线办公室与怀旧 1997 卧室窗外的深夜都市灯火。",
+          "title": "城市夜色"
+        },
+        "zh-Hant": {
+          "description": "高層天際線辦公室與懷舊 1997 臥室窗外的深夜都市燈火。",
+          "title": "城市夜色"
+        }
+      }
+    },
+    {
+      "id": "mountain-modern-retreats",
+      "title": "Modern & Mountain Retreats",
+      "description": "Timber lodges, alpine studies, and modern glass galleries set in hills, waterfalls, and cloud seas.",
+      "cover": [
+        "official.alpine-scriptorium",
+        "official.horizon-cloud-sea",
+        "official.cascade-waterfall-valley"
+      ],
+      "members": [
+        "official.alpine-scriptorium",
+        "official.horizon-cloud-sea",
+        "official.cascade-waterfall-valley",
+        "official.crossbeam-pine-valley",
+        "official.courtyard-golden-hills",
+        "official.atrium-autumn-hill"
+      ],
+      "localizations": {
+        "de": {
+          "description": "Holz-Refugien, alpine Studierzimmer und moderne Glasgalerien in Bergen und Wolkenmeeren.",
+          "title": "Berg- & Design-Refugien"
+        },
+        "es": {
+          "description": "Cabañas alpinas, estudios y galerías modernas entre colinas, cascadas y mares de nubes.",
+          "title": "Refugios alpinos y modernos"
+        },
+        "fr": {
+          "description": "Chalets, bureaux alpins et galeries vitrées modernes entre montagnes, cascades et mers de nuages.",
+          "title": "Refuges alpins & modernes"
+        },
+        "ja": {
+          "description": "山並み、滝の渓谷、雲海に佇む山荘書斎とモダンなガラス空間。",
+          "title": "山荘とモダン空間"
+        },
+        "ko": {
+          "description": "산맥과 폭포 계곡, 운해 속에 자리한 목조 서재와 모던 글라스 공간.",
+          "title": "산장과 모던 휴식처"
+        },
+        "zh-Hans": {
+          "description": "坐落于山脊、瀑布谷地与云海之间的木屋书房与现代玻璃静舍。",
+          "title": "山林与现代静舍"
+        },
+        "zh-Hant": {
+          "description": "坐落於山脊、瀑布谷地與雲海之間的木屋書房與現代玻璃靜舍。",
+          "title": "山林與現代靜舍"
         }
       }
     }

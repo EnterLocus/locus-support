@@ -212,7 +212,7 @@ test('Scenes tab opens via #scenes hash, filters scenes, and links to downloadab
   await page.goto('/gallery/#scenes');
   const scenesBtn = page.locator('[data-gallery-mode][data-value="scene"]');
   await expect(scenesBtn).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[data-gallery-scene-series-card]:visible')).toHaveCount(6);
+  await expect(page.locator('[data-gallery-scene-series-card]:visible')).toHaveCount(9);
   const firstSeries = page.locator('[data-gallery-scene-series-card] a').first();
   await firstSeries.click();
   await expect(page).toHaveURL(/\/gallery\/scene-series\/[^/]+\/$/);
