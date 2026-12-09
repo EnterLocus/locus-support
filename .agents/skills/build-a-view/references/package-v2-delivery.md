@@ -192,8 +192,13 @@ python3 tools/validate_locusplace.py --current-app-version <target-version> \
   cp -c /path/to/MyView.locusplace "$PREVIEW_DIR/.<view-id>.tmp" \
     || cp /path/to/MyView.locusplace "$PREVIEW_DIR/.<view-id>.tmp"
   mv -f "$PREVIEW_DIR/.<view-id>.tmp" "$PREVIEW_DIR/<view-id>.locusplace"
+  python3 tools/verify_mac_preview.py "$PREVIEW_DIR/<view-id>.locusplace" \
+    --app-version <target-version>
   ```
-  Locus Studio (<https://enterlocus.com/locus-studio/>) watches that folder
+  Confirm `verify_mac_preview.py` prints `RESULT: PASS` before reporting the
+  preview ready (it checks sandbox symlink safety, ZIP CRC, Package-v2 validation
+  against `<target-version>`, and live Locus Studio / `locus_preview.py`
+  `published-status.json` pickup). Locus Studio (<https://enterlocus.com/locus-studio/>) watches that folder
   automatically for instant desktop preview, live streaming to paired Apple
   Vision Pro headsets and remote Macs, and writes annotated feedback rounds
   back to `"$PREVIEW_DIR/_feedback/<view-id>/latest.json"`. Skip only if the

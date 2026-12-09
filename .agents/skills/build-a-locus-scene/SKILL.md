@@ -164,8 +164,10 @@ For the full list of `overrides` keys (`viewAdjustments`, `sunCycle`, `cloudSea`
    cp -c /path/to/output/scene.my-sunset-study.locusplace "$PREVIEW_DIR/.scene.my-sunset-study.tmp" \
      || cp /path/to/output/scene.my-sunset-study.locusplace "$PREVIEW_DIR/.scene.my-sunset-study.tmp"
    mv -f "$PREVIEW_DIR/.scene.my-sunset-study.tmp" "$PREVIEW_DIR/scene.my-sunset-study.locusplace"
+   python3 tools/verify_mac_preview.py "$PREVIEW_DIR/scene.my-sunset-study.locusplace" \
+     --app-version 1.7.0
    ```
-   Open [Locus Studio](https://enterlocus.com/locus-studio/) (or run
+   Confirm `RESULT: PASS` before reporting ready, then open [Locus Studio](https://enterlocus.com/locus-studio/) (or run
    `python3 tools/locus_preview.py`) to live-stream to a paired Apple Vision Pro
    and test lighting, horizon yaw, custom seat eye height, and audio comfort in
    headset before sharing.

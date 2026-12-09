@@ -87,7 +87,7 @@ under `tools/` are CLIs versus importable Python helpers.
   - Always pass `--current-app-version <target-version>` explicitly to
     `tools/pack_locusplace.py` and `tools/validate_locusplace.py` (default is
     conservatively `1.0.0`).
-- **Default Mac Live Preview output (Locus Studio / `~/LocusPreview/`)**: after
+- **Default Mac Live Preview output (Locus Studio / `~/LocusPreview/`) & post-publish self-check**: after
   packing and validating any new or revised View `.locusplace` archive, **by
   default always** drop an atomic real-file copy via APFS zero-copy clone
   (`cp -c <src> <dir>/.<view-id>.tmp || cp <src> <dir>/.<view-id>.tmp; mv -f <dir>/.<view-id>.tmp <dir>/<view-id>.locusplace`
@@ -95,7 +95,13 @@ under `tools/` are CLIs versus importable Python helpers.
   rejects as `invalid`) into
   `~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/<view-id>.locusplace`
   when Locus Studio is installed, else `~/LocusPreview/<view-id>.locusplace`
-  (overridable via `LOCUS_PREVIEW_DIR`). Locus Studio
+  (overridable via `LOCUS_PREVIEW_DIR`), and immediately verify the dropped file:
+  ```sh
+  python3 tools/verify_mac_preview.py <dir>/<view-id>.locusplace --app-version <target-version>
+  ```
+  Confirm `RESULT: PASS` before telling the creator it is ready to open on Apple
+  Vision Pro (checks sandbox symlink safety, ZIP integrity, target app-version
+  validation, and live Locus Studio / `locus_preview.py` pickup). Locus Studio
   (<https://enterlocus.com/locus-studio/>) previews it live on Mac, streams it
   to paired Apple Vision Pro headsets (Locus 1.6.3+) and remote Macs, and
   writes review rounds back into `<preview-dir>/_feedback/<view-id>/latest.json`.

@@ -43,7 +43,11 @@ optional. Complete Package v2 is the recommended feature-complete import
 format in Locus 1.2.1 and later. Use `tools/pack_locusplace.py` and
 `tools/validate_locusplace.py` with [the complete-package guide](reference/locusplace-format.md)
 for stable IDs, updates, localized metadata, and supported current View and
-Room fields.
+Room fields. After dropping a package into Locus Studio (`~/LocusPreview/`) for
+Mac Live Preview, run `tools/verify_mac_preview.py <path> --app-version <target-version>`
+(or `tools/locus_preview.py --check <path>`) to confirm sandbox safety, target
+app-version compatibility, and live preview server pickup before opening it on
+Apple Vision Pro.
 The older flat packer, validator, scaffolder, and downloadable Room examples
 remain intentionally available for simple compatibility archives; they cannot
 carry complete-package-only fields. The flat validator supports Room contracts

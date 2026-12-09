@@ -15,7 +15,6 @@ Compatible with macOS system Python 3.9+ with zero third-party dependencies.
 from __future__ import annotations
 
 import argparse
-import base64
 from datetime import datetime, timezone
 import hashlib
 import hmac
@@ -59,7 +58,6 @@ IGNORED_DIR_NAMES = {
     ".hg",
     ".svn",
     ".scratch",
-    "_feedback",
     "__pycache__",
     "node_modules",
     ".DS_Store",
@@ -70,9 +68,6 @@ DEFAULT_APP_VERSION = "99.0.0"
 DEFAULT_PIN_TTL_SECONDS = 600
 MAX_PIN_ATTEMPTS = 5
 MAX_PAIR_BODY_BYTES = 8_192
-MAX_FEEDBACK_BODY_BYTES = 64 * 1024 * 1024
-FEEDBACK_SCHEMA = "locus.preview.feedback.v1"
-FEEDBACK_LATEST_SCHEMA = "locus.preview.feedback.latest.v1"
 SSE_HEARTBEAT_SECONDS = 15.0
 STREAM_CHUNK_BYTES = 256 * 1024
 MAX_RETAINED_REVISIONS_PER_ITEM = 2
@@ -520,6 +515,10 @@ class PreviewCatalogBuilder:
         self._archive_history = {}  # type: Dict[str, List[Tuple[str, Path]]]
         self._thumb_lookup = {}  # type: Dict[Tuple[str, str], bytes]
         self._last_manifest_digest = ""
+
+    def records_snapshot(self) -> List[PreviewArtifactRecord]:
+        with self._lock:
+            return [self._records[k] for k in sorted(self._records.keys())]
 
     def discover_candidates(self) -> List[Tuple[str, Path, str]]:
         """Return list of (item_id, source_path, candidate_kind)."""
@@ -1212,237 +1211,6 @@ class BonjourAdvertiser:
                 pass
 
 
-class PreviewFeedbackStore:
-    """Stores remote Locus Studio feedback rounds under `<watch_root>/_feedback/`."""
-
-    def __init__(self, watch_paths: Sequence[Path], *, log: Callable[[str], None]) -> None:
-        self._root = self._resolve_feedback_root(watch_paths)
-        self._log = log
-        self._lock = threading.Lock()
-
-    @property
-    def root(self) -> Path:
-        return self._root
-
-    @staticmethod
-    def _resolve_feedback_root(watch_paths: Sequence[Path]) -> Path:
-        for path in watch_paths:
-            resolved = path.expanduser()
-            if resolved.is_dir():
-                return resolved / "_feedback"
-            if resolved.parent.is_dir():
-                return resolved.parent / "_feedback"
-        return DEFAULT_PREVIEW_DIR / "_feedback"
-
-    @staticmethod
-    def sanitize_slug(raw: str) -> str:
-        cleaned = re.sub(r"[^A-Za-z0-9._-]+", "-", str(raw or "")).strip("-.")
-        if not cleaned or cleaned in (".", "..") or ".." in cleaned:
-            return "unnamed-target"
-        return cleaned
-
-    @staticmethod
-    def _format_markdown(doc: Dict[str, Any], round_dir: Path) -> str:
-        target = doc.get("target") or {}
-        lines = [
-            f"# Locus Studio Feedback — {target.get('name', target.get('id', 'Target'))} (`{target.get('id', '')}`)",
-            "",
-            f"- **Disposition:** `{doc.get('disposition', 'changes_requested')}`",
-            f"- **Round:** `{doc.get('roundID', '')}` ({doc.get('createdAt', '')})",
-            f"- **Target Kind:** `{target.get('kind', 'room')}`",
-        ]
-        if target.get("sourcePath"):
-            lines.append(f"- **Source:** `{target['sourcePath']}`")
-        if target.get("revision"):
-            lines.append(f"- **Revision:** `{target['revision']}`")
-        lines.append(f"- **Feedback Folder:** `{round_dir}`")
-        overall = str(doc.get("overallComment") or "").strip()
-        if overall:
-            lines.extend(["", "## Overall Comment", overall])
-        for item in doc.get("items") or []:
-            lines.extend(["", f"## Item {item.get('index', 0)}"])
-            comment = str(item.get("comment") or "").strip()
-            if comment:
-                lines.append(comment)
-            lines.append(f"- **Annotated PNG:** `{round_dir / str(item.get('annotatedImage', ''))}`")
-            lines.append(f"- **Clean PNG:** `{round_dir / str(item.get('cleanImage', ''))}`")
-            scene = item.get("scene") or {}
-            seat_title = scene.get("activeSeatTitle")
-            seat_id = scene.get("activeSeatID") or ""
-            seat_desc = f"{seat_title} (`{seat_id}`)" if seat_title else "none"
-            lights_str = "on" if scene.get("isRoomLightsOn", True) else "off"
-            ev = float(scene.get("roomBrightnessOffsetEV", 0.0))
-            lines.append(
-                f"- **Scene:** Room `{scene.get('roomID') or 'none'}` (visible={scene.get('isRoomVisible', True)}) "
-                f"× View `{scene.get('viewID') or 'none'}`, Seat: {seat_desc}, Lights: {lights_str} ({ev:+.1f} EV)"
-            )
-            cam = item.get("camera") or {}
-            pos = cam.get("worldPosition") or [0.0, 0.0, 0.0]
-            lines.append(
-                f"- **Camera ({cam.get('mode', 'look')}):** pos `[{pos[0]:.2f}, {pos[1]:.2f}, {pos[2]:.2f}]`, "
-                f"yaw `{float(cam.get('yawDegrees', 0.0)):.1f}°`, "
-                f"pitch `{float(cam.get('pitchDegrees', 0.0)):.1f}°`, "
-                f"FOV `{float(cam.get('fovDegrees', 68.0)):.0f}°`"
-            )
-            markups = item.get("markups") or []
-            if markups:
-                lines.append("- **Markups:**")
-                for m in markups:
-                    vd = m.get("viewDirection") or {}
-                    uv = vd.get("panoramaUV") or [0.5, 0.5]
-                    detail = (
-                        f"  - **#{m.get('number', 0)} ({m.get('kind', 'circle')})** — "
-                        f"View ray yaw `{vd.get('yawDegrees', 0)}°`, pitch `{vd.get('pitchDegrees', 0)}°`, "
-                        f"panorama UV `[{uv[0]}, {uv[1]}]`"
-                    )
-                    hit = m.get("roomHit")
-                    if isinstance(hit, dict):
-                        detail += (
-                            f" | Room hit `{hit.get('entityName', 'unnamed')}` "
-                            f"@ local `{hit.get('roomLocalPosition', [])}` ({hit.get('distanceMeters', 0)}m)"
-                        )
-                    note = str(m.get("note") or "").strip()
-                    if note:
-                        detail += f" — {note}"
-                    lines.append(detail)
-        lines.append("")
-        return "\n".join(lines)
-
-    def write_round(self, payload: Dict[str, Any]) -> Dict[str, Any]:
-        target = payload.get("target")
-        if not isinstance(target, dict) or not str(target.get("id") or "").strip():
-            raise ValueError("missing target.id")
-
-        disposition = str(payload.get("disposition") or "changes_requested")
-        if disposition not in ("changes_requested", "approved", "notes"):
-            raise ValueError("invalid disposition")
-
-        target_id = str(target["id"]).strip()
-        slug = self.sanitize_slug(target_id)
-        created_at = utc_now_iso()
-        stamp = created_at.replace(":", "-")
-        round_id = f"{stamp}_{secrets.token_hex(3)}"
-
-        with self._lock:
-            target_dir = self._root / slug
-            round_dir = target_dir / "rounds" / round_id
-            round_dir.mkdir(parents=True, exist_ok=True)
-
-            item_records: List[Dict[str, Any]] = []
-            raw_items = payload.get("items") or []
-            if not isinstance(raw_items, list):
-                raise ValueError("items must be a list")
-
-            for idx, raw_item in enumerate(raw_items, start=1):
-                if not isinstance(raw_item, dict):
-                    continue
-                prefix = f"{idx:02d}"
-                clean_name = f"{prefix}-clean.png"
-                ann_name = f"{prefix}-annotated.png"
-
-                clean_b64 = raw_item.get("cleanImageBase64")
-                if isinstance(clean_b64, str) and clean_b64:
-                    (round_dir / clean_name).write_bytes(base64.b64decode(clean_b64))
-                ann_b64 = raw_item.get("annotatedImageBase64")
-                if isinstance(ann_b64, str) and ann_b64:
-                    (round_dir / ann_name).write_bytes(base64.b64decode(ann_b64))
-
-                item_records.append(
-                    {
-                        "index": idx,
-                        "comment": str(raw_item.get("comment") or "").strip(),
-                        "annotatedImage": ann_name,
-                        "cleanImage": clean_name,
-                        "capturedAt": str(raw_item.get("capturedAt") or created_at),
-                        "scene": raw_item.get("scene") or {},
-                        "camera": raw_item.get("camera") or {},
-                        "markups": raw_item.get("markups") or [],
-                    }
-                )
-
-            doc: Dict[str, Any] = {
-                "schema": FEEDBACK_SCHEMA,
-                "roundID": round_id,
-                "createdAt": created_at,
-                "disposition": disposition,
-                "overallComment": str(payload.get("overallComment") or "").strip(),
-                "target": {
-                    "id": target_id,
-                    "name": str(target.get("name") or target_id),
-                    "kind": str(target.get("kind") or "room"),
-                    "sourcePath": target.get("sourcePath"),
-                    "revision": target.get("revision"),
-                    "pairedRoomID": target.get("pairedRoomID"),
-                    "pairedViewID": target.get("pairedViewID"),
-                },
-                "items": item_records,
-            }
-
-            json_path = round_dir / "feedback.json"
-            md_path = round_dir / "feedback.md"
-            markdown = self._format_markdown(doc, round_dir)
-            json_path.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-            md_path.write_text(markdown, encoding="utf-8")
-
-            latest = {
-                "schema": FEEDBACK_LATEST_SCHEMA,
-                "targetID": target_id,
-                "targetKind": doc["target"]["kind"],
-                "roundID": round_id,
-                "roundPath": f"rounds/{round_id}",
-                "feedbackJSON": f"rounds/{round_id}/feedback.json",
-                "feedbackMarkdown": f"rounds/{round_id}/feedback.md",
-                "disposition": disposition,
-                "itemCount": len(item_records),
-                "targetRevision": doc["target"].get("revision"),
-                "createdAt": created_at,
-            }
-            latest_tmp = target_dir / "latest.json.tmp"
-            latest_tmp.write_text(json.dumps(latest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-            latest_tmp.replace(target_dir / "latest.json")
-
-        self._log(f"[feedback] {slug} {disposition} ({len(item_records)} shots) -> {round_dir}")
-        return {
-            "roundID": round_id,
-            "targetID": target_id,
-            "roundPath": str(round_dir),
-            "feedbackJSON": str(json_path),
-            "feedbackMarkdown": str(md_path),
-            "markdown": markdown,
-        }
-
-    def list_rounds(self, target_slug: str) -> Dict[str, Any]:
-        slug = self.sanitize_slug(target_slug)
-        rounds_dir = self._root / slug / "rounds"
-        rounds: List[Dict[str, Any]] = []
-        if rounds_dir.is_dir():
-            for child in sorted(rounds_dir.iterdir(), key=lambda p: p.name, reverse=True):
-                if not child.is_dir():
-                    continue
-                json_path = child / "feedback.json"
-                if not json_path.is_file():
-                    continue
-                try:
-                    doc = json.loads(json_path.read_text(encoding="utf-8"))
-                except (OSError, ValueError):
-                    continue
-                agent_status = None
-                status_path = child / "agent-status.json"
-                if status_path.is_file():
-                    try:
-                        agent_status = json.loads(status_path.read_text(encoding="utf-8"))
-                    except (OSError, ValueError):
-                        agent_status = None
-                rounds.append(
-                    {
-                        "roundPath": str(child),
-                        "document": doc,
-                        "agentStatus": agent_status,
-                    }
-                )
-        return {"targetID": slug, "rounds": rounds}
-
-
 class LocusPreviewHTTPServer(ThreadingHTTPServer):
     allow_reuse_address = True
     daemon_threads = True
@@ -1454,12 +1222,10 @@ class LocusPreviewHTTPServer(ThreadingHTTPServer):
         pairing: PairingState,
         catalog: PreviewCatalogBuilder,
         events: EventBroker,
-        feedback: PreviewFeedbackStore,
     ) -> None:
         self.pairing = pairing
         self.catalog = catalog
         self.events = events
-        self.feedback = feedback
         super().__init__(server_address, _LocusPreviewRequestHandler)
 
 
@@ -1498,7 +1264,6 @@ class _LocusPreviewRequestHandler(BaseHTTPRequestHandler):
                     "serverID": self.server.pairing.server_id,
                     "serverName": self.server.pairing.server_name,
                     "requiresPairing": True,
-                    "supportsFeedback": True,
                 },
             )
             return
@@ -1543,20 +1308,11 @@ class _LocusPreviewRequestHandler(BaseHTTPRequestHandler):
             self.wfile.write(thumb)
             return
 
-        feedback_match = re.fullmatch(r"/v1/feedback/([^/]+)", route)
-        if feedback_match:
-            slug = feedback_match.group(1)
-            self._send_json(HTTPStatus.OK, self.server.feedback.list_rounds(slug))
-            return
-
         self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
         route = unquote(parsed.path)
-        if route == "/v1/feedback":
-            self._handle_post_feedback()
-            return
         if route != "/v1/pair":
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
             return
@@ -1597,41 +1353,6 @@ class _LocusPreviewRequestHandler(BaseHTTPRequestHandler):
                 "token": token,
             },
         )
-
-    def _handle_post_feedback(self) -> None:
-        if not self._require_auth():
-            return
-        try:
-            length = int(self.headers.get("Content-Length") or "0")
-        except ValueError:
-            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_content_length"})
-            return
-        if length <= 0 or length > MAX_FEEDBACK_BODY_BYTES:
-            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_body_size"})
-            return
-        try:
-            raw = self.rfile.read(length)
-            body = json.loads(raw.decode("utf-8"))
-        except (OSError, ValueError):
-            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_json"})
-            return
-        if not isinstance(body, dict):
-            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_json"})
-            return
-        try:
-            result = self.server.feedback.write_round(body)
-        except (ValueError, OSError) as exc:
-            self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
-            return
-        self.server.events.publish(
-            "feedback",
-            {
-                "targetID": result["targetID"],
-                "roundID": result["roundID"],
-                "roundPath": result["roundPath"],
-            },
-        )
-        self._send_json(HTTPStatus.OK, result)
 
     def _stream_file(self, path: Path, content_type: str) -> None:
         try:
@@ -1708,6 +1429,7 @@ class PreviewServerRuntime:
         self._state_dir = state_dir or (Path.home() / ".config" / "locus-preview")
         self._poll_interval = max(0.1, poll_interval)
         self._enable_bonjour = enable_bonjour
+        self._status_file = self._state_dir / "published-status.json"
 
         self.pairing = PairingState(
             self._state_dir,
@@ -1722,13 +1444,11 @@ class PreviewServerRuntime:
             on_change=self._publish_manifest_event,
             log=self._log,
         )
-        self.feedback = PreviewFeedbackStore(watch_paths, log=self._log)
         self.httpd = LocusPreviewHTTPServer(
             (host, port),
             pairing=self.pairing,
             catalog=self.catalog,
             events=self.events,
-            feedback=self.feedback,
         )
         self._bonjour = None  # type: Optional[BonjourAdvertiser]
         self._stop_event = threading.Event()
@@ -1740,14 +1460,54 @@ class PreviewServerRuntime:
         return int(self.httpd.server_address[1])
 
     def _publish_manifest_event(self) -> None:
+        self._write_published_status()
         payload = self.catalog.manifest_payload(
             server_id=self.pairing.server_id,
             server_name=self.pairing.server_name,
         )
         self.events.publish("manifest", payload)
 
+    def _write_published_status(self) -> None:
+        """Write a non-secret status snapshot (no tokens or PINs) matching Locus Studio."""
+        records = self.catalog.records_snapshot()
+        payload = {
+            "protocolVersion": PROTOCOL_VERSION,
+            "serverID": self.pairing.server_id,
+            "serverName": self.pairing.server_name,
+            "port": self.port,
+            "updatedAt": utc_now_iso(),
+            "items": [
+                {
+                    "itemID": rec.item_id,
+                    "sourcePath": str(rec.source_path),
+                    "sourceFileName": rec.source_path.name,
+                    "kind": rec.kind,
+                    "title": rec.title,
+                    "sourceFormat": rec.source_format,
+                    "revision": rec.revision,
+                    "byteCount": rec.byte_count,
+                    "status": rec.status,
+                    "validationError": rec.validation_error,
+                    "updatedAt": rec.updated_at,
+                }
+                for rec in records
+            ],
+        }
+        tmp = self._status_file.parent / f".{self._status_file.name}.{uuid.uuid4().hex}.tmp"
+        try:
+            self._status_file.parent.mkdir(parents=True, exist_ok=True)
+            tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            os.replace(str(tmp), str(self._status_file))
+        except OSError:
+            if tmp.exists():
+                try:
+                    tmp.unlink()
+                except OSError:
+                    pass
+
     def start(self) -> None:
         self.catalog.scan_once()
+        self._write_published_status()
         self._http_thread = threading.Thread(
             target=self.httpd.serve_forever,
             kwargs={"poll_interval": 0.2},
@@ -1793,23 +1553,10 @@ class PreviewServerRuntime:
             shutil.rmtree(self._cache_dir, ignore_errors=True)
 
 
-STUDIO_SANDBOX_PREVIEW_DIR = (
-    Path.home()
-    / "Library"
-    / "Containers"
-    / "com.enterlocus.studio"
-    / "Data"
-    / "Documents"
-    / "LocusPreview"
-)
-
-
 def default_preview_dir() -> Path:
     configured = os.environ.get(DEFAULT_PREVIEW_DIR_ENV, "").strip()
     if configured:
         return Path(configured).expanduser()
-    if STUDIO_SANDBOX_PREVIEW_DIR.exists():
-        return STUDIO_SANDBOX_PREVIEW_DIR
     return DEFAULT_PREVIEW_DIR
 
 
@@ -1838,7 +1585,91 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         default=DEFAULT_APP_VERSION,
         help="Maximum minimumAppVersion accepted during local validation.",
     )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Pack and validate the given paths once without starting the HTTP/Bonjour server, then exit.",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="With --check, print a JSON summary of every discovered preview item.",
+    )
     return parser.parse_args(argv)
+
+
+def run_check(
+    watch_paths: Sequence[Path],
+    *,
+    current_app_version: str = DEFAULT_APP_VERSION,
+    as_json: bool = False,
+) -> int:
+    """One-shot local preview validation matching the live server pipeline."""
+    cache_dir = Path(tempfile.mkdtemp(prefix="locus-preview-check-"))
+    logs = []  # type: List[str]
+    try:
+        builder = PreviewCatalogBuilder(
+            watch_paths,
+            cache_dir=cache_dir,
+            current_app_version=current_app_version,
+            log=logs.append,
+        )
+        builder.scan_once()
+        records = builder.records_snapshot()
+    finally:
+        shutil.rmtree(cache_dir, ignore_errors=True)
+
+    items = [
+        {
+            "itemID": rec.item_id,
+            "sourcePath": str(rec.source_path),
+            "sourceFileName": rec.source_path.name,
+            "kind": rec.kind,
+            "title": rec.title,
+            "sourceFormat": rec.source_format,
+            "revision": rec.revision,
+            "byteCount": rec.byte_count,
+            "status": rec.status,
+            "validationError": rec.validation_error,
+        }
+        for rec in records
+    ]
+    invalid = [item for item in items if item["status"] != "ready"]
+    ok = bool(items) and not invalid
+    payload = {
+        "ok": ok,
+        "currentAppVersion": current_app_version,
+        "checkedCount": len(items),
+        "readyCount": len(items) - len(invalid),
+        "invalidCount": len(invalid),
+        "items": items,
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2, sort_keys=True))
+    else:
+        if not items:
+            print("FAIL: No previewable Rooms, Views, Scenes, archives, or 2:1 panoramas found.")
+        else:
+            for item in items:
+                if item["status"] == "ready":
+                    print(
+                        f"READY   [{item['kind']:8s}] {item['title']} ({item['itemID']}) "
+                        f"format={item['sourceFormat']} bytes={item['byteCount']:,}"
+                    )
+                else:
+                    print(
+                        f"INVALID [{item['kind']:8s}] {item['title']} ({item['itemID']}): "
+                        f"{item['validationError']}"
+                    )
+            if ok:
+                print(
+                    f"PASS: {len(items)} preview item(s) validated for Locus {current_app_version}."
+                )
+            else:
+                print(
+                    f"FAIL: {len(invalid)} of {len(items)} preview item(s) failed validation."
+                )
+    return 0 if ok else 1
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -1852,6 +1683,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if missing:
         print(f"Error: path does not exist: {', '.join(missing)}", file=sys.stderr)
         return 2
+    if args.check:
+        return run_check(
+            watch_paths,
+            current_app_version=args.current_app_version,
+            as_json=args.json,
+        )
     if args.pin is not None and not re.fullmatch(r"\d{6}", args.pin):
         print("Error: --pin must be exactly 6 digits.", file=sys.stderr)
         return 2
