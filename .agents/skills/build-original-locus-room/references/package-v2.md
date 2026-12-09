@@ -174,9 +174,11 @@ mkdir -p "$PREVIEW_DIR"
 cp -c /absolute/path/to/MyRoom.locusplace "$PREVIEW_DIR/.<package-id>.tmp" \
   || cp /absolute/path/to/MyRoom.locusplace "$PREVIEW_DIR/.<package-id>.tmp"
 mv -f "$PREVIEW_DIR/.<package-id>.tmp" "$PREVIEW_DIR/<package-id>.locusplace"
+python3 tools/verify_mac_preview.py "$PREVIEW_DIR/<package-id>.locusplace" \
+  --app-version <target-version>
 ```
 
-On APFS (macOS), `cp -c` is an instant zero-copy clone (0 extra disk space)
+Confirm `verify_mac_preview.py` prints `RESULT: PASS` before reporting ready. On APFS (macOS), `cp -c` is an instant zero-copy clone (0 extra disk space)
 that stays 100% readable inside Locus Studio's App Sandbox (falling back to
 `cp` on non-APFS volumes), and renaming `.tmp` into place prevents half-written
 `invalid` cards. Keep editable Blender files and canonical archives in the

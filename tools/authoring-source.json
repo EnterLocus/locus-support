@@ -15,11 +15,6 @@
       "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check"
     },
     {
-      "source": "scripts/locus_preview.py",
-      "target": "tools/locus_preview.py",
-      "sourceSHA256": "a1dc98cbf252540fc6720f02e4b502cd0368bcb653f956ffc89ecacb45dba102"
-    },
-    {
       "source": "scripts/cloud_sea_contract.py",
       "target": "tools/cloud_sea_contract.py",
       "sourceSHA256": "09c9d474ca90122de0a06efc56f91e9e970de92abbbe23c0f461e46926e3f8c9"
@@ -190,6 +185,16 @@
       "sourceSHA256": "b1fe9f7dbd1d41c0c87372987af891dfc789d20d75314741964f61ee86378fc3",
       "publicSHA256": "9c7d4fc5d963934a96e1531b41a23a484dd0ab4894bb142a068cddc0e907ab43",
       "adaptation": "Standalone public Swift USD binding inspection"
+    },
+    {
+      "source": "scripts/locus_preview.py",
+      "target": "tools/locus_preview.py",
+      "sourceSHA256": "ad2a2c13fae2a4dec6384c17baf8ef757ccbd9c20fa0b5017056eff3e336728d"
+    },
+    {
+      "source": "scripts/verify_mac_preview.py",
+      "target": "tools/verify_mac_preview.py",
+      "sourceSHA256": "5811d3800d1e52136bda890e86dea7a979ef12171950495d9713c0995c8cf40c"
     }
   ]
 }
