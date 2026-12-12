@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "c3bdce7564457b52eaac01328f712f840c65e502",
+  "sourceCommit": "341f9a904b8b21570d5ecb4a981ef47b189e129b",
   "files": [
     {
       "source": "scripts/pack_locusplace.py",
@@ -10,14 +10,19 @@
     {
       "source": "scripts/validate_locusplace.py",
       "target": "tools/validate_locusplace.py",
-      "sourceSHA256": "ee72f54361e0f9ea89bd818e83fa17177bc3d73f9cd0f81758d13563952ceca6",
-      "publicSHA256": "506c68f8451ef761aa5cfd9cc0add134944434e32db3098e5776ebf334c738a2",
+      "sourceSHA256": "2a8926b73449c4e4461d2b159efba27198d3a5a7ea4a785bfed81e31dbb0e2bb",
+      "publicSHA256": "ae636155d5b2caf457dea31ecc01b9cda731ffc81ca35e2f6a5519da5f519af0",
       "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check"
     },
     {
-      "source": "scripts/cloud_sea_contract.py",
-      "target": "tools/cloud_sea_contract.py",
-      "sourceSHA256": "09c9d474ca90122de0a06efc56f91e9e970de92abbbe23c0f461e46926e3f8c9"
+      "source": "scripts/locus_preview.py",
+      "target": "tools/locus_preview.py",
+      "sourceSHA256": "ad2a2c13fae2a4dec6384c17baf8ef757ccbd9c20fa0b5017056eff3e336728d"
+    },
+    {
+      "source": "scripts/verify_mac_preview.py",
+      "target": "tools/verify_mac_preview.py",
+      "sourceSHA256": "5811d3800d1e52136bda890e86dea7a979ef12171950495d9713c0995c8cf40c"
     },
     {
       "source": "scripts/black_hole_view.py",
@@ -48,6 +53,16 @@
       "source": "scripts/content_localization.py",
       "target": "tools/content_localization.py",
       "sourceSHA256": "3378fa7cefc235a9239a76710b611734cadf70961f1c7800091e67acab6b138a"
+    },
+    {
+      "source": "scripts/decor_lights.py",
+      "target": "tools/decor_lights.py",
+      "sourceSHA256": "a4bd62996e44bff985f2bdd4ded52ca9681ed59ee411beb7c97ca51fe4fb8a9f"
+    },
+    {
+      "source": "scripts/decor_lights_track.py",
+      "target": "tools/decor_lights_track.py",
+      "sourceSHA256": "6bae1b921e963ac9719c774409d0f6d9af73632b3391005fa87cf126b76da643"
     },
     {
       "source": "scripts/fireflies_contract.py",
@@ -92,12 +107,12 @@
     {
       "source": "scripts/procedural_sky.py",
       "target": "tools/procedural_sky.py",
-      "sourceSHA256": "2863e30fddd5f7393189840ca43df5c72c97ae25e98e16ad30833b45d3584c14"
+      "sourceSHA256": "0bc2fb4e6fe9e89948e8ee5eb32cd6eee07b083ccdbe4543dfb30301c9032be3"
     },
     {
       "source": "scripts/shore_contract.py",
       "target": "tools/shore_contract.py",
-      "sourceSHA256": "064c99eefd7224f9457d484c5082adf5a16b7e484ce7904bca5e61ba95d44a15"
+      "sourceSHA256": "e10ff9bce0b4526995795e5fc2e3f7299e5ab1ed5c53aca3bb754f7cee8a43a5"
     },
     {
       "source": "scripts/sun_free_sky_check.py",
@@ -142,7 +157,7 @@
     {
       "source": "docs/schemas/locusplace-scene-v1.schema.json",
       "target": "schemas/locusplace-scene-v1.schema.json",
-      "sourceSHA256": "260e28d6300944eb62e39ab6209928e6ac01e5637326c39b530da4a27abeee42"
+      "sourceSHA256": "62c7b67fb278c3df5061a9ff6070cd0a1cbc67076c102011fce3a8b40b287eb6"
     },
     {
       "source": "docs/schemas/locusplace-provenance-v1.schema.json",
@@ -185,16 +200,6 @@
       "sourceSHA256": "b1fe9f7dbd1d41c0c87372987af891dfc789d20d75314741964f61ee86378fc3",
       "publicSHA256": "9c7d4fc5d963934a96e1531b41a23a484dd0ab4894bb142a068cddc0e907ab43",
       "adaptation": "Standalone public Swift USD binding inspection"
-    },
-    {
-      "source": "scripts/locus_preview.py",
-      "target": "tools/locus_preview.py",
-      "sourceSHA256": "ad2a2c13fae2a4dec6384c17baf8ef757ccbd9c20fa0b5017056eff3e336728d"
-    },
-    {
-      "source": "scripts/verify_mac_preview.py",
-      "target": "tools/verify_mac_preview.py",
-      "sourceSHA256": "5811d3800d1e52136bda890e86dea7a979ef12171950495d9713c0995c8cf40c"
     }
   ]
 }

@@ -100,8 +100,17 @@ schema [`schemas/locusplace-scene-v1.schema.json`](schemas/locusplace-scene-v1.s
 and public skill [`.agents/skills/build-a-locus-scene/`](.agents/skills/build-a-locus-scene/SKILL.md)),
 View 3D volumetric `cloudSea` and `weatherCloudsDefaultVisible`, and Room
 `repeatableModules`, `atmosphericMist`, and luminaire-linked
-`ambientAnimations`. See the
-[Complete Package v2 guide](reference/locusplace-format.md#scenes-catalogscenesscene-idscenejson-app-163)
+`ambientAnimations`. Locus 2.0.0+ (protocol floor `1.7.1`) expands Package v2
+with View `skyMask`, `waterShimmer`, `sky.body` (`blackHole` and rotating
+`planet`), `cloudSea` (`coverage`, `baseDeck`, `altitudeMeters` `[-250, 250]`),
+`midground.atmosphericMist`, `midground.sunShadowMap`,
+`midground.shadowCasterEntities`, and Scene `decorLights` (`LDEC v1`, compiled
+and inspected with `tools/decor_lights.py`, with a complete editable example in
+[`examples/locusplace/decor-lights-scene/`](examples/locusplace/decor-lights-scene/))
+plus full Scene weather (`rain` / `snow` / `lightning`) and `droneShow`
+overrides. See the
+[Complete Package v2 guide](reference/locusplace-format.md#locus-200-view-room-and-scene-additions-protocol-171),
+the [field reference](reference/locus-asset-format.md#locus-200-view-room-and-scene-capabilities-protocol-171),
 and the skill's
 [Lighting and glass](.agents/skills/build-original-locus-room/references/lighting-and-glass.md)
 and [Room interactive states](.agents/skills/build-original-locus-room/references/room-interactive-states.md)

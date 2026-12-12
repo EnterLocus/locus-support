@@ -19,7 +19,11 @@ and the [field reference](https://enterlocus.com/reference/locus-asset-format/).
   `environment.sunPath`.
 - `celestial` excludes `media`, `midground`, `fireflies`, `shore`, and
   `environment.sunPath`; if root `sky` is included (`minimumAppVersion >= "1.3.0"`),
-  `sky` must declare `stars` and omit `aurora` and `moon`.
+  `sky` must declare `stars` and omit `aurora`, `moon`, and `body`.
+- To place a black hole or rotating planet inside a **terrestrial** night sky
+  (with mountains, terrain, or Room horizons), use `sky.body` (`kind: "blackHole"`
+  or `kind: "planet"`) instead of a root space profile; see
+  [Sky, clouds, and daylight](sky-clouds-and-daylight.md).
 
 ---
 

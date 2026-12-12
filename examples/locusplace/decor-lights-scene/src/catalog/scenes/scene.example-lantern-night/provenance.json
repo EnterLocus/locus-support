@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "creatorOrAgency": "Locus Example Studio",
+  "sourcePageURL": "https://example.com/locusplace-source",
+  "originalAssetURL": "https://example.com/locusplace-asset",
+  "license": {
+    "identifier": "CC0-1.0",
+    "name": "CC0 1.0 Universal",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "requestedCredit": "Locus Example Studio",
+  "modificationNotes": "Light track compiled from layout.json with decor_lights.py.",
+  "aiGenerated": false
+}

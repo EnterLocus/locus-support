@@ -1091,8 +1091,8 @@ establish them.
 }
 ```
 
-- **Required fields**: `version` (`1`), `altitudeMeters` (`[-250, 10]`), `reliefMeters` (`[2, 80]`), `windMetersPerSecond` (`[0, 40]`), `windTowardDegrees` (`[-180, 180]`).
-- **Optional tuning**: `shellHeightMeters` (`[0, 30]`, default `6.0`), `shellCount` (`0...6`, default `5`), `macroTileMeters` (`[80, 1200]`, default `340`), `detailTileMeters` (`[20, 400]`, default `92`), `opacity` (`[0.2, 1.0]`, default `0.96`), `silverLining` (`[0, 3.0]`, default `1.35`), `selfShadow` (`[0, 3.0]`, default `1.25`), `exposure` (`[0.3, 3.0]`, default `1.08`), `cloudTint` (`[r, g, b]` in `[0, 2]`).
+- **Required fields**: `version` (`1`), `altitudeMeters` (`[-250, 250]` as of Locus 2.0.0 / protocol `1.7.1`; previously `[-250, 10]`), `reliefMeters` (`[2, 80]`), `windMetersPerSecond` (`[0, 40]`), `windTowardDegrees` (`[-180, 180]`).
+- **Optional tuning**: `shellHeightMeters` (`[0, 30]`, default `6.0`), `shellCount` (`0...6`, default `5`), `macroTileMeters` (`[80, 1200]`, default `340`), `detailTileMeters` (`[20, 400]`, default `92`), `opacity` (`[0.2, 1.0]`, default `0.96`), `coverage` (`[0.0, 1.0]`, default `0.85`), `baseDeck` (boolean, default `true`; `true` renders a dense lower stratus deck, `false` renders discrete 3D cumulus puffs with open gaps down to the skybox), `silverLining` (`[0, 3.0]`, default `1.35`), `selfShadow` (`[0, 3.0]`, default `1.25`), `exposure` (`[0.3, 3.0]`, default `1.08`), `cloudTint` (`[r, g, b]` in `[0, 2]`).
 - **Optional `contact` heightfield**: `{ "path", "sizeMeters": [w, d], "centerMeters": [x, z], "heightRangeMeters": [minY, maxY] }` (`sizeMeters` in `[8, 4000]`, `centerMeters` in `[-4000, 4000]`, `heightRangeMeters` in `[-200, 200]` with `maxY > minY`, grayscale image `<= 2048 px`).
 - **Optional `light`**: `follow` (`"sun"`, `"moon"`, or `"none"`), fallback `azimuthDegrees` (`[-180, 180]`), `elevationDegrees` (`[-90, 90]`), `night` (`[0, 1]`), and linear RGB colors `color`, `skyZenith`, `skyHorizon`, `valleyTint` (each in `[0, 2]`).
 - **Coexistence**: cannot coexist with root `water`, `shore`, `midground.water`, painted `clouds`, `celestial`, `nearOrbit`, or `blackHole`. Coexists with `midground.path`, `sky` (`stars`, `moon`), `environment.sunPath`, `fireflies`, `pointLights`, sound, and any paired Room.
@@ -1117,6 +1117,86 @@ Blends distant opaque geometry in both `scene.usdz` and `repeatableModules` into
 #### Room luminaire-linked ambient animations (`ambientAnimations[].luminaireGroupID`)
 
 An entry in Room `ambientAnimations` may optionally set `luminaireGroupID` to one of the Room's `lighting.luminaireGroups[].id` values so its motion tracks that luminaire group's on/off state. Requires `minimumAppVersion >= "1.6.3"`.
+
+### Locus 2.0.0 View, Room, and Scene capabilities (protocol 1.7.1)
+
+#### View standalone sky mask (`skyMask`, `locus.view.sky-mask.v1`)
+
+`destination.skyMask` supplies a standalone 2:1 equirectangular grayscale PNG sky mask (white = sky, black = terrain/horizon) for terrestrial Views that do not declare a procedural `sky` block. This allows Locus 2.0.0+ to render universal 3D volumetric weather clouds, rain, and snowfall cleanly behind the View's horizon silhouette. Requires `minimumAppVersion >= "1.7.1"`.
+
+- Must be a relative `.png` path decoding as a positive 2:1 grayscale PNG (`colorType == 0`), counted against the View's image pixel budgets.
+- Cannot coexist with `sky`, `celestial`, `nearOrbit`, or `blackHole`.
+
+#### View terrestrial sky body (`sky.body`, `locus.view.sky-body.v1`)
+
+Inside a terrestrial procedural `sky` block (alongside `sky.mask` and optionally `sky.stars` / `sky.aurora`), `sky.body` places a live cosmic body in the night sky. Mutually exclusive with `sky.moon`, and rejected on `celestial` skies. Validated by `tools/procedural_sky.py`.
+
+- **`kind`** (required): `"blackHole"` or `"planet"`.
+- **`preset`**: optional `"eventHorizon4x"` when `kind` is `"blackHole"`.
+- **`sourceViewID`**: required non-empty View ID when `kind` is `"planet"` (references the planet's surface/atmosphere source View); optional string for `"blackHole"`.
+- **Optional placement and tuning**: `azimuthDegrees` (`[-180, 180]`), `elevationDegrees` (`[-20, 85]`), `angularDiameterDegrees` (`[3.0, 28.0]`), `rollDegrees` (`[-180, 180]`), `rotationSpeed` (`[0.0, 4.0]`), `skyDriftDegreesPerSecond` (`[0.0, 0.25]`), `sunAzimuthDegrees` (`[-180, 180]`), `sunElevationDegrees` (`[-60, 60]`), `brightness` (`[0.25, 2.0]`), `flowSpeed` (`[0.25, 3.0]`), `doppler` (`[0.0, 1.0]`), `glow` (`[0.0, 2.0]`), `flares` (`[0.0, 2.0]`).
+
+#### View high-altitude water shimmer (`waterShimmer`, `locus.view.water.shimmer.v1`)
+
+`destination.waterShimmer` renders panorama-space animated ocean swells, live sun/moon glitter, shallow turquoise lagoon sparkles, rhythmic outer-reef surf breathing, and optional winding canyon river flow over high-altitude 12K panoramas. Requires `minimumAppVersion >= "1.7.1"`. Validated by `tools/water_shimmer_contract.py`.
+
+```json
+{
+  "waterShimmer": {
+    "version": 1,
+    "mask": "water-shimmer-mask.png",
+    "altitudeMeters": 1800,
+    "windMetersPerSecond": 7.0,
+    "windTowardDegrees": 65.0,
+    "swellScaleMeters": 460.0,
+    "chopScaleMeters": 180.0,
+    "swellStrength": 0.68,
+    "glitterStrength": 1.85,
+    "lagoonStrength": 0.58,
+    "surfStrength": 0.78
+  }
+}
+```
+
+- **Required**: `version` (`1`), `mask` (relative `.png`, `<= 2048 px` max dimension; RGB channels: `R` = deep ocean, `G` = shallow lagoon, `B` = outer reef breaking surf).
+- **Optional river flow map**: `flowMap` (relative `.png`, `<= 2048 px`; `RG` = downstream tangent in equirectangular UV space encoded as `0.5 + 0.5 * v`, `B` = river water mask), `flowStrength` (`[0, 3.0]`, default `1.0` when `flowMap` is set), `flowSpeed` (`[0, 5.0]`, default `1.0`).
+- **Optional tuning**: `altitudeMeters` (`[50, 12000]`, default `1800`), `windMetersPerSecond` (`[0, 40]`, default `7.0`), `windTowardDegrees` (`[-180, 180]`, default `65.0`), `swellScaleMeters` (`[40, 2000]`, default `460`), `chopScaleMeters` (`[12, 400]`, default `180`), `swellStrength` (`[0, 3.0]`, default `0.68`), `glitterStrength` (`[0, 3.0]`, default `1.85`), `lagoonStrength` (`[0, 3.0]`, default `0.58`), `surfStrength` (`[0, 3.0]`, default `0.78`).
+
+#### View midground atmospheric mist (`midground.atmosphericMist`, `locus.view.midground.atmospheric-mist.v1`)
+
+Evaluates world-space distance, height-falloff, and forward solar Mie-scattering mist inside `SunPathMidground*` shaders. Requires `midground.path`, `environment.sunPath.light.midground == true`, and `minimumAppVersion >= "1.7.1"`.
+
+- **Required**: `startDistanceMeters` (`[0, 1000]`) and `endDistanceMeters` (`> startDistanceMeters`, `<= 4000`).
+- **Optional**: `maxOpacity` (`[0, 1]`), `curveExponent` (`[0.25, 4.0]`), `horizonHeightMeters` (`[-500, 500]`), `heightFalloffMeters` (`(0, 2000]`), `tint` (`[r, g, b]` in `[0, 2]`), `tintStrength` (`[0, 1]`, requires `tint`), and `sunScattering` (`[0, 1]`, default `0.0`, forward solar Mie scatter through mist).
+
+#### View midground real-time sun shadow map (`midground.sunShadowMap`, `locus.view.midground.sun-shadow-map.v1`)
+
+Drives real-time 24-hour moving shadows across opaque/blended 3D midground geometry via 10 unrolled heightmap/canopy raymarch taps without enabling per-triangle shadow casting on dense midground meshes. Requires `midground.path`, `environment.sunPath.light.midground == true`, and `minimumAppVersion >= "1.7.1"`.
+
+- **Required**: `path` (relative grayscale, RGB, or RGBA `.png`, centred on midground local `(0, 0)` with `u = localX / spanMeters + 0.5` and `v = localZ / spanMeters + 0.5`; `R` = normalized solid occluder height, `G` = canopy height, `B` = canopy density `[0, 1]`), `spanMeters` (`(0, 4000]`), `maxHeightMeters` (`(0, 1000]`).
+- **Optional**: `baseHeightMeters` (`[-1000, 1000]`, default `0`), `strength` (`[0, 1]`, default `0.75`), `softnessMeters` (`[0.1, 50]`, default `2.5`).
+
+#### View midground Room shadow casters (`midground.shadowCasterEntities`, `locus.view.midground.shadow-casters.v1`)
+
+Non-empty array of `1...32` unique, non-overlapping entity-name prefixes matching non-terrain prims in `midground.path` (disjoint from `midground.terrainEntities`). Requires `midground.path` and `minimumAppVersion >= "1.7.1"`. At load, matching subtrees are detached from the View portal midground and mirrored into a main-scene shadow-caster rig so low-poly proxy trunks, canopies, or cliffs cast real-time moving directional sun shadows onto the paired Room's decks, roofs, and furnishings.
+
+#### View `skyRadiusMeters` terrestrial default
+
+Terrestrial Views (without `celestial`, `nearOrbit`, or `blackHole`) now default to `1600` m sky radius (`80...1600` m range) to support deep multi-layer parallax worlds with 3D midground and horizon standees.
+
+#### Scene Decor Lights (`decorLights`, `LDEC v1`) and Scene weather / sky show overrides
+
+- **`decorLights`** (Locus 2.0.0+ / protocol `1.7.1`): Scene packages (`catalog/scenes/<id>/scene.json`) may attach an `LDEC v1` light track (`path` `.ldec` `<= 4 MiB`, `title`, optional `yardViewIDs` `1...16`, optional `localizations`) bound to the Scene's `roomID`. Built, inspected, and previewed with `tools/decor_lights.py`. See [Decor Lights](locusplace-format/#decor-lights-decorlights-app-171) and [`schemas/locusplace-scene-v1.schema.json`](../schemas/locusplace-scene-v1.schema.json).
+- **Scene `overrides.viewAdjustments`**:
+  - `rain`: universal Rain and Snowfall weather on terrestrial Views (`level`: `"off"`, `"light"`, `"moderate"`, `"heavy"`, `"storm"`; `snow`: `"off"`, `"light"`, `"moderate"`, `"heavy"`, `"blizzard"` — at most one active; optional `soundStyle`, `soundVolume`, and `lightning`: `"off"`, `"subtle"`, `"vivid"`).
+  - `droneShow`: Sky Show settings (`enabled`, `showID`, `placement`, `brightness`, `repeatMode`, `repeatIntervalMinutes`, `musicEnabled`).
+  - `capabilityOverrides.groups`: sparse overrides for `sunCycle`, `cloudSea` (including `detail`, `reach`, `opacity`, `coverage`, `solidLayer`), `nightSky`, `mist`, `skyBody`, and `shore`.
+
+#### Room still pools, weather surfaces, and shadow reception
+
+- **Still pools (`water.regions`)**: Room water with a short `waveLengthMeters` skips empty long-wavelength ocean FFT cascades after initial spectrum clear and renders clean rain-ring ripples when Rain is active.
+- **Shadow reception**: Room materials with sun depth writes automatically receive real-time directional sun shadows cast by a paired View's `midground.shadowCasterEntities`.
+- **Walk mode**: visitors can switch between Glide and Walk mode in Move; keep doorways, terraces, and floor walk planes clean and consistent with `floorHeightMeters` / `wallEntities`.
 
 ## Legacy/simple flat ZIP compatibility
 

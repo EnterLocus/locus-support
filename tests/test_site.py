@@ -892,6 +892,8 @@ class PublicSiteTests(unittest.TestCase):
                 "b34c8cc41072a3790a79a3fef35b349d5f532010eb2c54bc000a8ea02e95b08c",
             "locus-1.7-scenes-poster.jpg":
                 "a6d88594a0e3ea513f5db5daa2a4174b4803bd7a51b0f92661c8906af49fc2a9",
+            "locus-2.0-rain-poster.jpg":
+                "adbca59dff43337809456dda91dae61e51472989057f4dede2e41d026ab7c282",
         }
         promo_root = ROOT / "assets" / "promo"
         self.assertEqual({path.name for path in promo_root.iterdir()
@@ -1168,6 +1170,54 @@ class PublicSiteTests(unittest.TestCase):
                     with self.subTest(page=str(path), locale=locale, source=source):
                         self.assertTrue(localization.has_translation(source, catalog))
 
+    def test_released_2_0_0_is_latest_and_connected(self):
+        article = (ROOT / "whats-new/2-0-0/index.html").read_text()
+        for phrase in [
+            "Rain and Snowfall",
+            "Surprise Me &amp; Themed Random Scenes",
+            "Share a Room with SharePlay (Experimental)",
+            "Also in Locus 2.0.0",
+            "For authors",
+            "Your Scenes",
+        ]:
+            self.assertIn(phrase, article)
+        # Customer-facing 2.0.0 What's New stays restrained: zero dashes and zero spoilers.
+        self.assertNotIn("\u2014", article)
+        self.assertNotIn("\u2013", article)
+        for spoiler in ["Fireworks", "Drone Show", "droneShow", "decorLights", "Holiday Lights", "Seasonal Decorations"]:
+            self.assertNotIn(spoiler, article)
+        self.assertIn("../1-7-0/", article)
+        previous = (ROOT / "whats-new/1-7-0/index.html").read_text()
+        self.assertIn("../2-0-0/", previous)
+        archive = (ROOT / "whats-new/index.html").read_text()
+        self.assertIn("Locus 2.0.0 · Latest", archive)
+        self.assertNotIn("Locus 1.7.0 · Latest", archive)
+        self.assertLess(archive.index('href="./2-0-0/"'), archive.index('href="./1-7-0/"'))
+        self.assertEqual(archive.count("· Latest"), 1)
+        self.assertIn("https://enterlocus.com/whats-new/2-0-0/", (ROOT / "sitemap.xml").read_text())
+        release_sources = localization._sources_in_html(article)
+        for locale in localization.TRANSLATED_LOCALES:
+            catalog = localization.load_catalog(ROOT, locale)
+            for source in release_sources:
+                with self.subTest(locale=locale, source=source):
+                    self.assertTrue(localization.has_translation(source, catalog))
+
+        # Authoring reference, schemas, tools, and skills document all 2.0 capabilities completely.
+        complete_ref = (ROOT / "reference/locusplace-format.md").read_text()
+        asset_ref = (ROOT / "reference/locus-asset-format.md").read_text()
+        for token in [
+            "decorLights", "LDEC", "decor_lights.py", "skyMask", "waterShimmer",
+            "sky.body", "midground.atmosphericMist", "midground.sunShadowMap",
+            "midground.shadowCasterEntities", "baseDeck", "droneShow",
+        ]:
+            self.assertIn(token, complete_ref)
+            self.assertIn(token, asset_ref)
+        scene_schema = json.loads((ROOT / "schemas/locusplace-scene-v1.schema.json").read_text())
+        self.assertIn("decorLights", scene_schema["properties"])
+        self.assertTrue((ROOT / "tools/decor_lights.py").is_file())
+        self.assertTrue((ROOT / "tools/decor_lights_track.py").is_file())
+        self.assertTrue((ROOT / "tools/water_shimmer_contract.py").is_file())
+
     def test_released_1_7_0_is_latest_and_connected(self):
         article = (ROOT / "whats-new/1-7-0/index.html").read_text()
         for phrase in ["Move", "Scenes", "3D Clouds", "Locus Studio", "For authors", "Available now"]:
@@ -1175,10 +1225,10 @@ class PublicSiteTests(unittest.TestCase):
         self.assertIn('data-youtube-id="hVtAMKOGhj0"', article)
         self.assertIn("https://www.youtube.com/watch?v=hVtAMKOGhj0", article)
         self.assertIn("../1-6-1/", article)
+        self.assertIn("../2-0-0/", article)
         previous = (ROOT / "whats-new/1-6-1/index.html").read_text()
         self.assertIn("../1-7-0/", previous)
         archive = (ROOT / "whats-new/index.html").read_text()
-        self.assertIn("Locus 1.7.0 · Latest", archive)
         self.assertLess(archive.index('href="./1-7-0/"'), archive.index('href="./1-6-1/"'))
         self.assertEqual(archive.count("· Latest"), 1)
         self.assertIn("https://enterlocus.com/whats-new/1-7-0/", (ROOT / "sitemap.xml").read_text())
@@ -1255,10 +1305,10 @@ class PublicSiteTests(unittest.TestCase):
 
     def test_released_1_4_4_has_compact_entry_and_connected_article(self):
         homepage = (ROOT / "index.html").read_text()
-        self.assertIn('href="./whats-new/1-7-0/"', homepage)
-        self.assertIn("New in Locus 1.7.0", homepage)
+        self.assertIn('href="./whats-new/2-0-0/"', homepage)
+        self.assertIn("New in Locus 2.0.0", homepage)
         archive = (ROOT / "whats-new/index.html").read_text()
-        self.assertIn("Locus 1.7.0 · Latest", archive)
+        self.assertIn("Locus 2.0.0 · Latest", archive)
         self.assertLess(archive.index('href="./1-4-4/"'), archive.index('href="./1-4-3/"'))
         self.assertEqual(archive.count("· Latest"), 1)
         article = (ROOT / "whats-new/1-4-4/index.html").read_text()
@@ -1338,7 +1388,7 @@ class PublicSiteTests(unittest.TestCase):
         # Release stories remain in the archive; the homepage leads with Places.
         self.assertIn('id="whats-new"', homepage)
         self.assertIn('href="./whats-new/"', homepage)
-        self.assertIn('href="./whats-new/1-7-0/"', homepage)
+        self.assertIn('href="./whats-new/2-0-0/"', homepage)
         self.assertIn('id="places"', homepage)
         self.assertEqual(parser.videos, [])
 

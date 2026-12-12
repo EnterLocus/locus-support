@@ -294,3 +294,30 @@ View. Instead declare the Room's exact indoor/outdoor relationship in
   `curveExponent`, `horizonHeightMeters`, `heightFalloffMeters`, `tint`,
   `tintStrength`). See the
   [field reference](https://enterlocus.com/reference/locus-asset-format/#3d-cloud-sea-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163).
+
+---
+
+## 9. Locus 2.0.0 compatibility: weather, still pools, shadows, Walk mode, and Decor Lights
+
+- **Universal Rain and Snowfall:** Locus 2.0.0 adds rain and snowfall over
+  terrestrial Views. Single-sheet transmissive window glass and open terraces
+  pair naturally with glass rain streaks; keep rain-facing eaves and glass panes
+  cleanly modeled with consistent outward normals.
+- **Room still pools (`water.regions`):** A Room pool with a short
+  `waveLengthMeters` automatically skips empty long-wavelength ocean FFT
+  cascades after initial spectrum clear and shades crisp rain-ring ripples when
+  Rain is active.
+- **Receiving View midground sun shadows:** Room materials with sun depth writes
+  automatically receive real-time directional sun shadows cast by a paired
+  View's `midground.shadowCasterEntities` (`1.7.1+`). No extra Room manifest
+  fields are required.
+- **Walk mode and doorways:** Visitors can switch between Glide and Walk mode in
+  Move. Keep doorway widths generous, floor height transitions smooth, and
+  `wallEntities` accurate so walking feels natural and predictable.
+- **Scene-attached Decor Lights (`decorLights`, `1.7.1+`):** Seasonal or event
+  lights (roofline strings, icicles, garlands, lit trees, wireframe figures)
+  belong in a **Scene** package (`catalog/scenes/<id>/scene.json` with an
+  `LDEC v1` track built by `tools/decor_lights.py`), **not** as a duplicate Room
+  USDZ. Keeping your Room's exported coordinate frame and structural bounds
+  stable across Room revisions ensures Scene Decor Lights stay aligned. See the
+  [Decor Lights format specification](https://enterlocus.com/reference/locusplace-format/#decor-lights-decorlights-app-171).

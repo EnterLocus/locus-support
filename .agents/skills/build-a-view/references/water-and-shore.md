@@ -248,3 +248,42 @@ simulated shallow-water strip (`x: -32..32 m`, `z: -58..+6 m` in `shore.frame`,
   `environment.directSun`), and match `sand.dry` / `sand.wet` to your terrain
   material at the waterline. For expansive open-sea horizons, pair `shore` with
   `skyRadiusMeters: 1600` (`1.5.1+`) and 3D coastal `midground.path` relief.
+
+## 4. High-altitude dynamic water shimmer (`waterShimmer`, Locus 2.0.0+ / protocol `1.7.1`)
+
+Contract: `tools/water_shimmer_contract.py` (`minimumAppVersion >= "1.7.1"`,
+`locus.view.water.shimmer.v1`). Adds animated panorama-space ocean swells, live
+sun/moon glitter, shallow turquoise lagoon sparkles, rhythmic reef surf
+breathing, and optional canyon river flow over elevated 12K panoramas (such as
+mountain overlooks or coral atolls above clouds) without needing a flat sea
+plane directly under the Room:
+
+```json
+{
+  "waterShimmer": {
+    "version": 1,
+    "mask": "water-shimmer-mask.png",
+    "altitudeMeters": 1800,
+    "windMetersPerSecond": 7.0,
+    "windTowardDegrees": 65.0,
+    "swellScaleMeters": 460.0,
+    "chopScaleMeters": 180.0,
+    "swellStrength": 0.68,
+    "glitterStrength": 1.85,
+    "lagoonStrength": 0.58,
+    "surfStrength": 0.78
+  }
+}
+```
+
+- **`mask`** (required, `.png` `<= 2048 px`): 3-channel equirectangular RGB mask
+  where `R` = deep ocean, `G` = shallow lagoon, and `B` = outer-reef breaking
+  surf.
+- **`flowMap`** (optional, `.png` `<= 2048 px`): equirectangular RGB flow map
+  for winding rivers (`RG` = downstream tangent encoded as `0.5 + 0.5 * v`,
+  `B` = river water mask), tuned by `flowStrength` (`[0, 3.0]`) and `flowSpeed`
+  (`[0, 5.0]`).
+- **Optional tuning**: `altitudeMeters` (`[50, 12000]`), `windMetersPerSecond`
+  (`[0, 40]`), `windTowardDegrees` (`[-180, 180]`), `swellScaleMeters`
+  (`[40, 2000]`), `chopScaleMeters` (`[12, 400]`), `swellStrength` /
+  `glitterStrength` / `lagoonStrength` / `surfStrength` (`[0, 3.0]`).

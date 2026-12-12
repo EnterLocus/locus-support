@@ -153,8 +153,9 @@ def validate_destination(destination, require, field="shore"):
     follow = destination["shore"]["light"].get("follow", "none")
     environment = destination.get("environment") or {}
     if follow == "moon":
-        require((destination.get("sky") or {}).get("moon") is not None,
-                "shore.light.follow moon requires sky.moon")
+        sky_obj = destination.get("sky") or {}
+        require(sky_obj.get("moon") is not None or sky_obj.get("body") is not None,
+                "shore.light.follow moon requires sky.moon or sky.body")
     if follow == "sun":
         require(environment.get("sunPath") is not None or (environment.get("directSun") or {}).get("enabled") is True,
                 "shore.light.follow sun requires environment.sunPath or an enabled directSun")

@@ -19,6 +19,8 @@ ALLOWED_KEYS = {
     "macroTileMeters",
     "detailTileMeters",
     "opacity",
+    "coverage",
+    "baseDeck",
     "silverLining",
     "selfShadow",
     "exposure",
@@ -51,7 +53,7 @@ def validate_definition(value, require, field="cloudSea"):
     unknown = sorted(set(value.keys()) - ALLOWED_KEYS)
     require(not unknown, f"{field} has unknown fields: {', '.join(unknown)}")
     require(value.get("version") == 1, f"{field}.version must be 1")
-    _check_range(value.get("altitudeMeters"), -250, 120, require, f"{field}.altitudeMeters")
+    _check_range(value.get("altitudeMeters"), -250, 250, require, f"{field}.altitudeMeters")
     _check_range(value.get("reliefMeters"), 2, 80, require, f"{field}.reliefMeters")
     if "shellHeightMeters" in value:
         _check_range(value["shellHeightMeters"], 0, 30, require, f"{field}.shellHeightMeters")
@@ -67,6 +69,10 @@ def validate_definition(value, require, field="cloudSea"):
         _check_range(value["detailTileMeters"], 20, 400, require, f"{field}.detailTileMeters")
     if "opacity" in value:
         _check_range(value["opacity"], 0.2, 1.0, require, f"{field}.opacity")
+    if "coverage" in value:
+        _check_range(value["coverage"], 0.0, 1.0, require, f"{field}.coverage")
+    if "baseDeck" in value:
+        require(isinstance(value["baseDeck"], bool), f"{field}.baseDeck must be a boolean")
     if "silverLining" in value:
         _check_range(value["silverLining"], 0, 3.0, require, f"{field}.silverLining")
     if "selfShadow" in value:

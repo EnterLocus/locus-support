@@ -543,3 +543,7 @@ SHA-256 values are pinned in `data/external-assets.json`.
 
 - Homepage `Watch the film` links to the 4K real Apple Vision Pro YouTube master `dcDC2-QCoPQ` (`https://www.youtube.com/watch?v=dcDC2-QCoPQ`, `01-rebuilt-rooms.mp4`, SHA-256 `1c68f45e43a62aafa3806eaf75645980ed94da77bdc2f66e3e35bbdb4b41e456`).
 - `whats-new/1-7-0/` embeds the 4K Apple Vision Pro Simulator 1.7.0 film `hVtAMKOGhj0` (`https://www.youtube.com/watch?v=hVtAMKOGhj0`, `03-new-scenes.mp4`, SHA-256 `88225daf97771d243e61015e53f4ce8ab224976a65bf1de5b2996ee76c2c0962`) with text-free poster `assets/promo/locus-1.7-scenes-poster.jpg` (1920 × 1080 JPEG, SHA-256 `a6d88594a0e3ea513f5db5daa2a4174b4803bd7a51b0f92661c8906af49fc2a9`).
+
+## Locus 2.0.0 What's New poster — December 11, 2026
+
+- `assets/promo/locus-2.0-rain-poster.jpg` (1920 × 1080 JPEG, 252,502 bytes, SHA-256 `adbca59dff43337809456dda91dae61e51472989057f4dede2e41d026ab7c282`) is web-encoded from the Locus 2.0.0 visionOS Simulator launch screenshot `02-rainy-horizon-atelier-bay.png`, showing raindrops on Horizon Atelier's glass windows overlooking a dusk bay.
