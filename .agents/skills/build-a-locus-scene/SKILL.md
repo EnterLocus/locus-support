@@ -1,6 +1,6 @@
 ---
 name: build-a-locus-scene
-description: Plan, compose, validate, preview, and package Locus Scenes (in `.locusplace` archives, Locus 1.7.0 / protocol 1.6.3+, expanded in Locus 2.0.0 / protocol 1.7.1) — pure-recipe Room + View pairings, Room Portal presets, fixed solar hours, sparse lighting/sky/cloud/weather overrides, built-in Drone Show staging and other Sky Shows, Scene-attached Decor Lights (`LDEC v1`), custom seats, optional custom Room Music loops, and multi-Scene or combined packages with live Locus Studio preview. Excludes building 3D Room geometry (`build-original-locus-room`) or View skyboxes (`build-a-view`).
+description: Plan, compose, validate, preview, and package Locus Scenes (in `.locusplace` archives, Locus 1.7.0 / protocol 1.6.3+, expanded in Locus 2.0.0 / protocol 1.7.1) — pure-recipe Room + View pairings, Room Portal presets, fixed solar hours, sparse lighting/sky/cloud/weather overrides, built-in Drone Show staging and other Sky Shows, Scene-attached Decor Lights (`LDEC v1`), custom seats, optional custom Room Music loops, and multi-Scene or combined packages with Locus Studio authoring, export, Mac Live Preview and Vision Pro pairing. Excludes building 3D Room geometry (`build-original-locus-room`) or View skyboxes (`build-a-view`).
 ---
 
 # Build a Locus Scene
@@ -21,6 +21,19 @@ preview thumbnail.
 
 This public skill and its schemas/tools live in `EnterLocus/locus-support` under
 Apache-2.0. No private app source or internal catalog paths are required.
+
+## Start from the requested task
+
+- For Studio creation, editing, export, Mac preview, annotation, pairing
+  and reload, follow [the Studio workflow](references/studio.md).
+- For a scripted build, use the layouts below and the
+  [complete overrides reference](references/scene-overrides.md).
+  Inspect the actual Room and View manifests or a Studio export before
+  choosing IDs. Unknown extension keys may survive validation and be
+  ignored at playback. Check spelling, nesting and effective behavior.
+- For an existing package, keep unrelated fields and dependency IDs intact.
+  Preserve the package ID for updates and advance the content version for
+  a distributed revision. Keep the version floor high enough for all assets.
 
 ## Why Scenes are lightweight and shareable
 
@@ -138,14 +151,22 @@ and `viewID`.
 }
 ```
 
-For the full list of `overrides` keys (`viewAdjustments`, top-level night-sky
-overrides, `rain` / `snow` / `lightning`, `droneShow`, `capabilityOverrides`
-groups `sunCycle`, `cloudSea`, `mist`, `skyBody`, `fireworks`, `meteors`,
-`stars`, `twilight`, `moon`, `aurora`, `shore`, plus `roomLightsOn`,
-`roomLightingAdjustments`, `roomInteractiveStates`, `customSeats`,
-`roomMusicOverride`, `deskHidden`) and the boundary between opt-in built-in
-Sky Shows and official-only custom choreography, read
-[Scene overrides reference](references/scene-overrides.md).
+Use the [Scene overrides reference](references/scene-overrides.md) for all
+12 override keys, their nested settings and the supported capability groups.
+Keep `description` within 200 characters. A Room Portal recipe omits `roomID`
+and Room-only settings. Pick one time source, avoiding a conflicting
+`sunCycle.numbers.hour` when using `fixedHour`.
+
+### Provenance and paths
+
+Use paths relative to each Scene directory for its assets. In
+`provenance.json` supply `formatVersion` 1, `creatorOrAgency`, `requestedCredit`,
+`modificationNotes` and boolean `aiGenerated`. Include `aiProvider` exactly
+when AI-generated. Supply either `license` with `identifier`, `name`, `url`
+or `rights` with `statement`, `url`. Use accurate credits and HTTPS URLs.
+See `schemas/provenance-v1.schema.json` and the example provenance alongside
+the Scene. Keep source files and unrelated assets out of the package.
+
 See `examples/locusplace/weather-show-scene/` for a complete editable 2.0
 weather and Sky Show Scene package.
 
@@ -196,41 +217,25 @@ a Room without modifying the Room USDZ.
 
 ## Pack, validate, and preview live
 
-1. **Generate the working synthetic examples first** (optional sanity check):
-   ```sh
-   python3 examples/locusplace/build_examples.py /tmp/locusplace-examples
-   python3 tools/validate_locusplace.py --current-app-version 2.0.0 \
-     /tmp/locusplace-examples/scene-only.locusplace
-   ```
-2. **Pack your Scene directory** to an output path **outside** the source folder:
-   ```sh
-   python3 tools/pack_locusplace.py --current-app-version 2.0.0 \
-     /path/to/MyScene /path/to/output/scene.my-sunset-study.locusplace
-   ```
-3. **Validate** (checks JSON schema, `provenance.json`, thumbnail pixel limits,
-   `.ldec` track Room binding and byte layout, custom audio playability and
-   `<= 32 MiB` cap, and `minimumAppVersion >= 1.6.3` / `1.7.1`):
-   ```sh
-   python3 tools/validate_locusplace.py --current-app-version 2.0.0 --json \
-     /path/to/output/scene.my-sunset-study.locusplace
-   ```
-4. **Drop into Locus Studio Live Preview by default** (atomic APFS zero-copy
-   clone; never use `ln -s` outside the App Sandbox):
-   ```sh
-   PREVIEW_DIR="$HOME/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview"
-   [ -d "$PREVIEW_DIR" ] || PREVIEW_DIR="$HOME/LocusPreview"
-   mkdir -p "$PREVIEW_DIR"
-   cp -c /path/to/output/scene.my-sunset-study.locusplace "$PREVIEW_DIR/.scene.my-sunset-study.tmp" \
-     || cp /path/to/output/scene.my-sunset-study.locusplace "$PREVIEW_DIR/.scene.my-sunset-study.tmp"
-   mv -f "$PREVIEW_DIR/.scene.my-sunset-study.tmp" "$PREVIEW_DIR/scene.my-sunset-study.locusplace"
-   python3 tools/verify_mac_preview.py --require-server "$PREVIEW_DIR/scene.my-sunset-study.locusplace" \
-     --app-version 2.0.0
-   ```
-   Start sharing in [Locus Studio 1.1](https://enterlocus.com/locus-studio/) before the check.
-   If a dependency is unavailable in the built-in 2.0 catalog, include it in the archive.
-   Confirm `RESULT: PASS` before reporting ready for a paired Apple Vision Pro
-   and test lighting, horizon yaw, custom seat eye height, and audio comfort in
-   headset before sharing.
+From the root of a local `locus-support` checkout on Mac, use Python 3.9+
+and the receiving Locus version. This example copies the complete editable
+Weather and Sky Shows collection into a fresh workspace. Substitute your
+own source directory when building a different Scene. Edit the copy before
+packing. Keep `PACKAGE` set for the Studio commands.
+
+```sh
+work=$(mktemp -d)
+cp -R examples/locusplace/weather-show-scene/src "$work/src"
+PACKAGE="$work/review.locusplace"
+python3 tools/pack_locusplace.py --current-app-version 2.0.0 "$work/src" "$PACKAGE"
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 --json "$PACKAGE"
+```
+
+Check the Scene count, target version and required external assets.
+Follow [the Studio workflow](references/studio.md) for Mac inspection,
+live pickup and paired headset testing. A valid archive can reference a
+Room or View absent on the receiving device. Check custom audio playback
+in the Scene, including the loop seam.
 
 ## Common pitfalls to avoid
 

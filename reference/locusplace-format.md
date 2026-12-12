@@ -905,6 +905,9 @@ schema is [`locusplace-scene-v1.schema.json`](../schemas/locusplace-scene-v1.sch
   companion package is imported.
 - **Locus Studio authoring & live preview**: Locus Studio can create, edit,
   preview, live-stream over LAN, and export `.locusplace` Scene packages directly.
+  See the [Studio workflow](https://github.com/EnterLocus/locus-support/blob/main/.agents/skills/build-a-locus-scene/references/studio.md)
+  and [complete settings reference](https://github.com/EnterLocus/locus-support/blob/main/.agents/skills/build-a-locus-scene/references/scene-overrides.md)
+  for light colors, sound role arrays, animation intervals and capability groups.
 
 ```json
 {
