@@ -11,7 +11,7 @@
       "source": "scripts/validate_locusplace.py",
       "target": "tools/validate_locusplace.py",
       "sourceSHA256": "2a8926b73449c4e4461d2b159efba27198d3a5a7ea4a785bfed81e31dbb0e2bb",
-      "publicSHA256": "7e3b85c6651165997c7f3c668a3ff8ffc7ae8918d8f744a3bd6ea58c02940516",
+      "publicSHA256": "ae636155d5b2caf457dea31ecc01b9cda731ffc81ca35e2f6a5519da5f519af0",
       "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check"
     },
     {

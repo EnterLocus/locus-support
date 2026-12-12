@@ -1,6 +1,6 @@
 ---
 name: build-a-view
-description: Plan, author, repair, and package any Locus View — routing across static 360° skyboxes, 3D midground and large-scale 4-layer parallax worlds (`skyRadiusMeters` up to 1600 m, 3D-baked standees, `ambientAnimations`, `interactiveStates`, `flowingWater`), realtime water and computed surf (`shore`), procedural night skies, painted clouds, 24-hour `sunPath` day/night blends, looping panorama video, fireflies, point lights, spatial sound, and `celestial`, `nearOrbit`, and `blackHole` profiles. Excludes Room-only authoring (`build-original-locus-room`).
+description: Plan, author, repair, and package any Locus View — routing across static 360° skyboxes, 3D midground and large-scale 4-layer parallax worlds (`skyRadiusMeters` up to 1600 m, 3D-baked standees, `ambientAnimations`, `interactiveStates`, `flowingWater`, `midground.atmosphericMist`, `midground.sunShadowMap`, `midground.shadowCasterEntities`), realtime water, computed surf (`shore`), and high-altitude `waterShimmer`, procedural night skies (`sky.body` black hole/planet), standalone `skyMask`, painted clouds, volumetric 3D `cloudSea`, 24-hour `sunPath` day/night blends, looping panorama video, fireflies, point lights, spatial sound, and `celestial`, `nearOrbit`, and `blackHole` profiles. Excludes Room-only authoring (`build-original-locus-room`).
 ---
 
 # Build a View
@@ -28,9 +28,9 @@ asks for:
 | Track / View capability | Read next |
 |---|---|
 | **1. Static 360° skybox** — concept base, restoration, 6-face enhancement, frequency-split merge, seam/wrap repair, native resolution & cost quotes | [Skybox workflow](references/skybox-workflow.md), [models and costs](references/models-and-cost.md), and [native resolution](references/resolution.md) |
-| **2. 3D midground & large-scale parallax** — `midground.usdz`, `skyRadiusMeters` (`80..1600`), 4-layer parallax (`< 150 m` real 3D + `>= 150 m` 3D-baked standees), terrain/foliage/rock/VRAM craft, `skyEntities`, `windSway`, `textureFlow`, `flowingWater`, View `ambientAnimations` & `interactiveStates` | [3D midground](references/midground-3d.md) |
-| **3. Realtime water & breaking surf** — painted waterline rules, `water` (`ocean`/`still`, `bed.deepening` & `macro`, `reflectionRegistration`, `contactCalibration`, `glow`), and computed `shore` (`1.4.9–1.4.11`, 4-edge bed taper, night horizon calibration) | [Water and shore](references/water-and-shore.md) |
-| **4. Sky, clouds & 24-hour daylight** — procedural night `sky` (`stars`, `milkyWay`, `moon`, `aurora`), painted `clouds`, 3D volumetric `cloudSea` (`1.6.3+`), `weatherCloudsDefaultVisible`, and `environment.sunPath` (`daySky`, `panoramaGrade`, `light`, `panoramaBlend`, cloud-preserving dual masks) | [Sky, clouds, and daylight](references/sky-clouds-and-daylight.md) |
+| **2. 3D midground & large-scale parallax** — `midground.usdz`, `skyRadiusMeters` (`80..1600`, 1600 m default on terrestrial Views), 4-layer parallax (`< 150 m` real 3D + `>= 150 m` 3D-baked standees), terrain/foliage/rock/VRAM craft, `skyEntities`, `windSway`, `textureFlow`, `flowingWater`, View `ambientAnimations` & `interactiveStates`, plus 2.0 `midground.atmosphericMist`, `midground.sunShadowMap`, and `midground.shadowCasterEntities` | [3D midground](references/midground-3d.md) |
+| **3. Realtime water, breaking surf & shimmer** — painted waterline rules, `water` (`ocean`/`still`, `bed.deepening` & `macro`, `reflectionRegistration`, `contactCalibration`, `glow`), computed `shore` (`1.4.9–1.4.11`, 4-edge bed taper, night horizon calibration), and high-altitude `waterShimmer` (`1.7.1+`, ocean/lagoon/reef + river `flowMap`) | [Water and shore](references/water-and-shore.md) |
+| **4. Sky, clouds & 24-hour daylight** — procedural night `sky` (`stars`, `milkyWay`, `moon`, `aurora`, and 2.0 `sky.body` `blackHole`/`planet`), standalone `skyMask` (`1.7.1+`, universal 3D weather clouds/rain/snow), painted `clouds`, 3D volumetric `cloudSea` (`1.6.3+`, 2.0 `coverage`, `baseDeck`, `altitudeMeters` `[-250, 250]`), `weatherCloudsDefaultVisible`, and `environment.sunPath` (`daySky`, `panoramaGrade`, `light`, `panoramaBlend`, cloud-preserving dual masks) | [Sky, clouds, and daylight](references/sky-clouds-and-daylight.md) |
 | **5. Video, atmosphere & spatial sound** — looping `.mp4` panorama regions (`media` + `media.dayNight`), `fireflies`, `pointLights`, and View `sound` v1/v2 | [Video, atmosphere, and sound](references/video-atmosphere-and-sound.md) |
 | **6. Space & orbital profiles** — `blackHole`, `celestial` v1/v2 (`rings`, `advection`), and `nearOrbit` v1/v2 (`tiles`, `surface`, fallback proof) | [Space and black hole Views](references/space-and-black-hole.md) |
 | **Packaging & delivery** — Package v2 `.locusplace`, `thumbnail.jpg` vs `lighting-ibl.jpg`, `environment.condition`, ASTC KTX1 `gpuTextures`, `localizations`, validation & Apple Vision Pro check | [Package v2 delivery](references/package-v2-delivery.md) |
@@ -75,10 +75,21 @@ under `tools/` are CLIs versus importable Python helpers.
     `pointLights`, `environment.sunPath`, and `skyRadiusMeters`.
   - `shore` (`1.4.9+`) excludes root `water`, `midground.water`, space
     profiles, and any Room `ocean` region in the same package.
-  - `cloudSea` (`1.6.3+`, Locus 1.7.0+) excludes root `water`, `shore`,
+  - `cloudSea` (`1.6.3+`, Locus 1.7.0+; `coverage`, `baseDeck`, and `altitudeMeters` `[-250, 250]` in Locus 2.0.0+) excludes root `water`, `shore`,
     `midground.water`, painted `clouds`, `celestial`, `nearOrbit`, and
     `blackHole`; it coexists with `midground.path`, `sky`, `sunPath`,
     `fireflies`, `pointLights`, sound, and any paired Room.
+  - `skyMask` (`1.7.1+`, Locus 2.0.0+) provides a standalone 2:1 grayscale PNG
+    sky mask for universal 3D weather clouds, rain, and snowfall; it excludes
+    `sky`, `celestial`, `nearOrbit`, and `blackHole`.
+  - `sky.body` (`blackHole` or rotating `planet`, Locus 2.0.0+) cannot coexist
+    with `sky.moon` and is excluded on `celestial` skies.
+  - `waterShimmer` (`1.7.1+`, Locus 2.0.0+) adds panorama-space high-altitude
+    ocean/lagoon/surf/river shimmer (`<= 2048 px` RGB mask + optional `flowMap`).
+  - `midground.atmosphericMist` and `midground.sunShadowMap` (`1.7.1+`) require
+    `midground.path` and `environment.sunPath.light.midground: true`;
+    `midground.shadowCasterEntities` (`1.7.1+`) requires `midground.path` and
+    must be disjoint from `terrainEntities`.
   - `environment.sunPath` (`1.3.0+`) requires `sunFreeSky: true` and a
     `sun-free-sky` provenance entry, and excludes `environment.directSun` and
     static `sunVisibility` bakes; `daySky` / `panoramaGrade` / `light` (`1.4.9+`)

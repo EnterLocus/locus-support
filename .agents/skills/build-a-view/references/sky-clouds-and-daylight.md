@@ -51,10 +51,31 @@ mask.
   with Moon Size.
 - `aurora`: `classic`, `storm`, or `low-latitude` palette and `1..4` arcs
   (excluded by `celestial` and `sunPath.daySky`).
+- `body` (Locus 2.0.0+, `locus.view.sky-body.v1`, mutually exclusive with
+  `sky.moon` and excluded on `celestial` skies): embeds a live cosmic body in a
+  terrestrial night sky:
+  - `kind`: `"blackHole"` (optional `preset: "eventHorizon4x"`) or `"planet"`
+    (requires `sourceViewID`, referencing the planet's source View).
+  - Placement and tuning: `azimuthDegrees` (`[-180, 180]`), `elevationDegrees`
+    (`[-20, 85]`), `angularDiameterDegrees` (`[3.0, 28.0]`), `rollDegrees`
+    (`[-180, 180]`), `rotationSpeed` (`[0.0, 4.0]`), `skyDriftDegreesPerSecond`
+    (`0.0..0.25`), `sunAzimuthDegrees` (`[-180, 180]`), `sunElevationDegrees`
+    (`[-60, 60]`), `brightness` (`[0.25, 2.0]`), `flowSpeed` (`[0.25, 3.0]`),
+    `doppler` (`[0.0, 1.0]`), `glow` (`[0.0, 2.0]`), `flares` (`[0.0, 2.0]`).
 - `defaultMode`: visitor default Real vs Free sky.
 - **Worked examples** in `data/place-examples.json`:
   `destination.aurora-black-ice-shore` (`procedural-sky` with aurora),
   `destination.galactic-ledge` (`procedural-sky` with stars & moon).
+
+## 1b. Standalone sky mask (`skyMask`, Locus 2.0.0+ / protocol `1.7.1`)
+
+For terrestrial Views that do **not** declare a procedural `sky` block, set
+top-level `"skyMask": "sky-mask.png"` (`minimumAppVersion >= "1.7.1"`,
+`locus.view.sky-mask.v1`) to supply a `2:1` 8-bit grayscale PNG (`color_type == 0`,
+white = sky, black = terrain/horizon). Locus uses `skyMask` to clip universal 3D
+volumetric weather clouds, rain, and snowfall cleanly behind the horizon
+silhouette. Mutually exclusive with `sky`, `celestial`, `nearOrbit`, and
+`blackHole`.
 
 ## 2. Painted clouds (`clouds`, App 1.3.0+)
 
@@ -70,6 +91,31 @@ using two matching `2:1` 8-bit PNGs (max width `4096`):
 - Check overlap if paired with `sky.mask`; excluded when `sunPath.daySky`,
   `panoramaGrade`, or `light` are present.
 - **Worked example**: `destination.sunlit-cloud-walkway`.
+
+## 2b. Volumetric 3D Cloud Sea (`cloudSea`, 1.6.3+ / updated in Locus 2.0.0)
+
+Contract: `tools/cloud_sea_contract.py` (`minimumAppVersion >= "1.6.3"`,
+`locus.view.cloud-sea.v1`). Renders a continuous 360° volumetric cloud sea or
+overhead cumulus deck with 24-hour `sunPath` solar/lunar lighting and optional
+`contact` heightfield around View midground:
+
+- Required: `version: 1`, `altitudeMeters` (`[-250, 250]` in Locus 2.0.0+ —
+  negative sits below the Room as a cloud sea; positive floats overhead),
+  `reliefMeters` (`[2, 80]`), `windMetersPerSecond` (`[0, 40]`),
+  `windTowardDegrees` (`[-180, 180]`).
+- Optional tuning: `shellHeightMeters` (`[0, 30]`, default `6.0`), `shellCount`
+  (`0..6`, default `5`), `macroTileMeters` (`[80, 1200]`), `detailTileMeters`
+  (`[20, 400]`), `opacity` (`[0.2, 1.0]`, default `0.96`), **`coverage`**
+  (`[0.0, 1.0]`, default `0.85`, Locus 2.0.0+), **`baseDeck`** (boolean,
+  default `true` = continuous lower stratus sea, `false` = discrete 3D cumulus
+  puffs with open gaps down to the skybox, Locus 2.0.0+), `silverLining`
+  (`[0, 3.0]`), `selfShadow` (`[0, 3.0]`), `exposure` (`[0.3, 3.0]`), `cloudTint`
+  (`[r, g, b]` in `[0, 2]`), optional `contact`, and optional `light`.
+- Optional top-level `weatherCloudsDefaultVisible` (`true`/`false`, default
+  `false`) controls whether volumetric 3D weather clouds start visible on Views
+  without `cloudSea`.
+- Cannot coexist with root `water`, `shore`, `midground.water`, painted
+  `clouds`, `celestial`, `nearOrbit`, or `blackHole`.
 
 ## 3. 24-hour sun path & day-night blends (`environment.sunPath`)
 

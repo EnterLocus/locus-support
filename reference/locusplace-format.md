@@ -57,10 +57,10 @@ also need NumPy and Pillow: `python3 -m pip install numpy pillow`.
 
 ```sh
 python3 examples/locusplace/build_examples.py /absolute/path/to/locusplace-examples
-python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/view-only.locusplace
-python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/room-only.locusplace
-python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/combined.locusplace
-python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/scene-only.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /absolute/path/to/locusplace-examples/view-only.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /absolute/path/to/locusplace-examples/room-only.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /absolute/path/to/locusplace-examples/combined.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /absolute/path/to/locusplace-examples/scene-only.locusplace
 ```
 
 The target directory must be absent or empty. These tiny synthetic examples
@@ -766,6 +766,30 @@ python3 tools/validate_locusplace.py --current-app-version 1.7.0 MyPlace.locuspl
 
 See [3D Cloud Sea, repeatable modules, and atmospheric mist](locus-asset-format/#3d-cloud-sea-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163) in the field reference for every field, range, and coexistence rule.
 
+### Locus 2.0.0 View, Room, and Scene additions (protocol 1.7.1)
+
+Locus 2.0.0 (protocol floor `1.7.1`) expands Package v2 Views, Rooms, and Scenes across weather, high-altitude water, real-time midground shadows and mist, terrestrial sky bodies, and Scene-attached Decor Lights:
+
+- **View `skyMask`** (`locus.view.sky-mask.v1`): standalone 2:1 grayscale PNG sky mask on `destination.json` for Views without a procedural `sky` block, enabling universal 3D volumetric weather clouds, rain, and snowfall. Cannot coexist with `sky`, `celestial`, `nearOrbit`, or `blackHole`.
+- **View `cloudSea` updates**: `altitudeMeters` expands to `[-250, 250]` (supporting high cloud decks above the horizon as well as cloud seas below); new optional `coverage` (`[0.0, 1.0]`, default `0.85`) and `baseDeck` (`true` for a continuous lower stratus floor, `false` for discrete 3D cumulus puffs).
+- **View `waterShimmer`** (`locus.view.water.shimmer.v1`): panorama-space high-altitude dynamic water shimmer driven by a 3-channel equirectangular PNG mask (`R` deep ocean, `G` shallow lagoon, `B` breaking reef surf) plus an optional `flowMap` PNG (`RG` downstream tangent, `B` river mask) for canyon rivers.
+- **View `midground.atmosphericMist`** (`locus.view.midground.atmospheric-mist.v1`): real-time camera-distance, height-falloff (`<= 2000` m), and forward solar Mie-scattering (`sunScattering` in `[0, 1]`) mist evaluated inside `SunPathMidground*` shaders; requires `midground.path` and `environment.sunPath.light.midground: true`.
+- **View `midground.sunShadowMap`** (`locus.view.midground.sun-shadow-map.v1`): real-time 24-hour heightmap and canopy shadow raymarch (`path` PNG with `R` solid occluder height, `G` canopy height, `B` canopy density; `spanMeters`, `baseHeightMeters`, `maxHeightMeters`, `strength`, `softnessMeters`); requires `midground.path` and `environment.sunPath.light.midground: true`.
+- **View `midground.shadowCasterEntities`** (`locus.view.midground.shadow-casters.v1`): up to 32 unique, non-overlapping entity-name prefixes in `midground.path` (disjoint from `terrainEntities`) mirrored into the main scene to cast real-time directional sun shadows onto Room decks, roofs, and furnishings.
+- **View `sky.body`**: adds an authored `blackHole` (preset `"eventHorizon4x"`) or rotating `planet` (`sourceViewID`) inside a terrestrial procedural night `sky` (mutually exclusive with `sky.moon`; excluded from `celestial` skies).
+- **View `skyRadiusMeters` default**: terrestrial Views without `celestial`/`nearOrbit`/`blackHole` default to `1600` m (`80...1600`) for large-scale 4-layer parallax worlds.
+- **Scene `decorLights` (`LDEC v1`) and Scene weather / sky show overrides**: Scenes can hang custom `.ldec` light tracks on a Room (compiled and inspected with `tools/decor_lights.py`), drive universal Rain/Snowfall/Lightning (`viewAdjustments.rain`), configure Drone Shows (`viewAdjustments.droneShow`), and target `capabilityOverrides` scopes (`sunCycle`, `cloudSea`, `nightSky`, `mist`, `skyBody`, `shore`).
+- **Room still pools and sun shadow reception**: short `waveLengthMeters` in Room water skips empty ocean FFT cascades and shades rain ripples cleanly; Rooms automatically receive real-time directional sun shadows from View `midground.shadowCasterEntities`.
+
+Validate archives using any Locus 2.0.0 / `1.7.1` capability against `2.0.0` (or the `1.7.1` protocol floor):
+
+```sh
+python3 tools/pack_locusplace.py --current-app-version 2.0.0 MyEditablePlace MyPlace.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 MyPlace.locusplace
+```
+
+See [Locus 2.0.0 View, Room, and Scene capabilities](locus-asset-format/#locus-200-view-room-and-scene-capabilities-protocol-171) in the field reference for every field, default, and range.
+
 ## Required provenance
 
 Every imported Destination and Space points to a provenance JSON document.
@@ -931,7 +955,162 @@ schema is [`locusplace-scene-v1.schema.json`](../schemas/locusplace-scene-v1.sch
 | `fixedHour` | no | Finite solar hour in `[0, 24)`; requires `dayCycleMode: "fixed"`. |
 | `thumbnail` | no | Optional package-relative JPEG or PNG image; counts toward image pixel budgets. |
 | `localizations` | no | Language-keyed `{ "title", "description" }` entries (at most 32 languages). |
-| `overrides` | no | Sparse View/Room overrides (`viewAdjustments`, `roomLightsOn`, `roomLightingAdjustments`, `roomInteractiveStates`, `roomSoundAdjustments`, `roomAmbientAnimations`, `roomCapabilityOverrides`, `deskHidden`, up to 16 `customSeats`, and `roomMusicOverride`). Custom music audio (`.m4a`, `.aac`, `.mp3`, `.wav`, `.caf`) is limited to 32 MiB and must decode as playable audio. |
+| `overrides` | no | Sparse View/Room overrides (`viewAdjustments`, `roomLightsOn`, `roomLightingAdjustments`, `roomInteractiveStates`, `roomSoundAdjustments`, `roomAmbientAnimations`, `roomCapabilityOverrides`, `deskHidden`, up to 16 `customSeats`, and `roomMusicOverride`). `viewAdjustments.rain` sets the Scene's weather: `level` (`off`, `light`, `moderate`, `heavy`, `storm`) or `snow` (`off`, `light`, `moderate`, `heavy`, `blizzard`; at most one active), with optional `soundStyle`, `soundVolume`, and `lightning` (`off`, `subtle`, `vivid`). `viewAdjustments.droneShow` configures a Sky Show (`enabled`, `showID`, `placement`, `brightness`, `repeatMode`, `repeatIntervalMinutes`, `musicEnabled`). `viewAdjustments.capabilityOverrides` supports `sunCycle`, `cloudSea`, `nightSky`, `mist`, `skyBody`, and `shore`. Custom music audio (`.m4a`, `.aac`, `.mp3`, `.wav`, `.caf`) is limited to 32 MiB and must decode as playable audio. |
+| `decorLights` | no | Lights the Scene hangs on its Room (Locus 2.0.0+ / protocol `1.7.1`): `{ "title", "path" }` with optional `yardViewIDs` and `localizations`. See [Decor Lights](#decor-lights-decorlights-app-171). |
+
+### Decor Lights (`decorLights`, App 1.7.1+)
+
+A Scene can hang its own lights on its Room: light strings, icicle lights, lit
+trees, and wireframe figures made of bulbs. The lights are one binary track
+beside `scene.json`; every bulb has a place in the Room, a size and a looping
+light timeline, and nothing moves.
+
+```json
+"decorLights": {
+  "title": "Lanterns",
+  "path": "lights.ldec",
+  "yardViewIDs": ["destination.snowy-pine-valley"],
+  "localizations": { "zh-Hans": "灯笼" }
+}
+```
+
+| Field | Required | Meaning and validation |
+|---|---:|---|
+| `title` | yes | What the lights are called on their switch, at most 80 characters. |
+| `path` | yes | Package-relative `.ldec` track, at most 4 MiB, drawn on the Scene's `roomID`. |
+| `yardViewIDs` | no | 1–16 distinct View IDs whose ground the yard bulbs stand on. Absent: the Scene's own `viewID`. |
+| `localizations` | no | Language-keyed titles, at most 32. |
+
+Rules:
+
+- The Scene must name a `roomID`, and the package's `minimumAppVersion` must be
+  `1.7.1` or later. The track names its Room (see `roomKey` below); a track
+  drawn on another Room is refused.
+- Positions are metres in the Room model's own space, the frame its
+  `scene.usdz` is authored in (Y up). The lights are hidden by Room geometry in
+  front of them and are drawn in Virtual Space only.
+- A bulb flagged **yard** stands on ground outside the Room, which belongs to
+  the View. It is drawn only while the visitor's View is one of `yardViewIDs`;
+  the bulbs on the house stay with any View.
+- With a View that has a day cycle the lights come on at dusk (off with the sun
+  3° above the horizon, full at 3° below). With any other View they are on
+  whenever their switch is on. The visitor turns them off under **Room Lights**
+  or from the **Active** card.
+- With Animated View off or Reduce Motion on, the lights hold the loop's first
+  frame, so every bulb should be lit at tick 0.
+
+#### Compiling a layout (`decor_lights.py`)
+
+A track can be written byte by byte from the layout below, or compiled from a
+**layout**: a JSON file that names strings, icicles, trees and figures by
+their hanging points.
+
+```sh
+python3 tools/decor_lights.py build layout.json -o lights.ldec
+python3 tools/decor_lights.py inspect lights.ldec --room space.atrium-loft
+python3 tools/decor_lights.py preview layout.json -o preview.png --eye=0,1.9,15.5 --target=0,3,0
+```
+
+`build` and `inspect` use the standard library only; `preview` draws a rough
+night view of the bulbs and needs numpy and Pillow. A complete editable Scene
+with a layout is in
+[`examples/locusplace/decor-lights-scene/`](../examples/locusplace/README.md).
+
+```json
+{
+  "roomID": "space.atrium-loft",
+  "loopSeconds": 24,
+  "elements": [
+    {"id": "roofline", "kind": "string", "bulb": "large", "palette": "classic", "spacing": 0.2,
+     "points": [[-6.2, 6.36, 4.5], [6.5, 6.36, 4.5]]},
+    {"id": "yard-star", "kind": "figure", "figure": "star", "position": [0, 0.24, 6.7], "yard": true}
+  ]
+}
+```
+
+`roomID` is the Room the points are measured in; `loopSeconds` (default 24, range
+4 to 120) is the loop every animation closes on. Each element has a `kind` and
+may carry:
+
+| Field | Meaning |
+|---|---|
+| `id` | A name of your own; it also seeds the element's random twinkles. |
+| `bulb` | `mini` (1.0 cm half-size), `standard` (1.6 cm), `large` (2.8 cm), `globe` (3.6 cm), or a half-size in metres from 0.004 to 0.08. Each kind has a default. |
+| `palette` | A palette name (`warm`, `cool`, `ice`, `classic`, `redgreen`, `redwhite`, `gold`, `candy`), a colour name (`warm`, `candle`, `cool`, `white`, `red`, `green`, `blue`, `amber`, `pink`, `gold`, `orange`, `ice`), or a list of colour names and `[r, g, b]` sRGB triples used in turn. |
+| `intensity` | Brightness, 0 to 2 (default about 1). |
+| `anim` | How the bulbs change over the loop; see below. Default: steady, or a gentle twinkle for icicles, curtains, foliage and tree ornaments. |
+| `yard` | `true` for a piece that stands on the ground outside the Room: shown only with the Scene's `yardViewIDs`. |
+| `disabled` | `true` leaves the element out. |
+
+| `kind` | Fields | What it draws |
+|---|---|---|
+| `string` | `points` (two or more), `spacing` (default 0.14 m), `closed`, `sag` (metres a span hangs), `swagEvery` (metres between hooks), `colorRun` | A light string along a path. |
+| `zigzag` | `railA`, `railB` (two points each), `crossings` (default 6), `sag`, `spacing` | A string laced back and forth between two rails, as over a terrace. |
+| `icicles` | `points`, `spacing` (0.09), `lengths` (metres, used in turn), `dropSpacing` (0.04) | Short drops hanging from a line. |
+| `curtain` | `points`, `drop` (metres), `spacing` (0.16), `dropSpacing` (0.12) | Equal drops: a light curtain. |
+| `wrap` | `from`, `to`, `radius`, `turns` (6), `spacing` | A helix round a trunk, post or column. |
+| `tree` | `base`, `height`, `radius`, `turns`, `ornaments` (a palette), `ornamentCount`, `ornamentBulb`, `star` (default true), `starSize`, `starYawDegrees` | A spiral cone of fairy lights with ornaments and a star. |
+| `canopy` | `center`, `radii` (x, y, z), `count` (160), `fill` (0 to 1) | Fairy lights scattered through foliage. |
+| `figure` | `figure` (`reindeer`, `sleigh`, `snowman`, `gift`, `candy_cane`, `star`, `snowflake`), `position` (its foot), `scale`, `yawDegrees`, `depth`, `colors` (rename a figure's colours) | A wireframe figure of bulbs, facing +Z at yaw 0. |
+
+`anim.kind` is one of `steady`; `twinkle` (`perMinute`, `low`: brief dips);
+`sparkle` (`perMinute`, `high`: brief flashes); `breathe` (`period` seconds,
+`low`, `phase` 0 to 1); `alternate` (`groups`, `period`, `low`: colour groups
+take turns); `chase` (`waves`, `period`, `low`, `reverse`: a band of light
+runs along the string). Keep `low` above 0 so that every bulb is lit at the
+start of the loop, which is the frame Reduce Motion holds.
+
+A layout may hold at most 12,000 bulbs. Take the points from the Room's own
+geometry. The lights are hidden by the Room in front of them, so a figure
+standing inside a chair is cut by it.
+
+For the three built-in Rooms, measured from their models (front is +Z; the
+yard heights hold beside the Room with Snowy Pine Valley, whose snow lies level
+there for about 1.5 m):
+
+| Room | Roofline | Floor | Yard ground |
+|---|---|---|---|
+| `space.atrium-loft` | y 6.36, x −6.2 to 6.5, z −4.5 to 4.5; front eave underside y 6.21 | y 0.32 | y 0.24 at z 6.65 |
+| `space.courtyard-gallery` | high roof y 6.36, x −0.65 to 6.75, z −5.06 to 5.0; low roof y 3.3, x −6.58 to −1.86, z −4.7 to 4.87 | y 0.33 | y 0.24 at z 6.4 |
+| `space.horizon-atelier` | y 3.58, x −6.0 to 6.31, z −3.91 to 3.07; front canopy y 3.39, x 0.88 to 6.25, out to z 5.03 | deck y 0.34 | y 0.22 at z 7.35 |
+
+#### Track format (`LDEC` v1, little-endian)
+
+Header, 56 bytes:
+
+| Bytes | Field |
+|---|---|
+| 0..4 | magic `LDEC` |
+| 4..6 | version (uint16 = 1) |
+| 6..8 | flags (uint16 = 0) |
+| 8..12 | bulbCount (uint32, 1...20000) |
+| 12..16 | lightKeyCount (uint32) |
+| 16..20 | loopTicks (uint32, > 0) |
+| 20..22 | ticksPerSecond (uint16, > 0) |
+| 22..24 | reserved (0) |
+| 24..28 | roomKey (uint32): FNV-1a 32 of the Room ID's UTF-8 bytes (offset basis `0x811C9DC5`, prime `0x01000193`) |
+| 28..40 | boundsMin (float32 × 3): the smallest bulb position on each axis |
+| 40..52 | boundsMax (float32 × 3) |
+| 52..56 | reserved (0) |
+
+Then `bulbCount` bulbs of 24 bytes each: position (float32 × 3, within 200 m of
+the Room's origin), halfSizeMeters (float32, the bulb with its glow, 0.004 to
+0.08; 0.010 reads as a fairy light, 0.016 as a string bulb, 0.028 as a roofline
+bulb), lightKeyOffset (uint32, an index into the key table), lightKeyCount
+(uint16, at least 1), flags (uint16; bit 0 = yard).
+
+Then `lightKeyCount` light keys of 8 bytes each: tick (uint32, in order within
+a bulb and at most `loopTicks`), sRGB red, green, blue (uint8 × 3), and one
+byte whose bit 7 means "fade linearly to the next key" (otherwise the colour
+holds until the next key) and whose low 7 bits are the intensity (value / 63.5,
+so 0 to 2). A bulb with one key is steady. Give a bulb's first and last keys
+the same colour and intensity so the loop has no jump.
+
+The file is exactly `56 + 24 × bulbCount + 8 × lightKeyCount` bytes.
+`validate_locusplace.py` reads every byte with `decor_lights_track.py` and
+refuses a track that breaks any rule above, including bounds that do not
+enclose every bulb.
+`decor_lights.py inspect` runs the same reader on a track alone.
 
 ## Files and URL acquisition
 
@@ -1006,8 +1185,15 @@ into a temporary or ignored directory, then validate them:
 ```sh
 python3 examples/locusplace/build_examples.py /tmp/locusplace-examples
 for package in /tmp/locusplace-examples/*.locusplace; do
-  python3 tools/validate_locusplace.py --current-app-version 1.6.3 "$package"
+  python3 tools/validate_locusplace.py --current-app-version 2.0.0 "$package"
 done
+
+# Build and validate the Decor Lights Scene example (Locus 2.0.0+ / protocol 1.7.1)
+cp -R examples/locusplace/decor-lights-scene/src /tmp/lantern-night
+python3 tools/decor_lights.py build examples/locusplace/decor-lights-scene/layout.json \
+  -o /tmp/lantern-night/catalog/scenes/scene.example-lantern-night/lights.ldec
+python3 tools/pack_locusplace.py --current-app-version 2.0.0 /tmp/lantern-night /tmp/lantern-night.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /tmp/lantern-night.locusplace
 ```
 
 The examples are generated from source without downloading private assets or

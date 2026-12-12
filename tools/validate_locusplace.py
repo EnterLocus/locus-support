@@ -202,8 +202,7 @@ ROOM_TEXTURE_FLOW_MINIMUM_APP = (1, 4, 5)
 ROOM_TV_MINIMUM_APP = (1, 4, 9)
 ROOM_TV_MAXIMUM = 4
 # Room `interactiveStates` (`locus.room.interactive-states.v1`), mirrored by
-# SpacePackage.interactiveStatesMinimumAppVersion and PackageV2Store's
-# `validate(_ interactiveStates:)`.
+# SpacePackage.interactiveStatesMinimumAppVersion and runtime validation.
 ROOM_INTERACTIVE_STATES_MINIMUM_APP = (1, 5, 1)
 ROOM_INTERACTIVE_STATES_MAXIMUM_CONTROLS = 16
 ROOM_INTERACTIVE_STATES_MAXIMUM_STATES = 8
@@ -232,15 +231,13 @@ FLOWING_WATER_PLUNGE_HEIGHT_RANGE = (0.3, 30.0)
 FLOWING_WATER_MAXIMUM_COORDINATE = 10000
 FLOWING_WATER_MAXIMUM_YAW_DEGREES = 360
 # View `ambientAnimations` (`locus.view.ambient-animations.v1`). Mirrors
-# DestinationManifest.ambientAnimationsMinimumAppVersion and
-# PackageV2Store.loadDestination.
+# DestinationManifest.ambientAnimationsMinimumAppVersion and runtime validation.
 VIEW_AMBIENT_ANIMATIONS_MINIMUM_APP = (1, 5, 2)
 # View `interactiveStates` (`locus.view.interactive-states.v1`). Mirrors
-# DestinationManifest.interactiveStatesMinimumAppVersion and
-# PackageV2Store.loadDestination.
+# DestinationManifest.interactiveStatesMinimumAppVersion and runtime validation.
 VIEW_INTERACTIVE_STATES_MINIMUM_APP = (1, 5, 2)
 # Room `repeatableModules` (`locus.room.repeatable-modules.v1`, App 1.6.3+).
-# Mirrors SpacePackage.repeatableModulesMinimumAppVersion and PackageV2Store.
+# Mirrors SpacePackage.repeatableModulesMinimumAppVersion and runtime validation.
 REPEATABLE_MODULES_MINIMUM_APP = (1, 6, 3)
 REPEATABLE_MODULES_MAXIMUM = 16
 REPEATABLE_MODULE_MAX_POSES_PER_MODULE = 256
@@ -250,7 +247,7 @@ REPEATABLE_MODULE_MAX_POSITION_METERS = 2000.0
 REPEATABLE_MODULE_MAX_SCALE = 100.0
 # Room `atmosphericMist` (`locus.room.atmospheric-mist.v1`, App 1.6.3+) and
 # View `midground.atmosphericMist` (`locus.view.midground.atmospheric-mist.v1`, App 1.7.1+).
-# Mirrors SpacePackage / DestinationManifest.Midground and PackageV2Store.
+# Mirrors SpacePackage / DestinationManifest.Midground and runtime validation.
 ATMOSPHERIC_MIST_MINIMUM_APP = (1, 6, 3)
 VIEW_MIDGROUND_ATMOSPHERIC_MIST_MINIMUM_APP = (1, 7, 1)
 VIEW_MIDGROUND_SUN_SHADOW_MAP_MINIMUM_APP = (1, 7, 1)
@@ -2400,6 +2397,42 @@ def validate_midground_sky_entities(
         and all(isinstance(prefix, str) and prefix for prefix in prefixes),
         f"{context} must be a non-empty list of at most "
         f"{MIDGROUND_SKY_ENTITIES_MAXIMUM_PREFIXES} non-empty prefixes",
+    )
+    require(
+        len(set(prefixes)) == len(prefixes)
+        and not any(other != prefix and other.startswith(prefix)
+                    for prefix in prefixes for other in prefixes),
+        f"{context} prefixes must be unique and none may be a prefix of another",
+    )
+    for prefix in prefixes:
+        require(
+            not any(name.startswith(prefix) for name in terrain_names),
+            f"{context} prefix {prefix!r} must not match a terrain prim",
+        )
+        require(
+            any(name.startswith(prefix) for name in prim_names - terrain_names),
+            f"{context} prefix {prefix!r} matches no non-terrain prim in the midground USDZ",
+        )
+
+
+def validate_midground_shadow_caster_entities(
+    base: str, prefixes: Any, *, has_path: bool,
+    minimum_app: tuple[int, int, int], prim_names: set[str],
+    terrain_names: set[str],
+) -> None:
+    """Validate main-scene midground shadow-caster prefixes against the actual USDZ."""
+    context = f"{base}.midground.shadowCasterEntities"
+    require(has_path, f"{context} is only valid alongside path")
+    require(
+        minimum_app >= VIEW_MIDGROUND_SHADOW_CASTERS_MINIMUM_APP,
+        "midground.shadowCasterEntities requires minimumAppVersion >= 1.7.1",
+    )
+    require(
+        isinstance(prefixes, list)
+        and 0 < len(prefixes) <= MIDGROUND_SHADOW_CASTERS_MAXIMUM_PREFIXES
+        and all(isinstance(prefix, str) and prefix.strip() for prefix in prefixes),
+        f"{context} must be a non-empty list of at most "
+        f"{MIDGROUND_SHADOW_CASTERS_MAXIMUM_PREFIXES} non-empty prefixes",
     )
     require(
         len(set(prefixes)) == len(prefixes)

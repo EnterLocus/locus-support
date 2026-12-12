@@ -26,11 +26,11 @@ protocol `1.5.2+`). See the public
   ```sh
   blender -b --python tools/audit_coplanar_surfaces.py -- --usdz midground.usdz --json coplanar-report.json
   ```
-- Keep all geometry inside the sky sphere with margin: `<= 76 m` at the default
-  `80 m` radius, or up to the authored `skyRadiusMeters` (`80..1600` m, Locus
-  1.6.0+ / protocol `minimumAppVersion >= "1.5.1"`, capability
-  `locus.view.sky-radius.v1`; incompatible with `celestial`, `nearOrbit`, and
-  `blackHole`). For large-scale coastal or landscape worlds
+- Keep all geometry inside the sky sphere with margin: `<= 76 m` on an explicit
+  `80 m` radius, or up to `skyRadiusMeters` (`80..1600` m; in Locus 2.0.0+,
+  terrestrial Views without `celestial`/`nearOrbit`/`blackHole` default to
+  `1600` m; explicit `skyRadiusMeters` requires `minimumAppVersion >= "1.5.1"`,
+  capability `locus.view.sky-radius.v1`). For large-scale coastal or landscape worlds
   (`skyRadiusMeters: 1600`), keep near land and interactive props close, model
   3D headlands/ridges out to hundreds of meters, use lightweight distant-impostor
   or 3D-baked horizon silhouettes where helpful, and keep the outer `2:1`
@@ -390,11 +390,45 @@ Each control follows the same `poses`, `keyframes`, `fromStateIDs`, and
   initial state without transition animation; live changes respect Animated
   View / Reduce Motion). Unlike `ambientAnimations`, `interactiveStates` does
   **not** mark a View as continuously animated.
-- **Validate against Locus 1.6.0:**
+- **Validate against Locus 2.0.0:**
   ```sh
-  python3 tools/pack_locusplace.py --current-app-version 1.6.0 /abs/path/to/MyViewSrc /abs/path/to/MyView.locusplace
-  python3 tools/validate_locusplace.py --current-app-version 1.6.0 /abs/path/to/MyView.locusplace
+  python3 tools/pack_locusplace.py --current-app-version 2.0.0 /abs/path/to/MyViewSrc /abs/path/to/MyView.locusplace
+  python3 tools/validate_locusplace.py --current-app-version 2.0.0 /abs/path/to/MyView.locusplace
   ```
+
+## Real-time midground mist and 24-hour sun shadows (Locus 2.0.0+ / protocol `1.7.1`)
+
+Three optional fields on `destination.midground` add atmospheric depth and
+real-time 24-hour shadows across both midground scenery and paired Rooms
+(requires `minimumAppVersion >= "1.7.1"` and `midground.path`):
+
+- **`midground.atmosphericMist`** (`locus.view.midground.atmospheric-mist.v1`,
+  requires `environment.sunPath.light.midground: true`): evaluates world-space
+  distance, height-falloff, and forward solar Mie-scattering mist inside
+  `SunPathMidground*` shaders.
+  - Required: `startDistanceMeters` (`[0, 1000]`), `endDistanceMeters`
+    (`> startDistanceMeters`, `<= 4000`).
+  - Optional: `maxOpacity` (`[0, 1]`), `curveExponent` (`[0.25, 4.0]`),
+    `horizonHeightMeters` (`[-500, 500]`), `heightFalloffMeters` (`(0, 2000]`),
+    `tint` (`[r, g, b]` in `[0, 2]`), `tintStrength` (`[0, 1]`, requires
+    `tint`), and `sunScattering` (`[0, 1]`, default `0.0`).
+- **`midground.sunShadowMap`** (`locus.view.midground.sun-shadow-map.v1`,
+  requires `environment.sunPath.light.midground: true`): 10-tap real-time
+  heightmap and canopy shadow raymarch across opaque/blended `SunPathMidground`
+  geometry without turning on per-triangle shadow rasterization.
+  - Required: `path` (grayscale, RGB, or RGBA `.png` centred on midground local
+    `(0, 0)` with `u = localX / spanMeters + 0.5` and
+    `v = localZ / spanMeters + 0.5`; `R` = solid occluder height, `G` = canopy
+    height, `B` = canopy density `[0, 1]`), `spanMeters` (`(0, 4000]`),
+    `maxHeightMeters` (`(0, 1000]`).
+  - Optional: `baseHeightMeters` (`[-1000, 1000]`, default `0`), `strength`
+    (`[0, 1]`, default `0.75`), `softnessMeters` (`[0.1, 50]`, default `2.5`).
+- **`midground.shadowCasterEntities`** (`locus.view.midground.shadow-casters.v1`):
+  `1..32` unique, non-overlapping entity-name prefixes in `midground.path`
+  (disjoint from `terrainEntities`). At load, matching low-poly proxy subtrees
+  are detached into a main-scene shadow-caster rig so nearby trunks, canopies,
+  or cliffs cast real-time moving directional sun shadows onto the paired
+  Room's decks, roofs, and furnishings while respecting Room keep-out clearance.
 
 ## Downloadable Blender source examples
 
