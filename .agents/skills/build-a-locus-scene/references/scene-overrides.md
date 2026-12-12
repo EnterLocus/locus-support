@@ -134,6 +134,41 @@ and schema reject simultaneous active rain and snow):
 }
 ```
 
+#### Compose and review the show
+
+1. Match the program to the intended motion. Use `living-earth` for a slowly
+   turning globe or `drone-fireworks` for rising lights and expanding bursts.
+   The latter is a drone program. The separate `fireworks` effect is an
+   independent layer. Preview the drone program alone before combining effects.
+   Both built-ins are silent. Room Music can provide independent ambience.
+2. Start with the night Scene in `examples/locusplace/weather-show-scene/`.
+   On a day-cycle View, use a fixed night hour for a dependable dark backdrop
+   if the brief allows it. Check the actual horizon and window opening from
+   the selected seat. For a sky show, adjust azimuth and altitude to clear
+   ridges, then distance to fit the widest burst or the whole globe. For a
+   courtyard, fit the anchor and scale to the Room. Check nearby roof edges
+   and columns from another available seat.
+3. Compare with the reference at a similar apparent size. Leave dark space
+   around the silhouette. If the coastline blends together or bursts wash
+   out, check mist, competing sky effects and brightness before moving the
+   show closer. If a region disappears behind a roof, adjust placement.
+4. After packing and validation, watch the opening, fullest formation, changes
+   between formations and ending in playback. For a loop check the restart.
+   For interval playback distinguish the planned pause from a missing show.
+   Check whether another effect hides the focal point during a change.
+   Screenshots document framing. Only report motion or timing as verified
+   when observed in playback.
+
+#### Original show concepts
+
+For a storyboard request, label it as concept art and leave custom cues out
+of Scene JSON. Sketch a front and angled view to check depth and dark gaps.
+Spend detail on recognizable features such as a jaw opening or window
+outline. For a swimming animal, draw how the tail follows the head. For a
+building, try a fixed scale with moving light along the edges. Give each
+transition a visible intermediate shape, such as a shrinking ring becoming
+a star, and show how it leads into the next act.
+
 ### Capability overrides (`viewAdjustments.capabilityOverrides.groups`)
 
 Each group holds optional `numbers`, `flags`, `colors`, and `choices` maps:
