@@ -135,6 +135,47 @@ SCENE_CAPABILITY_BOGUS_FIELDS = {
     },
 }
 SCENE_CAPABILITY_RANGES = {
+    "aurora": {"north": (-180, 180), "period": (120, 3600), "onset": (0, 3600),
+               "strength": (0, 1.5), "speedup": (0, 2)},
+    "stars": {"twinkle": (0, 1.5), "density": (4.5, 7), "size": (0, 2), "color": (0, 1.5)},
+    "twilight": {"direction": (-180, 180), "strength": (0, 2), "height": (0.5, 3)},
+    "moon": {"cap": (0, 1)},
+    "clouds": {"wind": (0, 30), "direction": (-360, 360), "evolution": (0, 5), "breathing": (0, 0.15),
+               "cycle": (5, 120), "fade": (0, 1), "altitude": (200, 12000), "seaDepth": (0, 5000)},
+    "celestial": {
+        "period": (120, 86400), "longitude": (-360, 360), "direction": (-360, 360), "sunDirection": (-360, 360),
+        "tilt": (-180, 180), "elevation": (-90, 90), "sunElevation": (-90, 90), "size": (1, 60),
+        "night": (0, 2), "atmosphere": (0, 1), "discSize": (0.001, 5), "discIntensity": (0, 20),
+        "cloudDrift": (0.5, 2), "cloudEvolution": (0, 1), "cloudShadow": (0, 1),
+    },
+    "blackHole": {"driftSpeed": (0, 2), "flowSpeed": (0.25, 3), "doppler": (0, 1), "glow": (0, 2),
+                  "flares": (0, 2), "detail": (0.5, 2), "brightness": (0.5, 2)},
+    "orbit": {"period": (3600, 86400), "cloudDrift": (0.5, 2)},
+    "sunCycle": {
+        "duration": (60, 86400), "hour": (0, 24), "elevation": (10, 85), "direction": (-180, 180),
+        "sunElevation": (-18, 85), "dayPhaseElevation": (-18, 60), "goldenHour": (0, 2), "haze": (0, 1),
+        "skyExposure": (0.25, 4), "night": (0, 1000), "discSize": (0.001, 5), "discIntensity": (0, 20),
+    },
+    "pointLights": {"brightness": (0, 2), "speed": (0, 2)},
+    "shore": {"height": (0.35, 1.65), "chop": (0, 1.6), "curl": (0, 1.6),
+              "clarity": (0.5, 1.6), "foam": (0.25, 1.6), "sparkle": (0, 1.8)},
+    "breeze": {"amount": (0, 15), "period": (0.5, 30), "direction": (-360, 360)},
+    "aurora-band/": {"elevationDegrees": (2, 178), "brightness": (0, 2), "thicknessKm": (0.8, 12),
+                     "raySpeedKmPerSecond": (0, 8), "rayWidthKm": (2, 40), "rayContrast": (0, 15), "waviness": (0, 2)},
+    "water/": {
+        "height": (0, 20), "length": (0.05, 1000), "speed": (-100, 100), "flowX": (-100, 100),
+        "flowZ": (-100, 100), "direction": (-360, 360), "roughness": (0, 1), "density": (0, 1),
+        "halo": (0, 1), "patchiness": (0, 1), "absorptionR": (0, 50), "absorptionG": (0, 50),
+        "absorptionB": (0, 50), "reflection": (0, 8), "glint": (0, 20), "caustics": (0, 4),
+        "foam": (0, 4), "glow": (0, 4), "sparkle": (0, 4), "swash": (0, 0.5), "shorePeriod": (0.5, 60),
+        "pulse": (0.02, 2), "patchSize": (2, 50), "bedTile": (0.25, 100), "particleTile": (0.25, 100),
+        "sparkleTile": (0.25, 100), "bedScale": (0.1, 1000), "glowNear": (0, 5), "glowFar": (0, 5),
+        "bedGlow": (0, 2), "particles": (0, 2), "sparkleWave": (0, 2), "flashes": (0, 2),
+    },
+    "flowingWater/": {"whiteness": (0, 1.5)},
+    "animation/": {"speed": (0.25, 2), "intervalMin": (0, 3600), "intervalMax": (0, 3600)},
+    "fireflies/": {"density": (0, 1), "size": (1, 20), "period": (1.5, 20),
+                   "duty": (0.05, 0.8), "jitter": (0, 1), "drift": (0, 0.5)},
     "fireworks": {
         "sound": (0.0, 1.0), "distance": (12.0, 1_200.0), "repeatIntervalMinutes": (1.0, 60.0),
         "intervalScale": (0.25, 4.0), "brightness": (0.25, 1.0),
@@ -157,6 +198,8 @@ SCENE_CAPABILITY_RANGES = {
     },
 }
 SCENE_CAPABILITY_CHOICES = {
+    ("aurora", "palette"): frozenset({"classic", "storm", "low-latitude"}),
+    ("shore", "palette"): frozenset({"olive", "jade", "turquoise", "pacific"}),
     ("fireworks", "program"): frozenset({"golden-cascade", "quiet-evening", "scene"}),
     ("fireworks", "repeatMode"): frozenset({"once", "loop", "interval"}),
     ("skyBody", "mode"): frozenset({"off", "moon", "blackHole", "planet"}),
@@ -5604,6 +5647,18 @@ def validate_payload(
         base_dir = f"catalog/scenes/{scene_id}"
         base = f"{base_dir}/scene.json"
         require_text(scene.get("title"), f"{base}.title", SCENE_TITLE_MAX)
+        for field in ("fireworks", "droneShow"):
+            require(field not in scene, f"{base}.{field} is catalog-only. Use overrides.viewAdjustments")
+        translations = _scene_object(scene, "localizations", base)
+        require(len(translations) <= 32, f"{base}.localizations exceeds 32 languages")
+        for tag, entry in translations.items():
+            path = f"{base}.localizations.{tag}"
+            require(re.fullmatch(r"[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?", tag)
+                    and isinstance(entry, dict), f"{path} needs a language tag and an object")
+            for field in ("title", "description", "caption"):
+                if field in entry:
+                    require_text(entry[field], f"{path}.{field}",
+                                 SCENE_TITLE_MAX if field == "title" else SCENE_DESCRIPTION_MAX)
         description = scene.get("description")
         if description is not None:
             require(isinstance(description, str), f"{base}.description must be a string")
@@ -5623,14 +5678,12 @@ def validate_payload(
             require(valid_identifier(seat_id), f"{base}.seatID is invalid")
         day_cycle_mode = scene.get("dayCycleMode")
         if day_cycle_mode is not None:
-            require(day_cycle_mode in {"followSystem", "fixed"}, f"{base}.dayCycleMode is invalid")
+            require(day_cycle_mode in ("followSystem", "fixed"), f"{base}.dayCycleMode is invalid")
         fixed_hour = scene.get("fixedHour")
         if fixed_hour is not None:
             require(is_finite_number(fixed_hour) and 0 <= fixed_hour < 24,
                     f"{base}.fixedHour must be in [0, 24)")
-            if day_cycle_mode is not None:
-                require(day_cycle_mode == "fixed",
-                        f"{base}.fixedHour requires dayCycleMode=fixed")
+            require(day_cycle_mode == "fixed", f"{base}.fixedHour requires dayCycleMode=fixed")
         provenance_rel = scene.get("provenance")
         require(provenance_rel is not None, f"{base}.provenance is required")
         provenance_path = referenced_asset(base_dir, provenance_rel, "provenance")
@@ -5651,8 +5704,17 @@ def validate_payload(
         overrides = scene.get("overrides")
         if overrides is not None:
             require(isinstance(overrides, dict), f"{base}.overrides must be an object")
-            if "viewAdjustments" in overrides:
-                validate_scene_view_adjustments(overrides["viewAdjustments"], f"{base}.overrides.viewAdjustments")
+            validate_scene_adjustments(overrides, f"{base}.overrides")
+            misplaced = {"droneShow", "rain", "capabilityOverrides"} & overrides.keys()
+            require(not misplaced, f"{base}.overrides.viewAdjustments must contain {sorted(misplaced)}")
+            view_settings = overrides.get("viewAdjustments", {})
+            drone = view_settings.get("droneShow", {})
+            catalog_fields = {"builtInShowID", "trackObjectPath", "trackByteCount", "trackSHA256", "soundtrack"}
+            require(not catalog_fields.intersection(drone),
+                    f"{base} droneShow uses catalog-only fields. Select a built-in showID instead")
+            groups = view_settings.get("capabilityOverrides", {}).get("groups", {})
+            require(groups.get("fireworks", {}).get("choices", {}).get("program") != "scene",
+                    f"{base} fireworks program scene requires an official catalog script")
             custom_seats = overrides.get("customSeats")
             if custom_seats is not None:
                 require(isinstance(custom_seats, list) and len(custom_seats) <= SCENE_MAX_CUSTOM_SEATS,
@@ -5669,6 +5731,8 @@ def validate_payload(
                     pos = seat.get("positionMeters")
                     require(isinstance(pos, list) and len(pos) == 3 and all(is_finite_number(v) for v in pos),
                             f"{seat_ctx}.positionMeters must be 3 finite numbers")
+                    _validate_scene_titles(seat, seat_ctx)
+                    _scene_booleans(seat, ("allowsOutsideRoom",), seat_ctx)
                     yaw = seat.get("yawDegrees", 0)
                     require(is_finite_number(yaw), f"{seat_ctx}.yawDegrees must be finite")
                     eye_h = seat.get("eyeHeightMeters", 1.2)
@@ -5677,17 +5741,22 @@ def validate_payload(
             music = overrides.get("roomMusicOverride")
             if music is not None:
                 require(isinstance(music, dict), f"{base}.overrides.roomMusicOverride must be an object")
+                _validate_scene_titles(music, f"{base}.overrides.roomMusicOverride")
+                if "title" in music:
+                    require_text(music["title"], f"{base}.overrides.roomMusicOverride.title", SCENE_TITLE_MAX)
+                _require_present_ranges(music, {"gain": (0, 1)}, f"{base}.overrides.roomMusicOverride")
                 mode = music.get("mode")
-                require(mode in {"off", "track", "custom"}, f"{base}.overrides.roomMusicOverride.mode is invalid")
+                require(mode in ("off", "track", "custom"), f"{base}.overrides.roomMusicOverride.mode is invalid")
                 if mode == "off":
-                    require(music.get("trackID") is None and music.get("path") is None,
+                    require("trackID" not in music and "path" not in music,
                             f"{base}.overrides.roomMusicOverride off mode must not set trackID or path")
                 elif mode == "track":
                     track_id = music.get("trackID")
-                    require(isinstance(track_id, str) and "/" in track_id and music.get("path") is None,
+                    require(isinstance(track_id, str) and track_id.count("/") == 1
+                            and all(valid_identifier(part) for part in track_id.split("/")) and "path" not in music,
                             f"{base}.overrides.roomMusicOverride.trackID must be <spaceID>/<sourceID>")
                 else:
-                    require(music.get("trackID") is None,
+                    require("trackID" not in music,
                             f"{base}.overrides.roomMusicOverride custom mode must not set trackID")
                     audio_rel = music.get("path")
                     audio_path = referenced_asset(base_dir, audio_rel, "overrides.roomMusicOverride.path")
@@ -5697,10 +5766,6 @@ def validate_payload(
                     audio_size = infos[audio_path].file_size
                     require(0 < audio_size <= SCENE_MAX_CUSTOM_AUDIO_BYTES,
                             f"{base}.overrides.roomMusicOverride.path exceeds 32 MiB audio budget")
-                    gain = music.get("gain")
-                    if gain is not None:
-                        require(is_finite_number(gain) and 0 <= gain <= 1,
-                                f"{base}.overrides.roomMusicOverride.gain must be in [0, 1]")
         decor = scene.get("decorLights")
         if decor is not None:
             field = f"{base}.decorLights"
@@ -5821,7 +5886,8 @@ def validate_scene_drone_show(drone_show: Any, context: str) -> None:
         if field in drone_show:
             require(type(drone_show[field]) is bool, f"{context}.{field} must be a boolean")
     if "showID" in drone_show:
-        require(valid_identifier(drone_show["showID"]), f"{context}.showID is invalid")
+        require(drone_show["showID"] in ("living-earth", "drone-fireworks"),
+                f"{context}.showID must be living-earth or drone-fireworks")
     if "placement" in drone_show:
         placement = drone_show["placement"]
         pctx = f"{context}.placement"
@@ -5864,7 +5930,8 @@ def validate_scene_capability_overrides(capability_overrides: Any, context: str)
         if "numbers" in group:
             numbers = group["numbers"]
             require(isinstance(numbers, dict), f"{gctx}.numbers must be an object")
-            scope_ranges = SCENE_CAPABILITY_RANGES.get(scope, {})
+            scope_key = scope.split("/", 1)[0] + "/" if "/" in scope else scope
+            scope_ranges = SCENE_CAPABILITY_RANGES.get(scope_key, {})
             for field, value in numbers.items():
                 if field in bogus:
                     raise ValidationError(f"{gctx}.numbers.{field} is not a valid {scope} field ({bogus[field]})")
@@ -5872,6 +5939,8 @@ def validate_scene_capability_overrides(capability_overrides: Any, context: str)
                 if field in scope_ranges:
                     low, high = scope_ranges[field]
                     require(low <= value <= high, f"{gctx}.numbers.{field} must be in [{low}, {high}]")
+            if scope_key == "animation/" and "intervalMin" in numbers and "intervalMax" in numbers:
+                require(numbers["intervalMin"] <= numbers["intervalMax"], f"{gctx}.numbers.intervalMin exceeds intervalMax")
         if "flags" in group:
             flags = group["flags"]
             require(isinstance(flags, dict), f"{gctx}.flags must be an object")
@@ -5887,6 +5956,8 @@ def validate_scene_capability_overrides(capability_overrides: Any, context: str)
                     raise ValidationError(f"{gctx}.colors.{field} is not a valid {scope} field ({bogus[field]})")
                 require(isinstance(value, list) and len(value) == 3 and all(_is_scene_finite_number(c) for c in value),
                         f"{gctx}.colors.{field} must be 3 finite numbers")
+                if scope == "twilight" and field == "color":
+                    require(all(0 <= c <= 0.2 for c in value), f"{gctx}.colors.color must be in [0, 0.2]")
         if "choices" in group:
             choices = group["choices"]
             require(isinstance(choices, dict), f"{gctx}.choices must be an object")
@@ -5902,8 +5973,127 @@ def validate_scene_capability_overrides(capability_overrides: Any, context: str)
                             f"{gctx}.choices.planetID is not a valid identifier: {value!r}")
 
 
+SCENE_VIEW_RANGES = {
+    "visibleSkyOffsetEV": (-4, 4), "roomLightingOffsetEV": (-4, 4),
+    "contrastOffset": (-0.5, 0.5), "saturationOffset": (-1, 1),
+    "viewDirectionOffsetDegrees": (-180, 180), "sunPositionProgressOverride": (0, 1),
+    "sunlightIlluminanceLuxOverride": (0, 120000), "sunlightTemperatureKelvinOverride": (2000, 8000),
+    "realSkyLatitudeDegrees": (-90, 90), "realSkyLongitudeDegrees": (-180, 180),
+    "realSkyTimeOffsetHours": (-12, 12), "milkyWayBrightnessOverride": (0, 2),
+    "starBrightnessOverride": (0.25, 2), "starAzimuthOverride": (-180, 180),
+    "moonSizeScaleOverride": (1, 3), "moonDrawnDiameterDegreesOverride": (0.5172, 11.844647904853263),
+    "moonBrightnessOverride": (0, 2), "moonIlluminationOverride": (0, 1),
+    "moonAzimuthOverride": (-180, 180), "moonElevationOverride": (0, 85),
+    "milkyWayCenterAzimuthOverride": (-180, 180), "milkyWayCenterElevationOverride": (-90, 90),
+    "milkyWayTiltOverride": (-180, 180), "auroraIntensityOverride": (0, 2),
+}
+
+
+def _scene_object(parent: dict, field: str, context: str) -> dict:
+    value = parent.get(field, {})
+    require(isinstance(value, dict), f"{context}.{field} must be an object")
+    return value
+
+
+def _validate_scene_titles(obj: dict, context: str) -> None:
+    for tag, title in _scene_object(obj, "localizations", context).items():
+        require_text(title, f"{context}.localizations.{tag}", SCENE_TITLE_MAX)
+
+
+def _scene_booleans(obj: dict, fields: tuple, context: str) -> None:
+    for field in fields:
+        if field in obj:
+            require(type(obj[field]) is bool, f"{context}.{field} must be a boolean")
+
+
+def _scene_channel_map(obj: dict, field: str, context: str, low: float, high: float) -> None:
+    for key, value in _scene_object(obj, field, context).items():
+        require(_is_scene_finite_number(value) and low <= value <= high,
+                f"{context}.{field}.{key} must be in [{low}, {high}]")
+
+
+def _validate_scene_lighting(lighting: dict, context: str) -> None:
+    _require_present_ranges(lighting, {"overallBrightnessOffsetEV": (-4, 4)}, context)
+    for key, light in _scene_object(lighting, "lightsByID", context).items():
+        path = f"{context}.lightsByID.{key}"
+        require(isinstance(light, dict), f"{path} must be an object")
+        _scene_booleans(light, ("isEnabledOverride",), path)
+        _require_present_ranges(light, {"brightnessOffsetEV": (-4, 1)}, path)
+        if "colorOverride" in light:
+            color = _scene_object(light, "colorOverride", path)
+            if color.get("mode") == "temperature":
+                require("kelvin" in color and "components" not in color,
+                        f"{path}.colorOverride requires kelvin only for temperature")
+                _require_present_ranges(color, {"kelvin": (1000, 12000)}, path + ".colorOverride")
+            else:
+                rgb = color.get("components")
+                require(color.get("mode") == "srgb" and "kelvin" not in color
+                        and isinstance(rgb, list) and len(rgb) == 3
+                        and all(_is_scene_finite_number(v) and 0 <= v <= 1 for v in rgb),
+                        f"{path}.colorOverride requires temperature or srgb with 3 components in [0, 1]")
+
+
+def _validate_scene_sound(sound: dict, context: str) -> None:
+    _scene_channel_map(sound, "volumeByID", context, 0, 1)
+    # Swift Codable dictionaries keyed by a Role enum encode as alternating keys and values.
+    roles = sound.get("masterByRole", [])
+    require(isinstance(roles, list) and len(roles) <= 6 and len(roles) % 2 == 0,
+            f"{context}.masterByRole must be an array of alternating roles and gains")
+    for index in range(0, len(roles), 2):
+        role, gain = roles[index:index + 2]
+        require(role in ("background", "effect", "music") and _is_scene_finite_number(gain)
+                and 0 <= gain <= 1, f"{context}.masterByRole[{index}] needs a role and gain in [0, 1]")
+
+
+def _validate_scene_animation(animation: dict, context: str) -> None:
+    _scene_channel_map(animation, "speedByID", context, 0.25, 2)
+    for key, interval in _scene_object(animation, "intervalByID", context).items():
+        path = f"{context}.intervalByID.{key}"
+        require(isinstance(interval, dict) and {"minimumSeconds", "maximumSeconds"} <= interval.keys(),
+                f"{path} requires minimumSeconds and maximumSeconds")
+        _require_present_ranges(interval, {"minimumSeconds": (0, 3600), "maximumSeconds": (0, 3600)}, path)
+        require(interval["minimumSeconds"] <= interval["maximumSeconds"],
+                f"{path}.minimumSeconds exceeds maximumSeconds")
+
+
+def validate_scene_adjustments(overrides: dict, context: str) -> None:
+    """Shared sparse settings. Archive assets and catalog references have separate contracts."""
+    _scene_booleans(overrides, ("roomLightsOn", "deskHidden", "viewVideoPlaybackEnabled"), context)
+    if "viewAdjustments" in overrides:
+        validate_scene_view_adjustments(overrides["viewAdjustments"], context + ".viewAdjustments")
+    if "roomCapabilityOverrides" in overrides:
+        validate_scene_capability_overrides(overrides["roomCapabilityOverrides"], context + ".roomCapabilityOverrides")
+    if "roomLightingAdjustments" in overrides:
+        _validate_scene_lighting(_scene_object(overrides, "roomLightingAdjustments", context),
+                                 context + ".roomLightingAdjustments")
+    for key, state in _scene_object(overrides, "roomInteractiveStates", context).items():
+        require(isinstance(state, str), f"{context}.roomInteractiveStates.{key} must be a string")
+    for field in ("roomSoundAdjustments", "viewSoundAdjustments", "roomAmbientAnimations"):
+        if field not in overrides:
+            continue
+        path = f"{context}.{field}"
+        obj = _scene_object(overrides, field, context)
+        for key, value in _scene_object(obj, "isEnabledByID", path).items():
+            require(type(value) is bool, f"{path}.isEnabledByID.{key} must be a boolean")
+        if field == "roomAmbientAnimations":
+            _validate_scene_animation(obj, path)
+        else:
+            _validate_scene_sound(obj, path)
+
+
 def validate_scene_view_adjustments(view_adjustments: Any, context: str) -> None:
     require(isinstance(view_adjustments, dict), f"{context} must be an object")
+    _require_present_ranges(view_adjustments, SCENE_VIEW_RANGES, context)
+    _scene_booleans(view_adjustments, ("sunlightEnabledOverride", "realSkyEnabled", "moonEnabledOverride",
+                                      "auroraEnabledOverride"), context)
+    for legacy in ("environmentBrightness", "sunlightOffsetEV"):
+        if legacy in view_adjustments:
+            require(_is_scene_finite_number(view_adjustments[legacy]), f"{context}.{legacy} must be numeric")
+    if "realSkyPlaceID" in view_adjustments:
+        require(isinstance(view_adjustments["realSkyPlaceID"], str), f"{context}.realSkyPlaceID must be a string")
+    if "milkyWayStyleOverride" in view_adjustments:
+        require(view_adjustments["milkyWayStyleOverride"] in ("realistic", "vivid"),
+                f"{context}.milkyWayStyleOverride must be realistic or vivid")
     for alias, guidance in SCENE_VIEW_BOGUS_ALIASES.items():
         if alias in view_adjustments:
             raise ValidationError(f"{context}.{alias} is not a valid viewAdjustments field ({guidance})")

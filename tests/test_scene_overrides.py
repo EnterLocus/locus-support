@@ -84,6 +84,50 @@ class SceneOverridesTests(unittest.TestCase):
             self._validate(scene)
         self.assertIn(needle, str(ctx.exception))
 
+    def test_scene_lighting_audio_and_animation_contract(self):
+        self.check_accept(make_scene({
+            "viewAdjustments": {"visibleSkyOffsetEV": -4, "sunPositionProgressOverride": 0.1,
+                                "environmentBrightness": 1, "sunlightOffsetEV": 0},
+            "viewSoundAdjustments": {"masterByRole": ["background", 0.5, "effect", 1, "music", 0]},
+            "roomSoundAdjustments": {"volumeByID": {"rain": 0.4}, "isEnabledByID": {"rain": True}},
+            "roomLightingAdjustments": {"lightsByID": {
+                "desk": {"brightnessOffsetEV": 1, "colorOverride": {"mode": "temperature", "kelvin": 2400}},
+                "rim": {"colorOverride": {"mode": "srgb", "components": [1, 0.5, 0]}}}},
+            "roomAmbientAnimations": {"speedByID": {"fan": 0.25}, "intervalByID": {
+                "fan": {"minimumSeconds": 0, "maximumSeconds": 0}}},
+        }))
+        for override, needle in (
+            ({"droneShow": {"enabled": True}}, "viewAdjustments"),
+            ({"viewAdjustments": {"droneShow": {"trackSHA256": "a" * 64}}}, "catalog-only"),
+            ({"viewAdjustments": {"capabilityOverrides": {"groups": {
+                "twilight": {"colors": {"color": [0, 0, 0.3]}}}}}}, "colors.color"),
+            ({"viewAdjustments": {"contrastOffset": True}}, "contrastOffset"),
+            ({"viewAdjustments": {"realSkyEnabled": 1}}, "realSkyEnabled"),
+            ({"viewAdjustments": {"milkyWayStyleOverride": "bright"}}, "milkyWayStyleOverride"),
+            ({"viewAdjustments": {"droneShow": {"showID": "scene"}}}, "showID"),
+            ({"viewAdjustments": {"capabilityOverrides": {"groups": {
+                "fireworks": {"choices": {"program": "scene"}}}}}}, "fireworks"),
+            ({"viewSoundAdjustments": {"masterByRole": {"music": 0.5}}}, "masterByRole"),
+            ({"roomSoundAdjustments": {"masterByRole": ["music"]}}, "masterByRole"),
+            ({"roomSoundAdjustments": {"volumeByID": {"rain": 2}}}, "volumeByID"),
+            ({"roomAmbientAnimations": {"speedByID": {"fan": 0}}}, "speedByID"),
+            ({"roomAmbientAnimations": {"intervalByID": {"fan": {"minimumSeconds": 1}}}}, "maximumSeconds"),
+            ({"roomLightingAdjustments": {"lightsByID": {"lamp": {
+                "colorOverride": {"mode": "srgb", "components": [0, 1]}}}}}, "colorOverride"),
+            ({"roomLightingAdjustments": {"lightsByID": {"lamp": {
+                "colorOverride": {"mode": "temperature", "kelvin": 2400, "components": [1, 0, 0]}}}}}, "kelvin"),
+            ({"roomCapabilityOverrides": {"groups": {"water/pool": {"numbers": {"foam": 5}}}}}, "foam"),
+            ({"roomCapabilityOverrides": {"groups": {"animation/fan": {"numbers": {"speed": 3}}}}}, "speed"),
+            ({"deskHidden": "false"}, "deskHidden"),
+            ({"roomMusicOverride": {"mode": "track"}}, "trackID"),
+        ):
+            with self.subTest(override=override):
+                self.check_reject(make_scene(override), needle)
+        self.check_reject(make_scene(droneShow={"enabled": True}), "droneShow")
+        with self.assertRaisesRegex(validate_locusplace.ValidationError, "minimumSeconds"):
+            self._validate(make_scene({"roomAmbientAnimations": {"intervalByID": {
+                "fan": {"minimumSeconds": 3, "maximumSeconds": 1}}}}))
+
     def test_existing_examples_remain_valid(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             build_examples.build_examples(Path(tmp))

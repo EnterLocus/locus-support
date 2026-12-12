@@ -26,12 +26,14 @@ Top-level fields on `scene.json` (not nested under `overrides`):
 - `viewDirectionOffsetDegrees`: rotate the View around the Room (`-180` to
   `180`).
 - `visibleSkyOffsetEV`, `roomLightingOffsetEV`: relative EV trims for visible
-  sky and Room IBL brightness.
-- `contrastOffset`, `saturationOffset`: relative SDR color-grade offsets.
-- `sunlightEnabledOverride` (boolean), `sunPositionProgressOverride` (number),
+  sky and Room IBL brightness, each −4..4. Legacy `environmentBrightness`
+  and `sunlightOffsetEV` are decode-only. For new work use these separate
+  trims and `sunlightIlluminanceLuxOverride` for direct sunlight.
+- `contrastOffset`, `saturationOffset`: relative SDR offsets of −0.5..0.5 and −1..1 respectively.
+- `sunlightEnabledOverride` (boolean), `sunPositionProgressOverride` (0..1),
   `sunlightIlluminanceLuxOverride` (`0..20,000` lux on standard Views;
   `0..120,000` on specialized Views), `sunlightTemperatureKelvinOverride`
-  (e.g., `2350`–`3200` K golden hour, `5600`–`6500` K midday).
+  (2000..8000 K, e.g., `2350`–`3200` K golden hour, `5600`–`6500` K midday).
 
 ### Night sky top-level overrides (`viewAdjustments`)
 
@@ -42,7 +44,7 @@ Top-level fields on `scene.json` (not nested under `overrides`):
 > and `"fireworks"`.
 
 - Real sky: `realSkyEnabled` (boolean), `realSkyLatitudeDegrees` (`-90..90`),
-  `realSkyLongitudeDegrees` (`-180..180`), `realSkyPlaceID` (string),
+  `realSkyLongitudeDegrees` (`-180..180`), `realSkyPlaceID` (string, use with both coordinates),
   `realSkyTimeOffsetHours` (`-12..12`).
 - Stars & Milky Way: `starBrightnessOverride` (`0.25..2`),
   `starAzimuthOverride` (`-180..180`), `milkyWayStyleOverride` (`"realistic"` or
@@ -229,9 +231,49 @@ Each group holds optional `numbers`, `flags`, `colors`, and `choices` maps:
   - `numbers`: `height` (`0.35..1.65`), `chop` (`0..1.6`), `curl` (`0..1.6`),
     `clarity` (`0.5..1.6`), `foam` (`0.25..1.6`), `sparkle` (`0..1.8`).
   - `choices`: `palette` (`"olive"`, `"jade"`, `"turquoise"`, `"pacific"`).
-- **Other View groups**: `clouds`, `water/<regionID>`, `flowingWater/<index>`,
-  `fireflies/<volumeID>`, `pointLights`, `breeze`, `celestial`, `orbit`,
-  `blackHole`, `animation/<id>`, `interactive/<id>`.
+
+### Additional capability groups
+
+Use only groups present on the target. Get IDs and indices from the selected
+Room or View manifest or a Studio export. Use the same nesting under
+`roomCapabilityOverrides.groups` for Room features. Values below go in
+`numbers` unless another map is named. Colors are three channels in 0..1
+except twilight. Missing keys inherit the authored setting.
+
+| Group | Fields and ranges |
+|---|---|
+| `aurora-band/0` through `aurora-band/3` | `elevationDegrees` 2..178, `brightness` 0..2, `thicknessKm` 0.8..12, `raySpeedKmPerSecond` 0..8, `rayWidthKm` 2..40, `rayContrast` 0..15, `waviness` 0..2 |
+| `clouds` | `flags.enabled`, `wind` 0..30, `direction` −360..360, `evolution` 0..5, `breathing` 0..0.15, `cycle` 5..120, `fade` 0..1, `altitude` 200..12000, `seaDepth` 0..5000 |
+| `celestial` | `period` 120..86400, `longitude`, `direction`, `sunDirection` −360..360, `tilt` −180..180, `elevation`, `sunElevation` −90..90, `size` 1..60, `night` 0..2, `atmosphere` 0..1, `discSize` 0.001..5, `discIntensity` 0..20, `cloudDrift` 0.5..2, `cloudEvolution`, `cloudShadow` 0..1, `flags.disc`, `colors.atmosphereColor`, `colors.discColor` |
+| `orbit` | `period` 3600..86400, `cloudDrift` 0.5..2 |
+| `blackHole` | `driftSpeed` 0..2, `flowSpeed` 0.25..3, `doppler` 0..1, `glow`, `flares` 0..2, `detail`, `brightness` 0.5..2 |
+| `pointLights` | `flags.enabled`, `brightness`, `speed` 0..2 |
+| `breeze` | `amount` 0..15, `period` 0.5..30, `direction` −360..360 |
+| `animation/<id>` | `flags.enabled`, `speed` 0.25..2, `intervalMin` ≤ `intervalMax` in 0..3600 seconds |
+| `interactive/<id>` | `choices.state` names an existing state on that control |
+| `fireflies/<volumeID>` | `flags.enabled`, `colors.color`, `density`, `jitter` 0..1, `size` 1..20, `period` 1.5..20, `duty` 0.05..0.8, `drift` 0..0.5 |
+| `flowingWater/<index>` | Zero-based index in the authored list, `flags.mist`, `colors.color`, `whiteness` 0..1.5 |
+
+For `water/<regionID>` use `colors.color`, `colors.glowColor` and these numbers.
+
+| Range | Fields |
+|---|---|
+| 0..20 | `height`, `glint` |
+| 0.05..1000 | `length` |
+| −100..100 | `speed`, `flowX`, `flowZ` |
+| −360..360 | `direction` |
+| 0..1 | `roughness`, `density`, `halo`, `patchiness` |
+| 0..50 | `absorptionR`, `absorptionG`, `absorptionB` |
+| 0..8 | `reflection` |
+| 0..4 | `caustics`, `foam`, `glow`, `sparkle` |
+| 0..0.5 | `swash` |
+| 0.5..60 | `shorePeriod` |
+| 0.02..2 | `pulse` |
+| 2..50 | `patchSize` |
+| 0.25..100 | `bedTile`, `particleTile`, `sparkleTile` |
+| 0.1..1000 | `bedScale` |
+| 0..5 | `glowNear`, `glowFar` |
+| 0..2 | `bedGlow`, `particles`, `sparkleWave`, `flashes` |
 
 Example 1 — Cloud Sea tuning on a `cloudSea` View:
 
@@ -298,6 +340,21 @@ Example 2 — Clear-night Sky Show overrides on a night/day-cycle View:
 
 ### View sound & video (`viewSoundAdjustments`, `viewVideoPlaybackEnabled`)
 
+For either sound override, use source IDs from the corresponding package.
+`isEnabledByID` maps IDs to booleans. `volumeByID` maps them to 0..1.
+`masterByRole` uses alternating role names and 0..1 gains in an array.
+Use each of `background`, `effect`, `music` at most once. Replace sample IDs
+with actual source IDs. This example is the value of one sound override.
+
+```json
+{
+  "isEnabledByID": {"brook": true},
+  "volumeByID": {"brook": 0.4},
+  "masterByRole": ["background", 0.6, "effect", 0.8]
+}
+```
+
+
 - **`viewSoundAdjustments`**: sparse `{ "isEnabledByID", "volumeByID", "masterByRole" }` overrides for View ambient sound sources.
 - **`viewVideoPlaybackEnabled`**: boolean to enable or pause looping panorama
   video (`media`) for this Scene.
@@ -307,15 +364,41 @@ Example 2 — Clear-night Sky Show overrides on a night/day-cycle View:
 - **`roomLightsOn`**: boolean (`true` / `false`) for the Room's master lights
   switch.
 - **`roomLightingAdjustments`**:
-  - `overallBrightnessOffsetEV`: master EV trim for Room lights (e.g., `-0.6`).
-  - `lightsByID`: map of `luminaireGroupID` → `{ "isEnabledOverride": bool, "brightnessOffsetEV": number }`.
+  - `overallBrightnessOffsetEV`: master EV trim for Room lights (−4..4).
+  - `lightsByID`: key by the Room's luminaire group ID. Supply any of
+    `isEnabledOverride` (boolean), `brightnessOffsetEV` (−4..1) and
+    `colorOverride`. Use exactly one color model. Temperature takes
+    `kelvin` 1000..12000 and sRGB takes three `components` in 0..1.
 - **`roomInteractiveStates`**: map of `controlID` → `stateID` (e.g., opening
   balcony doors or lighting a hearth on Rooms with `interactiveStates`).
 - **`roomSoundAdjustments`**: sparse `{ "isEnabledByID", "volumeByID", "masterByRole" }` overrides for Room ambient audio sources.
-- **`roomAmbientAnimations`**: sparse `{ "isEnabledByID", "speedByID", "intervalByID" }` overrides for Room ambient animations.
+- **`roomAmbientAnimations`**: key each map by the authored animation ID.
+  `isEnabledByID` values are booleans, `speedByID` values are 0.25..2
+  multipliers and `intervalByID` values contain both `minimumSeconds`
+  and `maximumSeconds`. Use 0 ≤ min ≤ max ≤ 3600, both zero for continuous.
 - **`roomCapabilityOverrides`**: sparse `ViewCapabilityOverrides` (`{ "groups": { ... } }`) for Room capability groups (such as `water/<regionID>` or `flowingWater/<index>`).
 - **`deskHidden`**: boolean (`true` hides the virtual desk on desk seats for a
   pure relaxation Scene).
+
+Example inside `overrides`. Replace the IDs with ones from the Room.
+
+```json
+{
+  "roomLightsOn": true,
+  "roomLightingAdjustments": {
+    "overallBrightnessOffsetEV": -0.6,
+    "lightsByID": {
+      "desk": {"colorOverride": {"mode": "temperature", "kelvin": 2700}},
+      "rim": {"colorOverride": {"mode": "srgb", "components": [0.4, 0.6, 1]}}
+    }
+  },
+  "roomAmbientAnimations": {
+    "isEnabledByID": {"fan": true},
+    "speedByID": {"fan": 0.75},
+    "intervalByID": {"fan": {"minimumSeconds": 5, "maximumSeconds": 12}}
+  }
+}
+```
 
 ## 4. Custom seats (`overrides.customSeats`, up to 16)
 
@@ -347,7 +430,7 @@ Define Scene-specific viewpoints without modifying the underlying Room USDZ:
 
 ## 5. Room Music override (`overrides.roomMusicOverride`)
 
-Three modes:
+Omit the override to inherit music. Custom gain is 0..1 (default 0.3).
 
 - **Silence Room music**: `{ "mode": "off" }`
 - **Select an installed track**: `{ "mode": "track", "trackID": "<spaceID>/<sourceID>" }`
@@ -368,7 +451,9 @@ Three modes:
 
 Include language-tagged `{ "title", "description" }` blocks (up to 32 BCP-47
 tags such as `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`) so your Scene
-displays naturally across Locus's supported languages.
+displays naturally across Locus's supported languages. A legacy `caption` is
+read if `description` is absent. Seat, music and decor localizations map
+each tag directly to a title string.
 
 ## 7. Decor Lights (`decorLights`, Locus 2.0.0+ / protocol `1.7.1`)
 
@@ -384,6 +469,7 @@ non-null `roomID` and `minimumAppVersion >= "1.7.1"` in `locusplace.json`:
 }
 ```
 
+`yardViewIDs` names 1–16 distinct Views when present. Omit to use the Scene View.
 Compile and validate `.ldec` tracks with `tools/decor_lights.py`; see
 `reference/locusplace-format.md#decor-lights-decorlights-app-171` for every
 layout element kind (`string`, `zigzag`, `icicles`, `curtain`, `wrap`, `tree`,
