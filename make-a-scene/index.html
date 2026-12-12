@@ -15,9 +15,9 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><a class="brand" href="../" aria-label="Locus home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Locus</span></a><nav aria-label="Primary navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a aria-current="page" href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><button class="search-trigger" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button></nav></header>
   <main data-pagefind-body id="main" class="page-main tutorial-page">
-    <header class="page-header"><p class="kicker">Creator guide · 10 minutes</p><h1>Make your own Scene.</h1><p>Turn a Room and View pairing—plus your seat, time of day, lamp balance, cloud settings, and optional music—into a tiny, shareable <code>.locusplace</code> archive that anyone on Locus 1.7 can import.</p><span class="status">Requires Locus 1.7.0 (protocol 1.6.3) or later</span></header>
+    <header class="page-header"><p class="kicker">Creator guide · 10 minutes</p><h1>Make your own Scene.</h1><p>Turn a Room and View pairing—plus your seat, time of day, lamp balance, weather, clouds, built-in Sky Shows, Decor Lights, and optional music—into a tiny, shareable <code>.locusplace</code> archive.</p><span class="status">Requires Locus 1.7.0 (protocol 1.6.3) or later · Weather, Sky Shows, and Decor Lights require Locus 2.0.0 or later</span></header>
 
-    <nav class="tutorial-toc" aria-label="On this page"><strong>On this page</strong><a href="#shapes">Choose a Scene shape</a><a href="#structure">Directory layout and manifests</a><a href="#pack">Pack, validate, and preview</a><a href="#ai-skill">Author with an AI agent</a><a href="#downloads">Templates and reference</a></nav>
+    <nav class="tutorial-toc" aria-label="On this page"><strong>On this page</strong><a href="#shapes">Choose a Scene shape</a><a href="#structure">Directory layout and manifests</a><a href="#overrides-2-0">Weather, Sky Shows, and 2.0 overrides</a><a href="#pack">Pack, validate, and preview</a><a href="#ai-skill">Author with an AI agent</a><a href="#downloads">Templates and reference</a></nav>
 
     <section class="doc-section" id="shapes">
       <h2>Choose a Scene shape</h2>
@@ -83,7 +83,10 @@
       "sunlightTemperatureKelvinOverride": 2600,
       "capabilityOverrides": {
         "groups": {
-          "cloudSea": { "numbers": { "altitudeMeters": -22.0 } }
+          "cloudSea": {
+            "flags": { "baseDeck": true },
+            "numbers": { "altitude": -22.0, "horizonReach": 10.0 }
+          }
         }
       }
     },
@@ -91,7 +94,7 @@
       {
         "id": "scene-seat.terrace-corner",
         "title": "Terrace Corner",
-        "positionMeters": [1.4, 0.0, -1.8],
+        "positionMeters": [1.4, 1.54, -1.8],
         "yawDegrees": -20.0,
         "eyeHeightMeters": 1.2,
         "allowsOutsideRoom": false
@@ -102,11 +105,83 @@
       <p>Add a standard <code>provenance.json</code> beside <code>scene.json</code> recording creator, rights/license, credits, and AI disclosure (see <a href="../schemas/provenance-v1.schema.json">provenance schema</a>).</p>
     </section>
 
+    <section class="doc-section" id="overrides-2-0">
+      <h2>Weather, Sky Shows, and 2.0 overrides</h2>
+      <p>With Locus 2.0.0 or later, Scenes can opt into universal weather, built-in Sky Shows, expanded capability overrides (set <code>"minimumAppVersion": "2.0.0"</code> in <code>locusplace.json</code>), and Scene-attached Decor Lights (<code>decorLights</code> <code>.ldec</code> tracks built with <code>tools/decor_lights.py</code>, protocol floor <code>1.7.1</code>). Author valid field values and coherent combinations: the packer and schema reject invalid known fields and simultaneous active rain and snow, even though the runtime may clamp or ignore them when decoding.</p>
+      <ul>
+        <li><strong>Weather (<code>viewAdjustments.rain</code>):</strong> set at most one of <code>level</code> (<code>off</code>, <code>light</code>, <code>moderate</code>, <code>heavy</code>, <code>storm</code>) or <code>snow</code> (<code>off</code>, <code>light</code>, <code>moderate</code>, <code>heavy</code>, <code>blizzard</code>) active, with <code>soundStyle</code> (<code>gentle</code>, <code>glass</code>, <code>roof</code>), <code>soundVolume</code> (<code>0..1</code>, default <code>0.25</code>), and optional <code>lightning</code> object (<code>enabled</code>, <code>frequency</code> <code>0..1</code>, <code>distanceKilometers</code> <code>0.5..5</code>, <code>flashBrightness</code> <code>0..1</code>; author only with active rain).</li>
+        <li><strong>Built-in Sky Shows:</strong> opt into <code>viewAdjustments.droneShow</code> (<code>showID</code>: <code>living-earth</code> or <code>drone-fireworks</code>, <code>placement</code> object, <code>repeatMode</code>: <code>once</code>, <code>loop</code>, or <code>interval</code>) and <code>capabilityOverrides.groups</code> <code>fireworks</code> (<code>program</code>: <code>golden-cascade</code> or <code>quiet-evening</code>, <code>repeatMode</code>: <code>once</code>, <code>loop</code>, or <code>interval</code>) and <code>meteors</code> (<code>interval</code> <code>1..60</code>, <code>brightness</code> <code>0.25..2</code>). Custom fireworks scripts (<code>program: "scene"</code>) and custom <code>.ldsh</code> drone tracks (<code>showID: "scene"</code>) are official-only catalog features.</li>
+        <li><strong>Atmosphere &amp; night sky:</strong> use <code>cloudSea</code> (<code>numbers.altitude</code>, <code>horizonReach</code>, <code>coverage</code>, <code>detail</code>, <code>flags.baseDeck</code>), <code>mist</code> (<code>flags.enabled</code>, <code>density</code>, <code>startDistance</code>, <code>heightFalloff</code>, <code>sunScattering</code>), and <code>skyBody</code> (<code>choices.mode</code>, <code>planetID</code>, <code>azimuth</code>, <code>elevation</code>, <code>size</code>). <code>nightSky</code> is not a group: night-sky toggles sit directly on <code>viewAdjustments</code> alongside the <code>stars</code>, <code>twilight</code>, <code>moon</code>, and <code>aurora</code> groups.</li>
+      </ul>
+      <p>Rain Scene <code>viewAdjustments</code>:</p>
+      <pre><code>{
+  "rain": {
+    "level": "heavy",
+    "soundStyle": "glass",
+    "soundVolume": 0.65,
+    "lightning": {
+      "enabled": true,
+      "frequency": 0.45,
+      "distanceKilometers": 2.2,
+      "flashBrightness": 0.7
+    }
+  }
+}</code></pre>
+      <p>Clear-night Sky Show Scene <code>viewAdjustments</code>:</p>
+      <pre><code>{
+  "rain": {
+    "level": "off",
+    "snow": "off"
+  },
+  "droneShow": {
+    "enabled": true,
+    "showID": "living-earth",
+    "placement": {
+      "azimuthDegrees": 0,
+      "headingDegrees": 0,
+      "distanceMeters": 312,
+      "altitudeOffsetMeters": 30,
+      "stageMode": "sky"
+    },
+    "brightness": 1.0,
+    "repeatMode": "loop",
+    "musicEnabled": false
+  },
+  "capabilityOverrides": {
+    "groups": {
+      "fireworks": {
+        "flags": {
+          "enabled": true
+        },
+        "choices": {
+          "program": "quiet-evening",
+          "repeatMode": "interval"
+        },
+        "numbers": {
+          "distance": 450,
+          "repeatIntervalMinutes": 10
+        }
+      },
+      "meteors": {
+        "flags": {
+          "enabled": true
+        },
+        "numbers": {
+          "interval": 4,
+          "brightness": 1.2
+        }
+      }
+    }
+  }
+}</code></pre>
+      <p>See the editable <a href="https://github.com/EnterLocus/locus-support/tree/main/examples/locusplace/weather-show-scene">weather and Sky Show example</a> and <a href="https://github.com/EnterLocus/locus-support/tree/main/examples/locusplace/decor-lights-scene">Decor Lights example</a> for complete packable folders.</p>
+    </section>
+
     <section class="doc-section" id="pack">
       <h2>Pack, validate, and preview live</h2>
       <p>Clone <a href="https://github.com/EnterLocus/locus-support">EnterLocus/locus-support</a> on your Mac, then pack and validate your Scene archive:</p>
-      <pre><code>python3 tools/pack_locusplace.py --current-app-version 1.7.0 MyScene scene.golden-cloud-study.locusplace
-python3 tools/validate_locusplace.py --current-app-version 1.7.0 --json scene.golden-cloud-study.locusplace</code></pre>
+      <pre><code>python3 tools/pack_locusplace.py --current-app-version 2.0.0 MyScene scene.golden-cloud-study.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 --json scene.golden-cloud-study.locusplace</code></pre>
       <p>Copy the validated <code>.locusplace</code> file into your <a href="../locus-studio/">Locus Studio</a> preview folder to stream it live to a paired Apple Vision Pro over your local network—or share the file directly for one-tap import in <strong>Places → Imports</strong>.</p>
     </section>
 

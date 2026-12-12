@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "6d671ceda50b5dd1051dc892bcfab51dc7bbeb61",
+  "sourceCommit": "82a3c316f5af2da661c0662ece61df5730518fb9",
   "files": [
     {
       "source": "scripts/pack_locusplace.py",
@@ -10,8 +10,8 @@
     {
       "source": "scripts/validate_locusplace.py",
       "target": "tools/validate_locusplace.py",
-      "sourceSHA256": "2a8926b73449c4e4461d2b159efba27198d3a5a7ea4a785bfed81e31dbb0e2bb",
-      "publicSHA256": "ae636155d5b2caf457dea31ecc01b9cda731ffc81ca35e2f6a5519da5f519af0",
+      "sourceSHA256": "d0c30d8c2dd43c1ae9158a34a2c975da269a51f85db27fc728e2c7ddc10a6155",
+      "publicSHA256": "02301632f47943cc9f78fb39316ed6cc7d85a2a3c14641d5a4830a9f63ba6e01",
       "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check"
     },
     {
@@ -162,7 +162,7 @@
     {
       "source": "docs/schemas/locusplace-scene-v1.schema.json",
       "target": "schemas/locusplace-scene-v1.schema.json",
-      "sourceSHA256": "62c7b67fb278c3df5061a9ff6070cd0a1cbc67076c102011fce3a8b40b287eb6"
+      "sourceSHA256": "749200e38d4c75a3abf5812767fedddb4e87df458ea2652249590e614b13c2a7"
     },
     {
       "source": "docs/schemas/locusplace-provenance-v1.schema.json",

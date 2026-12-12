@@ -52,3 +52,23 @@ The Scene names the built-in Room `space.atrium-loft` and the free Library
 View `destination.snowy-pine-valley`, at a fixed 20:00, with a Front Yard seat
 to see the house from outside. The layout fields and the `LDEC v1` byte layout
 are documented in [`../../reference/locusplace-format.md`](../../reference/locusplace-format.md#decor-lights-decorlights-app-171).
+
+## Weather and Sky Show Scene collection (`weather-show-scene/`, Locus 2.0.0+)
+
+[`weather-show-scene/`](weather-show-scene/src/locusplace.json) is an editable
+two-Scene pure-recipe package (`"minimumAppVersion": "2.0.0"`) with no media
+assets:
+
+- `scene.example-rain-storm`: heavy rain (`soundStyle: "glass"`), `lightning`
+  object, and `cloudSea` (`altitude`, `coverage`, `horizonReach`, `detail`,
+  `baseDeck`) over `space.horizon-atelier` and `destination.celestial-cloud-sea`.
+- `scene.example-night-sky-show`: top-level night-sky overrides, opt-in
+  built-in `droneShow` (`living-earth` with `placement` object and `repeatMode: "loop"`),
+  built-in `fireworks` (`quiet-evening`, `repeatMode: "interval"`), `meteors`,
+  and `mist` over `space.atrium-loft` and `destination.snowy-pine-valley`.
+
+```sh
+python3 tools/pack_locusplace.py --current-app-version 2.0.0 \
+    examples/locusplace/weather-show-scene/src /tmp/weather-show-scene.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /tmp/weather-show-scene.locusplace
+```

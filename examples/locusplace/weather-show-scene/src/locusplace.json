@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "packageID": "place.example-weather-sky-show",
+  "contentVersion": "1.0.0",
+  "minimumAppVersion": "2.0.0",
+  "contents": {
+    "destinationIDs": [],
+    "spaceIDs": [],
+    "experienceIDs": [],
+    "sceneIDs": [
+      "scene.example-rain-storm",
+      "scene.example-night-sky-show"
+    ]
+  }
+}

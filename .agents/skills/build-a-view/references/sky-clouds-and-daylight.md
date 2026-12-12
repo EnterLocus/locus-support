@@ -103,14 +103,18 @@ overhead cumulus deck with 24-hour `sunPath` solar/lunar lighting and optional
   negative sits below the Room as a cloud sea; positive floats overhead),
   `reliefMeters` (`[2, 80]`), `windMetersPerSecond` (`[0, 40]`),
   `windTowardDegrees` (`[-180, 180]`).
-- Optional tuning: `shellHeightMeters` (`[0, 30]`, default `6.0`), `shellCount`
-  (`0..6`, default `5`), `macroTileMeters` (`[80, 1200]`), `detailTileMeters`
-  (`[20, 400]`), `opacity` (`[0.2, 1.0]`, default `0.96`), **`coverage`**
-  (`[0.0, 1.0]`, default `0.85`, Locus 2.0.0+), **`baseDeck`** (boolean,
-  default `true` = continuous lower stratus sea, `false` = discrete 3D cumulus
-  puffs with open gaps down to the skybox, Locus 2.0.0+), `silverLining`
-  (`[0, 3.0]`), `selfShadow` (`[0, 3.0]`), `exposure` (`[0.3, 3.0]`), `cloudTint`
-  (`[r, g, b]` in `[0, 2]`), optional `contact`, and optional `light`.
+- Optional tuning: `shellHeightMeters` (`[0, 30]`, default `6.5`), `shellCount`
+  (`0..6`, default `4`), `macroTileMeters` (`[80, 1200]`, default `340`),
+  `detailTileMeters` (`[20, 400]`, default `92`), `opacity` (`[0.2, 1.0]`,
+  default `0.96`), **`coverage`** (`[0.0, 1.0]`, default `0.85`, Locus 2.0.0+),
+  **`baseDeck`** (boolean, default `true` = continuous lower stratus sea,
+  `false` = discrete 3D cumulus puffs with open gaps down to the skybox, Locus
+  2.0.0+), `silverLining` (`[0, 3.0]`, default `1.35`), `selfShadow`
+  (`[0, 3.0]`, default `1.25`), `exposure` (`[0.3, 3.0]`, default `1.08`),
+  `cloudTint` (`[r, g, b]` in `[0, 2]`), optional `contact`, and optional
+  `light`. (Scene/visitor runtime overrides under `capabilityOverrides.groups.cloudSea`
+  also expose `numbers.altitude`, `numbers.horizonReach` `1.5..15.0` km,
+  `numbers.detail` `0.4..1.5`, and `flags.baseDeck`.)
 - Optional top-level `weatherCloudsDefaultVisible` (`true`/`false`, default
   `false`) controls whether volumetric 3D weather clouds start visible on Views
   without `cloudSea`.

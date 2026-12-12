@@ -91,9 +91,10 @@
     },
     "overrides": {
       "type": "object",
+      "additionalProperties": true,
       "description": "Optional sparse View and Room settings applied while this Scene is active without overwriting global Room/View defaults.",
       "properties": {
-        "viewAdjustments": { "type": "object" },
+        "viewAdjustments": { "$ref": "#/$defs/viewAdjustments" },
         "viewSoundAdjustments": { "type": "object" },
         "viewVideoPlaybackEnabled": { "type": "boolean" },
         "roomLightsOn": { "type": "boolean" },
@@ -128,11 +129,320 @@
       "maxLength": 128,
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
     },
+    "interactiveIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
     "relativePath": {
       "type": "string",
       "minLength": 1,
       "maxLength": 512,
       "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+"
+    },
+    "viewAdjustments": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Sparse View adjustments. Types Scene 2.0 rain/snow/lightning, droneShow, and capabilityOverrides while preserving older and future fields.",
+      "properties": {
+        "rain": { "$ref": "#/$defs/rainAdjustments" },
+        "droneShow": { "$ref": "#/$defs/droneShowSceneSettings" },
+        "capabilityOverrides": { "$ref": "#/$defs/viewCapabilityOverrides" },
+        "exposureOffsetEV": {
+          "not": {},
+          "description": "Invalid alias. Use visibleSkyOffsetEV and/or roomLightingOffsetEV."
+        },
+        "nightSky": {
+          "not": {},
+          "description": "Invalid alias. Use top-level viewAdjustments sky fields and individual capabilityOverrides.groups entries."
+        }
+      }
+    },
+    "rainAdjustments": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Sparse weather overrides (rain, snowfall, sound, and lightning). Active rain level and snow are mutually exclusive.",
+      "properties": {
+        "level": { "type": "string", "enum": ["off", "light", "moderate", "heavy", "storm"] },
+        "snow": { "type": "string", "enum": ["off", "light", "moderate", "heavy", "blizzard"] },
+        "soundStyle": { "type": "string", "enum": ["gentle", "glass", "roof"] },
+        "soundVolume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "lightning": { "$ref": "#/$defs/lightningAdjustments" }
+      },
+      "not": {
+        "required": ["level", "snow"],
+        "properties": {
+          "level": { "enum": ["light", "moderate", "heavy", "storm"] },
+          "snow": { "enum": ["light", "moderate", "heavy", "blizzard"] }
+        }
+      }
+    },
+    "lightningAdjustments": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "frequency": { "type": "number", "minimum": 0, "maximum": 1 },
+        "distanceKilometers": { "type": "number", "minimum": 0.5, "maximum": 5 },
+        "flashBrightness": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "droneShowSceneSettings": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "showID": { "$ref": "#/$defs/identifier" },
+        "placement": { "$ref": "#/$defs/droneShowPlacement" },
+        "brightness": { "type": "number", "minimum": 0.25, "maximum": 1.5 },
+        "repeatMode": { "type": "string", "enum": ["once", "loop", "interval"] },
+        "repeatIntervalMinutes": { "type": "number", "minimum": 1, "maximum": 60 },
+        "musicEnabled": { "type": "boolean" }
+      }
+    },
+    "droneShowPlacement": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "azimuthDegrees": { "type": "number", "minimum": -180, "maximum": 180 },
+        "headingDegrees": { "type": "number", "minimum": -180, "maximum": 180 },
+        "distanceMeters": { "type": "number", "minimum": 40, "maximum": 600 },
+        "altitudeOffsetMeters": { "type": "number", "minimum": -40, "maximum": 80 },
+        "stageMode": { "type": "string", "enum": ["sky", "courtyard"] },
+        "anchorMeters": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number", "minimum": -600, "maximum": 600 }
+        },
+        "worldScale": { "type": "number", "minimum": 0.1, "maximum": 8 }
+      }
+    },
+    "viewCapabilityOverrides": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "groups": {
+          "type": "object",
+          "propertyNames": { "minLength": 1, "maxLength": 240 },
+          "additionalProperties": { "$ref": "#/$defs/capabilityOverrideGroup" },
+          "properties": {
+            "nightSky": {
+              "not": {},
+              "description": "Invalid capability group. Use viewAdjustments sky overrides and individual groups (stars, moon, aurora, twilight, meteors, fireworks, skyBody)."
+            },
+            "fireworks": { "$ref": "#/$defs/fireworksOverrideGroup" },
+            "meteors": { "$ref": "#/$defs/meteorsOverrideGroup" },
+            "cloudSea": { "$ref": "#/$defs/cloudSeaOverrideGroup" },
+            "mist": { "$ref": "#/$defs/mistOverrideGroup" },
+            "skyBody": { "$ref": "#/$defs/skyBodyOverrideGroup" }
+          }
+        }
+      }
+    },
+    "capabilityOverrideGroup": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "numbers": { "type": "object", "additionalProperties": { "type": "number" } },
+        "flags": { "type": "object", "additionalProperties": { "type": "boolean" } },
+        "colors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" }
+          }
+        },
+        "choices": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "fireworksOverrideGroup": {
+      "allOf": [
+        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "type": "object",
+          "properties": {
+            "flags": {
+              "type": "object",
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "musicEnabled": { "type": "boolean" },
+                "visible": { "not": {}, "description": "Invalid alias. Use flags.enabled." }
+              }
+            },
+            "numbers": {
+              "type": "object",
+              "properties": {
+                "sound": { "type": "number", "minimum": 0, "maximum": 1 },
+                "distance": { "type": "number", "minimum": 12, "maximum": 1200 },
+                "repeatIntervalMinutes": { "type": "number", "minimum": 1, "maximum": 60 },
+                "intervalScale": { "type": "number", "minimum": 0.25, "maximum": 4 },
+                "brightness": { "type": "number", "minimum": 0.25, "maximum": 1 },
+                "direction": { "type": "number", "minimum": -180, "maximum": 180 },
+                "height": { "type": "number", "minimum": -45, "maximum": 15 },
+                "soundLevel": { "not": {}, "description": "Invalid alias. Use numbers.sound." },
+                "distanceMeters": { "not": {}, "description": "Invalid alias. Use numbers.distance." },
+                "directionDegrees": { "not": {}, "description": "Invalid alias. Use numbers.direction." },
+                "heightOffsetDegrees": { "not": {}, "description": "Invalid alias. Use numbers.height." }
+              }
+            },
+            "choices": {
+              "type": "object",
+              "properties": {
+                "program": { "type": "string", "enum": ["golden-cascade", "quiet-evening", "scene"] },
+                "repeatMode": { "type": "string", "enum": ["once", "loop", "interval"] },
+                "programID": { "not": {}, "description": "Invalid alias. Use choices.program." }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "meteorsOverrideGroup": {
+      "allOf": [
+        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "type": "object",
+          "properties": {
+            "flags": {
+              "type": "object",
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "visible": { "not": {}, "description": "Invalid alias. Use flags.enabled." }
+              }
+            },
+            "numbers": {
+              "type": "object",
+              "properties": {
+                "interval": { "type": "number", "minimum": 1, "maximum": 60 },
+                "brightness": { "type": "number", "minimum": 0.25, "maximum": 2 },
+                "meanIntervalMinutes": { "not": {}, "description": "Invalid alias. Use numbers.interval." },
+                "intervalMinutes": { "not": {}, "description": "Invalid alias. Use numbers.interval." }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cloudSeaOverrideGroup": {
+      "allOf": [
+        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "type": "object",
+          "properties": {
+            "flags": {
+              "type": "object",
+              "properties": {
+                "visible": { "type": "boolean" },
+                "enabled": { "type": "boolean" },
+                "baseDeck": { "type": "boolean" },
+                "solidLayer": { "not": {}, "description": "Invalid alias. Use flags.baseDeck." }
+              }
+            },
+            "numbers": {
+              "type": "object",
+              "properties": {
+                "wind": { "type": "number", "minimum": 0, "maximum": 40 },
+                "direction": { "type": "number", "minimum": -360, "maximum": 360 },
+                "altitude": { "type": "number", "minimum": -250, "maximum": 250 },
+                "coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+                "opacity": { "type": "number", "minimum": 0.2, "maximum": 1 },
+                "horizonReach": { "type": "number", "minimum": 1.5, "maximum": 15 },
+                "detail": { "type": "number", "minimum": 0.4, "maximum": 1.5 },
+                "altitudeMeters": { "not": {}, "description": "Invalid alias. Use numbers.altitude." },
+                "reach": { "not": {}, "description": "Invalid alias. Use numbers.horizonReach." },
+                "horizonReachKilometers": { "not": {}, "description": "Invalid alias. Use numbers.horizonReach." },
+                "windMetersPerSecond": { "not": {}, "description": "Invalid alias. Use numbers.wind." },
+                "windTowardDegrees": { "not": {}, "description": "Invalid alias. Use numbers.direction." },
+                "solidLayer": { "not": {}, "description": "Invalid alias. Use flags.baseDeck." }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mistOverrideGroup": {
+      "allOf": [
+        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "type": "object",
+          "properties": {
+            "flags": {
+              "type": "object",
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "visible": { "not": {}, "description": "Invalid alias. Use flags.enabled." }
+              }
+            },
+            "numbers": {
+              "type": "object",
+              "properties": {
+                "density": { "type": "number", "minimum": 0, "maximum": 1 },
+                "sunScattering": { "type": "number", "minimum": 0, "maximum": 1 },
+                "startDistance": { "type": "number", "minimum": 0, "maximum": 1000 },
+                "heightFalloff": { "type": "number", "minimum": 1, "maximum": 2000 },
+                "distance": { "not": {}, "description": "Invalid alias. Use numbers.startDistance." },
+                "startDistanceMeters": { "not": {}, "description": "Invalid alias. Use numbers.startDistance." },
+                "heightFalloffMeters": { "not": {}, "description": "Invalid alias. Use numbers.heightFalloff." },
+                "maxOpacity": { "not": {}, "description": "Invalid alias. Use numbers.density." }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "skyBodyOverrideGroup": {
+      "allOf": [
+        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "type": "object",
+          "properties": {
+            "flags": {
+              "type": "object",
+              "properties": {
+                "visible": { "not": {}, "description": "Invalid alias. Use choices.mode." },
+                "enabled": { "not": {}, "description": "Invalid alias. Use choices.mode." }
+              }
+            },
+            "numbers": {
+              "type": "object",
+              "properties": {
+                "azimuth": { "type": "number", "minimum": -180, "maximum": 180 },
+                "elevation": { "type": "number", "minimum": -20, "maximum": 85 },
+                "brightness": { "type": "number", "minimum": 0.25, "maximum": 2 },
+                "flowSpeed": { "type": "number", "minimum": 0.25, "maximum": 3 },
+                "doppler": { "type": "number", "minimum": 0, "maximum": 1 },
+                "glow": { "type": "number", "minimum": 0, "maximum": 2 },
+                "flares": { "type": "number", "minimum": 0, "maximum": 2 },
+                "roll": { "type": "number", "minimum": -180, "maximum": 180 },
+                "driftSpeed": { "type": "number", "minimum": 0, "maximum": 0.25 },
+                "size": { "type": "number", "minimum": 3, "maximum": 28 },
+                "rotationSpeed": { "type": "number", "minimum": 0, "maximum": 4 },
+                "sunAzimuth": { "type": "number", "minimum": -180, "maximum": 180 },
+                "sunElevation": { "type": "number", "minimum": -60, "maximum": 60 },
+                "azimuthDegrees": { "not": {}, "description": "Invalid alias. Use numbers.azimuth." },
+                "elevationDegrees": { "not": {}, "description": "Invalid alias. Use numbers.elevation." },
+                "angularDiameterDegrees": { "not": {}, "description": "Invalid alias. Use numbers.size." },
+                "rollDegrees": { "not": {}, "description": "Invalid alias. Use numbers.roll." },
+                "skyDriftDegreesPerSecond": { "not": {}, "description": "Invalid alias. Use numbers.driftSpeed." },
+                "sunAzimuthDegrees": { "not": {}, "description": "Invalid alias. Use numbers.sunAzimuth." },
+                "sunElevationDegrees": { "not": {}, "description": "Invalid alias. Use numbers.sunElevation." }
+              }
+            },
+            "choices": {
+              "type": "object",
+              "properties": {
+                "mode": { "type": "string", "enum": ["off", "moon", "blackHole", "planet"] },
+                "planetID": { "$ref": "#/$defs/interactiveIdentifier" },
+                "sourceViewID": { "not": {}, "description": "Invalid alias. Use choices.planetID." }
+              }
+            }
+          }
+        }
+      ]
     },
     "customSeat": {
       "type": "object",

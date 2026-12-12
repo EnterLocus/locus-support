@@ -1092,7 +1092,7 @@ establish them.
 ```
 
 - **Required fields**: `version` (`1`), `altitudeMeters` (`[-250, 250]` as of Locus 2.0.0 / protocol `1.7.1`; previously `[-250, 10]`), `reliefMeters` (`[2, 80]`), `windMetersPerSecond` (`[0, 40]`), `windTowardDegrees` (`[-180, 180]`).
-- **Optional tuning**: `shellHeightMeters` (`[0, 30]`, default `6.0`), `shellCount` (`0...6`, default `5`), `macroTileMeters` (`[80, 1200]`, default `340`), `detailTileMeters` (`[20, 400]`, default `92`), `opacity` (`[0.2, 1.0]`, default `0.96`), `coverage` (`[0.0, 1.0]`, default `0.85`), `baseDeck` (boolean, default `true`; `true` renders a dense lower stratus deck, `false` renders discrete 3D cumulus puffs with open gaps down to the skybox), `silverLining` (`[0, 3.0]`, default `1.35`), `selfShadow` (`[0, 3.0]`, default `1.25`), `exposure` (`[0.3, 3.0]`, default `1.08`), `cloudTint` (`[r, g, b]` in `[0, 2]`).
+- **Optional tuning**: `shellHeightMeters` (`[0, 30]`, default `6.5`), `shellCount` (`0...6`, default `4`), `macroTileMeters` (`[80, 1200]`, default `340`), `detailTileMeters` (`[20, 400]`, default `92`), `opacity` (`[0.2, 1.0]`, default `0.96`), `coverage` (`[0.0, 1.0]`, default `0.85`), `baseDeck` (boolean, default `true`; `true` renders a dense lower stratus deck, `false` renders discrete 3D cumulus puffs with open gaps down to the skybox), `silverLining` (`[0, 3.0]`, default `1.35`), `selfShadow` (`[0, 3.0]`, default `1.25`), `exposure` (`[0.3, 3.0]`, default `1.08`), `cloudTint` (`[r, g, b]` in `[0, 2]`).
 - **Optional `contact` heightfield**: `{ "path", "sizeMeters": [w, d], "centerMeters": [x, z], "heightRangeMeters": [minY, maxY] }` (`sizeMeters` in `[8, 4000]`, `centerMeters` in `[-4000, 4000]`, `heightRangeMeters` in `[-200, 200]` with `maxY > minY`, grayscale image `<= 2048 px`).
 - **Optional `light`**: `follow` (`"sun"`, `"moon"`, or `"none"`), fallback `azimuthDegrees` (`[-180, 180]`), `elevationDegrees` (`[-90, 90]`), `night` (`[0, 1]`), and linear RGB colors `color`, `skyZenith`, `skyHorizon`, `valleyTint` (each in `[0, 2]`).
 - **Coexistence**: cannot coexist with root `water`, `shore`, `midground.water`, painted `clouds`, `celestial`, `nearOrbit`, or `blackHole`. Coexists with `midground.path`, `sky` (`stars`, `moon`), `environment.sunPath`, `fireflies`, `pointLights`, sound, and any paired Room.
@@ -1187,16 +1187,114 @@ Terrestrial Views (without `celestial`, `nearOrbit`, or `blackHole`) now default
 #### Scene Decor Lights (`decorLights`, `LDEC v1`) and Scene weather / sky show overrides
 
 - **`decorLights`** (Locus 2.0.0+ / protocol `1.7.1`): Scene packages (`catalog/scenes/<id>/scene.json`) may attach an `LDEC v1` light track (`path` `.ldec` `<= 4 MiB`, `title`, optional `yardViewIDs` `1...16`, optional `localizations`) bound to the Scene's `roomID`. Built, inspected, and previewed with `tools/decor_lights.py`. See [Decor Lights](locusplace-format/#decor-lights-decorlights-app-171) and [`schemas/locusplace-scene-v1.schema.json`](../schemas/locusplace-scene-v1.schema.json).
-- **Scene `overrides.viewAdjustments`**:
-  - `rain`: universal Rain and Snowfall weather on terrestrial Views (`level`: `"off"`, `"light"`, `"moderate"`, `"heavy"`, `"storm"`; `snow`: `"off"`, `"light"`, `"moderate"`, `"heavy"`, `"blizzard"` — at most one active; optional `soundStyle`, `soundVolume`, and `lightning`: `"off"`, `"subtle"`, `"vivid"`).
-  - `droneShow`: Sky Show settings (`enabled`, `showID`, `placement`, `brightness`, `repeatMode`, `repeatIntervalMinutes`, `musicEnabled`).
-  - `capabilityOverrides.groups`: sparse overrides for `sunCycle`, `cloudSea` (including `detail`, `reach`, `opacity`, `coverage`, `solidLayer`), `nightSky`, `mist`, `skyBody`, and `shore`.
+- **Scene `overrides.viewAdjustments`** (set `"minimumAppVersion": "2.0.0"` for Scenes relying on 2.0 weather or Sky Shows; `"1.7.1"` is the protocol floor for `decorLights`. Custom fireworks scripts under `program: "scene"` and custom `.ldsh` drone tracks under `showID: "scene"` are **official-only** catalog features. Author only valid known fields and coherent combinations: the packer and schema reject invalid known fields and simultaneous active rain and snow even though the runtime may clamp or ignore them when decoding):
+  - `rain`: universal Rain and Snowfall on terrestrial Views — `level` (`"off"`, `"light"`, `"moderate"`, `"heavy"`, `"storm"`), `snow` (`"off"`, `"light"`, `"moderate"`, `"heavy"`, `"blizzard"`; set at most one active), `soundStyle` (`"gentle"` default, `"glass"`, `"roof"`), `soundVolume` (`0..1`, factory default `0.25`), and `lightning` object (`enabled`, `frequency` `0..1`, `distanceKilometers` `0.5..5`, `flashBrightness` `0..1`; author only with active rain).
+  - `droneShow`: opt-in built-in Drone Show — `enabled`, `showID` (`"living-earth"` or `"drone-fireworks"`), `placement` object (`azimuthDegrees` `-180..180`, `headingDegrees` `-180..180`, `distanceMeters` `40..600`, `altitudeOffsetMeters` `-40..80`, `stageMode` `"sky"` or `"courtyard"`, optional `anchorMeters` `[x, y, z]` in `-600..600` and `worldScale` `0.1..8.0`), `brightness` (`0.25..1.5`), `repeatMode` (`"once"`, `"loop"`, `"interval"`), `repeatIntervalMinutes` (`1..60`), `musicEnabled`.
+  - Night-sky top-level overrides (`nightSky` is not a capability group): `realSkyEnabled`, `realSkyLatitudeDegrees`, `realSkyLongitudeDegrees`, `realSkyPlaceID`, `realSkyTimeOffsetHours`, `starBrightnessOverride` (`0.25..2`), `starAzimuthOverride` (`-180..180`), `milkyWayStyleOverride` (`"realistic"` | `"vivid"`), `milkyWayBrightnessOverride` (`0..2`), `moon*Override`, and `aurora*Override`.
+  - `capabilityOverrides.groups` (optional `numbers`, `flags`, `colors`, `choices` maps):
+    - `cloudSea`: `flags` `visible`, `enabled`, `baseDeck`; `numbers` `altitude` (`-250..250`), `coverage` (`0..1`), `opacity` (`0.2..1.0`), `horizonReach` (`1.5..15.0`), `detail` (`0.4..1.5`), `wind` (`0..40`), `direction` (`-360..360`).
+    - `mist`: `flags` `enabled`; `numbers` `density` (`0..1`), `startDistance` (`0..1000`), `heightFalloff` (`1..2000`), `sunScattering` (`0..1`).
+    - `skyBody`: `choices` `mode` (`"off"`, `"moon"`, `"blackHole"`, `"planet"`), `planetID`; `numbers` `azimuth` (`-180..180`), `elevation` (`-20..85`), `size` (`3..28`), `brightness` (`0.25..2`), `flowSpeed` (`0.25..3`), `doppler` (`0..1`), `glow` (`0..2`), `flares` (`0..2`), `roll` (`-180..180`), `driftSpeed` (`0..0.25`), `rotationSpeed` (`0..4`), `sunAzimuth` (`-180..180`), `sunElevation` (`-60..60`).
+    - `fireworks`: `flags` `enabled`, `musicEnabled`; `choices` `program` (`"golden-cascade"`, `"quiet-evening"`), `repeatMode` (`"once"`, `"loop"`, `"interval"`); `numbers` `sound` (`0..1`), `distance` (`12..1200`), `repeatIntervalMinutes` (`1..60`), `intervalScale` (`0.25..4`), `brightness` (`0.25..1`), `direction` (`-180..180`), `height` (`-45..15`).
+    - `meteors`: `flags` `enabled`; `numbers` `interval` (`1..60`), `brightness` (`0.25..2`).
+    - Also `sunCycle`, `stars`, `twilight`, `moon`, `aurora`, `aurora-band/0..3`, `shore`, `clouds`, `water/<regionID>`, `flowingWater/<index>`, `fireflies/<volumeID>`, `pointLights`, `breeze`, `celestial`, `orbit`, `blackHole`, `animation/<id>`, and `interactive/<id>`.
+
+Rain and cloud-sea Scene `viewAdjustments`:
+
+```json
+{
+  "rain": {
+    "level": "moderate",
+    "soundStyle": "roof",
+    "soundVolume": 0.25,
+    "lightning": { "enabled": true, "frequency": 0.4, "distanceKilometers": 2.5, "flashBrightness": 0.65 }
+  },
+  "capabilityOverrides": {
+    "groups": {
+      "cloudSea": { "flags": { "baseDeck": false }, "numbers": { "altitude": -22.0, "horizonReach": 8.0, "detail": 1.0 } }
+    }
+  }
+}
+```
+
+Clear-night Sky Show Scene `viewAdjustments`:
+
+```json
+{
+  "rain": {
+    "level": "off",
+    "snow": "off"
+  },
+  "droneShow": {
+    "enabled": true,
+    "showID": "drone-fireworks",
+    "placement": {
+      "azimuthDegrees": 0,
+      "headingDegrees": 0,
+      "distanceMeters": 360,
+      "altitudeOffsetMeters": 29,
+      "stageMode": "sky"
+    },
+    "brightness": 1.0,
+    "repeatMode": "interval",
+    "repeatIntervalMinutes": 10,
+    "musicEnabled": false
+  },
+  "capabilityOverrides": {
+    "groups": {
+      "mist": {
+        "flags": {
+          "enabled": true
+        },
+        "numbers": {
+          "density": 0.35,
+          "startDistance": 40,
+          "heightFalloff": 120,
+          "sunScattering": 0.25
+        }
+      },
+      "skyBody": {
+        "choices": {
+          "mode": "blackHole"
+        },
+        "numbers": {
+          "azimuth": 15,
+          "elevation": 22,
+          "brightness": 1.0
+        }
+      },
+      "fireworks": {
+        "flags": {
+          "enabled": true
+        },
+        "choices": {
+          "program": "golden-cascade",
+          "repeatMode": "once"
+        },
+        "numbers": {
+          "distance": 450,
+          "sound": 0.75
+        }
+      },
+      "meteors": {
+        "flags": {
+          "enabled": true
+        },
+        "numbers": {
+          "interval": 5,
+          "brightness": 1.1
+        }
+      }
+    }
+  }
+}
+```
 
 #### Room still pools, weather surfaces, and shadow reception
 
 - **Still pools (`water.regions`)**: Room water with a short `waveLengthMeters` skips empty long-wavelength ocean FFT cascades after initial spectrum clear and renders clean rain-ring ripples when Rain is active.
 - **Shadow reception**: Room materials with sun depth writes automatically receive real-time directional sun shadows cast by a paired View's `midground.shadowCasterEntities`.
-- **Walk mode**: visitors can switch between Glide and Walk mode in Move; keep doorways, terraces, and floor walk planes clean and consistent with `floorHeightMeters` / `wallEntities`.
+- **Glide terrain following and collision**: Glide follows floor and terrain surfaces automatically with optional **Stop at Walls & Floors** (no separate Walk mode selector); keep doorways, terraces, and floor transitions clean and unobstructed.
 
 ## Legacy/simple flat ZIP compatibility
 

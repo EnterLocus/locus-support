@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "id": "scene.example-rain-storm",
+  "title": "Rain Storm Above the Clouds",
+  "description": "Heavy rain on Horizon Atelier glass with distant lightning over a low 3D cloud sea.",
+  "provenance": "provenance.json",
+  "roomID": "space.horizon-atelier",
+  "viewID": "destination.celestial-cloud-sea",
+  "seatID": "scene-seat.window-corner",
+  "dayCycleMode": "fixed",
+  "fixedHour": 19.5,
+  "overrides": {
+    "roomLightsOn": true,
+    "viewAdjustments": {
+      "viewDirectionOffsetDegrees": 15.0,
+      "rain": {
+        "level": "heavy",
+        "soundStyle": "glass",
+        "soundVolume": 0.65,
+        "lightning": {
+          "enabled": true,
+          "frequency": 0.45,
+          "distanceKilometers": 2.2,
+          "flashBrightness": 0.7
+        }
+      },
+      "capabilityOverrides": {
+        "groups": {
+          "cloudSea": {
+            "flags": {
+              "visible": true,
+              "baseDeck": true
+            },
+            "numbers": {
+              "altitude": -18.0,
+              "coverage": 0.85,
+              "horizonReach": 10.0,
+              "detail": 1.1
+            }
+          }
+        }
+      }
+    },
+    "customSeats": [
+      {
+        "id": "scene-seat.window-corner",
+        "title": "Window Corner",
+        "positionMeters": [1.2, 1.54, -1.5],
+        "yawDegrees": -20.0,
+        "eyeHeightMeters": 1.2,
+        "allowsOutsideRoom": false
+      }
+    ]
+  }
+}

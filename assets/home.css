@@ -80,3 +80,4 @@
  .home-page .btn--studio { width:auto; min-height:44px; padding:10px 18px; gap:12px; font-size:13px; }
  .home-page .studio-visual { margin-top:24px; border-radius:8px; }
 }
+@media(max-width:374px) { .home-page:lang(de) .closing-main h2 { font-size:min(56px,14.5vw); } }

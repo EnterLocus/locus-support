@@ -975,7 +975,7 @@ establish them.</p>
 </code></pre>
 <ul>
 <li><strong>Required fields</strong>: <code>version</code> (<code>1</code>), <code>altitudeMeters</code> (<code>[-250, 250]</code> as of Locus 2.0.0 / protocol <code>1.7.1</code>; previously <code>[-250, 10]</code>), <code>reliefMeters</code> (<code>[2, 80]</code>), <code>windMetersPerSecond</code> (<code>[0, 40]</code>), <code>windTowardDegrees</code> (<code>[-180, 180]</code>).</li>
-<li><strong>Optional tuning</strong>: <code>shellHeightMeters</code> (<code>[0, 30]</code>, default <code>6.0</code>), <code>shellCount</code> (<code>0...6</code>, default <code>5</code>), <code>macroTileMeters</code> (<code>[80, 1200]</code>, default <code>340</code>), <code>detailTileMeters</code> (<code>[20, 400]</code>, default <code>92</code>), <code>opacity</code> (<code>[0.2, 1.0]</code>, default <code>0.96</code>), <code>coverage</code> (<code>[0.0, 1.0]</code>, default <code>0.85</code>), <code>baseDeck</code> (boolean, default <code>true</code>; <code>true</code> renders a dense lower stratus deck, <code>false</code> renders discrete 3D cumulus puffs with open gaps down to the skybox), <code>silverLining</code> (<code>[0, 3.0]</code>, default <code>1.35</code>), <code>selfShadow</code> (<code>[0, 3.0]</code>, default <code>1.25</code>), <code>exposure</code> (<code>[0.3, 3.0]</code>, default <code>1.08</code>), <code>cloudTint</code> (<code>[r, g, b]</code> in <code>[0, 2]</code>).</li>
+<li><strong>Optional tuning</strong>: <code>shellHeightMeters</code> (<code>[0, 30]</code>, default <code>6.5</code>), <code>shellCount</code> (<code>0...6</code>, default <code>4</code>), <code>macroTileMeters</code> (<code>[80, 1200]</code>, default <code>340</code>), <code>detailTileMeters</code> (<code>[20, 400]</code>, default <code>92</code>), <code>opacity</code> (<code>[0.2, 1.0]</code>, default <code>0.96</code>), <code>coverage</code> (<code>[0.0, 1.0]</code>, default <code>0.85</code>), <code>baseDeck</code> (boolean, default <code>true</code>; <code>true</code> renders a dense lower stratus deck, <code>false</code> renders discrete 3D cumulus puffs with open gaps down to the skybox), <code>silverLining</code> (<code>[0, 3.0]</code>, default <code>1.35</code>), <code>selfShadow</code> (<code>[0, 3.0]</code>, default <code>1.25</code>), <code>exposure</code> (<code>[0.3, 3.0]</code>, default <code>1.08</code>), <code>cloudTint</code> (<code>[r, g, b]</code> in <code>[0, 2]</code>).</li>
 <li><strong>Optional <code>contact</code> heightfield</strong>: <code>{ &quot;path&quot;, &quot;sizeMeters&quot;: [w, d], &quot;centerMeters&quot;: [x, z], &quot;heightRangeMeters&quot;: [minY, maxY] }</code> (<code>sizeMeters</code> in <code>[8, 4000]</code>, <code>centerMeters</code> in <code>[-4000, 4000]</code>, <code>heightRangeMeters</code> in <code>[-200, 200]</code> with <code>maxY &gt; minY</code>, grayscale image <code>&lt;= 2048 px</code>).</li>
 <li><strong>Optional <code>light</code></strong>: <code>follow</code> (<code>&quot;sun&quot;</code>, <code>&quot;moon&quot;</code>, or <code>&quot;none&quot;</code>), fallback <code>azimuthDegrees</code> (<code>[-180, 180]</code>), <code>elevationDegrees</code> (<code>[-90, 90]</code>), <code>night</code> (<code>[0, 1]</code>), and linear RGB colors <code>color</code>, <code>skyZenith</code>, <code>skyHorizon</code>, <code>valleyTint</code> (each in <code>[0, 2]</code>).</li>
 <li><strong>Coexistence</strong>: cannot coexist with root <code>water</code>, <code>shore</code>, <code>midground.water</code>, painted <code>clouds</code>, <code>celestial</code>, <code>nearOrbit</code>, or <code>blackHole</code>. Coexists with <code>midground.path</code>, <code>sky</code> (<code>stars</code>, <code>moon</code>), <code>environment.sunPath</code>, <code>fireflies</code>, <code>pointLights</code>, sound, and any paired Room.</li>
@@ -1052,19 +1052,114 @@ establish them.</p>
 <h4 id="scene-decor-lights-decorlights-ldec-v1-and-scene-weather--sky-show-overrides" tabindex="-1">Scene Decor Lights (<code>decorLights</code>, <code>LDEC v1</code>) and Scene weather / sky show overrides</h4>
 <ul>
 <li><strong><code>decorLights</code></strong> (Locus 2.0.0+ / protocol <code>1.7.1</code>): Scene packages (<code>catalog/scenes/&lt;id&gt;/scene.json</code>) may attach an <code>LDEC v1</code> light track (<code>path</code> <code>.ldec</code> <code>&lt;= 4 MiB</code>, <code>title</code>, optional <code>yardViewIDs</code> <code>1...16</code>, optional <code>localizations</code>) bound to the Scene’s <code>roomID</code>. Built, inspected, and previewed with <code>tools/decor_lights.py</code>. See <a href="../locusplace-format#decor-lights-decorlights-app-171">Decor Lights</a> and <a href="../../schemas/locusplace-scene-v1.schema.json"><code>schemas/locusplace-scene-v1.schema.json</code></a>.</li>
-<li><strong>Scene <code>overrides.viewAdjustments</code></strong>:
+<li><strong>Scene <code>overrides.viewAdjustments</code></strong> (set <code>&quot;minimumAppVersion&quot;: &quot;2.0.0&quot;</code> for Scenes relying on 2.0 weather or Sky Shows; <code>&quot;1.7.1&quot;</code> is the protocol floor for <code>decorLights</code>. Custom fireworks scripts under <code>program: &quot;scene&quot;</code> and custom <code>.ldsh</code> drone tracks under <code>showID: &quot;scene&quot;</code> are <strong>official-only</strong> catalog features. Author only valid known fields and coherent combinations: the packer and schema reject invalid known fields and simultaneous active rain and snow even though the runtime may clamp or ignore them when decoding):
 <ul>
-<li><code>rain</code>: universal Rain and Snowfall weather on terrestrial Views (<code>level</code>: <code>&quot;off&quot;</code>, <code>&quot;light&quot;</code>, <code>&quot;moderate&quot;</code>, <code>&quot;heavy&quot;</code>, <code>&quot;storm&quot;</code>; <code>snow</code>: <code>&quot;off&quot;</code>, <code>&quot;light&quot;</code>, <code>&quot;moderate&quot;</code>, <code>&quot;heavy&quot;</code>, <code>&quot;blizzard&quot;</code> — at most one active; optional <code>soundStyle</code>, <code>soundVolume</code>, and <code>lightning</code>: <code>&quot;off&quot;</code>, <code>&quot;subtle&quot;</code>, <code>&quot;vivid&quot;</code>).</li>
-<li><code>droneShow</code>: Sky Show settings (<code>enabled</code>, <code>showID</code>, <code>placement</code>, <code>brightness</code>, <code>repeatMode</code>, <code>repeatIntervalMinutes</code>, <code>musicEnabled</code>).</li>
-<li><code>capabilityOverrides.groups</code>: sparse overrides for <code>sunCycle</code>, <code>cloudSea</code> (including <code>detail</code>, <code>reach</code>, <code>opacity</code>, <code>coverage</code>, <code>solidLayer</code>), <code>nightSky</code>, <code>mist</code>, <code>skyBody</code>, and <code>shore</code>.</li>
+<li><code>rain</code>: universal Rain and Snowfall on terrestrial Views — <code>level</code> (<code>&quot;off&quot;</code>, <code>&quot;light&quot;</code>, <code>&quot;moderate&quot;</code>, <code>&quot;heavy&quot;</code>, <code>&quot;storm&quot;</code>), <code>snow</code> (<code>&quot;off&quot;</code>, <code>&quot;light&quot;</code>, <code>&quot;moderate&quot;</code>, <code>&quot;heavy&quot;</code>, <code>&quot;blizzard&quot;</code>; set at most one active), <code>soundStyle</code> (<code>&quot;gentle&quot;</code> default, <code>&quot;glass&quot;</code>, <code>&quot;roof&quot;</code>), <code>soundVolume</code> (<code>0..1</code>, factory default <code>0.25</code>), and <code>lightning</code> object (<code>enabled</code>, <code>frequency</code> <code>0..1</code>, <code>distanceKilometers</code> <code>0.5..5</code>, <code>flashBrightness</code> <code>0..1</code>; author only with active rain).</li>
+<li><code>droneShow</code>: opt-in built-in Drone Show — <code>enabled</code>, <code>showID</code> (<code>&quot;living-earth&quot;</code> or <code>&quot;drone-fireworks&quot;</code>), <code>placement</code> object (<code>azimuthDegrees</code> <code>-180..180</code>, <code>headingDegrees</code> <code>-180..180</code>, <code>distanceMeters</code> <code>40..600</code>, <code>altitudeOffsetMeters</code> <code>-40..80</code>, <code>stageMode</code> <code>&quot;sky&quot;</code> or <code>&quot;courtyard&quot;</code>, optional <code>anchorMeters</code> <code>[x, y, z]</code> in <code>-600..600</code> and <code>worldScale</code> <code>0.1..8.0</code>), <code>brightness</code> (<code>0.25..1.5</code>), <code>repeatMode</code> (<code>&quot;once&quot;</code>, <code>&quot;loop&quot;</code>, <code>&quot;interval&quot;</code>), <code>repeatIntervalMinutes</code> (<code>1..60</code>), <code>musicEnabled</code>.</li>
+<li>Night-sky top-level overrides (<code>nightSky</code> is not a capability group): <code>realSkyEnabled</code>, <code>realSkyLatitudeDegrees</code>, <code>realSkyLongitudeDegrees</code>, <code>realSkyPlaceID</code>, <code>realSkyTimeOffsetHours</code>, <code>starBrightnessOverride</code> (<code>0.25..2</code>), <code>starAzimuthOverride</code> (<code>-180..180</code>), <code>milkyWayStyleOverride</code> (<code>&quot;realistic&quot;</code> | <code>&quot;vivid&quot;</code>), <code>milkyWayBrightnessOverride</code> (<code>0..2</code>), <code>moon*Override</code>, and <code>aurora*Override</code>.</li>
+<li><code>capabilityOverrides.groups</code> (optional <code>numbers</code>, <code>flags</code>, <code>colors</code>, <code>choices</code> maps):
+<ul>
+<li><code>cloudSea</code>: <code>flags</code> <code>visible</code>, <code>enabled</code>, <code>baseDeck</code>; <code>numbers</code> <code>altitude</code> (<code>-250..250</code>), <code>coverage</code> (<code>0..1</code>), <code>opacity</code> (<code>0.2..1.0</code>), <code>horizonReach</code> (<code>1.5..15.0</code>), <code>detail</code> (<code>0.4..1.5</code>), <code>wind</code> (<code>0..40</code>), <code>direction</code> (<code>-360..360</code>).</li>
+<li><code>mist</code>: <code>flags</code> <code>enabled</code>; <code>numbers</code> <code>density</code> (<code>0..1</code>), <code>startDistance</code> (<code>0..1000</code>), <code>heightFalloff</code> (<code>1..2000</code>), <code>sunScattering</code> (<code>0..1</code>).</li>
+<li><code>skyBody</code>: <code>choices</code> <code>mode</code> (<code>&quot;off&quot;</code>, <code>&quot;moon&quot;</code>, <code>&quot;blackHole&quot;</code>, <code>&quot;planet&quot;</code>), <code>planetID</code>; <code>numbers</code> <code>azimuth</code> (<code>-180..180</code>), <code>elevation</code> (<code>-20..85</code>), <code>size</code> (<code>3..28</code>), <code>brightness</code> (<code>0.25..2</code>), <code>flowSpeed</code> (<code>0.25..3</code>), <code>doppler</code> (<code>0..1</code>), <code>glow</code> (<code>0..2</code>), <code>flares</code> (<code>0..2</code>), <code>roll</code> (<code>-180..180</code>), <code>driftSpeed</code> (<code>0..0.25</code>), <code>rotationSpeed</code> (<code>0..4</code>), <code>sunAzimuth</code> (<code>-180..180</code>), <code>sunElevation</code> (<code>-60..60</code>).</li>
+<li><code>fireworks</code>: <code>flags</code> <code>enabled</code>, <code>musicEnabled</code>; <code>choices</code> <code>program</code> (<code>&quot;golden-cascade&quot;</code>, <code>&quot;quiet-evening&quot;</code>), <code>repeatMode</code> (<code>&quot;once&quot;</code>, <code>&quot;loop&quot;</code>, <code>&quot;interval&quot;</code>); <code>numbers</code> <code>sound</code> (<code>0..1</code>), <code>distance</code> (<code>12..1200</code>), <code>repeatIntervalMinutes</code> (<code>1..60</code>), <code>intervalScale</code> (<code>0.25..4</code>), <code>brightness</code> (<code>0.25..1</code>), <code>direction</code> (<code>-180..180</code>), <code>height</code> (<code>-45..15</code>).</li>
+<li><code>meteors</code>: <code>flags</code> <code>enabled</code>; <code>numbers</code> <code>interval</code> (<code>1..60</code>), <code>brightness</code> (<code>0.25..2</code>).</li>
+<li>Also <code>sunCycle</code>, <code>stars</code>, <code>twilight</code>, <code>moon</code>, <code>aurora</code>, <code>aurora-band/0..3</code>, <code>shore</code>, <code>clouds</code>, <code>water/&lt;regionID&gt;</code>, <code>flowingWater/&lt;index&gt;</code>, <code>fireflies/&lt;volumeID&gt;</code>, <code>pointLights</code>, <code>breeze</code>, <code>celestial</code>, <code>orbit</code>, <code>blackHole</code>, <code>animation/&lt;id&gt;</code>, and <code>interactive/&lt;id&gt;</code>.</li>
 </ul>
 </li>
 </ul>
+</li>
+</ul>
+<p>Rain and cloud-sea Scene <code>viewAdjustments</code>:</p>
+<pre><code class="language-json">{
+  &quot;rain&quot;: {
+    &quot;level&quot;: &quot;moderate&quot;,
+    &quot;soundStyle&quot;: &quot;roof&quot;,
+    &quot;soundVolume&quot;: 0.25,
+    &quot;lightning&quot;: { &quot;enabled&quot;: true, &quot;frequency&quot;: 0.4, &quot;distanceKilometers&quot;: 2.5, &quot;flashBrightness&quot;: 0.65 }
+  },
+  &quot;capabilityOverrides&quot;: {
+    &quot;groups&quot;: {
+      &quot;cloudSea&quot;: { &quot;flags&quot;: { &quot;baseDeck&quot;: false }, &quot;numbers&quot;: { &quot;altitude&quot;: -22.0, &quot;horizonReach&quot;: 8.0, &quot;detail&quot;: 1.0 } }
+    }
+  }
+}
+</code></pre>
+<p>Clear-night Sky Show Scene <code>viewAdjustments</code>:</p>
+<pre><code class="language-json">{
+  &quot;rain&quot;: {
+    &quot;level&quot;: &quot;off&quot;,
+    &quot;snow&quot;: &quot;off&quot;
+  },
+  &quot;droneShow&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;showID&quot;: &quot;drone-fireworks&quot;,
+    &quot;placement&quot;: {
+      &quot;azimuthDegrees&quot;: 0,
+      &quot;headingDegrees&quot;: 0,
+      &quot;distanceMeters&quot;: 360,
+      &quot;altitudeOffsetMeters&quot;: 29,
+      &quot;stageMode&quot;: &quot;sky&quot;
+    },
+    &quot;brightness&quot;: 1.0,
+    &quot;repeatMode&quot;: &quot;interval&quot;,
+    &quot;repeatIntervalMinutes&quot;: 10,
+    &quot;musicEnabled&quot;: false
+  },
+  &quot;capabilityOverrides&quot;: {
+    &quot;groups&quot;: {
+      &quot;mist&quot;: {
+        &quot;flags&quot;: {
+          &quot;enabled&quot;: true
+        },
+        &quot;numbers&quot;: {
+          &quot;density&quot;: 0.35,
+          &quot;startDistance&quot;: 40,
+          &quot;heightFalloff&quot;: 120,
+          &quot;sunScattering&quot;: 0.25
+        }
+      },
+      &quot;skyBody&quot;: {
+        &quot;choices&quot;: {
+          &quot;mode&quot;: &quot;blackHole&quot;
+        },
+        &quot;numbers&quot;: {
+          &quot;azimuth&quot;: 15,
+          &quot;elevation&quot;: 22,
+          &quot;brightness&quot;: 1.0
+        }
+      },
+      &quot;fireworks&quot;: {
+        &quot;flags&quot;: {
+          &quot;enabled&quot;: true
+        },
+        &quot;choices&quot;: {
+          &quot;program&quot;: &quot;golden-cascade&quot;,
+          &quot;repeatMode&quot;: &quot;once&quot;
+        },
+        &quot;numbers&quot;: {
+          &quot;distance&quot;: 450,
+          &quot;sound&quot;: 0.75
+        }
+      },
+      &quot;meteors&quot;: {
+        &quot;flags&quot;: {
+          &quot;enabled&quot;: true
+        },
+        &quot;numbers&quot;: {
+          &quot;interval&quot;: 5,
+          &quot;brightness&quot;: 1.1
+        }
+      }
+    }
+  }
+}
+</code></pre>
 <h4 id="room-still-pools-weather-surfaces-and-shadow-reception" tabindex="-1">Room still pools, weather surfaces, and shadow reception</h4>
 <ul>
 <li><strong>Still pools (<code>water.regions</code>)</strong>: Room water with a short <code>waveLengthMeters</code> skips empty long-wavelength ocean FFT cascades after initial spectrum clear and renders clean rain-ring ripples when Rain is active.</li>
 <li><strong>Shadow reception</strong>: Room materials with sun depth writes automatically receive real-time directional sun shadows cast by a paired View’s <code>midground.shadowCasterEntities</code>.</li>
-<li><strong>Walk mode</strong>: visitors can switch between Glide and Walk mode in Move; keep doorways, terraces, and floor walk planes clean and consistent with <code>floorHeightMeters</code> / <code>wallEntities</code>.</li>
+<li><strong>Glide terrain following and collision</strong>: Glide follows floor and terrain surfaces automatically with optional <strong>Stop at Walls &amp; Floors</strong> (no separate Walk mode selector); keep doorways, terraces, and floor transitions clean and unobstructed.</li>
 </ul>
 <h2 id="legacysimple-flat-zip-compatibility" tabindex="-1">Legacy/simple flat ZIP compatibility</h2>
 <p>The flat format documented below remains accepted for simple imports and for

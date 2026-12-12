@@ -778,7 +778,7 @@ Locus 2.0.0 (protocol floor `1.7.1`) expands Package v2 Views, Rooms, and Scenes
 - **View `midground.shadowCasterEntities`** (`locus.view.midground.shadow-casters.v1`): up to 32 unique, non-overlapping entity-name prefixes in `midground.path` (disjoint from `terrainEntities`) mirrored into the main scene to cast real-time directional sun shadows onto Room decks, roofs, and furnishings.
 - **View `sky.body`**: adds an authored `blackHole` (preset `"eventHorizon4x"`) or rotating `planet` (`sourceViewID`) inside a terrestrial procedural night `sky` (mutually exclusive with `sky.moon`; excluded from `celestial` skies).
 - **View `skyRadiusMeters` default**: terrestrial Views without `celestial`/`nearOrbit`/`blackHole` default to `1600` m (`80...1600`) for large-scale 4-layer parallax worlds.
-- **Scene `decorLights` (`LDEC v1`) and Scene weather / sky show overrides**: Scenes can hang custom `.ldec` light tracks on a Room (compiled and inspected with `tools/decor_lights.py`), drive universal Rain/Snowfall/Lightning (`viewAdjustments.rain`), configure Drone Shows (`viewAdjustments.droneShow`), and target `capabilityOverrides` scopes (`sunCycle`, `cloudSea`, `nightSky`, `mist`, `skyBody`, `shore`).
+- **Scene `decorLights` (`LDEC v1`) and Scene weather / sky show overrides**: Scenes can hang custom `.ldec` light tracks on a Room (compiled with `tools/decor_lights.py`), set terrestrial weather (`viewAdjustments.rain` with `level`, `snow`, `soundStyle`, and `lightning` object), opt into built-in Sky Shows (`viewAdjustments.droneShow` and `capabilityOverrides.groups` `fireworks`/`meteors`), and override `cloudSea`, `mist`, `skyBody`, `sunCycle`, `stars`, `twilight`, `moon`, `aurora`, and `shore` (`nightSky` is not a group). Custom fireworks scripts and custom `.ldsh` drone choreography remain official-only.
 - **Room still pools and sun shadow reception**: short `waveLengthMeters` in Room water skips empty ocean FFT cascades and shades rain ripples cleanly; Rooms automatically receive real-time directional sun shadows from View `midground.shadowCasterEntities`.
 
 Validate archives using any Locus 2.0.0 / `1.7.1` capability against `2.0.0` (or the `1.7.1` protocol floor):
@@ -955,8 +955,94 @@ schema is [`locusplace-scene-v1.schema.json`](../schemas/locusplace-scene-v1.sch
 | `fixedHour` | no | Finite solar hour in `[0, 24)`; requires `dayCycleMode: "fixed"`. |
 | `thumbnail` | no | Optional package-relative JPEG or PNG image; counts toward image pixel budgets. |
 | `localizations` | no | Language-keyed `{ "title", "description" }` entries (at most 32 languages). |
-| `overrides` | no | Sparse View/Room overrides (`viewAdjustments`, `roomLightsOn`, `roomLightingAdjustments`, `roomInteractiveStates`, `roomSoundAdjustments`, `roomAmbientAnimations`, `roomCapabilityOverrides`, `deskHidden`, up to 16 `customSeats`, and `roomMusicOverride`). `viewAdjustments.rain` sets the Scene's weather: `level` (`off`, `light`, `moderate`, `heavy`, `storm`) or `snow` (`off`, `light`, `moderate`, `heavy`, `blizzard`; at most one active), with optional `soundStyle`, `soundVolume`, and `lightning` (`off`, `subtle`, `vivid`). `viewAdjustments.droneShow` configures a Sky Show (`enabled`, `showID`, `placement`, `brightness`, `repeatMode`, `repeatIntervalMinutes`, `musicEnabled`). `viewAdjustments.capabilityOverrides` supports `sunCycle`, `cloudSea`, `nightSky`, `mist`, `skyBody`, and `shore`. Custom music audio (`.m4a`, `.aac`, `.mp3`, `.wav`, `.caf`) is limited to 32 MiB and must decode as playable audio. |
+| `overrides` | no | Sparse View/Room overrides (`viewAdjustments`, `viewSoundAdjustments`, `viewVideoPlaybackEnabled`, `roomLightsOn`, `roomLightingAdjustments`, `roomInteractiveStates`, `roomSoundAdjustments`, `roomAmbientAnimations`, `roomCapabilityOverrides`, `deskHidden`, up to 16 `customSeats` with Room-local eye-point `positionMeters`, and `roomMusicOverride`). Custom music audio (`.m4a`, `.aac`, `.mp3`, `.wav`, `.caf`) is limited to 32 MiB and must decode cleanly. See Scene weather, Sky Show, and capability overrides below. |
 | `decorLights` | no | Lights the Scene hangs on its Room (Locus 2.0.0+ / protocol `1.7.1`): `{ "title", "path" }` with optional `yardViewIDs` and `localizations`. See [Decor Lights](#decor-lights-decorlights-app-171). |
+
+#### Scene weather, Sky Show, and capability overrides (Locus 2.0.0+)
+
+Public `.locusplace` Scenes can opt into Locus 2.0.0's universal weather and built-in Sky Shows inside `overrides.viewAdjustments` (set `"minimumAppVersion": "2.0.0"` in `locusplace.json`; `"1.7.1"` is the protocol floor for `decorLights`). Custom fireworks scripts (`program: "scene"`) and custom `.ldsh` drone tracks (`showID: "scene"`) are **official-only** catalog features and cannot be bundled in `.locusplace`. Author only valid field values and coherent combinations: the packer and schema reject invalid known fields and simultaneous active rain and snow, even though the runtime may clamp out-of-range values or ignore unknown keys when decoding.
+
+- **`viewAdjustments.rain`**: `level` (`"off"`, `"light"`, `"moderate"`, `"heavy"`, `"storm"`) or `snow` (`"off"`, `"light"`, `"moderate"`, `"heavy"`, `"blizzard"`; set at most one active), `soundStyle` (`"gentle"` default, `"glass"`, `"roof"`), `soundVolume` (`0..1`, factory default `0.25`), and `lightning` object (`enabled`, `frequency` `0..1`, `distanceKilometers` `0.5..5`, `flashBrightness` `0..1`; author only with active rain).
+- **`viewAdjustments.droneShow`**: `enabled`, built-in `showID` (`"living-earth"` or `"drone-fireworks"`), `placement` object (`azimuthDegrees` `-180..180`, `headingDegrees` `-180..180`, `distanceMeters` `40..600`, `altitudeOffsetMeters` `-40..80`, `stageMode` `"sky"` or `"courtyard"`, optional `anchorMeters` `[x, y, z]` in `-600..600` and `worldScale` `0.1..8.0`), `brightness` `0.25..1.5`, `repeatMode` (`"once"`, `"loop"`, `"interval"`), `repeatIntervalMinutes` `1..60`, and `musicEnabled`.
+- **`viewAdjustments` night-sky fields (`nightSky` is not a group)**: top-level overrides (`realSkyEnabled`, `realSkyLatitudeDegrees`, `realSkyLongitudeDegrees`, `realSkyPlaceID`, `realSkyTimeOffsetHours`, `starBrightnessOverride`, `starAzimuthOverride`, `milkyWayStyleOverride` `"realistic"`/`"vivid"`, `milkyWayBrightnessOverride`, `moon*Override`, `aurora*Override`) pair with separate capability groups below.
+- **`viewAdjustments.capabilityOverrides.groups`** (optional `numbers`, `flags`, `colors`, `choices` maps):
+  - `cloudSea`: `flags` `visible`, `enabled`, `baseDeck`; `numbers` `altitude` (`-250..250`), `coverage` (`0..1`), `opacity` (`0.2..1.0`), `horizonReach` (`1.5..15.0`), `detail` (`0.4..1.5`), `wind` (`0..40`), `direction` (`-360..360`).
+  - `mist`: `flags` `enabled`; `numbers` `density` (`0..1`), `startDistance` (`0..1000`), `heightFalloff` (`1..2000`), `sunScattering` (`0..1`).
+  - `skyBody`: `choices` `mode` (`"off"`, `"moon"`, `"blackHole"`, `"planet"`), `planetID`; `numbers` `azimuth` (`-180..180`), `elevation` (`-20..85`), `size` (`3..28`), `brightness` (`0.25..2`), `flowSpeed` (`0.25..3`), `doppler` (`0..1`), `glow` (`0..2`), `flares` (`0..2`), `roll` (`-180..180`), `driftSpeed` (`0..0.25`), `rotationSpeed` (`0..4`), `sunAzimuth` (`-180..180`), `sunElevation` (`-60..60`).
+  - `fireworks`: `flags` `enabled`, `musicEnabled`; `choices` `program` (`"golden-cascade"`, `"quiet-evening"`), `repeatMode` (`"once"`, `"loop"`, `"interval"`); `numbers` `sound` (`0..1`), `distance` (`12..1200`), `repeatIntervalMinutes` (`1..60`), `intervalScale` (`0.25..4`), `brightness` (`0.25..1`), `direction` (`-180..180`), `height` (`-45..15`).
+  - `meteors`: `flags` `enabled`; `numbers` `interval` (`1..60` minutes), `brightness` (`0.25..2`).
+  - Also `sunCycle`, `stars`, `twilight`, `moon`, `aurora`, `aurora-band/0..3`, `shore`, `clouds`, `water/<regionID>`, `flowingWater/<index>`, `fireflies/<volumeID>`, `pointLights`, `breeze`, `celestial`, `orbit`, `blackHole`, `animation/<id>`, `interactive/<id>`.
+
+Rain and cloud-sea Scene `viewAdjustments`:
+
+```json
+{
+  "rain": {
+    "level": "heavy",
+    "soundStyle": "glass",
+    "soundVolume": 0.65,
+    "lightning": { "enabled": true, "frequency": 0.45, "distanceKilometers": 2.2, "flashBrightness": 0.7 }
+  },
+  "capabilityOverrides": {
+    "groups": {
+      "cloudSea": { "flags": { "baseDeck": true }, "numbers": { "altitude": -18.0, "horizonReach": 10.0, "coverage": 0.85 } }
+    }
+  }
+}
+```
+
+Clear-night Sky Show Scene `viewAdjustments`:
+
+```json
+{
+  "rain": {
+    "level": "off",
+    "snow": "off"
+  },
+  "droneShow": {
+    "enabled": true,
+    "showID": "living-earth",
+    "placement": {
+      "azimuthDegrees": 0,
+      "headingDegrees": 0,
+      "distanceMeters": 312,
+      "altitudeOffsetMeters": 30,
+      "stageMode": "sky"
+    },
+    "brightness": 1.0,
+    "repeatMode": "loop",
+    "musicEnabled": false
+  },
+  "capabilityOverrides": {
+    "groups": {
+      "fireworks": {
+        "flags": {
+          "enabled": true
+        },
+        "choices": {
+          "program": "quiet-evening",
+          "repeatMode": "interval"
+        },
+        "numbers": {
+          "repeatIntervalMinutes": 10,
+          "distance": 450
+        }
+      },
+      "meteors": {
+        "flags": {
+          "enabled": true
+        },
+        "numbers": {
+          "interval": 4,
+          "brightness": 1.2
+        }
+      }
+    }
+  }
+}
+```
+
+See [`examples/locusplace/weather-show-scene/`](../examples/locusplace/README.md) for a complete editable two-Scene example.
 
 ### Decor Lights (`decorLights`, App 1.7.1+)
 
@@ -1194,6 +1280,11 @@ python3 tools/decor_lights.py build examples/locusplace/decor-lights-scene/layou
   -o /tmp/lantern-night/catalog/scenes/scene.example-lantern-night/lights.ldec
 python3 tools/pack_locusplace.py --current-app-version 2.0.0 /tmp/lantern-night /tmp/lantern-night.locusplace
 python3 tools/validate_locusplace.py --current-app-version 2.0.0 /tmp/lantern-night.locusplace
+
+# Pack and validate the Weather & Sky Show Scene example (Locus 2.0.0+)
+python3 tools/pack_locusplace.py --current-app-version 2.0.0 \
+  examples/locusplace/weather-show-scene/src /tmp/weather-show-scene.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /tmp/weather-show-scene.locusplace
 ```
 
 The examples are generated from source without downloading private assets or
