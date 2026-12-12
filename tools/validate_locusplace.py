@@ -87,6 +87,80 @@ SCENE_AUDIO_EXTENSIONS = frozenset({"m4a", "aac", "mp3", "wav", "caf"})
 SCENE_DECOR_LIGHTS_MINIMUM_APP = (1, 7, 1)
 SCENE_DECOR_LIGHTS_FIELDS = frozenset({"title", "path", "yardViewIDs", "localizations"})
 SCENE_DECOR_LIGHTS_MAX_YARD_VIEWS = 16
+SCENE_RAIN_LEVELS = frozenset({"off", "light", "moderate", "heavy", "storm"})
+SCENE_SNOW_LEVELS = frozenset({"off", "light", "moderate", "heavy", "blizzard"})
+SCENE_RAIN_SOUND_STYLES = frozenset({"gentle", "glass", "roof"})
+SCENE_LIGHTNING_RANGES = {"frequency": (0.0, 1.0), "distanceKilometers": (0.5, 5.0), "flashBrightness": (0.0, 1.0)}
+SCENE_DRONE_REPEAT_MODES = frozenset({"once", "loop", "interval"})
+SCENE_DRONE_STAGE_MODES = frozenset({"sky", "courtyard"})
+SCENE_DRONE_RANGES = {"brightness": (0.25, 1.5), "repeatIntervalMinutes": (1.0, 60.0)}
+SCENE_DRONE_PLACEMENT_RANGES = {
+    "azimuthDegrees": (-180.0, 180.0), "headingDegrees": (-180.0, 180.0),
+    "distanceMeters": (40.0, 600.0), "altitudeOffsetMeters": (-40.0, 80.0), "worldScale": (0.1, 8.0),
+}
+SCENE_VIEW_BOGUS_ALIASES = {
+    "exposureOffsetEV": "use visibleSkyOffsetEV and/or roomLightingOffsetEV",
+    "nightSky": "use viewAdjustments sky fields and individual capabilityOverrides.groups entries",
+}
+SCENE_CAPABILITY_BOGUS_GROUPS = {
+    "nightSky": "use viewAdjustments sky fields and individual groups (stars, moon, aurora, twilight, meteors, fireworks, skyBody)",
+}
+SCENE_CAPABILITY_BOGUS_FIELDS = {
+    "fireworks": {
+        "visible": "use flags.enabled", "soundLevel": "use numbers.sound",
+        "distanceMeters": "use numbers.distance", "directionDegrees": "use numbers.direction",
+        "heightOffsetDegrees": "use numbers.height", "programID": "use choices.program",
+    },
+    "meteors": {
+        "visible": "use flags.enabled",
+        "meanIntervalMinutes": "use numbers.interval", "intervalMinutes": "use numbers.interval",
+    },
+    "cloudSea": {
+        "altitudeMeters": "use numbers.altitude", "reach": "use numbers.horizonReach",
+        "horizonReachKilometers": "use numbers.horizonReach", "windMetersPerSecond": "use numbers.wind",
+        "windTowardDegrees": "use numbers.direction", "solidLayer": "use flags.baseDeck",
+    },
+    "mist": {
+        "visible": "use flags.enabled", "distance": "use numbers.startDistance",
+        "startDistanceMeters": "use numbers.startDistance", "heightFalloffMeters": "use numbers.heightFalloff",
+        "maxOpacity": "use numbers.density",
+    },
+    "skyBody": {
+        "visible": "use choices.mode ('off', 'moon', 'blackHole', or 'planet')",
+        "enabled": "use choices.mode ('off', 'moon', 'blackHole', or 'planet')",
+        "azimuthDegrees": "use numbers.azimuth", "elevationDegrees": "use numbers.elevation",
+        "angularDiameterDegrees": "use numbers.size", "rollDegrees": "use numbers.roll",
+        "skyDriftDegreesPerSecond": "use numbers.driftSpeed", "sunAzimuthDegrees": "use numbers.sunAzimuth",
+        "sunElevationDegrees": "use numbers.sunElevation", "sourceViewID": "use choices.planetID",
+    },
+}
+SCENE_CAPABILITY_RANGES = {
+    "fireworks": {
+        "sound": (0.0, 1.0), "distance": (12.0, 1_200.0), "repeatIntervalMinutes": (1.0, 60.0),
+        "intervalScale": (0.25, 4.0), "brightness": (0.25, 1.0),
+        "direction": (-180.0, 180.0), "height": (-45.0, 15.0),
+    },
+    "meteors": {"interval": (1.0, 60.0), "brightness": (0.25, 2.0)},
+    "cloudSea": {
+        "wind": (0.0, 40.0), "direction": (-360.0, 360.0), "altitude": (-250.0, 250.0),
+        "coverage": (0.0, 1.0), "opacity": (0.2, 1.0), "horizonReach": (1.5, 15.0), "detail": (0.4, 1.5),
+    },
+    "mist": {
+        "density": (0.0, 1.0), "sunScattering": (0.0, 1.0),
+        "startDistance": (0.0, 1_000.0), "heightFalloff": (1.0, 2_000.0),
+    },
+    "skyBody": {
+        "azimuth": (-180.0, 180.0), "elevation": (-20.0, 85.0), "brightness": (0.25, 2.0),
+        "flowSpeed": (0.25, 3.0), "doppler": (0.0, 1.0), "glow": (0.0, 2.0), "flares": (0.0, 2.0),
+        "roll": (-180.0, 180.0), "driftSpeed": (0.0, 0.25), "size": (3.0, 28.0),
+        "rotationSpeed": (0.0, 4.0), "sunAzimuth": (-180.0, 180.0), "sunElevation": (-60.0, 60.0),
+    },
+}
+SCENE_CAPABILITY_CHOICES = {
+    ("fireworks", "program"): frozenset({"golden-cascade", "quiet-evening", "scene"}),
+    ("fireworks", "repeatMode"): frozenset({"once", "loop", "interval"}),
+    ("skyBody", "mode"): frozenset({"off", "moon", "blackHole", "planet"}),
+}
 IDENTIFIER_CHARS = frozenset(
     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-"
 )
@@ -5577,6 +5651,8 @@ def validate_payload(
         overrides = scene.get("overrides")
         if overrides is not None:
             require(isinstance(overrides, dict), f"{base}.overrides must be an object")
+            if "viewAdjustments" in overrides:
+                validate_scene_view_adjustments(overrides["viewAdjustments"], f"{base}.overrides.viewAdjustments")
             custom_seats = overrides.get("customSeats")
             if custom_seats is not None:
                 require(isinstance(custom_seats, list) and len(custom_seats) <= SCENE_MAX_CUSTOM_SEATS,
@@ -5694,6 +5770,149 @@ def validate_payload(
         "warnings": warnings,
         "sunHeuristicFindings": sun_heuristic_findings,
     }
+
+
+def _is_scene_finite_number(value: Any) -> bool:
+    return type(value) is int or (type(value) is float and math.isfinite(value))
+
+
+def _require_present_ranges(obj: dict[str, Any], ranges: dict[str, tuple[float, float]], context: str) -> None:
+    for field, (low, high) in ranges.items():
+        if field in obj:
+            value = obj[field]
+            require(_is_scene_finite_number(value) and low <= value <= high,
+                    f"{context}.{field} must be in [{low}, {high}]")
+
+
+def validate_scene_rain(rain: Any, context: str) -> None:
+    require(isinstance(rain, dict), f"{context} must be an object")
+    if "level" in rain:
+        level = rain["level"]
+        require(isinstance(level, str) and level in SCENE_RAIN_LEVELS,
+                f"{context}.level must be one of: {', '.join(sorted(SCENE_RAIN_LEVELS))}")
+    else:
+        level = None
+    if "snow" in rain:
+        snow = rain["snow"]
+        require(isinstance(snow, str) and snow in SCENE_SNOW_LEVELS,
+                f"{context}.snow must be one of: {', '.join(sorted(SCENE_SNOW_LEVELS))}")
+    else:
+        snow = None
+    require(not (level not in {None, "off"} and snow not in {None, "off"}),
+            f"{context} cannot enable both rain level ({level}) and snow ({snow}); rain and snow are mutually exclusive")
+    if "soundStyle" in rain:
+        sound_style = rain["soundStyle"]
+        require(isinstance(sound_style, str) and sound_style in SCENE_RAIN_SOUND_STYLES,
+                f"{context}.soundStyle must be one of: gentle, glass, roof")
+    _require_present_ranges(rain, {"soundVolume": (0.0, 1.0)}, context)
+    if "lightning" in rain:
+        lightning = rain["lightning"]
+        lctx = f"{context}.lightning"
+        require(isinstance(lightning, dict),
+                f"{lctx} must be an object (enabled, frequency, distanceKilometers, flashBrightness)")
+        if "enabled" in lightning:
+            require(type(lightning["enabled"]) is bool, f"{lctx}.enabled must be a boolean")
+        _require_present_ranges(lightning, SCENE_LIGHTNING_RANGES, lctx)
+
+
+def validate_scene_drone_show(drone_show: Any, context: str) -> None:
+    require(isinstance(drone_show, dict), f"{context} must be an object")
+    for field in ("enabled", "musicEnabled"):
+        if field in drone_show:
+            require(type(drone_show[field]) is bool, f"{context}.{field} must be a boolean")
+    if "showID" in drone_show:
+        require(valid_identifier(drone_show["showID"]), f"{context}.showID is invalid")
+    if "placement" in drone_show:
+        placement = drone_show["placement"]
+        pctx = f"{context}.placement"
+        require(isinstance(placement, dict),
+                f"{pctx} must be an object (azimuthDegrees, headingDegrees, distanceMeters, altitudeOffsetMeters, stageMode, anchorMeters, worldScale)")
+        _require_present_ranges(placement, SCENE_DRONE_PLACEMENT_RANGES, pctx)
+        if "stageMode" in placement:
+            require(isinstance(placement["stageMode"], str) and placement["stageMode"] in SCENE_DRONE_STAGE_MODES,
+                    f"{pctx}.stageMode must be one of: sky, courtyard")
+        if "anchorMeters" in placement:
+            anchor = placement["anchorMeters"]
+            require(isinstance(anchor, list) and len(anchor) == 3
+                    and all(_is_scene_finite_number(v) and -600.0 <= v <= 600.0 for v in anchor),
+                    f"{pctx}.anchorMeters must be 3 numbers in [-600.0, 600.0]")
+    _require_present_ranges(drone_show, SCENE_DRONE_RANGES, context)
+    if "repeatMode" in drone_show:
+        require(isinstance(drone_show["repeatMode"], str) and drone_show["repeatMode"] in SCENE_DRONE_REPEAT_MODES,
+                f"{context}.repeatMode must be one of: once, loop, interval")
+
+
+def validate_scene_capability_overrides(capability_overrides: Any, context: str) -> None:
+    require(isinstance(capability_overrides, dict), f"{context} must be an object")
+    if "groups" not in capability_overrides:
+        return
+    groups = capability_overrides["groups"]
+    require(isinstance(groups, dict), f"{context}.groups must be an object")
+    for scope, group in groups.items():
+        require(isinstance(scope, str) and bool(scope) and len(scope.encode("utf-8")) <= 240,
+                f"{context}.groups has an invalid scope key: {scope!r}")
+        if scope in SCENE_CAPABILITY_BOGUS_GROUPS:
+            raise ValidationError(
+                f"{context}.groups.{scope} is not a valid capability group ({SCENE_CAPABILITY_BOGUS_GROUPS[scope]})"
+            )
+        gctx = f"{context}.groups.{scope}"
+        require(isinstance(group, dict), f"{gctx} must be an object")
+        bogus = SCENE_CAPABILITY_BOGUS_FIELDS.get(scope, {})
+        for key in group:
+            if key in bogus:
+                raise ValidationError(f"{gctx}.{key} is not a valid {scope} override ({bogus[key]})")
+        if "numbers" in group:
+            numbers = group["numbers"]
+            require(isinstance(numbers, dict), f"{gctx}.numbers must be an object")
+            scope_ranges = SCENE_CAPABILITY_RANGES.get(scope, {})
+            for field, value in numbers.items():
+                if field in bogus:
+                    raise ValidationError(f"{gctx}.numbers.{field} is not a valid {scope} field ({bogus[field]})")
+                require(_is_scene_finite_number(value), f"{gctx}.numbers.{field} must be a finite number")
+                if field in scope_ranges:
+                    low, high = scope_ranges[field]
+                    require(low <= value <= high, f"{gctx}.numbers.{field} must be in [{low}, {high}]")
+        if "flags" in group:
+            flags = group["flags"]
+            require(isinstance(flags, dict), f"{gctx}.flags must be an object")
+            for field, value in flags.items():
+                if field in bogus:
+                    raise ValidationError(f"{gctx}.flags.{field} is not a valid {scope} field ({bogus[field]})")
+                require(type(value) is bool, f"{gctx}.flags.{field} must be a boolean")
+        if "colors" in group:
+            colors = group["colors"]
+            require(isinstance(colors, dict), f"{gctx}.colors must be an object")
+            for field, value in colors.items():
+                if field in bogus:
+                    raise ValidationError(f"{gctx}.colors.{field} is not a valid {scope} field ({bogus[field]})")
+                require(isinstance(value, list) and len(value) == 3 and all(_is_scene_finite_number(c) for c in value),
+                        f"{gctx}.colors.{field} must be 3 finite numbers")
+        if "choices" in group:
+            choices = group["choices"]
+            require(isinstance(choices, dict), f"{gctx}.choices must be an object")
+            for field, value in choices.items():
+                if field in bogus:
+                    raise ValidationError(f"{gctx}.choices.{field} is not a valid {scope} field ({bogus[field]})")
+                require(isinstance(value, str), f"{gctx}.choices.{field} must be a string")
+                allowed = SCENE_CAPABILITY_CHOICES.get((scope, field))
+                if allowed is not None:
+                    require(value in allowed, f"{gctx}.choices.{field} must be one of: {', '.join(sorted(allowed))}")
+                elif scope == "skyBody" and field == "planetID":
+                    require(ROOM_INTERACTIVE_IDENTIFIER_RE.match(value) is not None,
+                            f"{gctx}.choices.planetID is not a valid identifier: {value!r}")
+
+
+def validate_scene_view_adjustments(view_adjustments: Any, context: str) -> None:
+    require(isinstance(view_adjustments, dict), f"{context} must be an object")
+    for alias, guidance in SCENE_VIEW_BOGUS_ALIASES.items():
+        if alias in view_adjustments:
+            raise ValidationError(f"{context}.{alias} is not a valid viewAdjustments field ({guidance})")
+    if "rain" in view_adjustments:
+        validate_scene_rain(view_adjustments["rain"], f"{context}.rain")
+    if "droneShow" in view_adjustments:
+        validate_scene_drone_show(view_adjustments["droneShow"], f"{context}.droneShow")
+    if "capabilityOverrides" in view_adjustments:
+        validate_scene_capability_overrides(view_adjustments["capabilityOverrides"], f"{context}.capabilityOverrides")
 
 
 def validate_room_bindings(

@@ -2,7 +2,12 @@
 
 Every property inside `overrides` is optional and applies **only while the Scene
 is active**. Switching away restores the visitor's normal Room and View
-preferences.
+preferences. Author only valid field names, ranges, and coherent combinations:
+the packer and schema reject invalid known fields and simultaneous active rain
+and snow even though the runtime may clamp out-of-range values or ignore
+unknown keys when decoding. Set `"minimumAppVersion": "2.0.0"` in
+`locusplace.json` for Scenes that rely on 2.0 weather or Sky Show overrides
+(`"1.7.1"` is the protocol floor for `decorLights`).
 
 ## 1. Time of day (`dayCycleMode` and `fixedHour`)
 
@@ -16,62 +21,264 @@ Top-level fields on `scene.json` (not nested under `overrides`):
 
 ## 2. View overrides (`viewAdjustments`, `viewSoundAdjustments`, `viewVideoPlaybackEnabled`)
 
-- **`viewAdjustments`**:
-  - `viewDirectionOffsetDegrees`: rotate the View around the Room (`-180` to
-    `180`, e.g., lining up a mountain peak or rising sun with the main window).
-  - `sunlightTemperatureKelvinOverride`: override Room sunlight warmth (e.g.,
-    `2350`–`3200` K for golden hour, `5600`–`6500` K for crisp midday).
-  - `sunlightIlluminanceLuxOverride`: override sunlight intensity in lux.
-  - `exposureOffsetEV`, `saturationOffset`, `contrastOffset`: subtle picture
-    tuning.
-  - `rain` (Locus 2.0.0+): universal terrestrial weather override:
-    - `level`: `"off"`, `"light"`, `"moderate"`, `"heavy"`, or `"storm"` (rain).
-    - `snow`: `"off"`, `"light"`, `"moderate"`, `"heavy"`, or `"blizzard"` (snowfall; set at most one of `level` or `snow` active).
-    - `soundStyle`: optional rain sound style (`"auto"`, `"glass"`, `"roof"`, `"leaves"`, `"water"`, `"open"`).
-    - `soundVolume`: optional weather audio gain override (`0.0` to `1.0`).
-    - `lightning`: optional storm lightning mode (`"off"`, `"subtle"`, `"vivid"`).
-  - `droneShow` (Locus 2.0.0+): Sky Show configuration on night/day-cycle Views:
-    - `enabled`: boolean.
-    - `showID`: show preset identifier string.
-    - `placement`: placement preset (`"auto"`, `"horizon"`, `"high"`, etc.).
-    - `brightness`: show brightness multiplier.
-    - `repeatMode`: `"once"` or `"repeat"`.
-    - `repeatIntervalMinutes`: interval between repeats when `repeatMode` is `"repeat"`.
-    - `musicEnabled`: boolean controlling synchronized show audio.
-  - `capabilityOverrides.groups`: sparse overrides keyed by capability group:
-    - `sunCycle.numbers`: `direction`, `sunElevation`, `dayPhaseElevation`,
-      `goldenHour`, `haze`, `discSize`, `discIntensity`.
-    - `cloudSea.flags` / `cloudSea.numbers`: `visible`, `altitudeMeters`,
-      `coverage`, `solidLayer`, `detail`, `reach`, `opacity`.
-    - `nightSky.flags` / `nightSky.numbers`: `starsVisible`, `moonVisible`,
-      `moonElevation`, `moonAzimuth`, `moonSize`, `auroraVisible`,
-      `auroraIntensity`.
-    - `mist.flags` / `mist.numbers`: `visible`, `density`, `distance`,
-      `sunScattering`.
-    - `skyBody.flags` / `skyBody.numbers`: `visible`, `azimuthDegrees`,
-      `elevationDegrees`, `angularDiameterDegrees`, `brightness`, `flowSpeed`,
-      `rotationSpeed`.
-    - `shore.numbers`: surf/wave/exposure tuning overrides on `shore` Views.
-- **`viewSoundAdjustments`**: sparse sound enable/gain overrides for View
-  ambient sound sources.
+### Lighting, color, and orientation (`viewAdjustments`)
+
+- `viewDirectionOffsetDegrees`: rotate the View around the Room (`-180` to
+  `180`).
+- `visibleSkyOffsetEV`, `roomLightingOffsetEV`: relative EV trims for visible
+  sky and Room IBL brightness.
+- `contrastOffset`, `saturationOffset`: relative SDR color-grade offsets.
+- `sunlightEnabledOverride` (boolean), `sunPositionProgressOverride` (number),
+  `sunlightIlluminanceLuxOverride` (`0..20,000` lux on standard Views;
+  `0..120,000` on specialized Views), `sunlightTemperatureKelvinOverride`
+  (e.g., `2350`–`3200` K golden hour, `5600`–`6500` K midday).
+
+### Night sky top-level overrides (`viewAdjustments`)
+
+> **Important:** `nightSky` is **not** a `capabilityOverrides.groups` key.
+> High-level night-sky overrides sit directly on `viewAdjustments`, while
+> fine-grained capability groups live under `"stars"`, `"twilight"`, `"moon"`,
+> `"aurora"`, `"aurora-band/0"`..`"aurora-band/3"`, `"skyBody"`, `"meteors"`,
+> and `"fireworks"`.
+
+- Real sky: `realSkyEnabled` (boolean), `realSkyLatitudeDegrees` (`-90..90`),
+  `realSkyLongitudeDegrees` (`-180..180`), `realSkyPlaceID` (string),
+  `realSkyTimeOffsetHours` (`-12..12`).
+- Stars & Milky Way: `starBrightnessOverride` (`0.25..2`),
+  `starAzimuthOverride` (`-180..180`), `milkyWayStyleOverride` (`"realistic"` or
+  `"vivid"`), `milkyWayBrightnessOverride` (`0..2`),
+  `milkyWayCenterAzimuthOverride` (`-180..180`),
+  `milkyWayCenterElevationOverride` (`-90..90`), `milkyWayTiltOverride`
+  (`-180..180`).
+- Moon: `moonEnabledOverride` (boolean), `moonSizeScaleOverride` (`1..3`),
+  `moonDrawnDiameterDegreesOverride` (`0.5172..11.84` visitor cap),
+  `moonBrightnessOverride` (`0..2`), `moonIlluminationOverride` (`0..1`),
+  `moonAzimuthOverride` (`-180..180`), `moonElevationOverride` (`0..85`).
+- Aurora: `auroraEnabledOverride` (boolean), `auroraIntensityOverride` (`0..2`).
+
+### Weather: rain, snowfall, and lightning (`viewAdjustments.rain`, Locus 2.0.0+)
+
+Universal terrestrial weather override. Rain and snow are mutually exclusive —
+set at most one of `level` or `snow` active (never set both active; validator
+and schema reject simultaneous active rain and snow):
+
+- `level`: `"off"`, `"light"`, `"moderate"`, `"heavy"`, or `"storm"` (rain).
+- `snow`: `"off"`, `"light"`, `"moderate"`, `"heavy"`, or `"blizzard"`
+  (snowfall).
+- `soundStyle`: `"gentle"` (default), `"glass"`, or `"roof"`.
+- `soundVolume`: `0.0..1.0` (factory default `0.25`).
+- `lightning`: object (author only with active rain — never dry or in snow):
+  - `enabled`: boolean (default `false`).
+  - `frequency`: `0.0..1.0` (default `0.5`).
+  - `distanceKilometers`: `0.5..5.0` (default `2.0`; thunder delay follows
+    distance physically).
+  - `flashBrightness`: `0.0..1.0` (default `0.65`; `0` keeps thunder without
+    flash).
+
+```json
+"rain": {
+  "level": "heavy",
+  "soundStyle": "glass",
+  "soundVolume": 0.65,
+  "lightning": {
+    "enabled": true,
+    "frequency": 0.45,
+    "distanceKilometers": 2.2,
+    "flashBrightness": 0.7
+  }
+}
+```
+
+### Drone Show (`viewAdjustments.droneShow`, Locus 2.0.0+)
+
+> **Opt-in vs. official-only choreography:** Public `.locusplace` Scenes can opt
+> into Locus's built-in picker shows (`"living-earth"` or `"drone-fireworks"`)
+> and tune placement, brightness, and repeat policy. Custom `.ldsh` drone tracks
+> and custom synchronized soundtracks (`showID: "scene"`) are **official-only**
+> catalog Scene features and cannot be bundled in `.locusplace`.
+
+- `enabled`: boolean (default `false`).
+- `showID`: `"living-earth"` (default) or `"drone-fireworks"` (`"scene"` only
+  resolves on official catalog Scenes that supply custom choreography).
+- `placement`: object:
+  - `azimuthDegrees`: `-180..180` (default `0`; `0` faces `-Z`, positive turns
+    toward `+X`).
+  - `headingDegrees`: `-180..180` (default `0`).
+  - `distanceMeters`: `40..600` (default `220`).
+  - `altitudeOffsetMeters`: `-40..80` (default `0`).
+  - `stageMode`: `"sky"` (default) or `"courtyard"`.
+  - `anchorMeters`: optional `[x, y, z]` each in `-600..600` (Room coordinates
+    when `stageMode == "courtyard"`).
+  - `worldScale`: optional `0.1..8.0` (when `stageMode == "courtyard"`).
+- `brightness`: `0.25..1.5` (default `1.0`).
+- `repeatMode`: `"once"` (default), `"loop"`, or `"interval"`.
+- `repeatIntervalMinutes`: `1..60` (default `5.0`, used when `repeatMode` is
+  `"interval"`).
+- `musicEnabled`: boolean (default `false`; applies only when the show has a
+  soundtrack).
+
+```json
+"droneShow": {
+  "enabled": true,
+  "showID": "living-earth",
+  "placement": {
+    "azimuthDegrees": 0,
+    "headingDegrees": 0,
+    "distanceMeters": 312,
+    "altitudeOffsetMeters": 30,
+    "stageMode": "sky"
+  },
+  "brightness": 1.0,
+  "repeatMode": "loop",
+  "musicEnabled": false
+}
+```
+
+### Capability overrides (`viewAdjustments.capabilityOverrides.groups`)
+
+Each group holds optional `numbers`, `flags`, `colors`, and `choices` maps:
+
+- **`cloudSea`**:
+  - `flags`: `visible`, `enabled`, `baseDeck` (`true` = continuous stratus
+    floor, `false` = discrete cumulus).
+  - `numbers`: `altitude` (`-250..250` m), `coverage` (`0..1`), `opacity`
+    (`0.2..1.0`), `horizonReach` (`1.5..15.0` km, distant taper for discrete
+    below-viewer clouds), `detail` (`0.4..1.5`), `wind` (`0..40` m/s),
+    `direction` (`-360..360` deg).
+- **`mist`** (View `midground.atmosphericMist`):
+  - `flags`: `enabled`.
+  - `numbers`: `density` (`0..1`), `startDistance` (`0..1000` m),
+    `heightFalloff` (`1..2000` m), `sunScattering` (`0..1`).
+- **`skyBody`** (terrestrial night-sky celestial body):
+  - `choices`: `mode` (`"off"`, `"moon"`, `"blackHole"`, `"planet"`), `planetID`
+    (installed celestial View ID when `mode == "planet"`).
+  - `numbers`: `azimuth` (`-180..180`), `elevation` (`-20..85`), `size`
+    (`3..28` deg, planet angular diameter), `brightness` (`0.25..2`),
+    `flowSpeed` (`0.25..3`), `doppler` (`0..1`), `glow` (`0..2`), `flares`
+    (`0..2`), `roll` (`-180..180`), `driftSpeed` (`0..0.25` deg/s),
+    `rotationSpeed` (`0..4`), `sunAzimuth` (`-180..180`), `sunElevation`
+    (`-60..60`).
+- **`fireworks`** (Locus 2.0.0+ Sky Shows › Fireworks; built-in opt-in only —
+  custom event scripts under `program: "scene"` are **official-only**):
+  - `flags`: `enabled` (default `false`), `musicEnabled` (default `true`).
+  - `choices`: `program` (`"golden-cascade"` default or `"quiet-evening"`),
+    `repeatMode` (`"once"` default, `"loop"`, or `"interval"`).
+  - `numbers`: `sound` (`0..1`, default `0.75`), `distance` (`12..1200` m,
+    default `450`), `repeatIntervalMinutes` (`1..60`, default `5`),
+    `intervalScale` (`0.25..4`, default `1`), `brightness` (`0.25..1`, default
+    `0.75`), `direction` (`-180..180` deg; omit for auto placement), `height`
+    (`-45..15` deg, default `0`).
+- **`meteors`** (Locus 2.0.0+ Night Sky › Shooting Stars):
+  - `flags`: `enabled` (default `true` on terrestrial procedural night skies).
+  - `numbers`: `interval` (`1..60` mean minutes, default `7`), `brightness`
+    (`0.25..2`, default `1`).
+- **`sunCycle`**:
+  - `flags`: `automatic`, `disc`.
+  - `numbers`: `duration` (`60..86400`), `hour` (`0..24`), `elevation`
+    (`10..85`), `direction` (`-180..180`), `sunElevation` (`-18..85`),
+    `dayPhaseElevation` (`-18..60`), `goldenHour` (`0..2`), `haze` (`0..1`),
+    `skyExposure` (`0.25..4`), `night` (`0..1000`), `discSize` (`0.001..5`),
+    `discIntensity` (`0..20`).
+  - `colors`: `discColor` (`[r, g, b]` in `0..1`).
+- **Night-sky capability groups**:
+  - `stars`: `numbers` `twinkle` (`0..1.5`), `density` (`4.5..7.0`), `size`
+    (`0..2`), `color` (`0..1.5`).
+  - `twilight`: `numbers` `direction` (`-180..180`), `strength` (`0..2`),
+    `height` (`0.5..3`); `colors` `color` (`[r, g, b]` in `0..0.2`).
+  - `moon`: `numbers` `cap` (`0..1`).
+  - `aurora`: `flags` `activity`; `choices` `palette` (`"classic"`, `"storm"`,
+    `"low-latitude"`); `numbers` `north` (`-180..180`), `period` (`120..3600`),
+    `onset` (`0..3600`), `strength` (`0..1.5`), `speedup` (`0..2`).
+    (`aurora-band/0`..`aurora-band/3` override individual arc fields.)
+- **`shore`**:
+  - `numbers`: `height` (`0.35..1.65`), `chop` (`0..1.6`), `curl` (`0..1.6`),
+    `clarity` (`0.5..1.6`), `foam` (`0.25..1.6`), `sparkle` (`0..1.8`).
+  - `choices`: `palette` (`"olive"`, `"jade"`, `"turquoise"`, `"pacific"`).
+- **Other View groups**: `clouds`, `water/<regionID>`, `flowingWater/<index>`,
+  `fireflies/<volumeID>`, `pointLights`, `breeze`, `celestial`, `orbit`,
+  `blackHole`, `animation/<id>`, `interactive/<id>`.
+
+Example 1 — Cloud Sea tuning on a `cloudSea` View:
+
+```json
+{
+  "capabilityOverrides": {
+    "groups": {
+      "cloudSea": {
+        "flags": {
+          "visible": true,
+          "baseDeck": false
+        },
+        "numbers": {
+          "altitude": -18.0,
+          "coverage": 0.7,
+          "horizonReach": 10.0,
+          "detail": 1.1
+        }
+      }
+    }
+  }
+}
+```
+
+Example 2 — Clear-night Sky Show overrides on a night/day-cycle View:
+
+```json
+{
+  "rain": {
+    "level": "off",
+    "snow": "off"
+  },
+  "capabilityOverrides": {
+    "groups": {
+      "fireworks": {
+        "flags": {
+          "enabled": true,
+          "musicEnabled": false
+        },
+        "choices": {
+          "program": "quiet-evening",
+          "repeatMode": "interval"
+        },
+        "numbers": {
+          "sound": 0.6,
+          "distance": 450,
+          "repeatIntervalMinutes": 10,
+          "brightness": 0.8
+        }
+      },
+      "meteors": {
+        "flags": {
+          "enabled": true
+        },
+        "numbers": {
+          "interval": 4,
+          "brightness": 1.2
+        }
+      }
+    }
+  }
+}
+```
+
+### View sound & video (`viewSoundAdjustments`, `viewVideoPlaybackEnabled`)
+
+- **`viewSoundAdjustments`**: sparse `{ "isEnabledByID", "volumeByID", "masterByRole" }` overrides for View ambient sound sources.
 - **`viewVideoPlaybackEnabled`**: boolean to enable or pause looping panorama
   video (`media`) for this Scene.
 
 ## 3. Room overrides
 
 - **`roomLightsOn`**: boolean (`true` / `false`) for the Room's master lights
-  switch (e.g., `true` for cozy night scenes, `false` for bright sunlit day).
+  switch.
 - **`roomLightingAdjustments`**:
   - `overallBrightnessOffsetEV`: master EV trim for Room lights (e.g., `-0.6`).
-  - `lightsByID`: map of `luminaireGroupID` → `{ "isEnabledOverride": bool, "brightnessOffsetEV": number }`
-    (for example, turning off overhead fixtures while boosting fireplace and
-    accent lamps).
+  - `lightsByID`: map of `luminaireGroupID` → `{ "isEnabledOverride": bool, "brightnessOffsetEV": number }`.
 - **`roomInteractiveStates`**: map of `controlID` → `stateID` (e.g., opening
   balcony doors or lighting a hearth on Rooms with `interactiveStates`).
-- **`roomSoundAdjustments`**: sparse overrides for Room ambient audio sources.
-- **`roomAmbientAnimations`**: sparse enabled/speed/interval overrides for Room
-  ambient animations.
-- **`roomCapabilityOverrides`**: sparse overrides for Room capability groups.
+- **`roomSoundAdjustments`**: sparse `{ "isEnabledByID", "volumeByID", "masterByRole" }` overrides for Room ambient audio sources.
+- **`roomAmbientAnimations`**: sparse `{ "isEnabledByID", "speedByID", "intervalByID" }` overrides for Room ambient animations.
+- **`roomCapabilityOverrides`**: sparse `ViewCapabilityOverrides` (`{ "groups": { ... } }`) for Room capability groups (such as `water/<regionID>` or `flowingWater/<index>`).
 - **`deskHidden`**: boolean (`true` hides the virtual desk on desk seats for a
   pure relaxation Scene).
 
@@ -83,7 +290,7 @@ Define Scene-specific viewpoints without modifying the underlying Room USDZ:
 {
   "id": "scene-seat.hearth-view",
   "title": "Hearth Armchair",
-  "positionMeters": [0.1, 0.0, 0.4],
+  "positionMeters": [0.1, 1.35, 0.4],
   "yawDegrees": 12.0,
   "eyeHeightMeters": 1.15,
   "allowsOutsideRoom": false,
@@ -94,8 +301,10 @@ Define Scene-specific viewpoints without modifying the underlying Room USDZ:
 }
 ```
 
-- `positionMeters`: `[x, y, z]` floor-relative coordinates in Room space.
-- `yawDegrees`: facing direction in degrees (default `0`).
+- `positionMeters`: `[x, y, z]` **eye point** in Room-local meters (`y` sets
+  exact eye height; virtual floor sits at `y - eyeHeightMeters`).
+- `yawDegrees`: horizontal facing in degrees (`0` faces Room `-Z`, positive
+  turns right/`+X`, default `0`).
 - `eyeHeightMeters`: `[0.3, 3.0]` m (default `1.2`).
 - `allowsOutsideRoom`: boolean (default `true`; set `false` for indoor seats).
 - Set top-level `"seatID"` to the custom seat's `id` to enter the Scene at that
@@ -106,7 +315,7 @@ Define Scene-specific viewpoints without modifying the underlying Room USDZ:
 Three modes:
 
 - **Silence Room music**: `{ "mode": "off" }`
-- **Select an installed track**: `{ "mode": "track", "trackID": "<package-id>/<source-id>", "gain": 0.4 }`
+- **Select an installed track**: `{ "mode": "track", "trackID": "<spaceID>/<sourceID>" }`
 - **Bundle a custom audio loop**:
   ```json
   {

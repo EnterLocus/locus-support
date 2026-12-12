@@ -100,15 +100,18 @@ schema [`schemas/locusplace-scene-v1.schema.json`](schemas/locusplace-scene-v1.s
 and public skill [`.agents/skills/build-a-locus-scene/`](.agents/skills/build-a-locus-scene/SKILL.md)),
 View 3D volumetric `cloudSea` and `weatherCloudsDefaultVisible`, and Room
 `repeatableModules`, `atmosphericMist`, and luminaire-linked
-`ambientAnimations`. Locus 2.0.0+ (protocol floor `1.7.1`) expands Package v2
+`ambientAnimations`. Locus 2.0.0 (protocol floor `1.7.1`; use `"minimumAppVersion": "2.0.0"` for
+Scenes relying on 2.0 weather or Sky Shows) expands Package v2
 with View `skyMask`, `waterShimmer`, `sky.body` (`blackHole` and rotating
 `planet`), `cloudSea` (`coverage`, `baseDeck`, `altitudeMeters` `[-250, 250]`),
 `midground.atmosphericMist`, `midground.sunShadowMap`,
 `midground.shadowCasterEntities`, and Scene `decorLights` (`LDEC v1`, compiled
-and inspected with `tools/decor_lights.py`, with a complete editable example in
-[`examples/locusplace/decor-lights-scene/`](examples/locusplace/decor-lights-scene/))
-plus full Scene weather (`rain` / `snow` / `lightning`) and `droneShow`
-overrides. See the
+and inspected with `tools/decor_lights.py`, with editable examples in
+[`examples/locusplace/decor-lights-scene/`](examples/locusplace/decor-lights-scene/)
+and [`examples/locusplace/weather-show-scene/`](examples/locusplace/weather-show-scene/src/locusplace.json))
+plus Scene weather (`rain` / `snow` / `lightning`) and opt-in built-in Sky Show
+(`droneShow`, `fireworks`, `meteors`) overrides (custom fireworks scripts and
+`.ldsh` drone choreography remain official-only). See the
 [Complete Package v2 guide](reference/locusplace-format.md#locus-200-view-room-and-scene-additions-protocol-171),
 the [field reference](reference/locus-asset-format.md#locus-200-view-room-and-scene-capabilities-protocol-171),
 and the skill's

@@ -1130,7 +1130,7 @@ python3 tools/validate_locusplace.py --current-app-version 1.7.0 MyPlace.locuspl
 <li><strong>View <code>midground.shadowCasterEntities</code></strong> (<code>locus.view.midground.shadow-casters.v1</code>): up to 32 unique, non-overlapping entity-name prefixes in <code>midground.path</code> (disjoint from <code>terrainEntities</code>) mirrored into the main scene to cast real-time directional sun shadows onto Room decks, roofs, and furnishings.</li>
 <li><strong>View <code>sky.body</code></strong>: adds an authored <code>blackHole</code> (preset <code>&quot;eventHorizon4x&quot;</code>) or rotating <code>planet</code> (<code>sourceViewID</code>) inside a terrestrial procedural night <code>sky</code> (mutually exclusive with <code>sky.moon</code>; excluded from <code>celestial</code> skies).</li>
 <li><strong>View <code>skyRadiusMeters</code> default</strong>: terrestrial Views without <code>celestial</code>/<code>nearOrbit</code>/<code>blackHole</code> default to <code>1600</code> m (<code>80...1600</code>) for large-scale 4-layer parallax worlds.</li>
-<li><strong>Scene <code>decorLights</code> (<code>LDEC v1</code>) and Scene weather / sky show overrides</strong>: Scenes can hang custom <code>.ldec</code> light tracks on a Room (compiled and inspected with <code>tools/decor_lights.py</code>), drive universal Rain/Snowfall/Lightning (<code>viewAdjustments.rain</code>), configure Drone Shows (<code>viewAdjustments.droneShow</code>), and target <code>capabilityOverrides</code> scopes (<code>sunCycle</code>, <code>cloudSea</code>, <code>nightSky</code>, <code>mist</code>, <code>skyBody</code>, <code>shore</code>).</li>
+<li><strong>Scene <code>decorLights</code> (<code>LDEC v1</code>) and Scene weather / sky show overrides</strong>: Scenes can hang custom <code>.ldec</code> light tracks on a Room (compiled with <code>tools/decor_lights.py</code>), set terrestrial weather (<code>viewAdjustments.rain</code> with <code>level</code>, <code>snow</code>, <code>soundStyle</code>, and <code>lightning</code> object), opt into built-in Sky Shows (<code>viewAdjustments.droneShow</code> and <code>capabilityOverrides.groups</code> <code>fireworks</code>/<code>meteors</code>), and override <code>cloudSea</code>, <code>mist</code>, <code>skyBody</code>, <code>sunCycle</code>, <code>stars</code>, <code>twilight</code>, <code>moon</code>, <code>aurora</code>, and <code>shore</code> (<code>nightSky</code> is not a group). Custom fireworks scripts and custom <code>.ldsh</code> drone choreography remain official-only.</li>
 <li><strong>Room still pools and sun shadow reception</strong>: short <code>waveLengthMeters</code> in Room water skips empty ocean FFT cascades and shades rain ripples cleanly; Rooms automatically receive real-time directional sun shadows from View <code>midground.shadowCasterEntities</code>.</li>
 </ul>
 <p>Validate archives using any Locus 2.0.0 / <code>1.7.1</code> capability against <code>2.0.0</code> (or the <code>1.7.1</code> protocol floor):</p>
@@ -1467,7 +1467,7 @@ preview, live-stream over LAN, and export <code>.locusplace</code> Scene package
 <tr>
 <td><code>overrides</code></td>
 <td style="text-align:right">no</td>
-<td>Sparse View/Room overrides (<code>viewAdjustments</code>, <code>roomLightsOn</code>, <code>roomLightingAdjustments</code>, <code>roomInteractiveStates</code>, <code>roomSoundAdjustments</code>, <code>roomAmbientAnimations</code>, <code>roomCapabilityOverrides</code>, <code>deskHidden</code>, up to 16 <code>customSeats</code>, and <code>roomMusicOverride</code>). <code>viewAdjustments.rain</code> sets the Scene’s weather: <code>level</code> (<code>off</code>, <code>light</code>, <code>moderate</code>, <code>heavy</code>, <code>storm</code>) or <code>snow</code> (<code>off</code>, <code>light</code>, <code>moderate</code>, <code>heavy</code>, <code>blizzard</code>; at most one active), with optional <code>soundStyle</code>, <code>soundVolume</code>, and <code>lightning</code> (<code>off</code>, <code>subtle</code>, <code>vivid</code>). <code>viewAdjustments.droneShow</code> configures a Sky Show (<code>enabled</code>, <code>showID</code>, <code>placement</code>, <code>brightness</code>, <code>repeatMode</code>, <code>repeatIntervalMinutes</code>, <code>musicEnabled</code>). <code>viewAdjustments.capabilityOverrides</code> supports <code>sunCycle</code>, <code>cloudSea</code>, <code>nightSky</code>, <code>mist</code>, <code>skyBody</code>, and <code>shore</code>. Custom music audio (<code>.m4a</code>, <code>.aac</code>, <code>.mp3</code>, <code>.wav</code>, <code>.caf</code>) is limited to 32 MiB and must decode as playable audio.</td>
+<td>Sparse View/Room overrides (<code>viewAdjustments</code>, <code>viewSoundAdjustments</code>, <code>viewVideoPlaybackEnabled</code>, <code>roomLightsOn</code>, <code>roomLightingAdjustments</code>, <code>roomInteractiveStates</code>, <code>roomSoundAdjustments</code>, <code>roomAmbientAnimations</code>, <code>roomCapabilityOverrides</code>, <code>deskHidden</code>, up to 16 <code>customSeats</code> with Room-local eye-point <code>positionMeters</code>, and <code>roomMusicOverride</code>). Custom music audio (<code>.m4a</code>, <code>.aac</code>, <code>.mp3</code>, <code>.wav</code>, <code>.caf</code>) is limited to 32 MiB and must decode cleanly. See Scene weather, Sky Show, and capability overrides below.</td>
 </tr>
 <tr>
 <td><code>decorLights</code></td>
@@ -1477,6 +1477,87 @@ preview, live-stream over LAN, and export <code>.locusplace</code> Scene package
 </tbody>
 </table>
 </div>
+<h4 id="scene-weather-sky-show-and-capability-overrides-locus-200" tabindex="-1">Scene weather, Sky Show, and capability overrides (Locus 2.0.0+)</h4>
+<p>Public <code>.locusplace</code> Scenes can opt into Locus 2.0.0’s universal weather and built-in Sky Shows inside <code>overrides.viewAdjustments</code> (set <code>&quot;minimumAppVersion&quot;: &quot;2.0.0&quot;</code> in <code>locusplace.json</code>; <code>&quot;1.7.1&quot;</code> is the protocol floor for <code>decorLights</code>). Custom fireworks scripts (<code>program: &quot;scene&quot;</code>) and custom <code>.ldsh</code> drone tracks (<code>showID: &quot;scene&quot;</code>) are <strong>official-only</strong> catalog features and cannot be bundled in <code>.locusplace</code>. Author only valid field values and coherent combinations: the packer and schema reject invalid known fields and simultaneous active rain and snow, even though the runtime may clamp out-of-range values or ignore unknown keys when decoding.</p>
+<ul>
+<li><strong><code>viewAdjustments.rain</code></strong>: <code>level</code> (<code>&quot;off&quot;</code>, <code>&quot;light&quot;</code>, <code>&quot;moderate&quot;</code>, <code>&quot;heavy&quot;</code>, <code>&quot;storm&quot;</code>) or <code>snow</code> (<code>&quot;off&quot;</code>, <code>&quot;light&quot;</code>, <code>&quot;moderate&quot;</code>, <code>&quot;heavy&quot;</code>, <code>&quot;blizzard&quot;</code>; set at most one active), <code>soundStyle</code> (<code>&quot;gentle&quot;</code> default, <code>&quot;glass&quot;</code>, <code>&quot;roof&quot;</code>), <code>soundVolume</code> (<code>0..1</code>, factory default <code>0.25</code>), and <code>lightning</code> object (<code>enabled</code>, <code>frequency</code> <code>0..1</code>, <code>distanceKilometers</code> <code>0.5..5</code>, <code>flashBrightness</code> <code>0..1</code>; author only with active rain).</li>
+<li><strong><code>viewAdjustments.droneShow</code></strong>: <code>enabled</code>, built-in <code>showID</code> (<code>&quot;living-earth&quot;</code> or <code>&quot;drone-fireworks&quot;</code>), <code>placement</code> object (<code>azimuthDegrees</code> <code>-180..180</code>, <code>headingDegrees</code> <code>-180..180</code>, <code>distanceMeters</code> <code>40..600</code>, <code>altitudeOffsetMeters</code> <code>-40..80</code>, <code>stageMode</code> <code>&quot;sky&quot;</code> or <code>&quot;courtyard&quot;</code>, optional <code>anchorMeters</code> <code>[x, y, z]</code> in <code>-600..600</code> and <code>worldScale</code> <code>0.1..8.0</code>), <code>brightness</code> <code>0.25..1.5</code>, <code>repeatMode</code> (<code>&quot;once&quot;</code>, <code>&quot;loop&quot;</code>, <code>&quot;interval&quot;</code>), <code>repeatIntervalMinutes</code> <code>1..60</code>, and <code>musicEnabled</code>.</li>
+<li><strong><code>viewAdjustments</code> night-sky fields (<code>nightSky</code> is not a group)</strong>: top-level overrides (<code>realSkyEnabled</code>, <code>realSkyLatitudeDegrees</code>, <code>realSkyLongitudeDegrees</code>, <code>realSkyPlaceID</code>, <code>realSkyTimeOffsetHours</code>, <code>starBrightnessOverride</code>, <code>starAzimuthOverride</code>, <code>milkyWayStyleOverride</code> <code>&quot;realistic&quot;</code>/<code>&quot;vivid&quot;</code>, <code>milkyWayBrightnessOverride</code>, <code>moon*Override</code>, <code>aurora*Override</code>) pair with separate capability groups below.</li>
+<li><strong><code>viewAdjustments.capabilityOverrides.groups</code></strong> (optional <code>numbers</code>, <code>flags</code>, <code>colors</code>, <code>choices</code> maps):
+<ul>
+<li><code>cloudSea</code>: <code>flags</code> <code>visible</code>, <code>enabled</code>, <code>baseDeck</code>; <code>numbers</code> <code>altitude</code> (<code>-250..250</code>), <code>coverage</code> (<code>0..1</code>), <code>opacity</code> (<code>0.2..1.0</code>), <code>horizonReach</code> (<code>1.5..15.0</code>), <code>detail</code> (<code>0.4..1.5</code>), <code>wind</code> (<code>0..40</code>), <code>direction</code> (<code>-360..360</code>).</li>
+<li><code>mist</code>: <code>flags</code> <code>enabled</code>; <code>numbers</code> <code>density</code> (<code>0..1</code>), <code>startDistance</code> (<code>0..1000</code>), <code>heightFalloff</code> (<code>1..2000</code>), <code>sunScattering</code> (<code>0..1</code>).</li>
+<li><code>skyBody</code>: <code>choices</code> <code>mode</code> (<code>&quot;off&quot;</code>, <code>&quot;moon&quot;</code>, <code>&quot;blackHole&quot;</code>, <code>&quot;planet&quot;</code>), <code>planetID</code>; <code>numbers</code> <code>azimuth</code> (<code>-180..180</code>), <code>elevation</code> (<code>-20..85</code>), <code>size</code> (<code>3..28</code>), <code>brightness</code> (<code>0.25..2</code>), <code>flowSpeed</code> (<code>0.25..3</code>), <code>doppler</code> (<code>0..1</code>), <code>glow</code> (<code>0..2</code>), <code>flares</code> (<code>0..2</code>), <code>roll</code> (<code>-180..180</code>), <code>driftSpeed</code> (<code>0..0.25</code>), <code>rotationSpeed</code> (<code>0..4</code>), <code>sunAzimuth</code> (<code>-180..180</code>), <code>sunElevation</code> (<code>-60..60</code>).</li>
+<li><code>fireworks</code>: <code>flags</code> <code>enabled</code>, <code>musicEnabled</code>; <code>choices</code> <code>program</code> (<code>&quot;golden-cascade&quot;</code>, <code>&quot;quiet-evening&quot;</code>), <code>repeatMode</code> (<code>&quot;once&quot;</code>, <code>&quot;loop&quot;</code>, <code>&quot;interval&quot;</code>); <code>numbers</code> <code>sound</code> (<code>0..1</code>), <code>distance</code> (<code>12..1200</code>), <code>repeatIntervalMinutes</code> (<code>1..60</code>), <code>intervalScale</code> (<code>0.25..4</code>), <code>brightness</code> (<code>0.25..1</code>), <code>direction</code> (<code>-180..180</code>), <code>height</code> (<code>-45..15</code>).</li>
+<li><code>meteors</code>: <code>flags</code> <code>enabled</code>; <code>numbers</code> <code>interval</code> (<code>1..60</code> minutes), <code>brightness</code> (<code>0.25..2</code>).</li>
+<li>Also <code>sunCycle</code>, <code>stars</code>, <code>twilight</code>, <code>moon</code>, <code>aurora</code>, <code>aurora-band/0..3</code>, <code>shore</code>, <code>clouds</code>, <code>water/&lt;regionID&gt;</code>, <code>flowingWater/&lt;index&gt;</code>, <code>fireflies/&lt;volumeID&gt;</code>, <code>pointLights</code>, <code>breeze</code>, <code>celestial</code>, <code>orbit</code>, <code>blackHole</code>, <code>animation/&lt;id&gt;</code>, <code>interactive/&lt;id&gt;</code>.</li>
+</ul>
+</li>
+</ul>
+<p>Rain and cloud-sea Scene <code>viewAdjustments</code>:</p>
+<pre><code class="language-json">{
+  &quot;rain&quot;: {
+    &quot;level&quot;: &quot;heavy&quot;,
+    &quot;soundStyle&quot;: &quot;glass&quot;,
+    &quot;soundVolume&quot;: 0.65,
+    &quot;lightning&quot;: { &quot;enabled&quot;: true, &quot;frequency&quot;: 0.45, &quot;distanceKilometers&quot;: 2.2, &quot;flashBrightness&quot;: 0.7 }
+  },
+  &quot;capabilityOverrides&quot;: {
+    &quot;groups&quot;: {
+      &quot;cloudSea&quot;: { &quot;flags&quot;: { &quot;baseDeck&quot;: true }, &quot;numbers&quot;: { &quot;altitude&quot;: -18.0, &quot;horizonReach&quot;: 10.0, &quot;coverage&quot;: 0.85 } }
+    }
+  }
+}
+</code></pre>
+<p>Clear-night Sky Show Scene <code>viewAdjustments</code>:</p>
+<pre><code class="language-json">{
+  &quot;rain&quot;: {
+    &quot;level&quot;: &quot;off&quot;,
+    &quot;snow&quot;: &quot;off&quot;
+  },
+  &quot;droneShow&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;showID&quot;: &quot;living-earth&quot;,
+    &quot;placement&quot;: {
+      &quot;azimuthDegrees&quot;: 0,
+      &quot;headingDegrees&quot;: 0,
+      &quot;distanceMeters&quot;: 312,
+      &quot;altitudeOffsetMeters&quot;: 30,
+      &quot;stageMode&quot;: &quot;sky&quot;
+    },
+    &quot;brightness&quot;: 1.0,
+    &quot;repeatMode&quot;: &quot;loop&quot;,
+    &quot;musicEnabled&quot;: false
+  },
+  &quot;capabilityOverrides&quot;: {
+    &quot;groups&quot;: {
+      &quot;fireworks&quot;: {
+        &quot;flags&quot;: {
+          &quot;enabled&quot;: true
+        },
+        &quot;choices&quot;: {
+          &quot;program&quot;: &quot;quiet-evening&quot;,
+          &quot;repeatMode&quot;: &quot;interval&quot;
+        },
+        &quot;numbers&quot;: {
+          &quot;repeatIntervalMinutes&quot;: 10,
+          &quot;distance&quot;: 450
+        }
+      },
+      &quot;meteors&quot;: {
+        &quot;flags&quot;: {
+          &quot;enabled&quot;: true
+        },
+        &quot;numbers&quot;: {
+          &quot;interval&quot;: 4,
+          &quot;brightness&quot;: 1.2
+        }
+      }
+    }
+  }
+}
+</code></pre>
+<p>See <a href="../../examples/locusplace/README.md"><code>examples/locusplace/weather-show-scene/</code></a> for a complete editable two-Scene example.</p>
 <h3 id="decor-lights-decorlights-app-171" tabindex="-1">Decor Lights (<code>decorLights</code>, App 1.7.1+)</h3>
 <p>A Scene can hang its own lights on its Room: light strings, icicle lights, lit
 trees, and wireframe figures made of bulbs. The lights are one binary track
@@ -1839,6 +1920,11 @@ python3 tools/decor_lights.py build examples/locusplace/decor-lights-scene/layou
   -o /tmp/lantern-night/catalog/scenes/scene.example-lantern-night/lights.ldec
 python3 tools/pack_locusplace.py --current-app-version 2.0.0 /tmp/lantern-night /tmp/lantern-night.locusplace
 python3 tools/validate_locusplace.py --current-app-version 2.0.0 /tmp/lantern-night.locusplace
+
+# Pack and validate the Weather &amp; Sky Show Scene example (Locus 2.0.0+)
+python3 tools/pack_locusplace.py --current-app-version 2.0.0 \
+  examples/locusplace/weather-show-scene/src /tmp/weather-show-scene.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /tmp/weather-show-scene.locusplace
 </code></pre>
 <p>The examples are generated from source without downloading private assets or
 calling a paid service. The builder and expected layouts are documented in

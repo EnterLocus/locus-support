@@ -1217,6 +1217,91 @@ class PublicSiteTests(unittest.TestCase):
         self.assertTrue((ROOT / "tools/decor_lights.py").is_file())
         self.assertTrue((ROOT / "tools/decor_lights_track.py").is_file())
         self.assertTrue((ROOT / "tools/water_shimmer_contract.py").is_file())
+        self.assertNotIn("Walk mode", article)
+        self.assertIn("Stop at Walls &amp; Floors", article)
+
+    def test_locus_2_0_visitor_guidance_is_accurate_and_connected(self):
+        homepage = (ROOT / "index.html").read_text()
+        for phrase in [
+            'id="locus-2"',
+            "Coming in Locus 2.0.0",
+            "currently in App Review",
+            "./assets/promo/locus-2.0-rain-poster.jpg",
+            "./tune-your-place/#weather",
+            "./scenes/#surprise-me",
+            "./faq/#shareplay-rooms",
+        ]:
+            self.assertIn(phrase, homepage)
+
+        tune = (ROOT / "tune-your-place/index.html").read_text()
+        for phrase in [
+            'id="weather"',
+            "Available in Locus 2.0.0 or later.",
+            "Current Place → Weather",
+            "Lightning &amp; Thunder",
+            "Virtual Space",
+            "Room Portal",
+            "Current Place → Sky Shows",
+            "Current Place → Night Sky",
+            "Shooting Stars",
+            "Dim Flashing Lights",
+        ]:
+            self.assertIn(phrase, tune)
+        self.assertNotIn("App Review", tune)
+
+        scenes = (ROOT / "scenes/index.html").read_text()
+        for phrase in [
+            'id="surprise-me"',
+            "Available in Locus 2.0.0 or later.",
+            "Surprise Me Options",
+            "Any Room, Your Room, Keep Room, or Keep View",
+            "Featured Setups",
+            "Settings → All Settings → Workspace → Surprise Me → Customize",
+            "Your Scenes",
+        ]:
+            self.assertIn(phrase, scenes)
+        self.assertNotIn("App Review", scenes)
+
+        glide = (ROOT / "glide/index.html").read_text()
+        for phrase in [
+            '<th scope="row">Stop at Walls &amp; Floors</th>',
+            "Solid Walls",
+            "no separate Walk mode switch",
+        ]:
+            self.assertIn(phrase, glide)
+        self.assertNotIn("App Review", glide)
+
+        faq = (ROOT / "faq/index.html").read_text()
+        for phrase in [
+            'id="weather-and-sky-shows"',
+            'id="surprise-me"',
+            'id="shareplay-rooms"',
+            "Start SharePlay",
+            "<strong>Join</strong>",
+            "Nearby SharePlay is not supported",
+            "Share for Session",
+            "up to 24 hours",
+            "private Locus Browser windows",
+            "SharePlay Log",
+            'href="../privacy/#shareplay"',
+        ]:
+            self.assertIn(phrase, faq)
+        self.assertNotIn("App Review", faq)
+
+        privacy = (ROOT / "privacy/index.html").read_text()
+        for phrase in [
+            'id="shareplay"',
+            "FaceTime GroupActivities",
+            "does not operate a relay server",
+            "active page URL",
+            "private Locus Browser windows",
+            "App Store receipts",
+            "can remain installed",
+            "up to 24 hours",
+            "SharePlay Log",
+        ]:
+            self.assertIn(phrase, privacy)
+        self.assertNotIn("App Review", privacy)
 
     def test_released_1_7_0_is_latest_and_connected(self):
         article = (ROOT / "whats-new/1-7-0/index.html").read_text()

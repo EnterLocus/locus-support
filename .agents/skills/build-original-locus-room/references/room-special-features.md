@@ -297,7 +297,7 @@ View. Instead declare the Room's exact indoor/outdoor relationship in
 
 ---
 
-## 9. Locus 2.0.0 compatibility: weather, still pools, shadows, Walk mode, and Decor Lights
+## 9. Locus 2.0.0 compatibility: weather, still pools, shadows, Glide collision, and Decor Lights
 
 - **Universal Rain and Snowfall:** Locus 2.0.0 adds rain and snowfall over
   terrestrial Views. Single-sheet transmissive window glass and open terraces
@@ -311,9 +311,10 @@ View. Instead declare the Room's exact indoor/outdoor relationship in
   automatically receive real-time directional sun shadows cast by a paired
   View's `midground.shadowCasterEntities` (`1.7.1+`). No extra Room manifest
   fields are required.
-- **Walk mode and doorways:** Visitors can switch between Glide and Walk mode in
-  Move. Keep doorway widths generous, floor height transitions smooth, and
-  `wallEntities` accurate so walking feels natural and predictable.
+- **Glide terrain following and Stop at Walls & Floors:** Glide follows floor
+  and terrain surfaces automatically, with an optional **Stop at Walls & Floors**
+  setting (there is no separate Walk mode selector). Keep doorway widths
+  generous, floor transitions smooth, and circulation paths unobstructed.
 - **Scene-attached Decor Lights (`decorLights`, `1.7.1+`):** Seasonal or event
   lights (roofline strings, icicles, garlands, lit trees, wireframe figures)
   belong in a **Scene** package (`catalog/scenes/<id>/scene.json` with an

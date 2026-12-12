@@ -230,3 +230,6 @@ td { color: var(--muted); }
   .villa-plan .lbl { font-size: 55px; }
   .villa-plan .seat text { font-size: 32px; }
 }
+@media (max-width: 389px) {
+  #overrides-2-0 pre { padding-inline: .45rem; white-space: pre-wrap; overflow-wrap: normal; font-size: .75rem; word-spacing: -.15em; }
+}

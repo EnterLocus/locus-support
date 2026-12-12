@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "creatorOrAgency": "EnterLocus.com",
+  "sourcePageURL": "https://enterlocus.com/reference/locusplace-format/",
+  "license": {
+    "identifier": "Apache-2.0",
+    "name": "Apache License 2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  "requestedCredit": "Synthetic Scene example by EnterLocus.com",
+  "modificationNotes": "Pure-recipe weather and cloudSea Scene example for Locus 2.0.0+ (protocol 1.7.1).",
+  "aiGenerated": false
+}

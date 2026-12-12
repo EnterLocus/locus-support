@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "id": "scene.example-night-sky-show",
+  "title": "Starry Valley Sky Show",
+  "description": "Opt-in built-in drone show, interval fireworks, shooting stars, and valley mist at night.",
+  "provenance": "provenance.json",
+  "roomID": "space.atrium-loft",
+  "viewID": "destination.snowy-pine-valley",
+  "seatID": "scene-seat.front-yard",
+  "dayCycleMode": "fixed",
+  "fixedHour": 22.0,
+  "overrides": {
+    "roomLightsOn": true,
+    "viewAdjustments": {
+      "rain": {
+        "level": "off",
+        "snow": "off"
+      },
+      "realSkyEnabled": false,
+      "starBrightnessOverride": 1.2,
+      "milkyWayStyleOverride": "vivid",
+      "milkyWayBrightnessOverride": 1.1,
+      "droneShow": {
+        "enabled": true,
+        "showID": "living-earth",
+        "placement": {
+          "azimuthDegrees": 0,
+          "headingDegrees": 0,
+          "distanceMeters": 312,
+          "altitudeOffsetMeters": 30,
+          "stageMode": "sky"
+        },
+        "brightness": 1.0,
+        "repeatMode": "loop",
+        "musicEnabled": false
+      },
+      "capabilityOverrides": {
+        "groups": {
+          "fireworks": {
+            "flags": {
+              "enabled": true,
+              "musicEnabled": false
+            },
+            "choices": {
+              "program": "quiet-evening",
+              "repeatMode": "interval"
+            },
+            "numbers": {
+              "sound": 0.6,
+              "distance": 450,
+              "repeatIntervalMinutes": 10,
+              "brightness": 0.8,
+              "direction": 15,
+              "height": 0
+            }
+          },
+          "meteors": {
+            "flags": {
+              "enabled": true
+            },
+            "numbers": {
+              "interval": 4,
+              "brightness": 1.2
+            }
+          },
+          "mist": {
+            "flags": {
+              "enabled": true
+            },
+            "numbers": {
+              "density": 0.35,
+              "startDistance": 40,
+              "heightFalloff": 120,
+              "sunScattering": 0.25
+            }
+          }
+        }
+      }
+    },
+    "customSeats": [
+      {
+        "id": "scene-seat.front-yard",
+        "title": "Front Yard",
+        "positionMeters": [0.0, 1.9, 15.5],
+        "yawDegrees": 0,
+        "eyeHeightMeters": 1.6,
+        "allowsOutsideRoom": true
+      }
+    ]
+  }
+}

@@ -7,8 +7,10 @@ description: Plan, compose, validate, preview, and package Locus Scenes (`catalo
 
 Compose, validate, preview, and package reusable **Locus Scenes** inside a
 Package v2 `.locusplace` archive (Locus 1.7.0+, protocol floor `1.6.3`;
-Locus 2.0.0+ adds protocol floor `1.7.1` for Scene-attached `decorLights` plus
-universal Rain/Snowfall/Lightning weather and Sky Show `droneShow` overrides).
+Locus 2.0.0 adds Scene-attached `decorLights` at protocol floor `1.7.1` plus
+universal Rain/Snowfall/Lightning weather and opt-in built-in Sky Show
+`droneShow`, `fireworks`, and `meteors` overrides — set
+`"minimumAppVersion": "2.0.0"` for Scenes relying on 2.0 weather or Sky Shows).
 
 A **Scene** pairs a **Room** (`roomID`, or omit/`null` for **Room Portal / Your
 Room**) with a **View** (`viewID`), plus an optional starting seat, solar time
@@ -116,7 +118,8 @@ and `viewID`.
             "numbers": { "sunElevation": 10.0, "goldenHour": 1.25 }
           },
           "cloudSea": {
-            "numbers": { "altitudeMeters": -22.0 }
+            "numbers": { "altitude": -22.0, "horizonReach": 10.0 },
+            "flags": { "baseDeck": true }
           }
         }
       }
@@ -125,7 +128,7 @@ and `viewID`.
       {
         "id": "scene-seat.terrace-corner",
         "title": "Terrace Corner",
-        "positionMeters": [1.4, 0.0, -1.8],
+        "positionMeters": [1.4, 1.2, -1.8],
         "yawDegrees": -20.0,
         "eyeHeightMeters": 1.2,
         "allowsOutsideRoom": false
@@ -135,11 +138,16 @@ and `viewID`.
 }
 ```
 
-For the full list of `overrides` keys (`viewAdjustments`, `rain` / `snow` /
-`lightning`, `droneShow`, `sunCycle`, `cloudSea`, `nightSky`, `mist`, `skyBody`,
-`shore`, `roomLightsOn`, `roomLightingAdjustments`, `roomInteractiveStates`,
-`customSeats`, `roomMusicOverride`, `deskHidden`), read
+For the full list of `overrides` keys (`viewAdjustments`, top-level night-sky
+overrides, `rain` / `snow` / `lightning`, `droneShow`, `capabilityOverrides`
+groups `sunCycle`, `cloudSea`, `mist`, `skyBody`, `fireworks`, `meteors`,
+`stars`, `twilight`, `moon`, `aurora`, `shore`, plus `roomLightsOn`,
+`roomLightingAdjustments`, `roomInteractiveStates`, `customSeats`,
+`roomMusicOverride`, `deskHidden`) and the boundary between opt-in built-in
+Sky Shows and official-only custom choreography, read
 [Scene overrides reference](references/scene-overrides.md).
+See `examples/locusplace/weather-show-scene/` for a complete editable 2.0
+weather and Sky Show Scene package.
 
 ## Decor Lights (`decorLights`, Locus 2.0.0+ / protocol `1.7.1`)
 
