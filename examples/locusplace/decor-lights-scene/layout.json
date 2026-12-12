@@ -1,0 +1,22 @@
+{
+  "roomID": "space.atrium-loft",
+  "loopSeconds": 24,
+  "elements": [
+    {"id": "roofline", "kind": "string", "bulb": "large", "palette": ["red", "amber"], "spacing": 0.3,
+     "points": [[-6.2, 6.36, -4.5], [6.5, 6.36, -4.5], [6.5, 6.36, 4.5], [-6.2, 6.36, 4.5]], "closed": true,
+     "anim": {"kind": "alternate", "groups": 2, "period": 8, "low": 0.45}},
+    {"id": "front-icicles", "kind": "icicles", "palette": "warm",
+     "points": [[-6.17, 6.21, 4.5], [6.47, 6.21, 4.5]]},
+    {"id": "mezzanine-garland", "kind": "string", "palette": "gold", "spacing": 0.12, "swagEvery": 1.25, "sag": 0.1,
+     "points": [[-1.63, 4.36, -2.8], [-1.63, 4.36, -0.43], [5.76, 4.36, -0.43]],
+     "anim": {"kind": "twinkle", "perMinute": 4}},
+    {"id": "yard-tree-west", "kind": "tree", "base": [-4.7, 0.24, 6.75], "height": 2.3, "radius": 0.6,
+     "palette": "gold", "ornaments": ["red", "amber"], "yard": true},
+    {"id": "yard-tree-east", "kind": "tree", "base": [4.9, 0.24, 6.75], "height": 2.3, "radius": 0.6,
+     "palette": "gold", "ornaments": ["red", "amber"], "yard": true},
+    {"id": "yard-star", "kind": "figure", "figure": "star", "position": [0.0, 0.24, 6.7], "scale": 1.6,
+     "anim": {"kind": "breathe", "period": 6, "low": 0.5}, "yard": true},
+    {"id": "yard-path", "kind": "string", "bulb": "standard", "palette": "cool", "spacing": 0.6,
+     "points": [[-3.6, 0.36, 6.3], [3.8, 0.36, 6.3]], "yard": true}
+  ]
+}

@@ -36,12 +36,8 @@
     },
     "roomID": {
       "oneOf": [
-        {
-          "type": "null"
-        },
-        {
-          "$ref": "#/$defs/identifier"
-        }
+        { "type": "null" },
+        { "$ref": "#/$defs/identifier" }
       ],
       "description": "Optional Room (space.*) ID. Omit or set null for Room Portal (Your Room). May reference a Space in the same archive, built-in catalog, Official Library, or another installed import."
     },
@@ -51,21 +47,14 @@
     },
     "seatID": {
       "oneOf": [
-        {
-          "type": "null"
-        },
-        {
-          "$ref": "#/$defs/identifier"
-        }
+        { "type": "null" },
+        { "$ref": "#/$defs/identifier" }
       ],
       "description": "Optional initial seat ID (either an authored Room seat or an overrides.customSeats entry)."
     },
     "dayCycleMode": {
       "type": "string",
-      "enum": [
-        "followSystem",
-        "fixed"
-      ],
+      "enum": ["followSystem", "fixed"],
       "default": "followSystem"
     },
     "fixedHour": {
@@ -104,39 +93,19 @@
       "type": "object",
       "description": "Optional sparse View and Room settings applied while this Scene is active without overwriting global Room/View defaults.",
       "properties": {
-        "viewAdjustments": {
-          "type": "object"
-        },
-        "viewSoundAdjustments": {
-          "type": "object"
-        },
-        "viewVideoPlaybackEnabled": {
-          "type": "boolean"
-        },
-        "roomLightsOn": {
-          "type": "boolean"
-        },
-        "roomLightingAdjustments": {
-          "type": "object"
-        },
+        "viewAdjustments": { "type": "object" },
+        "viewSoundAdjustments": { "type": "object" },
+        "viewVideoPlaybackEnabled": { "type": "boolean" },
+        "roomLightsOn": { "type": "boolean" },
+        "roomLightingAdjustments": { "type": "object" },
         "roomInteractiveStates": {
           "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
+          "additionalProperties": { "type": "string" }
         },
-        "roomSoundAdjustments": {
-          "type": "object"
-        },
-        "roomAmbientAnimations": {
-          "type": "object"
-        },
-        "roomCapabilityOverrides": {
-          "type": "object"
-        },
-        "deskHidden": {
-          "type": "boolean"
-        },
+        "roomSoundAdjustments": { "type": "object" },
+        "roomAmbientAnimations": { "type": "object" },
+        "roomCapabilityOverrides": { "type": "object" },
+        "deskHidden": { "type": "boolean" },
         "customSeats": {
           "type": "array",
           "maxItems": 16,
@@ -148,6 +117,9 @@
           "$ref": "#/$defs/roomMusicOverride"
         }
       }
+    },
+    "decorLights": {
+      "$ref": "#/$defs/decorLights"
     }
   },
   "$defs": {
@@ -164,15 +136,9 @@
     },
     "customSeat": {
       "type": "object",
-      "required": [
-        "id",
-        "title",
-        "positionMeters"
-      ],
+      "required": ["id", "title", "positionMeters"],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/identifier"
-        },
+        "id": { "$ref": "#/$defs/identifier" },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -182,60 +148,38 @@
           "type": "array",
           "minItems": 3,
           "maxItems": 3,
-          "items": {
-            "type": "number"
-          }
+          "items": { "type": "number" }
         },
-        "yawDegrees": {
-          "type": "number",
-          "default": 0
-        },
+        "yawDegrees": { "type": "number", "default": 0 },
         "eyeHeightMeters": {
           "type": "number",
           "minimum": 0.3,
           "maximum": 3.0,
           "default": 1.2
         },
-        "allowsOutsideRoom": {
-          "type": "boolean",
-          "default": true
-        },
+        "allowsOutsideRoom": { "type": "boolean", "default": true },
         "localizations": {
           "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
+          "additionalProperties": { "type": "string" }
         }
       }
     },
     "roomMusicOverride": {
       "type": "object",
-      "required": [
-        "mode"
-      ],
+      "required": ["mode"],
       "properties": {
         "mode": {
           "type": "string",
-          "enum": [
-            "off",
-            "track",
-            "custom"
-          ]
+          "enum": ["off", "track", "custom"]
         },
         "trackID": {
           "type": "string",
           "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$"
         },
-        "title": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 80
-        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
         "localizations": {
           "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
+          "additionalProperties": { "type": "string" }
         },
         "gain": {
           "type": "number",
@@ -245,6 +189,37 @@
         "path": {
           "$ref": "#/$defs/relativePath",
           "description": "Package-relative audio file (.m4a, .aac, .mp3, .wav, .caf; <= 32 MiB) when mode is 'custom'."
+        }
+      }
+    },
+    "decorLights": {
+      "type": "object",
+      "description": "Lights the Scene hangs on its Room (App 1.7.1+): an LDEC v1 track drawn in the Room's own coordinates. Requires roomID and a package minimumAppVersion of 1.7.1 or later.",
+      "additionalProperties": false,
+      "required": ["title", "path"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "What the lights are called on their switch."
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Package-relative .ldec light track (<= 4 MiB), drawn on the Scene's roomID."
+        },
+        "yardViewIDs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" },
+          "description": "Views whose ground the yard pieces stand on. Absent: the Scene's own viewID."
+        },
+        "localizations": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "description": "Language-keyed titles."
         }
       }
     }

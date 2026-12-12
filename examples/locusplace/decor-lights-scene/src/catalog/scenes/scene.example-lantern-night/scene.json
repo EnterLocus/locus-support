@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "id": "scene.example-lantern-night",
+  "title": "Lantern Night",
+  "description": "Red and amber lanterns along the Atrium Loft roof, and a gold star out in the snow.",
+  "provenance": "provenance.json",
+  "roomID": "space.atrium-loft",
+  "viewID": "destination.snowy-pine-valley",
+  "seatID": "scene-seat.front-yard",
+  "dayCycleMode": "fixed",
+  "fixedHour": 20,
+  "overrides": {
+    "roomLightsOn": true,
+    "customSeats": [
+      {
+        "id": "scene-seat.front-yard",
+        "title": "Front Yard",
+        "positionMeters": [0.0, 1.9, 15.5],
+        "yawDegrees": 0,
+        "eyeHeightMeters": 1.6,
+        "allowsOutsideRoom": true
+      }
+    ]
+  },
+  "decorLights": {
+    "title": "Lanterns",
+    "path": "lights.ldec",
+    "yardViewIDs": ["destination.snowy-pine-valley"],
+    "localizations": { "zh-Hans": "灯笼" }
+  }
+}

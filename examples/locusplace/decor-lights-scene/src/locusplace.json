@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "packageID": "place.example-lantern-night",
+  "contentVersion": "1.0.0",
+  "minimumAppVersion": "1.7.1",
+  "contents": {
+    "destinationIDs": [],
+    "spaceIDs": [],
+    "experienceIDs": [],
+    "sceneIDs": ["scene.example-lantern-night"]
+  }
+}

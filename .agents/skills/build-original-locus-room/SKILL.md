@@ -198,7 +198,9 @@ follow the Blender-to-USDZ axis table, and declare `interactiveStates` plus
 When the brief calls for fireplace flames (`particleEffects`), a Room pool or
 basin (`water`), waterfalls or cascades (`flowingWater`), UV-scrolling streams
 (`textureFlow`), spatial sound or music (`sound.json`), looping `.mp4` surfaces
-(`videoSurfaces`), custom outdoor View-ground clipping (`viewGroundFootprint`), or
+(`videoSurfaces`), custom outdoor View-ground clipping (`viewGroundFootprint`),
+monumental `repeatableModules` or `atmosphericMist`, Locus 2.0.0 weather / Walk
+mode / View-shadow reception compatibility, Scene-attached Decor Lights, or
 experimental `ambientAnimations`, read [Special features](references/room-special-features.md)
 before modeling so those anchors, empty pool basins, flow UVs, and bindings are
 authored cleanly in Blender and declared in Package v2.

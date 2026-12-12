@@ -28,5 +28,27 @@ archive. To edit a fixture, extract it, then use the packer to regenerate the
 ```sh
 mkdir /tmp/editable-view
 unzip -q /tmp/locusplace-examples/view-only.locusplace -d /tmp/editable-view
-python3 tools/pack_locusplace.py --current-app-version 1.4.4 /tmp/editable-view /tmp/my-view.locusplace
+python3 tools/pack_locusplace.py --current-app-version 2.0.0 /tmp/editable-view /tmp/my-view.locusplace
 ```
+
+## A Scene with its own lights (`decor-lights-scene/`, Locus 2.0.0+ / protocol 1.7.1)
+
+[`decor-lights-scene/`](decor-lights-scene/) is an editable Scene package that
+hangs Decor Lights on Atrium Loft: red and amber lanterns along the roofline,
+icicle lights, a garland on the mezzanine, and in the yard two lit trees, a
+star, and a row of path lights. `layout.json` is the lights' layout; `src/` is
+the package source without the compiled `.ldec` track, which is generated rather
+than committed.
+
+```sh
+cp -R examples/locusplace/decor-lights-scene/src /tmp/lantern-night
+python3 tools/decor_lights.py build examples/locusplace/decor-lights-scene/layout.json \
+    -o /tmp/lantern-night/catalog/scenes/scene.example-lantern-night/lights.ldec
+python3 tools/pack_locusplace.py --current-app-version 2.0.0 /tmp/lantern-night /tmp/lantern-night.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /tmp/lantern-night.locusplace
+```
+
+The Scene names the built-in Room `space.atrium-loft` and the free Library
+View `destination.snowy-pine-valley`, at a fixed 20:00, with a Front Yard seat
+to see the house from outside. The layout fields and the `LDEC v1` byte layout
+are documented in [`../../reference/locusplace-format.md`](../../reference/locusplace-format.md#decor-lights-decorlights-app-171).

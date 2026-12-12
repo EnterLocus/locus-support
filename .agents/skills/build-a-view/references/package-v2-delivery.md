@@ -22,12 +22,14 @@ checking a `.locusplace` archive:
   `tools/black_hole/outpaint_fal.py`, `tools/black_hole/bake_view.py`,
   `tools/black_hole/pack_view.py`, `tools/black_hole/validate_view.py`,
   `tools/sun_free_sky_check.py` (requires `numpy` + `PIL`),
+  `tools/decor_lights.py` (Scene Decor Lights compiler/inspector/preview),
   `tools/audit_coplanar_surfaces.py` (runs inside Blender with `--python`),
   `tools/place_examples.py`, and `tools/external_assets.py`.
 - **Importable Python modules** (import with `sys.path.insert(0, "tools")`):
   `tools/gpu_texture_sidecar.py`, `tools/ktx1.py`, `tools/water_contract.py`,
   `tools/water_reflection_mask.py`, `tools/water_layered_reflection_mask.py`,
   `tools/water_contact_proxy.py`, `tools/shore_contract.py`,
+  `tools/water_shimmer_contract.py`, `tools/cloud_sea_contract.py`,
   `tools/procedural_sky.py`, `tools/clouds_contract.py`,
   `tools/sun_path_contract.py`, `tools/panorama_media.py`,
   `tools/fireflies_contract.py`, `tools/point_lights.py`,

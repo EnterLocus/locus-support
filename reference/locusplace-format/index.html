@@ -14,7 +14,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><a class="brand" href="../../" aria-label="Locus home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Locus</span></a><nav aria-label="Primary navigation"><a href="../../whats-new/">What’s New</a><a href="../../gallery/">Gallery</a><a aria-current="page" href="../../tutorials/">Tutorials</a><a href="../../faq/">FAQ</a><a href="../../support/">Support</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><button class="search-trigger" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button></nav></header>
-  <main data-pagefind-body id="main" class="page-main reference-page"><article class="reference-content"><p class="kicker">Technical reference</p><h1 id="complete-locus-package-v2-authoring" tabindex="-1">Complete Locus Package v2 authoring</h1><div class="reference-tools"><a class="reference-download" href="../locusplace-format.md" download>Download Markdown</a></div><details class="reference-toc" open><summary>On this page</summary><ol><li class="reference-toc-level-2"><a href="#start-with-a-working-complete-package">Start with a working complete package</a></li><li class="reference-toc-level-2"><a href="#archive-layout">Archive layout</a></li><li class="reference-toc-level-2"><a href="#locusplacejson">locusplace.json</a></li><li class="reference-toc-level-3"><a href="#envelope-field-reference">Envelope field reference</a></li><li class="reference-toc-level-2"><a href="#remove-an-imported-package">Remove an imported package</a></li><li class="reference-toc-level-2"><a href="#package-v2-metadata-inside-the-zip">Package-v2 metadata inside the ZIP</a></li><li class="reference-toc-level-3"><a href="#view-destinationjson">View: destination.json</a></li><li class="reference-toc-level-3"><a href="#room-spacejson">Room: space.json</a></li><li class="reference-toc-level-3"><a href="#experience-experiencejson">Experience: experience.json</a></li><li class="reference-toc-level-2"><a href="#optional-capabilities-and-translated-labels">Optional capabilities and translated labels</a></li><li class="reference-toc-level-3"><a href="#room-tvs">Room TVs</a></li><li class="reference-toc-level-3"><a href="#room-interactive-states">Room interactive states</a></li><li class="reference-toc-level-3"><a href="#view-midground-animations-and-interactive-states">View midground animations and interactive states</a></li><li class="reference-toc-level-3"><a href="#3d-cloud-sea-room-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163">3D Cloud Sea, Room repeatable modules, and atmospheric mist (Locus 1.7.0+, protocol 1.6.3)</a></li><li class="reference-toc-level-2"><a href="#required-provenance">Required provenance</a></li><li class="reference-toc-level-2"><a href="#security-and-resource-budgets">Security and resource budgets</a></li><li class="reference-toc-level-2"><a href="#scenes-catalogscenesscene-idscenejson-app-163">Scenes (catalog/scenes/&lt;scene-id&gt;/scene.json, App 1.6.3+)</a></li><li class="reference-toc-level-2"><a href="#files-and-url-acquisition">Files and URL acquisition</a></li><li class="reference-toc-level-2"><a href="#package-validation-and-examples">Package validation and examples</a></li><li class="reference-toc-level-3"><a href="#worked-examples-from-the-gallery">Worked examples from the Gallery</a></li></ol></details>
+  <main data-pagefind-body id="main" class="page-main reference-page"><article class="reference-content"><p class="kicker">Technical reference</p><h1 id="complete-locus-package-v2-authoring" tabindex="-1">Complete Locus Package v2 authoring</h1><div class="reference-tools"><a class="reference-download" href="../locusplace-format.md" download>Download Markdown</a></div><details class="reference-toc" open><summary>On this page</summary><ol><li class="reference-toc-level-2"><a href="#start-with-a-working-complete-package">Start with a working complete package</a></li><li class="reference-toc-level-2"><a href="#archive-layout">Archive layout</a></li><li class="reference-toc-level-2"><a href="#locusplacejson">locusplace.json</a></li><li class="reference-toc-level-3"><a href="#envelope-field-reference">Envelope field reference</a></li><li class="reference-toc-level-2"><a href="#remove-an-imported-package">Remove an imported package</a></li><li class="reference-toc-level-2"><a href="#package-v2-metadata-inside-the-zip">Package-v2 metadata inside the ZIP</a></li><li class="reference-toc-level-3"><a href="#view-destinationjson">View: destination.json</a></li><li class="reference-toc-level-3"><a href="#room-spacejson">Room: space.json</a></li><li class="reference-toc-level-3"><a href="#experience-experiencejson">Experience: experience.json</a></li><li class="reference-toc-level-2"><a href="#optional-capabilities-and-translated-labels">Optional capabilities and translated labels</a></li><li class="reference-toc-level-3"><a href="#room-tvs">Room TVs</a></li><li class="reference-toc-level-3"><a href="#room-interactive-states">Room interactive states</a></li><li class="reference-toc-level-3"><a href="#view-midground-animations-and-interactive-states">View midground animations and interactive states</a></li><li class="reference-toc-level-3"><a href="#3d-cloud-sea-room-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163">3D Cloud Sea, Room repeatable modules, and atmospheric mist (Locus 1.7.0+, protocol 1.6.3)</a></li><li class="reference-toc-level-3"><a href="#locus-200-view-room-and-scene-additions-protocol-171">Locus 2.0.0 View, Room, and Scene additions (protocol 1.7.1)</a></li><li class="reference-toc-level-2"><a href="#required-provenance">Required provenance</a></li><li class="reference-toc-level-2"><a href="#security-and-resource-budgets">Security and resource budgets</a></li><li class="reference-toc-level-2"><a href="#scenes-catalogscenesscene-idscenejson-app-163">Scenes (catalog/scenes/&lt;scene-id&gt;/scene.json, App 1.6.3+)</a></li><li class="reference-toc-level-3"><a href="#decor-lights-decorlights-app-171">Decor Lights (decorLights, App 1.7.1+)</a></li><li class="reference-toc-level-2"><a href="#files-and-url-acquisition">Files and URL acquisition</a></li><li class="reference-toc-level-2"><a href="#package-validation-and-examples">Package validation and examples</a></li><li class="reference-toc-level-3"><a href="#worked-examples-from-the-gallery">Worked examples from the Gallery</a></li></ol></details>
 <p>Status: canonical publication, storage, composition and feature-complete import
 contract. Locus 1.2.1 and later accept this archive from Files or a public HTTPS
 URL for both View and Room imports. The older flat format in
@@ -63,10 +63,10 @@ Run these commands from its root on macOS, with Python 3.9 or later and an Xcode
 for models. Advanced cloud, water reflection/contact, and sun-free-sky checks
 also need NumPy and Pillow: <code>python3 -m pip install numpy pillow</code>.</p>
 <pre><code class="language-sh">python3 examples/locusplace/build_examples.py /absolute/path/to/locusplace-examples
-python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/view-only.locusplace
-python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/room-only.locusplace
-python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/combined.locusplace
-python3 tools/validate_locusplace.py --current-app-version 1.6.3 /absolute/path/to/locusplace-examples/scene-only.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /absolute/path/to/locusplace-examples/view-only.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /absolute/path/to/locusplace-examples/room-only.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /absolute/path/to/locusplace-examples/combined.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /absolute/path/to/locusplace-examples/scene-only.locusplace
 </code></pre>
 <p>The target directory must be absent or empty. These tiny synthetic examples
 exercise the format; the gradient and cube are not production-quality scenery
@@ -1119,6 +1119,25 @@ for complete constraints.</p>
 python3 tools/validate_locusplace.py --current-app-version 1.7.0 MyPlace.locusplace
 </code></pre>
 <p>See <a href="../locus-asset-format#3d-cloud-sea-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163">3D Cloud Sea, repeatable modules, and atmospheric mist</a> in the field reference for every field, range, and coexistence rule.</p>
+<h3 id="locus-200-view-room-and-scene-additions-protocol-171" tabindex="-1">Locus 2.0.0 View, Room, and Scene additions (protocol 1.7.1)</h3>
+<p>Locus 2.0.0 (protocol floor <code>1.7.1</code>) expands Package v2 Views, Rooms, and Scenes across weather, high-altitude water, real-time midground shadows and mist, terrestrial sky bodies, and Scene-attached Decor Lights:</p>
+<ul>
+<li><strong>View <code>skyMask</code></strong> (<code>locus.view.sky-mask.v1</code>): standalone 2:1 grayscale PNG sky mask on <code>destination.json</code> for Views without a procedural <code>sky</code> block, enabling universal 3D volumetric weather clouds, rain, and snowfall. Cannot coexist with <code>sky</code>, <code>celestial</code>, <code>nearOrbit</code>, or <code>blackHole</code>.</li>
+<li><strong>View <code>cloudSea</code> updates</strong>: <code>altitudeMeters</code> expands to <code>[-250, 250]</code> (supporting high cloud decks above the horizon as well as cloud seas below); new optional <code>coverage</code> (<code>[0.0, 1.0]</code>, default <code>0.85</code>) and <code>baseDeck</code> (<code>true</code> for a continuous lower stratus floor, <code>false</code> for discrete 3D cumulus puffs).</li>
+<li><strong>View <code>waterShimmer</code></strong> (<code>locus.view.water.shimmer.v1</code>): panorama-space high-altitude dynamic water shimmer driven by a 3-channel equirectangular PNG mask (<code>R</code> deep ocean, <code>G</code> shallow lagoon, <code>B</code> breaking reef surf) plus an optional <code>flowMap</code> PNG (<code>RG</code> downstream tangent, <code>B</code> river mask) for canyon rivers.</li>
+<li><strong>View <code>midground.atmosphericMist</code></strong> (<code>locus.view.midground.atmospheric-mist.v1</code>): real-time camera-distance, height-falloff (<code>&lt;= 2000</code> m), and forward solar Mie-scattering (<code>sunScattering</code> in <code>[0, 1]</code>) mist evaluated inside <code>SunPathMidground*</code> shaders; requires <code>midground.path</code> and <code>environment.sunPath.light.midground: true</code>.</li>
+<li><strong>View <code>midground.sunShadowMap</code></strong> (<code>locus.view.midground.sun-shadow-map.v1</code>): real-time 24-hour heightmap and canopy shadow raymarch (<code>path</code> PNG with <code>R</code> solid occluder height, <code>G</code> canopy height, <code>B</code> canopy density; <code>spanMeters</code>, <code>baseHeightMeters</code>, <code>maxHeightMeters</code>, <code>strength</code>, <code>softnessMeters</code>); requires <code>midground.path</code> and <code>environment.sunPath.light.midground: true</code>.</li>
+<li><strong>View <code>midground.shadowCasterEntities</code></strong> (<code>locus.view.midground.shadow-casters.v1</code>): up to 32 unique, non-overlapping entity-name prefixes in <code>midground.path</code> (disjoint from <code>terrainEntities</code>) mirrored into the main scene to cast real-time directional sun shadows onto Room decks, roofs, and furnishings.</li>
+<li><strong>View <code>sky.body</code></strong>: adds an authored <code>blackHole</code> (preset <code>&quot;eventHorizon4x&quot;</code>) or rotating <code>planet</code> (<code>sourceViewID</code>) inside a terrestrial procedural night <code>sky</code> (mutually exclusive with <code>sky.moon</code>; excluded from <code>celestial</code> skies).</li>
+<li><strong>View <code>skyRadiusMeters</code> default</strong>: terrestrial Views without <code>celestial</code>/<code>nearOrbit</code>/<code>blackHole</code> default to <code>1600</code> m (<code>80...1600</code>) for large-scale 4-layer parallax worlds.</li>
+<li><strong>Scene <code>decorLights</code> (<code>LDEC v1</code>) and Scene weather / sky show overrides</strong>: Scenes can hang custom <code>.ldec</code> light tracks on a Room (compiled and inspected with <code>tools/decor_lights.py</code>), drive universal Rain/Snowfall/Lightning (<code>viewAdjustments.rain</code>), configure Drone Shows (<code>viewAdjustments.droneShow</code>), and target <code>capabilityOverrides</code> scopes (<code>sunCycle</code>, <code>cloudSea</code>, <code>nightSky</code>, <code>mist</code>, <code>skyBody</code>, <code>shore</code>).</li>
+<li><strong>Room still pools and sun shadow reception</strong>: short <code>waveLengthMeters</code> in Room water skips empty ocean FFT cascades and shades rain ripples cleanly; Rooms automatically receive real-time directional sun shadows from View <code>midground.shadowCasterEntities</code>.</li>
+</ul>
+<p>Validate archives using any Locus 2.0.0 / <code>1.7.1</code> capability against <code>2.0.0</code> (or the <code>1.7.1</code> protocol floor):</p>
+<pre><code class="language-sh">python3 tools/pack_locusplace.py --current-app-version 2.0.0 MyEditablePlace MyPlace.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 MyPlace.locusplace
+</code></pre>
+<p>See <a href="../locus-asset-format#locus-200-view-room-and-scene-capabilities-protocol-171">Locus 2.0.0 View, Room, and Scene capabilities</a> in the field reference for every field, default, and range.</p>
 <h2 id="required-provenance" tabindex="-1">Required provenance</h2>
 <p>Every imported Destination and Space points to a provenance JSON document.
 It records the creator/agency, exactly one of a license or an
@@ -1448,11 +1467,314 @@ preview, live-stream over LAN, and export <code>.locusplace</code> Scene package
 <tr>
 <td><code>overrides</code></td>
 <td style="text-align:right">no</td>
-<td>Sparse View/Room overrides (<code>viewAdjustments</code>, <code>roomLightsOn</code>, <code>roomLightingAdjustments</code>, <code>roomInteractiveStates</code>, <code>roomSoundAdjustments</code>, <code>roomAmbientAnimations</code>, <code>roomCapabilityOverrides</code>, <code>deskHidden</code>, up to 16 <code>customSeats</code>, and <code>roomMusicOverride</code>). Custom music audio (<code>.m4a</code>, <code>.aac</code>, <code>.mp3</code>, <code>.wav</code>, <code>.caf</code>) is limited to 32 MiB and must decode as playable audio.</td>
+<td>Sparse View/Room overrides (<code>viewAdjustments</code>, <code>roomLightsOn</code>, <code>roomLightingAdjustments</code>, <code>roomInteractiveStates</code>, <code>roomSoundAdjustments</code>, <code>roomAmbientAnimations</code>, <code>roomCapabilityOverrides</code>, <code>deskHidden</code>, up to 16 <code>customSeats</code>, and <code>roomMusicOverride</code>). <code>viewAdjustments.rain</code> sets the Scene’s weather: <code>level</code> (<code>off</code>, <code>light</code>, <code>moderate</code>, <code>heavy</code>, <code>storm</code>) or <code>snow</code> (<code>off</code>, <code>light</code>, <code>moderate</code>, <code>heavy</code>, <code>blizzard</code>; at most one active), with optional <code>soundStyle</code>, <code>soundVolume</code>, and <code>lightning</code> (<code>off</code>, <code>subtle</code>, <code>vivid</code>). <code>viewAdjustments.droneShow</code> configures a Sky Show (<code>enabled</code>, <code>showID</code>, <code>placement</code>, <code>brightness</code>, <code>repeatMode</code>, <code>repeatIntervalMinutes</code>, <code>musicEnabled</code>). <code>viewAdjustments.capabilityOverrides</code> supports <code>sunCycle</code>, <code>cloudSea</code>, <code>nightSky</code>, <code>mist</code>, <code>skyBody</code>, and <code>shore</code>. Custom music audio (<code>.m4a</code>, <code>.aac</code>, <code>.mp3</code>, <code>.wav</code>, <code>.caf</code>) is limited to 32 MiB and must decode as playable audio.</td>
+</tr>
+<tr>
+<td><code>decorLights</code></td>
+<td style="text-align:right">no</td>
+<td>Lights the Scene hangs on its Room (Locus 2.0.0+ / protocol <code>1.7.1</code>): <code>{ &quot;title&quot;, &quot;path&quot; }</code> with optional <code>yardViewIDs</code> and <code>localizations</code>. See <a href="#decor-lights-decorlights-app-171">Decor Lights</a>.</td>
 </tr>
 </tbody>
 </table>
 </div>
+<h3 id="decor-lights-decorlights-app-171" tabindex="-1">Decor Lights (<code>decorLights</code>, App 1.7.1+)</h3>
+<p>A Scene can hang its own lights on its Room: light strings, icicle lights, lit
+trees, and wireframe figures made of bulbs. The lights are one binary track
+beside <code>scene.json</code>; every bulb has a place in the Room, a size and a looping
+light timeline, and nothing moves.</p>
+<pre><code class="language-json">&quot;decorLights&quot;: {
+  &quot;title&quot;: &quot;Lanterns&quot;,
+  &quot;path&quot;: &quot;lights.ldec&quot;,
+  &quot;yardViewIDs&quot;: [&quot;destination.snowy-pine-valley&quot;],
+  &quot;localizations&quot;: { &quot;zh-Hans&quot;: &quot;灯笼&quot; }
+}
+</code></pre>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th style="text-align:right">Required</th>
+<th>Meaning and validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td style="text-align:right">yes</td>
+<td>What the lights are called on their switch, at most 80 characters.</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td style="text-align:right">yes</td>
+<td>Package-relative <code>.ldec</code> track, at most 4 MiB, drawn on the Scene’s <code>roomID</code>.</td>
+</tr>
+<tr>
+<td><code>yardViewIDs</code></td>
+<td style="text-align:right">no</td>
+<td>1–16 distinct View IDs whose ground the yard bulbs stand on. Absent: the Scene’s own <code>viewID</code>.</td>
+</tr>
+<tr>
+<td><code>localizations</code></td>
+<td style="text-align:right">no</td>
+<td>Language-keyed titles, at most 32.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rules:</p>
+<ul>
+<li>The Scene must name a <code>roomID</code>, and the package’s <code>minimumAppVersion</code> must be
+<code>1.7.1</code> or later. The track names its Room (see <code>roomKey</code> below); a track
+drawn on another Room is refused.</li>
+<li>Positions are metres in the Room model’s own space, the frame its
+<code>scene.usdz</code> is authored in (Y up). The lights are hidden by Room geometry in
+front of them and are drawn in Virtual Space only.</li>
+<li>A bulb flagged <strong>yard</strong> stands on ground outside the Room, which belongs to
+the View. It is drawn only while the visitor’s View is one of <code>yardViewIDs</code>;
+the bulbs on the house stay with any View.</li>
+<li>With a View that has a day cycle the lights come on at dusk (off with the sun
+3° above the horizon, full at 3° below). With any other View they are on
+whenever their switch is on. The visitor turns them off under <strong>Room Lights</strong>
+or from the <strong>Active</strong> card.</li>
+<li>With Animated View off or Reduce Motion on, the lights hold the loop’s first
+frame, so every bulb should be lit at tick 0.</li>
+</ul>
+<h4 id="compiling-a-layout-decor_lightspy" tabindex="-1">Compiling a layout (<code>decor_lights.py</code>)</h4>
+<p>A track can be written byte by byte from the layout below, or compiled from a
+<strong>layout</strong>: a JSON file that names strings, icicles, trees and figures by
+their hanging points.</p>
+<pre><code class="language-sh">python3 tools/decor_lights.py build layout.json -o lights.ldec
+python3 tools/decor_lights.py inspect lights.ldec --room space.atrium-loft
+python3 tools/decor_lights.py preview layout.json -o preview.png --eye=0,1.9,15.5 --target=0,3,0
+</code></pre>
+<p><code>build</code> and <code>inspect</code> use the standard library only; <code>preview</code> draws a rough
+night view of the bulbs and needs numpy and Pillow. A complete editable Scene
+with a layout is in
+<a href="../../examples/locusplace/README.md"><code>examples/locusplace/decor-lights-scene/</code></a>.</p>
+<pre><code class="language-json">{
+  &quot;roomID&quot;: &quot;space.atrium-loft&quot;,
+  &quot;loopSeconds&quot;: 24,
+  &quot;elements&quot;: [
+    {&quot;id&quot;: &quot;roofline&quot;, &quot;kind&quot;: &quot;string&quot;, &quot;bulb&quot;: &quot;large&quot;, &quot;palette&quot;: &quot;classic&quot;, &quot;spacing&quot;: 0.2,
+     &quot;points&quot;: [[-6.2, 6.36, 4.5], [6.5, 6.36, 4.5]]},
+    {&quot;id&quot;: &quot;yard-star&quot;, &quot;kind&quot;: &quot;figure&quot;, &quot;figure&quot;: &quot;star&quot;, &quot;position&quot;: [0, 0.24, 6.7], &quot;yard&quot;: true}
+  ]
+}
+</code></pre>
+<p><code>roomID</code> is the Room the points are measured in; <code>loopSeconds</code> (default 24, range
+4 to 120) is the loop every animation closes on. Each element has a <code>kind</code> and
+may carry:</p>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>A name of your own; it also seeds the element’s random twinkles.</td>
+</tr>
+<tr>
+<td><code>bulb</code></td>
+<td><code>mini</code> (1.0 cm half-size), <code>standard</code> (1.6 cm), <code>large</code> (2.8 cm), <code>globe</code> (3.6 cm), or a half-size in metres from 0.004 to 0.08. Each kind has a default.</td>
+</tr>
+<tr>
+<td><code>palette</code></td>
+<td>A palette name (<code>warm</code>, <code>cool</code>, <code>ice</code>, <code>classic</code>, <code>redgreen</code>, <code>redwhite</code>, <code>gold</code>, <code>candy</code>), a colour name (<code>warm</code>, <code>candle</code>, <code>cool</code>, <code>white</code>, <code>red</code>, <code>green</code>, <code>blue</code>, <code>amber</code>, <code>pink</code>, <code>gold</code>, <code>orange</code>, <code>ice</code>), or a list of colour names and <code>[r, g, b]</code> sRGB triples used in turn.</td>
+</tr>
+<tr>
+<td><code>intensity</code></td>
+<td>Brightness, 0 to 2 (default about 1).</td>
+</tr>
+<tr>
+<td><code>anim</code></td>
+<td>How the bulbs change over the loop; see below. Default: steady, or a gentle twinkle for icicles, curtains, foliage and tree ornaments.</td>
+</tr>
+<tr>
+<td><code>yard</code></td>
+<td><code>true</code> for a piece that stands on the ground outside the Room: shown only with the Scene’s <code>yardViewIDs</code>.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>true</code> leaves the element out.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>Fields</th>
+<th>What it draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string</code></td>
+<td><code>points</code> (two or more), <code>spacing</code> (default 0.14 m), <code>closed</code>, <code>sag</code> (metres a span hangs), <code>swagEvery</code> (metres between hooks), <code>colorRun</code></td>
+<td>A light string along a path.</td>
+</tr>
+<tr>
+<td><code>zigzag</code></td>
+<td><code>railA</code>, <code>railB</code> (two points each), <code>crossings</code> (default 6), <code>sag</code>, <code>spacing</code></td>
+<td>A string laced back and forth between two rails, as over a terrace.</td>
+</tr>
+<tr>
+<td><code>icicles</code></td>
+<td><code>points</code>, <code>spacing</code> (0.09), <code>lengths</code> (metres, used in turn), <code>dropSpacing</code> (0.04)</td>
+<td>Short drops hanging from a line.</td>
+</tr>
+<tr>
+<td><code>curtain</code></td>
+<td><code>points</code>, <code>drop</code> (metres), <code>spacing</code> (0.16), <code>dropSpacing</code> (0.12)</td>
+<td>Equal drops: a light curtain.</td>
+</tr>
+<tr>
+<td><code>wrap</code></td>
+<td><code>from</code>, <code>to</code>, <code>radius</code>, <code>turns</code> (6), <code>spacing</code></td>
+<td>A helix round a trunk, post or column.</td>
+</tr>
+<tr>
+<td><code>tree</code></td>
+<td><code>base</code>, <code>height</code>, <code>radius</code>, <code>turns</code>, <code>ornaments</code> (a palette), <code>ornamentCount</code>, <code>ornamentBulb</code>, <code>star</code> (default true), <code>starSize</code>, <code>starYawDegrees</code></td>
+<td>A spiral cone of fairy lights with ornaments and a star.</td>
+</tr>
+<tr>
+<td><code>canopy</code></td>
+<td><code>center</code>, <code>radii</code> (x, y, z), <code>count</code> (160), <code>fill</code> (0 to 1)</td>
+<td>Fairy lights scattered through foliage.</td>
+</tr>
+<tr>
+<td><code>figure</code></td>
+<td><code>figure</code> (<code>reindeer</code>, <code>sleigh</code>, <code>snowman</code>, <code>gift</code>, <code>candy_cane</code>, <code>star</code>, <code>snowflake</code>), <code>position</code> (its foot), <code>scale</code>, <code>yawDegrees</code>, <code>depth</code>, <code>colors</code> (rename a figure’s colours)</td>
+<td>A wireframe figure of bulbs, facing +Z at yaw 0.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>anim.kind</code> is one of <code>steady</code>; <code>twinkle</code> (<code>perMinute</code>, <code>low</code>: brief dips);
+<code>sparkle</code> (<code>perMinute</code>, <code>high</code>: brief flashes); <code>breathe</code> (<code>period</code> seconds,
+<code>low</code>, <code>phase</code> 0 to 1); <code>alternate</code> (<code>groups</code>, <code>period</code>, <code>low</code>: colour groups
+take turns); <code>chase</code> (<code>waves</code>, <code>period</code>, <code>low</code>, <code>reverse</code>: a band of light
+runs along the string). Keep <code>low</code> above 0 so that every bulb is lit at the
+start of the loop, which is the frame Reduce Motion holds.</p>
+<p>A layout may hold at most 12,000 bulbs. Take the points from the Room’s own
+geometry. The lights are hidden by the Room in front of them, so a figure
+standing inside a chair is cut by it.</p>
+<p>For the three built-in Rooms, measured from their models (front is +Z; the
+yard heights hold beside the Room with Snowy Pine Valley, whose snow lies level
+there for about 1.5 m):</p>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Room</th>
+<th>Roofline</th>
+<th>Floor</th>
+<th>Yard ground</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>space.atrium-loft</code></td>
+<td>y 6.36, x −6.2 to 6.5, z −4.5 to 4.5; front eave underside y 6.21</td>
+<td>y 0.32</td>
+<td>y 0.24 at z 6.65</td>
+</tr>
+<tr>
+<td><code>space.courtyard-gallery</code></td>
+<td>high roof y 6.36, x −0.65 to 6.75, z −5.06 to 5.0; low roof y 3.3, x −6.58 to −1.86, z −4.7 to 4.87</td>
+<td>y 0.33</td>
+<td>y 0.24 at z 6.4</td>
+</tr>
+<tr>
+<td><code>space.horizon-atelier</code></td>
+<td>y 3.58, x −6.0 to 6.31, z −3.91 to 3.07; front canopy y 3.39, x 0.88 to 6.25, out to z 5.03</td>
+<td>deck y 0.34</td>
+<td>y 0.22 at z 7.35</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 id="track-format-ldec-v1-little-endian" tabindex="-1">Track format (<code>LDEC</code> v1, little-endian)</h4>
+<p>Header, 56 bytes:</p>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0…4</td>
+<td>magic <code>LDEC</code></td>
+</tr>
+<tr>
+<td>4…6</td>
+<td>version (uint16 = 1)</td>
+</tr>
+<tr>
+<td>6…8</td>
+<td>flags (uint16 = 0)</td>
+</tr>
+<tr>
+<td>8…12</td>
+<td>bulbCount (uint32, 1…20000)</td>
+</tr>
+<tr>
+<td>12…16</td>
+<td>lightKeyCount (uint32)</td>
+</tr>
+<tr>
+<td>16…20</td>
+<td>loopTicks (uint32, &gt; 0)</td>
+</tr>
+<tr>
+<td>20…22</td>
+<td>ticksPerSecond (uint16, &gt; 0)</td>
+</tr>
+<tr>
+<td>22…24</td>
+<td>reserved (0)</td>
+</tr>
+<tr>
+<td>24…28</td>
+<td>roomKey (uint32): FNV-1a 32 of the Room ID’s UTF-8 bytes (offset basis <code>0x811C9DC5</code>, prime <code>0x01000193</code>)</td>
+</tr>
+<tr>
+<td>28…40</td>
+<td>boundsMin (float32 × 3): the smallest bulb position on each axis</td>
+</tr>
+<tr>
+<td>40…52</td>
+<td>boundsMax (float32 × 3)</td>
+</tr>
+<tr>
+<td>52…56</td>
+<td>reserved (0)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Then <code>bulbCount</code> bulbs of 24 bytes each: position (float32 × 3, within 200 m of
+the Room’s origin), halfSizeMeters (float32, the bulb with its glow, 0.004 to
+0.08; 0.010 reads as a fairy light, 0.016 as a string bulb, 0.028 as a roofline
+bulb), lightKeyOffset (uint32, an index into the key table), lightKeyCount
+(uint16, at least 1), flags (uint16; bit 0 = yard).</p>
+<p>Then <code>lightKeyCount</code> light keys of 8 bytes each: tick (uint32, in order within
+a bulb and at most <code>loopTicks</code>), sRGB red, green, blue (uint8 × 3), and one
+byte whose bit 7 means “fade linearly to the next key” (otherwise the colour
+holds until the next key) and whose low 7 bits are the intensity (value / 63.5,
+so 0 to 2). A bulb with one key is steady. Give a bulb’s first and last keys
+the same colour and intensity so the loop has no jump.</p>
+<p>The file is exactly <code>56 + 24 × bulbCount + 8 × lightKeyCount</code> bytes.
+<code>validate_locusplace.py</code> reads every byte with <code>decor_lights_track.py</code> and
+refuses a track that breaks any rule above, including bounds that do not
+enclose every bulb.
+<code>decor_lights.py inspect</code> runs the same reader on a track alone.</p>
 <h2 id="files-and-url-acquisition" tabindex="-1">Files and URL acquisition</h2>
 <p>From <strong>Places › Imports</strong>, Locus accepts a 360° image (JPG, PNG, or HEIC from
 Photos, Files, or a public HTTPS URL) or any <code>.locusplace</code> / <code>.zip</code> archive
@@ -1508,8 +1830,15 @@ record and refusing to publish unless this validator accepts the result:</p>
 into a temporary or ignored directory, then validate them:</p>
 <pre><code class="language-sh">python3 examples/locusplace/build_examples.py /tmp/locusplace-examples
 for package in /tmp/locusplace-examples/*.locusplace; do
-  python3 tools/validate_locusplace.py --current-app-version 1.6.3 &quot;$package&quot;
+  python3 tools/validate_locusplace.py --current-app-version 2.0.0 &quot;$package&quot;
 done
+
+# Build and validate the Decor Lights Scene example (Locus 2.0.0+ / protocol 1.7.1)
+cp -R examples/locusplace/decor-lights-scene/src /tmp/lantern-night
+python3 tools/decor_lights.py build examples/locusplace/decor-lights-scene/layout.json \
+  -o /tmp/lantern-night/catalog/scenes/scene.example-lantern-night/lights.ldec
+python3 tools/pack_locusplace.py --current-app-version 2.0.0 /tmp/lantern-night /tmp/lantern-night.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.0 /tmp/lantern-night.locusplace
 </code></pre>
 <p>The examples are generated from source without downloading private assets or
 calling a paid service. The builder and expected layouts are documented in

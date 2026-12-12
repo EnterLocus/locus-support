@@ -24,14 +24,34 @@ Top-level fields on `scene.json` (not nested under `overrides`):
   - `sunlightIlluminanceLuxOverride`: override sunlight intensity in lux.
   - `exposureOffsetEV`, `saturationOffset`, `contrastOffset`: subtle picture
     tuning.
+  - `rain` (Locus 2.0.0+): universal terrestrial weather override:
+    - `level`: `"off"`, `"light"`, `"moderate"`, `"heavy"`, or `"storm"` (rain).
+    - `snow`: `"off"`, `"light"`, `"moderate"`, `"heavy"`, or `"blizzard"` (snowfall; set at most one of `level` or `snow` active).
+    - `soundStyle`: optional rain sound style (`"auto"`, `"glass"`, `"roof"`, `"leaves"`, `"water"`, `"open"`).
+    - `soundVolume`: optional weather audio gain override (`0.0` to `1.0`).
+    - `lightning`: optional storm lightning mode (`"off"`, `"subtle"`, `"vivid"`).
+  - `droneShow` (Locus 2.0.0+): Sky Show configuration on night/day-cycle Views:
+    - `enabled`: boolean.
+    - `showID`: show preset identifier string.
+    - `placement`: placement preset (`"auto"`, `"horizon"`, `"high"`, etc.).
+    - `brightness`: show brightness multiplier.
+    - `repeatMode`: `"once"` or `"repeat"`.
+    - `repeatIntervalMinutes`: interval between repeats when `repeatMode` is `"repeat"`.
+    - `musicEnabled`: boolean controlling synchronized show audio.
   - `capabilityOverrides.groups`: sparse overrides keyed by capability group:
     - `sunCycle.numbers`: `direction`, `sunElevation`, `dayPhaseElevation`,
       `goldenHour`, `haze`, `discSize`, `discIntensity`.
     - `cloudSea.flags` / `cloudSea.numbers`: `visible`, `altitudeMeters`,
-      `coverage`, `solidLayer`.
+      `coverage`, `solidLayer`, `detail`, `reach`, `opacity`.
     - `nightSky.flags` / `nightSky.numbers`: `starsVisible`, `moonVisible`,
       `moonElevation`, `moonAzimuth`, `moonSize`, `auroraVisible`,
       `auroraIntensity`.
+    - `mist.flags` / `mist.numbers`: `visible`, `density`, `distance`,
+      `sunScattering`.
+    - `skyBody.flags` / `skyBody.numbers`: `visible`, `azimuthDegrees`,
+      `elevationDegrees`, `angularDiameterDegrees`, `brightness`, `flowSpeed`,
+      `rotationSpeed`.
+    - `shore.numbers`: surf/wave/exposure tuning overrides on `shore` Views.
 - **`viewSoundAdjustments`**: sparse sound enable/gain overrides for View
   ambient sound sources.
 - **`viewVideoPlaybackEnabled`**: boolean to enable or pause looping panorama
@@ -105,3 +125,23 @@ Three modes:
 Include language-tagged `{ "title", "description" }` blocks (up to 32 BCP-47
 tags such as `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`) so your Scene
 displays naturally across Locus's supported languages.
+
+## 7. Decor Lights (`decorLights`, Locus 2.0.0+ / protocol `1.7.1`)
+
+Top-level field on `scene.json` (not nested under `overrides`). Requires a
+non-null `roomID` and `minimumAppVersion >= "1.7.1"` in `locusplace.json`:
+
+```json
+"decorLights": {
+  "title": "Lanterns",
+  "path": "lights.ldec",
+  "yardViewIDs": ["destination.snowy-pine-valley"],
+  "localizations": { "zh-Hans": "灯笼", "ja": "ランタン" }
+}
+```
+
+Compile and validate `.ldec` tracks with `tools/decor_lights.py`; see
+`reference/locusplace-format.md#decor-lights-decorlights-app-171` for every
+layout element kind (`string`, `zigzag`, `icicles`, `curtain`, `wrap`, `tree`,
+`canopy`, `figure`), animation mode (`steady`, `twinkle`, `sparkle`, `breathe`,
+`alternate`, `chase`), and the `LDEC v1` binary format.
