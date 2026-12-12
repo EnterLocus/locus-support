@@ -141,18 +141,18 @@ For the full list of `overrides` keys (`viewAdjustments`, `sunCycle`, `cloudSea`
 1. **Generate the working synthetic example first** (optional sanity check):
    ```sh
    python3 examples/locusplace/build_examples.py /tmp/locusplace-examples
-   python3 tools/validate_locusplace.py --current-app-version 1.7.0 \
+   python3 tools/validate_locusplace.py --current-app-version 2.0.0 \
      /tmp/locusplace-examples/scene-only.locusplace
    ```
 2. **Pack your Scene directory** to an output path **outside** the source folder:
    ```sh
-   python3 tools/pack_locusplace.py --current-app-version 1.7.0 \
+   python3 tools/pack_locusplace.py --current-app-version 2.0.0 \
      /path/to/MyScene /path/to/output/scene.my-sunset-study.locusplace
    ```
 3. **Validate** (checks JSON schema, `provenance.json`, thumbnail pixel limits,
    custom audio playability and `<= 32 MiB` cap, and `minimumAppVersion >= 1.6.3`):
    ```sh
-   python3 tools/validate_locusplace.py --current-app-version 1.7.0 --json \
+   python3 tools/validate_locusplace.py --current-app-version 2.0.0 --json \
      /path/to/output/scene.my-sunset-study.locusplace
    ```
 4. **Drop into Locus Studio Live Preview by default** (atomic APFS zero-copy
@@ -164,11 +164,12 @@ For the full list of `overrides` keys (`viewAdjustments`, `sunCycle`, `cloudSea`
    cp -c /path/to/output/scene.my-sunset-study.locusplace "$PREVIEW_DIR/.scene.my-sunset-study.tmp" \
      || cp /path/to/output/scene.my-sunset-study.locusplace "$PREVIEW_DIR/.scene.my-sunset-study.tmp"
    mv -f "$PREVIEW_DIR/.scene.my-sunset-study.tmp" "$PREVIEW_DIR/scene.my-sunset-study.locusplace"
-   python3 tools/verify_mac_preview.py "$PREVIEW_DIR/scene.my-sunset-study.locusplace" \
-     --app-version 1.7.0
+   python3 tools/verify_mac_preview.py --require-server "$PREVIEW_DIR/scene.my-sunset-study.locusplace" \
+     --app-version 2.0.0
    ```
-   Confirm `RESULT: PASS` before reporting ready, then open [Locus Studio](https://enterlocus.com/locus-studio/) (or run
-   `python3 tools/locus_preview.py`) to live-stream to a paired Apple Vision Pro
+   Start sharing in [Locus Studio 1.1](https://enterlocus.com/locus-studio/) before the check.
+   If a dependency is unavailable in the built-in 2.0 catalog, include it in the archive.
+   Confirm `RESULT: PASS` before reporting ready for a paired Apple Vision Pro
    and test lighting, horizon yaw, custom seat eye height, and audio comfort in
    headset before sharing.
 

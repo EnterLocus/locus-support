@@ -174,7 +174,7 @@ mkdir -p "$PREVIEW_DIR"
 cp -c /absolute/path/to/MyRoom.locusplace "$PREVIEW_DIR/.<package-id>.tmp" \
   || cp /absolute/path/to/MyRoom.locusplace "$PREVIEW_DIR/.<package-id>.tmp"
 mv -f "$PREVIEW_DIR/.<package-id>.tmp" "$PREVIEW_DIR/<package-id>.locusplace"
-python3 tools/verify_mac_preview.py "$PREVIEW_DIR/<package-id>.locusplace" \
+python3 tools/verify_mac_preview.py --require-server "$PREVIEW_DIR/<package-id>.locusplace" \
   --app-version <target-version>
 ```
 

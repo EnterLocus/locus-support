@@ -192,7 +192,7 @@ python3 tools/validate_locusplace.py --current-app-version <target-version> \
   cp -c /path/to/MyView.locusplace "$PREVIEW_DIR/.<view-id>.tmp" \
     || cp /path/to/MyView.locusplace "$PREVIEW_DIR/.<view-id>.tmp"
   mv -f "$PREVIEW_DIR/.<view-id>.tmp" "$PREVIEW_DIR/<view-id>.locusplace"
-  python3 tools/verify_mac_preview.py "$PREVIEW_DIR/<view-id>.locusplace" \
+  python3 tools/verify_mac_preview.py --require-server "$PREVIEW_DIR/<view-id>.locusplace" \
     --app-version <target-version>
   ```
   Confirm `verify_mac_preview.py` prints `RESULT: PASS` before reporting the

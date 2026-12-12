@@ -172,7 +172,7 @@ def validate_definition(value: Any, require: Callable[[bool, str], None]) -> str
     that file exists and is a 2:1 grayscale PNG is the caller's job (it needs
     the open archive)."""
     require(isinstance(value, dict), "sky must be an object")
-    require(not (set(value) - {"mask", "defaultMode", "stars", "aurora", "moon"}), "unknown sky fields")
+    require(not (set(value) - {"mask", "defaultMode", "stars", "aurora", "moon", "body"}), "unknown sky fields")
     mask = value.get("mask")
     require(isinstance(mask, str) and bool(mask), "sky.mask must be a file path")
     default_mode = value.get("defaultMode")
@@ -181,14 +181,18 @@ def validate_definition(value: Any, require: Callable[[bool, str], None]) -> str
     stars = value.get("stars")
     aurora = value.get("aurora")
     moon = value.get("moon")
-    require(stars is not None or aurora is not None or moon is not None,
-            "sky must declare stars, aurora, moon, or any combination")
+    body = value.get("body")
+    require(stars is not None or aurora is not None or moon is not None or body is not None,
+            "sky must declare stars, aurora, moon, body, or any combination")
     if stars is not None:
         validate_stars(stars, require)
     if aurora is not None:
         validate_aurora(aurora, require)
     if moon is not None:
         validate_moon(moon, require)
+    if body is not None:
+        require(moon is None, "sky.body cannot coexist with sky.moon")
+        validate_body(body, require)
     return mask
 
 
@@ -281,6 +285,45 @@ def _check_ranges(value: Any, ranges: Any, path: str, require: Callable[[bool, s
                 _finite_number(value[field]) and lower <= value[field] <= upper,
                 "%s.%s must be finite and within %g...%g" % (path, field, lower, upper),
             )
+
+
+BODY_KINDS = ("blackHole", "planet")
+BODY_PRESETS = ("eventHorizon4x",)
+BODY_RANGES = {
+    "azimuthDegrees": (-180.0, 180.0),
+    "elevationDegrees": (-20.0, 85.0),
+    "brightness": (0.25, 2.0),
+    "flowSpeed": (0.25, 3.0),
+    "doppler": (0.0, 1.0),
+    "glow": (0.0, 2.0),
+    "flares": (0.0, 2.0),
+    "rollDegrees": (-180.0, 180.0),
+    "skyDriftDegreesPerSecond": (0.0, 0.25),
+    "angularDiameterDegrees": (3.0, 28.0),
+    "rotationSpeed": (0.0, 4.0),
+    "sunAzimuthDegrees": (-180.0, 180.0),
+    "sunElevationDegrees": (-60.0, 60.0),
+}
+
+
+def validate_body(body: Any, require: Callable[[bool, str], None]) -> None:
+    """`sky.body` (`locus.view.sky-body.v1`), mirroring `ProceduralSkyBodyParameters.resolve`."""
+    require(isinstance(body, dict), "sky.body must be an object")
+    require(not (set(body) - (set(BODY_RANGES) | {"kind", "preset", "sourceViewID"})), "unknown sky.body fields")
+    kind = body.get("kind")
+    require(isinstance(kind, str) and kind in BODY_KINDS, "sky.body.kind must be 'blackHole' or 'planet'")
+    preset = body.get("preset")
+    if kind == "blackHole":
+        require(preset is None or (isinstance(preset, str) and preset in BODY_PRESETS),
+                "sky.body.preset must be 'eventHorizon4x'")
+    source_view_id = body.get("sourceViewID")
+    if kind == "planet":
+        require(isinstance(source_view_id, str) and bool(source_view_id.strip()),
+                "sky.body.sourceViewID must be a non-empty View ID when kind is 'planet'")
+    elif source_view_id is not None:
+        require(isinstance(source_view_id, str) and bool(source_view_id.strip()),
+                "sky.body.sourceViewID must be a non-empty string")
+    _check_ranges(body, BODY_RANGES, "sky.body", require)
 
 
 def validate_moon(moon: Any, require: Callable[[bool, str], None]) -> None:

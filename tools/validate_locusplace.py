@@ -28,6 +28,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, BinaryIO, Callable
 
 from content_localization import LocalizationError, validate_localizations
+import decor_lights_track
 
 # Sibling scripts/ modules (panorama_media) are imported lazily below; make
 # sure they're importable even when this file is loaded by path (e.g. via
@@ -81,6 +82,11 @@ SCENE_DESCRIPTION_MAX = 200
 SCENE_MAX_CUSTOM_SEATS = 16
 SCENE_MAX_CUSTOM_AUDIO_BYTES = 32 * 1024 * 1024
 SCENE_AUDIO_EXTENSIONS = frozenset({"m4a", "aac", "mp3", "wav", "caf"})
+# Decor Lights a Scene hangs on its Room (`scene.json` `decorLights`): an
+# `LDEC v1` track beside the manifest, read by App 1.7.1 and later.
+SCENE_DECOR_LIGHTS_MINIMUM_APP = (1, 7, 1)
+SCENE_DECOR_LIGHTS_FIELDS = frozenset({"title", "path", "yardViewIDs", "localizations"})
+SCENE_DECOR_LIGHTS_MAX_YARD_VIEWS = 16
 IDENTIFIER_CHARS = frozenset(
     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-"
 )
@@ -196,7 +202,8 @@ ROOM_TEXTURE_FLOW_MINIMUM_APP = (1, 4, 5)
 ROOM_TV_MINIMUM_APP = (1, 4, 9)
 ROOM_TV_MAXIMUM = 4
 # Room `interactiveStates` (`locus.room.interactive-states.v1`), mirrored by
-# SpacePackage.interactiveStatesMinimumAppVersion and runtime validation.
+# SpacePackage.interactiveStatesMinimumAppVersion and PackageV2Store's
+# `validate(_ interactiveStates:)`.
 ROOM_INTERACTIVE_STATES_MINIMUM_APP = (1, 5, 1)
 ROOM_INTERACTIVE_STATES_MAXIMUM_CONTROLS = 16
 ROOM_INTERACTIVE_STATES_MAXIMUM_STATES = 8
@@ -225,13 +232,15 @@ FLOWING_WATER_PLUNGE_HEIGHT_RANGE = (0.3, 30.0)
 FLOWING_WATER_MAXIMUM_COORDINATE = 10000
 FLOWING_WATER_MAXIMUM_YAW_DEGREES = 360
 # View `ambientAnimations` (`locus.view.ambient-animations.v1`). Mirrors
-# DestinationManifest.ambientAnimationsMinimumAppVersion and runtime validation.
+# DestinationManifest.ambientAnimationsMinimumAppVersion and
+# PackageV2Store.loadDestination.
 VIEW_AMBIENT_ANIMATIONS_MINIMUM_APP = (1, 5, 2)
 # View `interactiveStates` (`locus.view.interactive-states.v1`). Mirrors
-# DestinationManifest.interactiveStatesMinimumAppVersion and runtime validation.
+# DestinationManifest.interactiveStatesMinimumAppVersion and
+# PackageV2Store.loadDestination.
 VIEW_INTERACTIVE_STATES_MINIMUM_APP = (1, 5, 2)
 # Room `repeatableModules` (`locus.room.repeatable-modules.v1`, App 1.6.3+).
-# Mirrors SpacePackage.repeatableModulesMinimumAppVersion and runtime validation.
+# Mirrors SpacePackage.repeatableModulesMinimumAppVersion and PackageV2Store.
 REPEATABLE_MODULES_MINIMUM_APP = (1, 6, 3)
 REPEATABLE_MODULES_MAXIMUM = 16
 REPEATABLE_MODULE_MAX_POSES_PER_MODULE = 256
@@ -239,16 +248,27 @@ REPEATABLE_MODULE_MAX_TOTAL_POSES = 512
 REPEATABLE_MODULE_MAX_SHADOW_CUTOFF_METERS = 1000.0
 REPEATABLE_MODULE_MAX_POSITION_METERS = 2000.0
 REPEATABLE_MODULE_MAX_SCALE = 100.0
-# Room `atmosphericMist` (`locus.room.atmospheric-mist.v1`, App 1.6.3+).
-# Mirrors SpacePackage.atmosphericMistMinimumAppVersion and runtime validation.
+# Room `atmosphericMist` (`locus.room.atmospheric-mist.v1`, App 1.6.3+) and
+# View `midground.atmosphericMist` (`locus.view.midground.atmospheric-mist.v1`, App 1.7.1+).
+# Mirrors SpacePackage / DestinationManifest.Midground and PackageV2Store.
 ATMOSPHERIC_MIST_MINIMUM_APP = (1, 6, 3)
+VIEW_MIDGROUND_ATMOSPHERIC_MIST_MINIMUM_APP = (1, 7, 1)
+VIEW_MIDGROUND_SUN_SHADOW_MAP_MINIMUM_APP = (1, 7, 1)
+VIEW_MIDGROUND_SHADOW_CASTERS_MINIMUM_APP = (1, 7, 1)
+VIEW_SUN_SHADOW_MAP_MAX_SPAN_METERS = 4000.0
+VIEW_SUN_SHADOW_MAP_BASE_HEIGHT_RANGE = (-1000.0, 1000.0)
+VIEW_SUN_SHADOW_MAP_MAX_HEIGHT_METERS = 1000.0
+VIEW_SUN_SHADOW_MAP_SOFTNESS_RANGE = (0.1, 50.0)
+MIDGROUND_SHADOW_CASTERS_MAXIMUM_PREFIXES = 32
 # Room `ambientAnimations[].luminaireGroupID` (App 1.6.3+).
 LUMINAIRE_LINKED_ANIMATION_MINIMUM_APP = (1, 6, 3)
 ATMOSPHERIC_MIST_MAX_START_METERS = 1000.0
 ATMOSPHERIC_MIST_MAX_END_METERS = 2000.0
+VIEW_ATMOSPHERIC_MIST_MAX_END_METERS = 4000.0
 ATMOSPHERIC_MIST_CURVE_EXPONENT_RANGE = (0.25, 4.0)
 ATMOSPHERIC_MIST_HORIZON_HEIGHT_RANGE = (-500.0, 500.0)
 ATMOSPHERIC_MIST_MAX_HEIGHT_FALLOFF_METERS = 500.0
+VIEW_ATMOSPHERIC_MIST_MAX_HEIGHT_FALLOFF_METERS = 2000.0
 ATMOSPHERIC_MIST_TINT_RANGE = (0.0, 2.0)
 
 
@@ -3569,7 +3589,7 @@ def validate_payload(
             if destination.get("sky") is not None:
                 require(parse_version(manifest["minimumAppVersion"],"minimumAppVersion") >= (1,3,0),"celestial sky requires minimumAppVersion >=1.3.0")
                 s=destination["sky"]
-                require(isinstance(s,dict) and s.get("stars") is not None and s.get("aurora") is None and s.get("moon") is None,"celestial sky requires stars and excludes aurora/Moon")
+                require(isinstance(s,dict) and s.get("stars") is not None and s.get("aurora") is None and s.get("moon") is None and s.get("body") is None,"celestial sky requires stars and excludes aurora/Moon/body")
             for field, raw in validate_celestial(celestial, require).items():
                 asset = referenced_asset(base, raw, "celestial." + field)
                 celestial_dimensions = archive_image_dimensions(archive, infos[asset], asset, allow_exr=False)
@@ -3672,6 +3692,28 @@ def validate_payload(
                 contact_dimensions = archive_image_dimensions(archive, infos[contact_path], contact_path, allow_exr=False)
                 total_pixels = add_pixels(total_pixels, contact_dimensions, contact_path,
                     maximum_dimension=2048, maximum_total=TOTAL_IMAGE_PIXELS)
+        if "waterShimmer" in destination:
+            from water_shimmer_contract import MINIMUM_APP as WATER_SHIMMER_MINIMUM_APP
+            from water_shimmer_contract import validate_destination as validate_water_shimmer
+            require(
+                parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= WATER_SHIMMER_MINIMUM_APP,
+                "waterShimmer requires minimumAppVersion >= 1.7.1",
+            )
+            validate_water_shimmer(destination, require, field=base + ".waterShimmer")
+            mask_path = referenced_asset(base, destination["waterShimmer"]["mask"], "waterShimmer.mask")
+            mask_dimensions = archive_image_dimensions(archive, infos[mask_path], mask_path, allow_exr=False)
+            total_pixels = add_pixels(
+                total_pixels, mask_dimensions, mask_path,
+                maximum_dimension=2048, maximum_total=TOTAL_IMAGE_PIXELS,
+            )
+            flow_map = destination["waterShimmer"].get("flowMap")
+            if flow_map is not None:
+                flow_path = referenced_asset(base, flow_map, "waterShimmer.flowMap")
+                flow_dimensions = archive_image_dimensions(archive, infos[flow_path], flow_path, allow_exr=False)
+                total_pixels = add_pixels(
+                    total_pixels, flow_dimensions, flow_path,
+                    maximum_dimension=2048, maximum_total=TOTAL_IMAGE_PIXELS,
+                )
         gpu_texture = destination.get("gpuTexture")
         if gpu_texture is not None:
             from gpu_texture_sidecar import MINIMUM_APP as GPU_TEXTURE_MINIMUM_APP
@@ -3855,6 +3897,39 @@ def validate_payload(
             require(
                 all(destination.get(field) is None for field in ("celestial", "nearOrbit", "blackHole")),
                 "skyRadiusMeters cannot coexist with celestial, nearOrbit or blackHole",
+            )
+        if "skyMask" in destination:
+            require(
+                parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= (1, 7, 1),
+                "skyMask requires minimumAppVersion >= 1.7.1",
+            )
+            require(
+                all(destination.get(field) is None for field in ("sky", "celestial", "nearOrbit", "blackHole")),
+                "skyMask cannot coexist with sky, celestial, nearOrbit or blackHole",
+            )
+            standalone_sky_mask = destination["skyMask"]
+            require(
+                isinstance(standalone_sky_mask, str)
+                and bool(standalone_sky_mask)
+                and standalone_sky_mask.lower().endswith(".png"),
+                f"{base}.skyMask must be a relative .png path",
+            )
+            standalone_sky_mask_path = referenced_asset(base, standalone_sky_mask, "skyMask")
+            standalone_sky_mask_dims = archive_image_dimensions(
+                archive, infos[standalone_sky_mask_path], standalone_sky_mask_path, allow_exr=False)
+            total_pixels = add_pixels(
+                total_pixels, standalone_sky_mask_dims, standalone_sky_mask_path,
+                maximum_dimension=IMAGE_DIMENSION, maximum_total=TOTAL_IMAGE_PIXELS,
+            )
+            require(
+                standalone_sky_mask_dims[0] == 2 * standalone_sky_mask_dims[1],
+                f"{standalone_sky_mask_path} must be a positive 2:1 equirectangular mask",
+            )
+            _, _, _, standalone_sky_mask_color = png_ihdr(
+                archive, infos[standalone_sky_mask_path], standalone_sky_mask_path)
+            require(
+                standalone_sky_mask_color == 0,
+                f"{standalone_sky_mask_path} must be a grayscale PNG",
             )
         provenance_path = referenced_asset(
             base, destination.get("provenance"), "provenance"
@@ -4133,6 +4208,189 @@ def validate_payload(
                 terrain_names = midground.get("terrainEntities")
                 validate_midground_sky_entities(
                     base, midground["skyEntities"],
+                    has_path=path is not None,
+                    minimum_app=parse_version(
+                        manifest["minimumAppVersion"], "minimumAppVersion"),
+                    prim_names=midground_prim_names,
+                    terrain_names=set(terrain_names) if isinstance(terrain_names, list) else set(),
+                )
+            if "atmosphericMist" in midground:
+                require(
+                    parse_version(manifest["minimumAppVersion"], "minimumAppVersion")
+                    >= VIEW_MIDGROUND_ATMOSPHERIC_MIST_MINIMUM_APP,
+                    "midground.atmosphericMist requires minimumAppVersion >= 1.7.1",
+                )
+                mist = midground["atmosphericMist"]
+                mist_ctx = f"{base}.midground.atmosphericMist"
+                require(
+                    path is not None and isinstance(mist, dict),
+                    f"{mist_ctx} requires midground.path and must be an object",
+                )
+                sun_path_obj = (destination.get("environment") or {}).get("sunPath")
+                has_midground_light = (
+                    isinstance(sun_path_obj, dict)
+                    and isinstance(sun_path_obj.get("light"), dict)
+                    and sun_path_obj["light"].get("midground") is True
+                )
+                require(
+                    has_midground_light,
+                    f"{mist_ctx} requires environment.sunPath.light.midground == true",
+                )
+                exact_keys(
+                    mist,
+                    required={"startDistanceMeters", "endDistanceMeters"},
+                    optional={
+                        "maxOpacity",
+                        "curveExponent",
+                        "horizonHeightMeters",
+                        "heightFalloffMeters",
+                        "tint",
+                        "tintStrength",
+                        "sunScattering",
+                    },
+                    context=mist_ctx,
+                )
+                start_d = mist["startDistanceMeters"]
+                end_d = mist["endDistanceMeters"]
+                require(
+                    is_finite_number(start_d) and 0.0 <= start_d <= ATMOSPHERIC_MIST_MAX_START_METERS,
+                    f"{mist_ctx}.startDistanceMeters must be in [0, {ATMOSPHERIC_MIST_MAX_START_METERS}]",
+                )
+                require(
+                    is_finite_number(end_d) and start_d < end_d <= VIEW_ATMOSPHERIC_MIST_MAX_END_METERS,
+                    f"{mist_ctx}.endDistanceMeters must be > startDistanceMeters and <= {VIEW_ATMOSPHERIC_MIST_MAX_END_METERS}",
+                )
+                if "maxOpacity" in mist:
+                    max_op = mist["maxOpacity"]
+                    require(
+                        is_finite_number(max_op) and 0.0 <= max_op <= 1.0,
+                        f"{mist_ctx}.maxOpacity must be in [0, 1]",
+                    )
+                if "curveExponent" in mist:
+                    exp = mist["curveExponent"]
+                    lo, hi = ATMOSPHERIC_MIST_CURVE_EXPONENT_RANGE
+                    require(
+                        is_finite_number(exp) and lo <= exp <= hi,
+                        f"{mist_ctx}.curveExponent must be in [{lo}, {hi}]",
+                    )
+                if "horizonHeightMeters" in mist:
+                    hh = mist["horizonHeightMeters"]
+                    lo, hi = ATMOSPHERIC_MIST_HORIZON_HEIGHT_RANGE
+                    require(
+                        is_finite_number(hh) and lo <= hh <= hi,
+                        f"{mist_ctx}.horizonHeightMeters must be in [{lo}, {hi}]",
+                    )
+                if "heightFalloffMeters" in mist:
+                    hf = mist["heightFalloffMeters"]
+                    require(
+                        is_finite_number(hf) and 0.0 < hf <= VIEW_ATMOSPHERIC_MIST_MAX_HEIGHT_FALLOFF_METERS,
+                        f"{mist_ctx}.heightFalloffMeters must be in (0, {VIEW_ATMOSPHERIC_MIST_MAX_HEIGHT_FALLOFF_METERS}]",
+                    )
+                if "tint" in mist:
+                    tint = mist["tint"]
+                    require_number_list(tint, 3, f"{mist_ctx}.tint")
+                    lo, hi = ATMOSPHERIC_MIST_TINT_RANGE
+                    require(
+                        all(lo <= v <= hi for v in tint),
+                        f"{mist_ctx}.tint components must be in [{lo}, {hi}]",
+                    )
+                    if "tintStrength" in mist:
+                        ts = mist["tintStrength"]
+                        require(
+                            is_finite_number(ts) and 0.0 <= ts <= 1.0,
+                            f"{mist_ctx}.tintStrength must be in [0, 1]",
+                        )
+                else:
+                    require(
+                        "tintStrength" not in mist,
+                        f"{mist_ctx}.tintStrength requires tint",
+                    )
+                if "sunScattering" in mist:
+                    ss = mist["sunScattering"]
+                    require(
+                        is_finite_number(ss) and 0.0 <= ss <= 1.0,
+                        f"{mist_ctx}.sunScattering must be in [0, 1]",
+                    )
+            if "sunShadowMap" in midground:
+                require(
+                    parse_version(manifest["minimumAppVersion"], "minimumAppVersion")
+                    >= VIEW_MIDGROUND_SUN_SHADOW_MAP_MINIMUM_APP,
+                    "midground.sunShadowMap requires minimumAppVersion >= 1.7.1",
+                )
+                smap = midground["sunShadowMap"]
+                smap_ctx = f"{base}.midground.sunShadowMap"
+                require(
+                    path is not None and isinstance(smap, dict),
+                    f"{smap_ctx} requires midground.path and must be an object",
+                )
+                sun_path_obj = (destination.get("environment") or {}).get("sunPath")
+                has_midground_light = (
+                    isinstance(sun_path_obj, dict)
+                    and isinstance(sun_path_obj.get("light"), dict)
+                    and sun_path_obj["light"].get("midground") is True
+                )
+                require(
+                    has_midground_light,
+                    f"{smap_ctx} requires environment.sunPath.light.midground == true",
+                )
+                exact_keys(
+                    smap,
+                    required={"path", "spanMeters", "maxHeightMeters"},
+                    optional={"baseHeightMeters", "strength", "softnessMeters"},
+                    context=smap_ctx,
+                )
+                smap_rel = smap["path"]
+                require(
+                    isinstance(smap_rel, str) and bool(smap_rel.strip())
+                    and smap_rel.lower().endswith(".png"),
+                    f"{smap_ctx}.path must be a relative .png path",
+                )
+                smap_asset = referenced_asset(base, smap_rel, "midground.sunShadowMap.path")
+                smap_dims = archive_image_dimensions(
+                    archive, infos[smap_asset], smap_asset, allow_exr=False)
+                total_pixels = add_pixels(
+                    total_pixels, smap_dims, smap_asset,
+                    maximum_dimension=IMAGE_DIMENSION, maximum_total=TOTAL_IMAGE_PIXELS,
+                )
+                _, _, _, smap_color = png_ihdr(archive, infos[smap_asset], smap_asset)
+                require(
+                    smap_color in (0, 2, 6),
+                    f"{smap_asset} must be a grayscale, RGB, or RGBA PNG",
+                )
+                span_m = smap["spanMeters"]
+                require(
+                    is_finite_number(span_m) and 0.0 < span_m <= VIEW_SUN_SHADOW_MAP_MAX_SPAN_METERS,
+                    f"{smap_ctx}.spanMeters must be in (0, {VIEW_SUN_SHADOW_MAP_MAX_SPAN_METERS}]",
+                )
+                max_h = smap["maxHeightMeters"]
+                require(
+                    is_finite_number(max_h) and 0.0 < max_h <= VIEW_SUN_SHADOW_MAP_MAX_HEIGHT_METERS,
+                    f"{smap_ctx}.maxHeightMeters must be in (0, {VIEW_SUN_SHADOW_MAP_MAX_HEIGHT_METERS}]",
+                )
+                if "baseHeightMeters" in smap:
+                    bh = smap["baseHeightMeters"]
+                    lo, hi = VIEW_SUN_SHADOW_MAP_BASE_HEIGHT_RANGE
+                    require(
+                        is_finite_number(bh) and lo <= bh <= hi,
+                        f"{smap_ctx}.baseHeightMeters must be in [{lo}, {hi}]",
+                    )
+                if "strength" in smap:
+                    st = smap["strength"]
+                    require(
+                        is_finite_number(st) and 0.0 <= st <= 1.0,
+                        f"{smap_ctx}.strength must be in [0, 1]",
+                    )
+                if "softnessMeters" in smap:
+                    sf = smap["softnessMeters"]
+                    lo, hi = VIEW_SUN_SHADOW_MAP_SOFTNESS_RANGE
+                    require(
+                        is_finite_number(sf) and lo <= sf <= hi,
+                        f"{smap_ctx}.softnessMeters must be in [{lo}, {hi}]",
+                    )
+            if "shadowCasterEntities" in midground:
+                terrain_names = midground.get("terrainEntities")
+                validate_midground_shadow_caster_entities(
+                    base, midground["shadowCasterEntities"],
                     has_path=path is not None,
                     minimum_app=parse_version(
                         manifest["minimumAppVersion"], "minimumAppVersion"),
@@ -5334,6 +5592,44 @@ def validate_payload(
                     if gain is not None:
                         require(is_finite_number(gain) and 0 <= gain <= 1,
                                 f"{base}.overrides.roomMusicOverride.gain must be in [0, 1]")
+        decor = scene.get("decorLights")
+        if decor is not None:
+            field = f"{base}.decorLights"
+            require(isinstance(decor, dict) and {"title", "path"} <= set(decor) <= SCENE_DECOR_LIGHTS_FIELDS,
+                    f"{field} must have title and path, and only title, path, yardViewIDs and localizations")
+            require(
+                parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= SCENE_DECOR_LIGHTS_MINIMUM_APP,
+                f"{field} requires minimumAppVersion >= "
+                + ".".join(map(str, SCENE_DECOR_LIGHTS_MINIMUM_APP)),
+            )
+            # The bulbs are placed in one Room's coordinates.
+            require(room_id is not None, f"{field} needs the Scene to name its Room (roomID)")
+            require_text(decor.get("title"), f"{field}.title", SCENE_TITLE_MAX)
+            track_path = referenced_asset(base_dir, decor.get("path"), "decorLights.path")
+            require(PurePosixPath(track_path).suffix.lower() == ".ldec",
+                    f"{field}.path must be an .ldec light track")
+            require(0 < infos[track_path].file_size <= decor_lights_track.MAX_BYTES,
+                    f"{field}.path exceeds the {decor_lights_track.MAX_BYTES} byte light track budget")
+            try:
+                decor_lights_track.inspect(archive.read(infos[track_path]), room_id=room_id)
+            except decor_lights_track.TrackError as error:
+                raise ValidationError(f"{field}.path is not a light track for {room_id}: {error}") from error
+            yard_views = decor.get("yardViewIDs")
+            if yard_views is not None:
+                require(
+                    isinstance(yard_views, list)
+                    and 0 < len(yard_views) <= SCENE_DECOR_LIGHTS_MAX_YARD_VIEWS
+                    and all(valid_identifier(v) for v in yard_views)
+                    and len(set(yard_views)) == len(yard_views),
+                    f"{field}.yardViewIDs must be 1-{SCENE_DECOR_LIGHTS_MAX_YARD_VIEWS} distinct View IDs",
+                )
+            titles = decor.get("localizations")
+            if titles is not None:
+                require(isinstance(titles, dict) and len(titles) <= 32,
+                        f"{field}.localizations must map language tags to titles")
+                for language, label in titles.items():
+                    require(isinstance(language, str) and language, f"{field}.localizations has an invalid language")
+                    require_text(label, f"{field}.localizations.{language}", SCENE_TITLE_MAX)
 
     payload_files = set(infos) - {"locusplace.json"}
     unreferenced = sorted(payload_files - referenced_files)

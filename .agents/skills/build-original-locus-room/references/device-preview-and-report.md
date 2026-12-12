@@ -17,7 +17,7 @@ Simulator.
    `~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/<package-id>.locusplace`
    when Locus Studio is installed, else `~/LocusPreview/<package-id>.locusplace`
    (overridable via `LOCUS_PREVIEW_DIR`), then verify it with
-   `python3 tools/verify_mac_preview.py <dir>/<package-id>.locusplace --app-version <target-version>`
+   `python3 tools/verify_mac_preview.py --require-server <dir>/<package-id>.locusplace --app-version <target-version>`
    and confirm `RESULT: PASS` before handing off. Locus Studio
    (<https://enterlocus.com/locus-studio/>) previews it live on Mac, streams it
    to paired Apple Vision Pro headsets (**Imports → Preview from Mac** with the

@@ -148,6 +148,9 @@
           "$ref": "#/$defs/roomMusicOverride"
         }
       }
+    },
+    "decorLights": {
+      "$ref": "#/$defs/decorLights"
     }
   },
   "$defs": {
@@ -245,6 +248,46 @@
         "path": {
           "$ref": "#/$defs/relativePath",
           "description": "Package-relative audio file (.m4a, .aac, .mp3, .wav, .caf; <= 32 MiB) when mode is 'custom'."
+        }
+      }
+    },
+    "decorLights": {
+      "type": "object",
+      "description": "Lights the Scene hangs on its Room (App 1.7.1+): an LDEC v1 track drawn in the Room's own coordinates. Requires roomID and a package minimumAppVersion of 1.7.1 or later.",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "path"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "What the lights are called on their switch."
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Package-relative .ldec light track (<= 4 MiB), drawn on the Scene's roomID."
+        },
+        "yardViewIDs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "description": "Views whose ground the yard pieces stand on. Absent: the Scene's own viewID."
+        },
+        "localizations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "description": "Language-keyed titles."
         }
       }
     }
