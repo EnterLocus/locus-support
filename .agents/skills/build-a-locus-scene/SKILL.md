@@ -1,6 +1,6 @@
 ---
 name: build-a-locus-scene
-description: Plan, compose, validate, preview, and package Locus Scenes (`catalog/scenes/<scene-id>/scene.json` in `.locusplace` archives, Locus 1.7.0 / protocol 1.6.3+, expanded in Locus 2.0.0 / protocol 1.7.1) — pure-recipe Room + View pairings, Room Portal presets, fixed solar hours, sparse lighting/sky/cloud/weather/Sky Show overrides, Scene-attached Decor Lights (`LDEC v1`), custom seats, optional custom Room Music loops, and multi-Scene or combined packages with live Locus Studio preview. Excludes building 3D Room geometry (`build-original-locus-room`) or View skyboxes (`build-a-view`).
+description: Plan, compose, validate, preview, and package Locus Scenes (in `.locusplace` archives, Locus 1.7.0 / protocol 1.6.3+, expanded in Locus 2.0.0 / protocol 1.7.1) — pure-recipe Room + View pairings, Room Portal presets, fixed solar hours, sparse lighting/sky/cloud/weather overrides, built-in Drone Show staging and other Sky Shows, Scene-attached Decor Lights (`LDEC v1`), custom seats, optional custom Room Music loops, and multi-Scene or combined packages with live Locus Studio preview. Excludes building 3D Room geometry (`build-original-locus-room`) or View skyboxes (`build-a-view`).
 ---
 
 # Build a Locus Scene
@@ -148,6 +148,15 @@ Sky Shows and official-only custom choreography, read
 [Scene overrides reference](references/scene-overrides.md).
 See `examples/locusplace/weather-show-scene/` for a complete editable 2.0
 weather and Sky Show Scene package.
+
+## Stage a built-in Drone Show
+
+Use the [Drone Show settings and viewing checks](references/scene-overrides.md#compose-and-review-the-show)
+to frame Living Earth or Drone Fireworks from the starting seat. Public Scenes
+can select a program and set its placement, brightness and repeat behavior.
+If the brief calls for original formations or timed changes inside a show,
+explain that custom choreography cannot be imported. Keep any proposed
+storyboard separate from the playable Scene and identify what it actually plays.
 
 ## Decor Lights (`decorLights`, Locus 2.0.0+ / protocol `1.7.1`)
 
