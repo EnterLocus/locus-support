@@ -206,11 +206,12 @@ a Room without modifying the Room USDZ.
    cp -c /path/to/output/scene.my-sunset-study.locusplace "$PREVIEW_DIR/.scene.my-sunset-study.tmp" \
      || cp /path/to/output/scene.my-sunset-study.locusplace "$PREVIEW_DIR/.scene.my-sunset-study.tmp"
    mv -f "$PREVIEW_DIR/.scene.my-sunset-study.tmp" "$PREVIEW_DIR/scene.my-sunset-study.locusplace"
-   python3 tools/verify_mac_preview.py "$PREVIEW_DIR/scene.my-sunset-study.locusplace" \
+   python3 tools/verify_mac_preview.py --require-server "$PREVIEW_DIR/scene.my-sunset-study.locusplace" \
      --app-version 2.0.0
    ```
-   Confirm `RESULT: PASS` before reporting ready, then open [Locus Studio](https://enterlocus.com/locus-studio/) (or run
-   `python3 tools/locus_preview.py`) to live-stream to a paired Apple Vision Pro
+   Start sharing in [Locus Studio 1.1](https://enterlocus.com/locus-studio/) before the check.
+   If a dependency is unavailable in the built-in 2.0 catalog, include it in the archive.
+   Confirm `RESULT: PASS` before reporting ready for a paired Apple Vision Pro
    and test lighting, horizon yaw, custom seat eye height, and audio comfort in
    headset before sharing.
 

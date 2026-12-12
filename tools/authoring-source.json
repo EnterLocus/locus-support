@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "341f9a904b8b21570d5ecb4a981ef47b189e129b",
+  "sourceCommit": "6d671ceda50b5dd1051dc892bcfab51dc7bbeb61",
   "files": [
     {
       "source": "scripts/pack_locusplace.py",
@@ -17,12 +17,12 @@
     {
       "source": "scripts/locus_preview.py",
       "target": "tools/locus_preview.py",
-      "sourceSHA256": "ad2a2c13fae2a4dec6384c17baf8ef757ccbd9c20fa0b5017056eff3e336728d"
+      "sourceSHA256": "953942cb96e4173c64cd47583ff61158e0753ae42ad76fcb3dc487af63e70ede"
     },
     {
       "source": "scripts/verify_mac_preview.py",
       "target": "tools/verify_mac_preview.py",
-      "sourceSHA256": "5811d3800d1e52136bda890e86dea7a979ef12171950495d9713c0995c8cf40c"
+      "sourceSHA256": "6e123dbc5ab8aa4a526df612041e370accad52ab47c8e7fc5e33922179b6cf5a"
     },
     {
       "source": "scripts/black_hole_view.py",
@@ -143,6 +143,11 @@
       "source": "scripts/water_reflection_mask.py",
       "target": "tools/water_reflection_mask.py",
       "sourceSHA256": "daf1235187f493402a80274205ca2e0cf06762c68cfe9c4b09a1bfb210de11af"
+    },
+    {
+      "source": "scripts/water_shimmer_contract.py",
+      "target": "tools/water_shimmer_contract.py",
+      "sourceSHA256": "0da1f8000631dd09914963c9f6c00d47009671688fd84173eb6f87a246efd24d"
     },
     {
       "source": "scripts/view_ground_footprint.py",

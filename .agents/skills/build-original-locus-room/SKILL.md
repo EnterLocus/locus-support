@@ -265,7 +265,7 @@ when installed, else `~/LocusPreview/<package-id>.locusplace`; overridable via
 `LOCUS_PREVIEW_DIR`). **Never** use `ln -s` pointing outside the container
 (macOS App Sandbox blocks external symlinks with `EPERM`, causing Locus Studio
 to mark the preview card `invalid`). Immediately run
-`python3 tools/verify_mac_preview.py <dir>/<package-id>.locusplace --app-version <target-version>`
+`python3 tools/verify_mac_preview.py --require-server <dir>/<package-id>.locusplace --app-version <target-version>`
 and confirm `RESULT: PASS` before reporting the preview ready (verifies sandbox
 safety, ZIP CRC, Package-v2 validation against the target Locus version, and
 live Locus Studio / `locus_preview.py` pickup). Locus Studio

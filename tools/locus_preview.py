@@ -64,7 +64,7 @@ IGNORED_DIR_NAMES = {
 }
 DEFAULT_PREVIEW_DIR_ENV = "LOCUS_PREVIEW_DIR"
 DEFAULT_PREVIEW_DIR = Path.home() / "LocusPreview"
-DEFAULT_APP_VERSION = "99.0.0"
+DEFAULT_APP_VERSION = "2.0.0"
 DEFAULT_PIN_TTL_SECONDS = 600
 MAX_PIN_ATTEMPTS = 5
 MAX_PAIR_BODY_BYTES = 8_192
@@ -466,6 +466,7 @@ class PreviewArtifactRecord:
         self.thumbnail_bytes = thumbnail_bytes
         self.source_path = source_path
         self.fingerprint = fingerprint
+        self.source_sha256 = sha256_file(source_path) if status == "ready" and source_path.is_file() else None
 
     def manifest_entry(self) -> Dict[str, Any]:
         archive_path = None  # type: Optional[str]
@@ -645,7 +646,7 @@ class PreviewCatalogBuilder:
         digest = hashlib.sha256()
         if path.is_file():
             st = path.stat()
-            digest.update(f"F:{path.name}:{st.st_size}:{st.st_mtime_ns}\n".encode("utf-8"))
+            digest.update(f"F:{path.name}:{st.st_size}:{st.st_mtime_ns}:{st.st_ctime_ns}\n".encode("utf-8"))
             return digest.hexdigest()
         for root, dirs, files in os.walk(path, followlinks=False):
             dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d not in IGNORED_DIR_NAMES)
@@ -659,7 +660,7 @@ class PreviewCatalogBuilder:
                 except OSError:
                     continue
                 digest.update(
-                    f"E:{rel_root}/{fname}:{st.st_size}:{st.st_mtime_ns}\n".encode("utf-8")
+                    f"E:{rel_root}/{fname}:{st.st_size}:{st.st_mtime_ns}:{st.st_ctime_ns}\n".encode("utf-8")
                 )
         return digest.hexdigest()
 
@@ -1480,6 +1481,7 @@ class PreviewServerRuntime:
                 {
                     "itemID": rec.item_id,
                     "sourcePath": str(rec.source_path),
+                    "sourceSHA256": rec.source_sha256,
                     "sourceFileName": rec.source_path.name,
                     "kind": rec.kind,
                     "title": rec.title,

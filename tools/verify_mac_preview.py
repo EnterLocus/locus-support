@@ -58,7 +58,7 @@ STUDIO_DROP_DIR = STUDIO_RELEASE_CONTAINER / "Documents" / "LocusPreview"
 DEFAULT_SERVER_URL = "http://127.0.0.1:48420"
 DEFAULT_DEV_BUNDLE_ID = "com.enterlocus.locus.development"
 DEFAULT_SIM_CAP = 8
-FALLBACK_PUBLIC_APP_VERSION = "1.7.0"
+FALLBACK_PUBLIC_APP_VERSION = "2.0.0"
 
 
 def _repo_root() -> Optional[Path]:
@@ -142,7 +142,7 @@ def _is_inside_dir(path: Path, parent: Path) -> bool:
 
 def _is_in_preview_drop_folder(target: Path) -> bool:
     parent = target.parent
-    candidates = [STUDIO_DROP_DIR, Path.home() / "LocusPreview"]
+    candidates = [STUDIO_DROP_DIR, STUDIO_DEBUG_CONTAINER / "Documents" / "LocusPreview", Path.home() / "LocusPreview"]
     env_dir = os.environ.get("LOCUS_PREVIEW_DIR", "").strip()
     if env_dir:
         candidates.append(Path(env_dir).expanduser())
@@ -235,7 +235,7 @@ def _parse_supported_capabilities(repo_root: Path) -> Optional[Set[str]]:
     if not catalog_v2_swift.is_file():
         return None
     text = catalog_v2_swift.read_text(encoding="utf-8")
-    anchor = "static let supportedCapabilities"
+    anchor = "static let capabilities: Set<String>"
     start = text.find(anchor)
     if start < 0:
         return None
@@ -425,7 +425,7 @@ def _load_status_snapshot(
             continue
         if server_id and data.get("serverID") == server_id:
             return path, data
-        if matched_any is None:
+        if not server_id and matched_any is None:
             matched_any = (path, data)
     if matched_any is not None:
         return matched_any
@@ -435,16 +435,13 @@ def _load_status_snapshot(
 def _match_status_item(
     snapshot: Dict[str, Any], target: Path
 ) -> Optional[Dict[str, Any]]:
-    target_name = target.name
-    target_resolved = str(target.resolve())
-    target_raw = str(target.expanduser())
+    target_resolved = str(target.expanduser().resolve())
     items = snapshot.get("items") or []
     for item in items:
         if not isinstance(item, dict):
             continue
         src = str(item.get("sourcePath") or "")
-        fname = str(item.get("sourceFileName") or "")
-        if src in (target_resolved, target_raw) or (fname and fname == target_name):
+        if src and str(Path(src).expanduser().resolve()) == target_resolved:
             return item
     return None
 
@@ -459,7 +456,7 @@ def check_live_preview_server(
 ) -> Dict[str, Any]:
     """Stage 3: confirm running Locus Studio / locus_preview.py scanned the file as ready."""
     health = _fetch_server_health(server_url)
-    if health is None and status_file is None:
+    if health is None and (require_server or status_file is None):
         if require_server:
             return {
                 "status": "fail",
@@ -474,9 +471,15 @@ def check_live_preview_server(
 
     server_id = str(health.get("serverID")) if isinstance(health, dict) and health.get("serverID") else None
     server_name = str(health.get("serverName")) if isinstance(health, dict) and health.get("serverName") else "Local Preview"
+    if require_server and not server_id:
+        return {"status": "fail", "serverURL": server_url, "error": "No server identity in preview health response."}
     resolved = target.expanduser().resolve()
     expected_bytes = resolved.stat().st_size if resolved.is_file() else None
 
+    try:
+        expected_sha = locus_preview.sha256_file(resolved) if expected_bytes is not None else None
+    except OSError as error:
+        return {"status": "fail", "serverURL": server_url, "error": str(error)}
     deadline = time.monotonic() + max(0.0, wait_seconds)
     last_item = None  # type: Optional[Dict[str, Any]]
     last_snapshot_path = None  # type: Optional[Path]
@@ -490,7 +493,9 @@ def check_live_preview_server(
                 last_item = item
                 item_status = str(item.get("status") or "")
                 item_bytes = item.get("byteCount")
-                if item_status == "invalid":
+                if item_status == "invalid" and not (
+                    expected_sha and item.get("sourceSHA256") and item["sourceSHA256"] != expected_sha
+                ):
                     return {
                         "status": "fail",
                         "serverURL": server_url,
@@ -502,7 +507,11 @@ def check_live_preview_server(
                             f"{item.get('validationError') or 'invalid preview item'}"
                         ),
                     }
-                if item_status == "ready" and (
+                # An atomic replacement can have the same name and size. Wait
+                # until the server publishes the bytes we actually checked.
+                if expected_sha and item.get("sourceSHA256") != expected_sha:
+                    last_item = dict(item, mismatch=True)
+                elif item_status == "ready" and (
                     expected_bytes is None or item_bytes == expected_bytes
                 ):
                     return {
@@ -520,17 +529,20 @@ def check_live_preview_server(
 
     if last_snapshot_path is None:
         return {
-            "status": "warn",
+            "status": "fail" if require_server else "warn",
             "serverURL": server_url,
             "serverName": server_name,
-            "note": (
-                f"{server_name} is reachable at {server_url}, but has not written published-status.json yet "
+            "error" if require_server else "note": (
+                f"No matching published-status.json for {server_name} at {server_url} "
                 "(older Locus Studio build without Swift server-side validation; rebuild/update Locus Studio "
                 "or run with --simulator for full Swift verification)."
             ),
         }
 
     if last_item is not None:
+        if last_item.get("mismatch"):
+            return {"status": "fail", "serverURL": server_url, "statusFile": str(last_snapshot_path),
+                    "error": f"{server_name} has not confirmed the current SHA-256 of {target.name}. Check for stale content or update Studio to 1.1."}
         return {
             "status": "fail",
             "serverURL": server_url,
@@ -813,8 +825,12 @@ def verify_target(
     )
     stages["packageValidation"] = s2
 
-    should_check_server = check_server if check_server is not None else _is_in_preview_drop_folder(target)
-    if should_check_server:
+    # A handoff in a live drop folder must not pass when the listener is
+    # absent. Explicit --no-check-server remains available for offline checks.
+    in_drop_folder = _is_in_preview_drop_folder(target)
+    should_check_server = check_server if check_server is not None else in_drop_folder
+    require_server = require_server or (should_check_server and in_drop_folder)
+    if require_server or should_check_server:
         s3 = check_live_preview_server(
             target,
             server_url=server_url,

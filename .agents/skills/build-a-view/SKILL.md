@@ -108,7 +108,7 @@ under `tools/` are CLIs versus importable Python helpers.
   when Locus Studio is installed, else `~/LocusPreview/<view-id>.locusplace`
   (overridable via `LOCUS_PREVIEW_DIR`), and immediately verify the dropped file:
   ```sh
-  python3 tools/verify_mac_preview.py <dir>/<view-id>.locusplace --app-version <target-version>
+  python3 tools/verify_mac_preview.py --require-server <dir>/<view-id>.locusplace --app-version <target-version>
   ```
   Confirm `RESULT: PASS` before telling the creator it is ready to open on Apple
   Vision Pro (checks sandbox symlink safety, ZIP integrity, target app-version
