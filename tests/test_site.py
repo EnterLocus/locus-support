@@ -1391,7 +1391,10 @@ class PublicSiteTests(unittest.TestCase):
     def test_released_1_4_4_has_compact_entry_and_connected_article(self):
         homepage = (ROOT / "index.html").read_text()
         self.assertIn('href="./whats-new/2-0-0/"', homepage)
-        self.assertIn("New in Locus 2.0.0", homepage)
+        self.assertIn(">Coming in Locus 2.0.0 <span", homepage)
+        self.assertNotIn(">New in Locus 2.0.0 <span", homepage)
+        studio = (ROOT / "locus-studio/index.html").read_text()
+        self.assertIn("New exports require Locus 2.0 or later on Apple Vision Pro.", studio.split('<nav class="tutorial-toc"', 1)[0])
         archive = (ROOT / "whats-new/index.html").read_text()
         self.assertIn("Locus 2.0.0 · Latest", archive)
         self.assertLess(archive.index('href="./1-4-4/"'), archive.index('href="./1-4-3/"'))
