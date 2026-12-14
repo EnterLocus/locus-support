@@ -170,18 +170,25 @@ folder when installed, else `~/LocusPreview/` (overridable via
 ```sh
 STUDIO_DIR="$HOME/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview"
 PREVIEW_DIR="${LOCUS_PREVIEW_DIR:-$([ -d "$STUDIO_DIR" ] && echo "$STUDIO_DIR" || echo "$HOME/LocusPreview")}"
-mkdir -p "$PREVIEW_DIR"
-cp -c /absolute/path/to/MyRoom.locusplace "$PREVIEW_DIR/.<package-id>.tmp" \
-  || cp /absolute/path/to/MyRoom.locusplace "$PREVIEW_DIR/.<package-id>.tmp"
-mv -f "$PREVIEW_DIR/.<package-id>.tmp" "$PREVIEW_DIR/<package-id>.locusplace"
-python3 tools/verify_mac_preview.py --require-server "$PREVIEW_DIR/<package-id>.locusplace" \
-  --app-version <target-version>
+# The agent supplies ARCHIVE, PACKAGE_ID and APP_VERSION from the checked build.
+(
+  set -eu
+  : "${APP_VERSION:?}" "${ARCHIVE:?}" "${PACKAGE_ID:?}"
+  mkdir -p "$PREVIEW_DIR"
+  dest="$PREVIEW_DIR/$PACKAGE_ID.locusplace"
+  tmp=$(mktemp "$PREVIEW_DIR/.room.XXXXXXXX")
+  trap 'rm -f "$tmp"' EXIT
+  cp -c "$ARCHIVE" "$tmp" || cp "$ARCHIVE" "$tmp"
+  mv -f "$tmp" "$dest"
+  python3 tools/verify_mac_preview.py --require-server "$dest" --app-version "$APP_VERSION"
+)
 ```
 
 Confirm `verify_mac_preview.py` prints `RESULT: PASS` before reporting ready. On APFS (macOS), `cp -c` is an instant zero-copy clone (0 extra disk space)
 that stays 100% readable inside Locus Studio's App Sandbox (falling back to
-`cp` on non-APFS volumes), and renaming `.tmp` into place prevents half-written
+`cp` on non-APFS volumes), and renaming the temporary file into place prevents half-written
 `invalid` cards. Keep editable Blender files and canonical archives in the
 creator's own project directory; the preview drop folder is purely disposable
 staging, and Locus Studio writes creator markup rounds back to
-`"$PREVIEW_DIR/_feedback/<package-id>/latest.json"`.
+`"$PREVIEW_DIR/_feedback/<room-id>/latest.json"`. Use the ID in
+`contents.spaceIDs` and follow `feedbackJSON` from that directory.
