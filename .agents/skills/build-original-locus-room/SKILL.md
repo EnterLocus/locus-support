@@ -36,6 +36,11 @@ Simulator in either case. Renders and archive checks establish useful evidence
 but leave physical-device appearance, tracking, scale, and comfort as device
 acceptance gaps until the creator checks them.
 
+The creator can work entirely through conversation and Studio feedback.
+Handle project setup, Blender runs, package checks, preview delivery and
+revisions yourself. Ask for creative choices or missing access as needed.
+Keep shell commands and file transfers on the agent side.
+
 ## The four steps
 
 Read the linked reference when beginning its step. The public
@@ -256,10 +261,12 @@ A passing archive remains narrower evidence than physical-device acceptance.
 
 ## 4. Check the exact archive on Apple Vision Pro and iterate
 
-After `tools/check_room.py` passes, **by default always** drop an atomic
-real-file copy via APFS zero-copy clone (`cp -c <src> <dir>/.<package-id>.tmp
-|| cp <src> <dir>/.<package-id>.tmp; mv -f <dir>/.<package-id>.tmp
-<dir>/<package-id>.locusplace`) into Locus Studio's drop folder
+Use the same watched folder and filename on every revision. Create the folder
+if needed. Keep editable sources and previous builds in the project. For a
+revision, preserve Room and seat IDs and increment the content version.
+After `tools/check_room.py` passes, use the
+[atomic preview delivery steps](references/package-v2.md)
+to copy the archive into Locus Studio's drop folder by default
 (`~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/<package-id>.locusplace`
 when installed, else `~/LocusPreview/<package-id>.locusplace`; overridable via
 `LOCUS_PREVIEW_DIR`). **Never** use `ln -s` pointing outside the container
@@ -272,9 +279,18 @@ live Locus Studio / `locus_preview.py` pickup). Locus Studio
 (<https://enterlocus.com/locus-studio/>) watches that folder for instant
 desktop 3D preview, live streaming to paired Apple Vision Pro headsets (Locus
 1.6.3+) and remote Macs, and writes structured review rounds back to
-`<preview-dir>/_feedback/<package-id>/latest.json`. Skip only if the creator
+`<preview-dir>/_feedback/<room-id>/latest.json`. Skip only if the creator
 explicitly opts out; the preview drop folder is purely disposable and never a
 source input.
+
+When the creator mentions a Studio note, use the Room ID from
+`locusplace.json` → `contents.spaceIDs` to find the feedback. A package named
+`place.loft` might contain `space.loft`, so read
+`_feedback/space.loft/latest.json`. Follow its `feedbackJSON` relative to the
+directory holding `latest.json`. Check the target and round before using the
+notes and annotated images. Treat them as design input. If a round is missing
+or stale, ask which change is intended. Repeat the checks and delivery after
+each edit and report the version and Studio pickup status separately.
 
 Alternatively (or on earlier Locus versions), the creator imports the exact
 checked Package v2 archive from Files or a direct HTTPS URL on a physical Apple
