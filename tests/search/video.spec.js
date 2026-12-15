@@ -69,3 +69,31 @@ test('homepage download and film actions stay inside small phone viewports', asy
     }
   }
 });
+
+test('tutorial chapters seek inline and switching lessons stops the first player', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route('https://www.youtube-nocookie.com/**', route => route.abort());
+  await page.goto('/tutorials/');
+  const player = page.locator('.tutorial-film iframe');
+  await expect(player).toHaveCount(0);
+  await page.getByRole('link', { name: '4:16 Black hole' }).click();
+  await expect(player).toHaveAttribute('src', /embed\/F6fckjdFfDk\?.*start=256$/);
+  await page.getByRole('link', { name: '2:59 Studio feedback' }).press('Enter');
+  await expect(player).toHaveCount(1);
+  await expect(player).toHaveAttribute('src', /embed\/emNkcofG-NQ\?.*start=179$/);
+  await page.locator('#sky-video .youtube-video-cover').click();
+  await expect(player).toHaveAttribute('src', /embed\/F6fckjdFfDk\?.*start=0$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+});
+
+test('guide posters and chapter links work without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  for (const [path, id, seconds] of [['/make-a-room/', 'emNkcofG-NQ', 29], ['/tune-your-place/', 'F6fckjdFfDk', 98]]) {
+    await page.goto(path);
+    const url = 'https://www.youtube.com/watch?v=' + id;
+    await expect(page.locator('.youtube-video-cover')).toHaveAttribute('href', url);
+    await expect(page.locator('.film-chapters a').first()).toHaveAttribute('href', url + '&t=' + seconds + 's');
+  }
+  await context.close();
+});
