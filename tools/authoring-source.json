@@ -57,7 +57,7 @@
     {
       "source": "scripts/decor_lights.py",
       "target": "tools/decor_lights.py",
-      "sourceSHA256": "a4bd62996e44bff985f2bdd4ded52ca9681ed59ee411beb7c97ca51fe4fb8a9f"
+      "sourceSHA256": "28e339dc9f5e5a9c97f4e1b164b34e5c1566e6539a05bdea85c45e2ef39e5326"
     },
     {
       "source": "scripts/decor_lights_track.py",

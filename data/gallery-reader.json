@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
-  "appVersion": "1.7.0",
+  "appVersion": "2.0.0",
   "minimumOSVersion": "27.0.0",
-  "readerSource": "visionos-v1.7.0-build-1",
+  "readerSource": "visionos-v2.0.0-build-3",
   "capabilities": [
     "locus.view.media.v1",
     "locus.view.media.day-night.v1",
@@ -83,7 +83,12 @@
     "locus.view.cloud-sea.v1",
     "locus.room.repeatable-modules.v1",
     "locus.room.atmospheric-mist.v1",
-    "locus.room.luminaire-linked-ambient-animation.v1"
+    "locus.room.luminaire-linked-ambient-animation.v1",
+    "locus.view.midground.atmospheric-mist.v1",
+    "locus.view.midground.sun-shadow-map.v1",
+    "locus.view.midground.shadow-casters.v1",
+    "locus.view.water.shimmer.v1",
+    "locus.view.sky-mask.v1"
   ],
   "animatedViewCapabilities": [
     "locus.view.media.v1",
@@ -106,7 +111,8 @@
     "locus.view.water.surf.v1",
     "locus.view.midground.flowing-water.v1",
     "locus.view.ambient-animations.v1",
-    "locus.view.cloud-sea.v1"
+    "locus.view.cloud-sea.v1",
+    "locus.view.water.shimmer.v1"
   ],
   "builtIns": [
     {

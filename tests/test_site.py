@@ -1224,14 +1224,21 @@ class PublicSiteTests(unittest.TestCase):
         homepage = (ROOT / "index.html").read_text()
         for phrase in [
             'id="locus-2"',
-            "Coming in Locus 2.0.0",
-            "currently in App Review",
+            "New in Locus 2.0.0",
+            "Available now on the App Store for Apple Vision Pro.",
+            "What’s new in 2.0.0",
             "./assets/promo/locus-2.0-rain-poster.jpg",
             "./tune-your-place/#weather",
             "./scenes/#surprise-me",
             "./faq/#shareplay-rooms",
         ]:
             self.assertIn(phrase, homepage)
+        self.assertNotIn("App Review", homepage)
+        studio = (ROOT / "locus-studio/index.html").read_text()
+        self.assertIn("New exports require Locus 2.0 or later on Apple Vision Pro.", studio.split('<nav class="tutorial-toc"', 1)[0])
+        article = (ROOT / "whats-new/2-0-0/index.html").read_text()
+        self.assertIn("Available now", article)
+        self.assertNotIn("App Review", article)
 
         tune = (ROOT / "tune-your-place/index.html").read_text()
         for phrase in [
