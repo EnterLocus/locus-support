@@ -541,7 +541,7 @@ SHA-256 values are pinned in `data/external-assets.json`.
 
 ## Locus 1.7.0 YouTube 4K masters and Scenes poster — December 6, 2026
 
-- Homepage `Watch the film` links to the 4K real Apple Vision Pro YouTube master `dcDC2-QCoPQ` (`https://www.youtube.com/watch?v=dcDC2-QCoPQ`, `01-rebuilt-rooms.mp4`, SHA-256 `1c68f45e43a62aafa3806eaf75645980ed94da77bdc2f66e3e35bbdb4b41e456`).
+- Homepage `Watch the film` and `whats-new/2-0-0/` link to the public 4K YouTube film `L8g8J1L1qoc` (`https://www.youtube.com/watch?v=L8g8J1L1qoc`, *A Moment Away*, `A-Moment-Away-4K.mp4`, SHA-256 `d5efdb320f568ac4608bc66061049ab699494f835edb7a3ac31389c4e3787555`). The earlier 1.7 real Apple Vision Pro YouTube master remains at `dcDC2-QCoPQ`.
 - `whats-new/1-7-0/` embeds the 4K Apple Vision Pro Simulator 1.7.0 film `hVtAMKOGhj0` (`https://www.youtube.com/watch?v=hVtAMKOGhj0`, `03-new-scenes.mp4`, SHA-256 `88225daf97771d243e61015e53f4ce8ab224976a65bf1de5b2996ee76c2c0962`) with text-free poster `assets/promo/locus-1.7-scenes-poster.jpg` (1920 × 1080 JPEG, SHA-256 `a6d88594a0e3ea513f5db5daa2a4174b4803bd7a51b0f92661c8906af49fc2a9`).
 
 ## Locus 2.0.0 What's New poster — December 11, 2026
