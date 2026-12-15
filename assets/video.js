@@ -1,15 +1,21 @@
 // Load only visible films. Keep native player controls and direct watch links
 // available when the browser or an extension prevents autoplay.
-function loadVideo(link, focus = false) {
+let activeTutorial;
+
+function loadVideo(link, focus = false, start = 0) {
   if (!link.isConnected) return;
   const id = link.dataset.youtubeId;
   if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
   const iframe = document.createElement('iframe');
-  iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${id}`;
+  const tutorial = link.closest('.tutorial-film');
+  iframe.src = tutorial
+    ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&start=${start}`
+    : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${id}`;
   iframe.title = link.getAttribute('aria-label');
   iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   iframe.allowFullscreen = true;
   iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  if (tutorial) activeTutorial = { iframe, link };
   link.replaceWith(iframe);
   if (focus) iframe.focus();
 }
@@ -23,12 +29,19 @@ const observer = 'IntersectionObserver' in window ? new IntersectionObserver(ent
 }, { threshold: 0.25 }) : null;
 
 for (const link of document.querySelectorAll('a[data-youtube-id]')) {
-  observer?.observe(link);
-  link.addEventListener('click', event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (!/^[A-Za-z0-9_-]{11}$/.test(link.dataset.youtubeId)) return;
-    event.preventDefault();
-    observer?.unobserve(link);
-    loadVideo(link, true);
-  });
+  // Narrated tutorials start on demand. Keep only one lesson playing at a time.
+  const film = link.closest('.tutorial-film');
+  if (!film) observer?.observe(link);
+  const triggers = film ? [link, ...film.querySelectorAll('.film-chapters a')] : [link];
+  for (const trigger of triggers) {
+    trigger.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!/^[A-Za-z0-9_-]{11}$/.test(link.dataset.youtubeId)) return;
+      event.preventDefault();
+      if (film && activeTutorial) activeTutorial.iframe.replaceWith(activeTutorial.link);
+      observer?.unobserve(link);
+      const start = parseInt(new URL(trigger.href).searchParams.get('t'), 10) || 0;
+      loadVideo(link, true, start);
+    });
+  }
 }
