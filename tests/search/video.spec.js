@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const releases = [
+  ['/whats-new/2-0-0/', 'L8g8J1L1qoc'],
   ['/whats-new/1-7-0/', 'hVtAMKOGhj0'],
   ['/whats-new/1-4-0/', 'ZSZR2hGGOCk'],
   ['/whats-new/1-3-0/', 'bahHCqyB9M4'],
@@ -15,7 +16,7 @@ test('homepage offers an explicit film action without starting an embedded playe
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const link = page.getByRole('link', { name: 'Play Locus promotional video', exact: true });
-  await expect(link).toHaveAttribute('href', 'https://www.youtube.com/watch?v=dcDC2-QCoPQ');
+  await expect(link).toHaveAttribute('href', 'https://www.youtube.com/watch?v=L8g8J1L1qoc');
   await expect(page.locator('iframe')).toHaveCount(0);
   await expect(page.locator('video')).toHaveCount(0);
 });
@@ -50,7 +51,7 @@ test('without JavaScript, posters remain direct YouTube links', async ({ browser
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4186/');
-  await expect(page.getByRole('link', { name: 'Play Locus promotional video', exact: true })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=dcDC2-QCoPQ');
+  await expect(page.getByRole('link', { name: 'Play Locus promotional video', exact: true })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=L8g8J1L1qoc');
   await expect(page.locator('iframe')).toHaveCount(0);
   await context.close();
 });
