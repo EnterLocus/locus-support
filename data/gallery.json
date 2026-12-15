@@ -1,8 +1,1969 @@
 {
   "formatVersion": 1,
-  "appVersion": "1.7.0",
-  "catalogGeneration": "af8fbcfe-b08d-4f3d-aa9d-eeea442be870",
+  "appVersion": "2.0.0",
+  "catalogGeneration": "e9182ae6-6581-4f8e-a69a-7d3a34d7917b",
   "places": [
+    {
+      "id": "destination.misty-redwood-grove",
+      "slug": "misty-redwood-grove",
+      "type": "view",
+      "title": "Misty Redwood Grove",
+      "description": "Towering coastal redwoods, mossy Pacific Northwest ferns, and shifting forest mist across a full 24-hour cycle with real-time tree shadows and woodland birdsong.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-8ae2c8fa4960d8591f0b9d34444b72e074f86d9cbfcb5f07adaa2efdf65960e1.jpg",
+        "width": 1024,
+        "height": 512,
+        "sha256": "8ae2c8fa4960d8591f0b9d34444b72e074f86d9cbfcb5f07adaa2efdf65960e1"
+      },
+      "access": "supporter",
+      "animated": true,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": false,
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.0.0",
+      "addedAt": "2026-12-11T00:04:00Z",
+      "updatedAt": "2026-12-11T00:04:00Z",
+      "searchTerms": [
+        "Redwood",
+        "Forest",
+        "Mist",
+        "Fog",
+        "Trees",
+        "Woods",
+        "Pacific Northwest",
+        "Nature",
+        "Day & Night"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Nebeliger Mammutbaumwald",
+          "description": "Hohe Küstenmammutbäume, moosige Farne und ziehender Waldnebel im pazifischen Nordwesten mit Echtzeit-Baumschatten und Vogelgesang im 24-Stunden-Zyklus.",
+          "searchTerms": [
+            "Redwood",
+            "Forest",
+            "Mist",
+            "Fog",
+            "Trees",
+            "Woods",
+            "Pacific Northwest",
+            "Nature",
+            "Day & Night"
+          ]
+        },
+        "en": {
+          "title": "Misty Redwood Grove",
+          "description": "Towering coastal redwoods, mossy Pacific Northwest ferns, and shifting forest mist across a full 24-hour cycle with real-time tree shadows and woodland birdsong.",
+          "searchTerms": [
+            "Redwood",
+            "Forest",
+            "Mist",
+            "Fog",
+            "Trees",
+            "Woods",
+            "Pacific Northwest",
+            "Nature",
+            "Day & Night"
+          ]
+        },
+        "es": {
+          "title": "Bosque de secuoyas entre niebla",
+          "description": "Imponentes secuoyas costeras, helechos cubiertos de musgo y niebla cambiante del Pacífico Noroeste, con sombras de árboles en tiempo real y cantos de aves durante un ciclo de 24 horas.",
+          "searchTerms": [
+            "Redwood",
+            "Forest",
+            "Mist",
+            "Fog",
+            "Trees",
+            "Woods",
+            "Pacific Northwest",
+            "Nature",
+            "Day & Night"
+          ]
+        },
+        "fr": {
+          "title": "Forêt de séquoias brumeuse",
+          "description": "Immenses séquoias côtiers, fougères moussues et brume forestière du Nord-Ouest Pacifique, animés par des ombres d'arbres en temps réel et des chants d'oiseaux sur 24 heures.",
+          "searchTerms": [
+            "Redwood",
+            "Forest",
+            "Mist",
+            "Fog",
+            "Trees",
+            "Woods",
+            "Pacific Northwest",
+            "Nature",
+            "Day & Night"
+          ]
+        },
+        "ja": {
+          "title": "霧のレッドウッドの森",
+          "description": "太平洋岸北西部のそびえ立つレッドウッドと苔むしたシダの森。漂う霧と時間とともに移ろう木漏れ日・樹影、森の鳥のさえずりを24時間楽しめます。",
+          "searchTerms": [
+            "Redwood",
+            "Forest",
+            "Mist",
+            "Fog",
+            "Trees",
+            "Woods",
+            "Pacific Northwest",
+            "Nature",
+            "Day & Night"
+          ]
+        },
+        "ko": {
+          "title": "안개 낀 레드우드 숲",
+          "description": "태평양 북서부의 우뚝 솟은 해안 레드우드와 이끼 낀 고사리 숲. 흐르는 안개와 24시간 태양에 따라 움직이는 나무 그림자, 숲속 새소리를 담았습니다.",
+          "searchTerms": [
+            "Redwood",
+            "Forest",
+            "Mist",
+            "Fog",
+            "Trees",
+            "Woods",
+            "Pacific Northwest",
+            "Nature",
+            "Day & Night"
+          ]
+        },
+        "zh-Hans": {
+          "title": "雾林红杉",
+          "description": "置身太平洋西北岸高耸入云的海岸红杉与苔藓蕨林间，看薄雾缭绕、树影随 24 小时日光缓缓流转，耳畔回响林间鸟鸣。",
+          "searchTerms": [
+            "Redwood",
+            "Forest",
+            "Mist",
+            "Fog",
+            "Trees",
+            "Woods",
+            "Pacific Northwest",
+            "Nature",
+            "Day & Night"
+          ]
+        },
+        "zh-Hant": {
+          "title": "霧林紅杉",
+          "description": "置身太平洋西北岸高聳入雲的海岸紅杉與苔蘚蕨林間，看薄霧繚繞、樹影隨 24 小時日光緩緩流轉，耳畔迴響林間鳥鳴。",
+          "searchTerms": [
+            "Redwood",
+            "Forest",
+            "Mist",
+            "Fog",
+            "Trees",
+            "Woods",
+            "Pacific Northwest",
+            "Nature",
+            "Day & Night"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.coral-atoll-above-clouds",
+      "slug": "coral-atoll-above-clouds",
+      "type": "view",
+      "title": "Coral Atoll Above Clouds",
+      "description": "Soaring high above luminous turquoise coral lagoons, sweeping white sandbars, and palm-fringed motu islets surrounded by deep Pacific blue, with 3D cumulus clouds drifting below under a 24-hour tropical sky.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-c12f9d81034e7801b7e4703b21dc774346cab4fa36697ef186f5f61c48ad955d.jpg",
+        "width": 1280,
+        "height": 640,
+        "sha256": "c12f9d81034e7801b7e4703b21dc774346cab4fa36697ef186f5f61c48ad955d"
+      },
+      "access": "supporter",
+      "animated": true,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "OpenAI GPT Image 2.5 Sunburst",
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.0.2",
+      "addedAt": "2026-12-10T16:45:00Z",
+      "updatedAt": "2026-12-10T16:45:00Z",
+      "searchTerms": [
+        "Coral",
+        "Atoll",
+        "Lagoon",
+        "Ocean",
+        "Tropical",
+        "Clouds",
+        "Above Clouds",
+        "Aerial",
+        "Day & Night"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Korallenatoll über den Wolken",
+          "description": "Hoch über leuchtend türkisfarbenen Korallenlagunen, weißen Sandbänken und tropischen Inselchen schwebend, während 3D-Kumuluswolken unter Ihnen vorbeiziehen.",
+          "searchTerms": [
+            "Coral",
+            "Atoll",
+            "Lagoon",
+            "Ocean",
+            "Tropical",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "en": {
+          "title": "Coral Atoll Above Clouds",
+          "description": "Soaring high above luminous turquoise coral lagoons, sweeping white sandbars, and palm-fringed motu islets surrounded by deep Pacific blue, with 3D cumulus clouds drifting below under a 24-hour tropical sky.",
+          "searchTerms": [
+            "Coral",
+            "Atoll",
+            "Lagoon",
+            "Ocean",
+            "Tropical",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "es": {
+          "title": "Atolón de coral sobre las nubes",
+          "description": "Suspendido sobre luminosas lagunas de coral turquesa, bancos de arena blanca e islotes tropicales, con nubes cúmulos 3D flotando debajo bajo un cielo de 24 horas.",
+          "searchTerms": [
+            "Coral",
+            "Atoll",
+            "Lagoon",
+            "Ocean",
+            "Tropical",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "fr": {
+          "title": "Atoll corallien au-dessus des nuages",
+          "description": "Suspendu haut au-dessus de lagons turquoise, de bancs de sable blanc et d'îlots tropicaux, avec des cumulus 3D dérivant sous vos pieds sous un ciel de 24 heures.",
+          "searchTerms": [
+            "Coral",
+            "Atoll",
+            "Lagoon",
+            "Ocean",
+            "Tropical",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ja": {
+          "title": "雲の上のサンゴ環礁",
+          "description": "透き通るターコイズブルーのサンゴ礁と白い砂州をはるか上空から見下ろし、足元を漂う3Dの雲越しに南国の昼夜を楽しめます。",
+          "searchTerms": [
+            "Coral",
+            "Atoll",
+            "Lagoon",
+            "Ocean",
+            "Tropical",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ko": {
+          "title": "구름 위 산호 환초",
+          "description": "투명한 에메랄드빛 산호 라군과 하얀 모래톱 상공에 떠서, 발아래 흐르는 3D 구름 너머로 열대 바다의 낮과 밤을 감상합니다.",
+          "searchTerms": [
+            "Coral",
+            "Atoll",
+            "Lagoon",
+            "Ocean",
+            "Tropical",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hans": {
+          "title": "云端珊瑚环礁",
+          "description": "悬浮在澄澈松石绿珊瑚潟湖、弯月白沙洲与碧蓝深海高空，透过脚下漂浮的 3D 积云俯瞰热带环礁的日夜光影流转。",
+          "searchTerms": [
+            "Coral",
+            "Atoll",
+            "Lagoon",
+            "Ocean",
+            "Tropical",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hant": {
+          "title": "雲端珊瑚環礁",
+          "description": "懸浮在澄澈松石綠珊瑚潟湖、彎月白沙洲與碧藍深海高空，透過腳下漂浮的 3D 積雲俯瞰熱帶環礁的日夜光影流轉。",
+          "searchTerms": [
+            "Coral",
+            "Atoll",
+            "Lagoon",
+            "Ocean",
+            "Tropical",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.red-rock-canyon-above-clouds",
+      "slug": "red-rock-canyon-above-clouds",
+      "type": "view",
+      "title": "Red Rock Canyon Above Clouds",
+      "description": "Soaring high above monumental red-rock canyon walls and a winding emerald river bend, with 3D cumulus clouds drifting below under a 24-hour desert sky.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-773d8e7c3719b95a7ce939341a950ff2647da8f1593c43d406daefab5219cf03.jpg",
+        "width": 1280,
+        "height": 640,
+        "sha256": "773d8e7c3719b95a7ce939341a950ff2647da8f1593c43d406daefab5219cf03"
+      },
+      "access": "free",
+      "animated": true,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "OpenAI GPT Image 2.5 Sunburst",
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.1.2",
+      "addedAt": "2026-12-08T05:25:00Z",
+      "updatedAt": "2026-12-10T16:45:00Z",
+      "searchTerms": [
+        "Canyon",
+        "Red Rock",
+        "Desert",
+        "River",
+        "Clouds",
+        "Above Clouds",
+        "Aerial",
+        "Day & Night"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Red-Rock-Canyon über den Wolken",
+          "description": "Hoch über monumentalen roten Felswänden und einem smaragdgrünen Flussbogen, mit 3D-Wolken unter Ihnen im 24-Stunden-Wüstenhimmel.",
+          "searchTerms": [
+            "Canyon",
+            "Red Rock",
+            "Desert",
+            "River",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "en": {
+          "title": "Red Rock Canyon Above Clouds",
+          "description": "Soaring high above monumental red-rock canyon walls and a winding emerald river bend, with 3D cumulus clouds drifting below under a 24-hour desert sky.",
+          "searchTerms": [
+            "Canyon",
+            "Red Rock",
+            "Desert",
+            "River",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "es": {
+          "title": "Cañón rojo sobre las nubes",
+          "description": "Suspendido sobre monumentales paredes de roca roja y un río esmeralda serpenteante, con nubes 3D flotando bajo un cielo desértico de 24 horas.",
+          "searchTerms": [
+            "Canyon",
+            "Red Rock",
+            "Desert",
+            "River",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "fr": {
+          "title": "Canyon rouge au-dessus des nuages",
+          "description": "Suspendu au-dessus d’un canyon de grès rouge et d’un méandre émeraude, avec des nuages 3D dérivant sous un ciel désertique de 24 heures.",
+          "searchTerms": [
+            "Canyon",
+            "Red Rock",
+            "Desert",
+            "River",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ja": {
+          "title": "雲上のレッドロック渓谷",
+          "description": "壮大な赤岩の渓谷と蛇行するエメラルドの川の上空に浮かび、足元を流れる3Dの雲越しに24時間移ろう砂漠の空を楽しめます。",
+          "searchTerms": [
+            "Canyon",
+            "Red Rock",
+            "Desert",
+            "River",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ko": {
+          "title": "구름 위 붉은 암석 협곡",
+          "description": "웅장한 붉은 암석 협곡과 굽이치는 에메랄드빛 강 상공에 떠서, 발아래 흐르는 3D 구름 너머로 24시간 사막 하늘의 변화를 감상합니다.",
+          "searchTerms": [
+            "Canyon",
+            "Red Rock",
+            "Desert",
+            "River",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hans": {
+          "title": "云端红岩峡谷",
+          "description": "悬浮于科罗拉多高原红岩峡谷与蜿蜒翡翠河曲高空，透过脚下飘动的 3D 立体积云俯瞰赭红层岩的 24 小时日夜光影。",
+          "searchTerms": [
+            "Canyon",
+            "Red Rock",
+            "Desert",
+            "River",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hant": {
+          "title": "雲端紅岩峽谷",
+          "description": "懸浮於科羅拉多高原紅岩峽谷與蜿蜒翡翠河曲高空，透過腳下飄動的 3D 立體積雲俯瞰赭紅層岩的 24 小時日夜光影。",
+          "searchTerms": [
+            "Canyon",
+            "Red Rock",
+            "Desert",
+            "River",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.night-metropolis-above-clouds",
+      "slug": "night-metropolis-above-clouds",
+      "type": "view",
+      "title": "Night Metropolis Above Clouds",
+      "description": "Soaring 1,200 meters above a sprawling coastal megacity of glass skyscrapers, cable-stayed suspension bridges, and glowing bay avenues, with 3D cumulus clouds drifting below through a full 24-hour cycle from sunlit daylight to a glittering midnight skyline.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-63f62f9666cf9cf58ed133450b02dcc906ecc965f4f567fa4f76d2674c534884.jpg",
+        "width": 1280,
+        "height": 640,
+        "sha256": "63f62f9666cf9cf58ed133450b02dcc906ecc965f4f567fa4f76d2674c534884"
+      },
+      "access": "supporter",
+      "animated": true,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "Google Gemini Nano Banana 3",
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "2.0.1",
+      "addedAt": "2026-12-09T17:10:00Z",
+      "updatedAt": "2026-12-09T18:20:00Z",
+      "searchTerms": [
+        "City",
+        "Metropolis",
+        "Skyline",
+        "Skyscrapers",
+        "Night",
+        "Bridge",
+        "Clouds",
+        "Above Clouds",
+        "Aerial",
+        "Day & Night"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Nachtmetropole über den Wolken",
+          "description": "1.200 Meter über einer Küstenmetropole mit Wolkenkratzern und Schrägseilbrücken, während 3D-Wolken darunter im 24-Stunden-Zyklus vom Tageslicht bis zur funkelnden Mitternacht ziehen.",
+          "searchTerms": [
+            "City",
+            "Metropolis",
+            "Skyline",
+            "Skyscrapers",
+            "Night",
+            "Bridge",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "en": {
+          "title": "Night Metropolis Above Clouds",
+          "description": "Soaring 1,200 meters above a sprawling coastal megacity of glass skyscrapers, cable-stayed suspension bridges, and glowing bay avenues, with 3D cumulus clouds drifting below through a full 24-hour cycle from sunlit daylight to a glittering midnight skyline.",
+          "searchTerms": [
+            "City",
+            "Metropolis",
+            "Skyline",
+            "Skyscrapers",
+            "Night",
+            "Bridge",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "es": {
+          "title": "Metrópolis nocturna sobre las nubes",
+          "description": "A 1.200 metros sobre una metrópolis costera de rascacielos y puentes atirantados, con nubes 3D flotando en un ciclo de 24 horas del día soleado a la medianoche iluminada.",
+          "searchTerms": [
+            "City",
+            "Metropolis",
+            "Skyline",
+            "Skyscrapers",
+            "Night",
+            "Bridge",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "fr": {
+          "title": "Métropole nocturne au-dessus des nuages",
+          "description": "À 1 200 mètres au-dessus d'une métropole côtière aux gratte-ciel et ponts à haubans, les nuages 3D dérivant sous vos pieds du plein jour jusqu'à la skyline scintillante de minuit.",
+          "searchTerms": [
+            "City",
+            "Metropolis",
+            "Skyline",
+            "Skyscrapers",
+            "Night",
+            "Bridge",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ja": {
+          "title": "雲の上の夜景都市",
+          "description": "海辺の大都市上空1,200メートルに浮かび、足元に流れる3Dの雲越しに摩天楼群と斜張橋を見下ろす24時間の空。澄み渡る昼から煌めく真夜中の夜景まで移ろいます。",
+          "searchTerms": [
+            "City",
+            "Metropolis",
+            "Skyline",
+            "Skyscrapers",
+            "Night",
+            "Bridge",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ko": {
+          "title": "구름 위 야경 도시",
+          "description": "해안 대도시 상공 1,200m에 떠서 발아래 흐르는 3D 구름 너머로 마천루와 사장교를 내려다보며, 맑은 낮부터 빛나는 한밤중까지 24시간 변화를 감상합니다.",
+          "searchTerms": [
+            "City",
+            "Metropolis",
+            "Skyline",
+            "Skyscrapers",
+            "Night",
+            "Bridge",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hans": {
+          "title": "云端不夜城",
+          "description": "悬浮在滨海国际大都会千余米高空，透过脚下飘动的 3D 云层俯瞰玻璃摩天楼群、跨海斜拉桥与港湾大道，从晴朗白昼一路过渡到流光溢彩的午夜不夜城。",
+          "searchTerms": [
+            "City",
+            "Metropolis",
+            "Skyline",
+            "Skyscrapers",
+            "Night",
+            "Bridge",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hant": {
+          "title": "雲端不夜城",
+          "description": "懸浮在濱海國際大都會千餘米高空，透過腳下飄動的 3D 雲層俯瞰玻璃摩天樓群、跨海斜拉橋與港灣大道，從晴朗白晝一路過渡到流光溢彩的午夜不夜城。",
+          "searchTerms": [
+            "City",
+            "Metropolis",
+            "Skyline",
+            "Skyscrapers",
+            "Night",
+            "Bridge",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.glacier-fjord-above-clouds",
+      "slug": "glacier-fjord-above-clouds",
+      "type": "view",
+      "title": "Glacier Fjord Above Clouds",
+      "description": "Soaring high above steep dark-granite Norwegian fjord cliffs, a crevassed glacier tongue, and deep ink-blue ice-flecked waters, with 3D clouds below under a 24-hour Arctic sky of midnight stars and moonlight.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-4b3901b45d3550021184eeb8126d31fed3dbf746c37952b4175da8ab67aa3cde.jpg",
+        "width": 1280,
+        "height": 640,
+        "sha256": "4b3901b45d3550021184eeb8126d31fed3dbf746c37952b4175da8ab67aa3cde"
+      },
+      "access": "supporter",
+      "animated": true,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "OpenAI GPT Image 2.5 Sunburst",
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.0.0",
+      "addedAt": "2026-12-08T21:25:00Z",
+      "updatedAt": "2026-12-08T21:25:00Z",
+      "searchTerms": [
+        "Fjord",
+        "Norway",
+        "Glacier",
+        "Mountains",
+        "Clouds",
+        "3D Clouds",
+        "Aerial",
+        "Day & Night"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Gletscherfjord über den Wolken",
+          "description": "Hoch über steilen norwegischen Fjordklippen, einem zerklüfteten Gletscher und tiefblauem Wasser schwebend, mit 3D-Wolken darunter unter einem arktischen Sternenhimmel bei Nacht.",
+          "searchTerms": [
+            "Fjord",
+            "Norway",
+            "Glacier",
+            "Mountains",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "en": {
+          "title": "Glacier Fjord Above Clouds",
+          "description": "Soaring high above steep dark-granite Norwegian fjord cliffs, a crevassed glacier tongue, and deep ink-blue ice-flecked waters, with 3D clouds below under a 24-hour Arctic sky of midnight stars and moonlight.",
+          "searchTerms": [
+            "Fjord",
+            "Norway",
+            "Glacier",
+            "Mountains",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "es": {
+          "title": "Fiordo glaciar sobre las nubes",
+          "description": "Suspendido sobre escarpados acantilados noruegos, un glaciar agrietado y aguas azul profundo, con nubes 3D debajo bajo un cielo ártico estrellado por la noche.",
+          "searchTerms": [
+            "Fjord",
+            "Norway",
+            "Glacier",
+            "Mountains",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "fr": {
+          "title": "Fjord glaciaire au-dessus des nuages",
+          "description": "Suspendu haut au-dessus d'un fjord norvégien aux falaises sombres et de son glacier, avec des nuages 3D sous vos pieds sous un ciel arctique étoilé la nuit.",
+          "searchTerms": [
+            "Fjord",
+            "Norway",
+            "Glacier",
+            "Mountains",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ja": {
+          "title": "雲の上の氷河フィヨルド",
+          "description": "切り立つノルウェーのフィヨルドと氷河、深い藍色の海をはるか上空から見下ろし、足元の3Dの雲とともに夜には満天の星と月明かりを楽しめます。",
+          "searchTerms": [
+            "Fjord",
+            "Norway",
+            "Glacier",
+            "Mountains",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ko": {
+          "title": "구름 위 빙하 피오르",
+          "description": "깎아지른 노르웨이 피오르 절벽과 빙하, 깊은 남빛 바다 상공에 떠서 발아래 3D 구름과 밤하늘의 별빛과 달빛을 감상합니다.",
+          "searchTerms": [
+            "Fjord",
+            "Norway",
+            "Glacier",
+            "Mountains",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hans": {
+          "title": "云端冰川峡湾",
+          "description": "悬浮在挪威陡峭黑岩峡湾、冰裂冰川舌与幽蓝浮冰水道高空，脚下 3D 云层飘过，夜晚星空与月色映照极地冰川。",
+          "searchTerms": [
+            "Fjord",
+            "Norway",
+            "Glacier",
+            "Mountains",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hant": {
+          "title": "雲端冰川峽灣",
+          "description": "懸浮在挪威陡峭黑岩峽灣、冰裂冰川舌與幽藍浮冰水道高空，腳下 3D 雲層飄過，夜晚星空與月色映照極地冰川。",
+          "searchTerms": [
+            "Fjord",
+            "Norway",
+            "Glacier",
+            "Mountains",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.volcanic-caldera-above-clouds",
+      "slug": "volcanic-caldera-above-clouds",
+      "type": "view",
+      "title": "Volcanic Caldera Above Clouds",
+      "description": "Soaring high above a monumental black-basalt volcanic caldera and fractured lava plains, with 3D cumulus clouds drifting below as glowing crimson magma fissures awaken from dusk to midnight.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-7cf17970038b97c87dc53bd6e24fb291586b478074fd8442fcf187d96bd39936.jpg",
+        "width": 1280,
+        "height": 640,
+        "sha256": "7cf17970038b97c87dc53bd6e24fb291586b478074fd8442fcf187d96bd39936"
+      },
+      "access": "supporter",
+      "animated": true,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "OpenAI GPT Image 2.5 Sunburst",
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.0.0",
+      "addedAt": "2026-12-08T21:25:00Z",
+      "updatedAt": "2026-12-08T21:25:00Z",
+      "searchTerms": [
+        "Volcano",
+        "Volcanic Caldera",
+        "Lava",
+        "Magma",
+        "Clouds",
+        "3D Clouds",
+        "Aerial",
+        "Day & Night"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Vulkankaldera über den Wolken",
+          "description": "Hoch über einer gewaltigen schwarzen Basalt-Vulkankaldera schwebend, während 3D-Wolken unter Ihnen ziehen und nachts glühende Magmaspalten erwachen.",
+          "searchTerms": [
+            "Volcano",
+            "Volcanic Caldera",
+            "Lava",
+            "Magma",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "en": {
+          "title": "Volcanic Caldera Above Clouds",
+          "description": "Soaring high above a monumental black-basalt volcanic caldera and fractured lava plains, with 3D cumulus clouds drifting below as glowing crimson magma fissures awaken from dusk to midnight.",
+          "searchTerms": [
+            "Volcano",
+            "Volcanic Caldera",
+            "Lava",
+            "Magma",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "es": {
+          "title": "Caldera volcánica sobre las nubes",
+          "description": "Suspendido sobre una monumental caldera de basalto negro y campos de lava fracturados, con nubes 3D flotando mientras las fisuras de magma carmesí brillan al caer la noche.",
+          "searchTerms": [
+            "Volcano",
+            "Volcanic Caldera",
+            "Lava",
+            "Magma",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "fr": {
+          "title": "Caldeira volcanique au-dessus des nuages",
+          "description": "Suspendu haut au-dessus d'une caldeira de basalte noir et de plaines de lave fracturées, tandis que des nuages 3D dérivent au-dessus des fissures de magma rougeoyantes la nuit.",
+          "searchTerms": [
+            "Volcano",
+            "Volcanic Caldera",
+            "Lava",
+            "Magma",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ja": {
+          "title": "雲の上の火山カルデラ",
+          "description": "雄大な黒玄武岩のカルデラと溶岩台地のはるか上空に浮かび、足元の3D雲の切れ間から夜に目覚める真紅の溶岩脈を見下ろします。",
+          "searchTerms": [
+            "Volcano",
+            "Volcanic Caldera",
+            "Lava",
+            "Magma",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ko": {
+          "title": "구름 위 화산 칼데라",
+          "description": "웅장한 검은 현무암 화산 칼데라와 용암 지대 상공에 떠서, 발아래 3D 구름 사이로 밤마다 붉게 타오르는 용암 균열을 내려다봅니다.",
+          "searchTerms": [
+            "Volcano",
+            "Volcanic Caldera",
+            "Lava",
+            "Magma",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hans": {
+          "title": "云端火山口",
+          "description": "悬浮在宏伟黑色玄武岩破火山口与断裂熔岩高原高空，脚下 3D 云层翻涌，入夜后火山口与裂谷亮起炽热暗红熔岩脉络。",
+          "searchTerms": [
+            "Volcano",
+            "Volcanic Caldera",
+            "Lava",
+            "Magma",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hant": {
+          "title": "雲端火山口",
+          "description": "懸浮在宏偉黑色玄武岩破火山口與斷裂熔岩高原高空，腳下 3D 雲層翻湧，入夜後火山口與裂谷亮起熾熱暗紅熔岩脈絡。",
+          "searchTerms": [
+            "Volcano",
+            "Volcanic Caldera",
+            "Lava",
+            "Magma",
+            "Clouds",
+            "3D Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.cloud-archive-rotunda",
+      "slug": "cloud-archive-rotunda",
+      "type": "room",
+      "title": "Cloud Archive Rotunda",
+      "description": "Step inside a soaring circular Tang and Song celestial library floating above billowing 3D clouds. Three curved tiers of dark-nanmu scroll shelves glow with warm recessed gallery coves behind eight 14.6-metre veined white-jade columns, crowned by a gilded octagonal caisson dome with an open sky oculus, a floating circular silk palace chandelier, and a panoramic North cloud veranda.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-28f5ca548c298d84b67089c67161445f93c596602b6e13a50298b0625cabfce3.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "28f5ca548c298d84b67089c67161445f93c596602b6e13a50298b0625cabfce3"
+      },
+      "access": "supporter",
+      "animated": false,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.5",
+      "addedAt": "2026-12-04T15:15:00Z",
+      "updatedAt": "2026-12-08T18:55:00Z",
+      "searchTerms": [
+        "library",
+        "archive",
+        "rotunda",
+        "books",
+        "scrolls",
+        "study",
+        "Chinese palace",
+        "Tang",
+        "Song",
+        "white marble",
+        "jade",
+        "cloud sea",
+        "caisson dome",
+        "chandelier",
+        "mezzanine",
+        "colonnade",
+        "monumental",
+        "scholar desk"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Wolkenarchiv-Rotunde",
+          "description": "Betreten Sie eine monumentale runde Himmelsbibliothek hoch über einem 3D-Wolkenmeer. Drei geschwungene Etagen voller Schriftrollen und Folianten leuchten hinter acht 14,6 m hohen weißen Marmorsäulen unter einer vergoldeten achteckigen Kassettendecke mit offenem Himmelsokulus.",
+          "searchTerms": [
+            "Bibliothek",
+            "Archiv",
+            "Rotunde",
+            "Wolkenmeer",
+            "weißer Marmor",
+            "Kassettendecke",
+            "Kronleuchter",
+            "Schreibtisch"
+          ]
+        },
+        "en": {
+          "title": "Cloud Archive Rotunda",
+          "description": "Step inside a soaring circular Tang and Song celestial library floating above billowing 3D clouds. Three curved tiers of dark-nanmu scroll shelves glow with warm recessed gallery coves behind eight 14.6-metre veined white-jade columns, crowned by a gilded octagonal caisson dome with an open sky oculus, a floating circular silk palace chandelier, and a panoramic North cloud veranda.",
+          "searchTerms": [
+            "library",
+            "archive",
+            "rotunda",
+            "books",
+            "scrolls",
+            "study",
+            "Chinese palace",
+            "Tang",
+            "Song",
+            "white marble",
+            "jade",
+            "cloud sea",
+            "caisson dome",
+            "chandelier",
+            "mezzanine",
+            "colonnade",
+            "monumental",
+            "scholar desk"
+          ]
+        },
+        "es": {
+          "title": "Rotonda del Archivo Celestial",
+          "description": "Adéntrate en una majestuosa biblioteca circular suspendida sobre un mar de nubes 3D. Tres niveles curvos de estanterías de madera oscura brillan tras ocho columnas de mármol blanco de 14,6 m bajo una cúpula octogonal dorada abierta al cielo.",
+          "searchTerms": [
+            "biblioteca",
+            "archivo",
+            "rotonda",
+            "mar de nubes",
+            "mármol blanco",
+            "cúpula",
+            "escritorio",
+            "galería"
+          ]
+        },
+        "fr": {
+          "title": "Rotonde des Archives Célestes",
+          "description": "Entrez dans une majestueuse bibliothèque circulaire suspendue au-dessus des nuages 3D. Trois niveaux courbés de rayonnages en bois sombre s'illuminent derrière huit colonnes de marbre blanc de 14,6 m sous une coupole octogonale dorée ouverte sur le ciel.",
+          "searchTerms": [
+            "bibliothèque",
+            "archives",
+            "rotonde",
+            "mer de nuages",
+            "marbre blanc",
+            "coupole",
+            "lustre",
+            "bureau"
+          ]
+        },
+        "ja": {
+          "title": "凌霄・雲海蔵書閣",
+          "description": "果てしない3D雲海の上にそびえる円形の白玉天宮図書館。三層の楠木書棚が琥珀色の間接光に照らされ、8本の高さ14.6mの白大理石柱が八角藻井と開放天窓を支えます。",
+          "searchTerms": [
+            "蔵書閣",
+            "図書館",
+            "書斎",
+            "雲海",
+            "白玉",
+            "回廊",
+            "藻井",
+            "宮灯",
+            "唐宋"
+          ]
+        },
+        "ko": {
+          "title": "능소 장운각",
+          "description": "끝없는 3D 운해 위에 자리한 웅장한 원형 백옥 장서각. 은은한 호박빛 간접 조명이 3층 곡선 서가를 비추고, 14.6m 백옥 기둥 여덟 개가 팔각 금박 천장과 천창을 떠받칩니다.",
+          "searchTerms": [
+            "장서각",
+            "도서관",
+            "서재",
+            "운해",
+            "백옥",
+            "회랑",
+            "조우정",
+            "궁등",
+            "당송"
+          ]
+        },
+        "zh-Hans": {
+          "title": "凌霄藏云阁",
+          "description": "步入凌驾无垠立体云海之上的圆形汉白玉天宫藏书阁。三层深色楠木环弧书墙与白玉回廊层层叠起，藏入每层檐下的琥珀暗槽灯映照万卷典籍；八根14.6米通天白玉柱托起八角鎏金藻井与直通星汉的露天天窗，悬空环形宫灯洒下温润辉光，北侧150°全景无遮云海与左右翼弧廊尽收眼底。",
+          "searchTerms": [
+            "凌霄藏云阁",
+            "藏书阁",
+            "图书馆",
+            "书房",
+            "藻井",
+            "云阙",
+            "天宫",
+            "云海",
+            "汉白玉",
+            "楠木",
+            "古籍",
+            "书墙",
+            "二层回廊",
+            "环形宫灯",
+            "唐宋",
+            "古风",
+            "巨构"
+          ]
+        },
+        "zh-Hant": {
+          "title": "凌霄藏雲閣",
+          "description": "步入凌駕無垠立體雲海之上的圓形漢白玉天宮藏書閣。三層深色楠木環弧書牆與白玉迴廊層層疊起，藏入每層簷下的琥珀暗槽燈映照萬卷典籍；八根14.6公尺通天白玉柱托起八角鎏金藻井與直通星漢的露天天窗，北側150°全景雲海盡收眼底。",
+          "searchTerms": [
+            "凌霄藏雲閣",
+            "藏書閣",
+            "圖書館",
+            "書房",
+            "藻井",
+            "雲闕",
+            "天宮",
+            "雲海",
+            "漢白玉",
+            "楠木",
+            "古籍",
+            "書牆",
+            "二層迴廊",
+            "環形宮燈",
+            "唐宋"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.jade-celestial-observatory",
+      "slug": "jade-celestial-observatory",
+      "type": "room",
+      "title": "Jade Celestial Observatory",
+      "description": "Step onto a circular Tang and Song white-jade observatory floating above billowing 3D clouds. Under an open zenith sky, a 4.8-metre antique-bronze armillary sphere rotates serenely above a stepped marble dais and concentric jade-mirror water ring, framed by a curved 18-metre veined white-marble portico with warm amber palace lanterns receding into the mist.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-72cca44522066c852991969726824b13c51ed0a35adc83165f8a50be3f26f7eb.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "72cca44522066c852991969726824b13c51ed0a35adc83165f8a50be3f26f7eb"
+      },
+      "access": "supporter",
+      "animated": false,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.4",
+      "addedAt": "2026-12-04T15:15:00Z",
+      "updatedAt": "2026-12-08T18:55:00Z",
+      "searchTerms": [
+        "observatory",
+        "armillary sphere",
+        "stargazing",
+        "Milky Way",
+        "Chinese palace",
+        "Tang",
+        "Song",
+        "white marble",
+        "jade",
+        "cloud sea",
+        "reflecting pool",
+        "curved colonnade",
+        "celestial",
+        "lanterns",
+        "monumental"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Jade-Sternwarte über den Wolken",
+          "description": "Betreten Sie eine kreisförmige weiße Jade-Sternwarte hoch über einem endlosen 3D-Wolkenmeer. Unter offenem Zenit dreht sich eine 4,8 m hohe antike Bronze-Armillarsphäre über einem gestuften Marmorsockel und einem stillen Spiegelwasser-Ring.",
+          "searchTerms": [
+            "Sternwarte",
+            "Armillarsphäre",
+            "Milchstraße",
+            "Wolkenmeer",
+            "weißer Marmor",
+            "Palast",
+            "Laternen"
+          ]
+        },
+        "en": {
+          "title": "Jade Celestial Observatory",
+          "description": "Step onto a circular Tang and Song white-jade observatory floating above billowing 3D clouds. Under an open zenith sky, a 4.8-metre antique-bronze armillary sphere rotates serenely above a stepped marble dais and concentric jade-mirror water ring, framed by a curved 18-metre veined white-marble portico with warm amber palace lanterns receding into the mist.",
+          "searchTerms": [
+            "observatory",
+            "armillary sphere",
+            "stargazing",
+            "Milky Way",
+            "Chinese palace",
+            "Tang",
+            "Song",
+            "white marble",
+            "jade",
+            "cloud sea",
+            "reflecting pool",
+            "curved colonnade",
+            "celestial",
+            "lanterns",
+            "monumental"
+          ]
+        },
+        "es": {
+          "title": "Observatorio Celestial de Jade",
+          "description": "Adéntrate en un observatorio circular de jade blanco suspendido sobre nubes 3D. Bajo un cielo abierto, una esfera armilar de bronce antiguo de 4,8 m gira serenamente sobre un estrado escalonado y un anillo de agua espejo rodeado de un pórtico curvo iluminado con faroles ámbar.",
+          "searchTerms": [
+            "observatorio",
+            "esfera armilar",
+            "Vía Láctea",
+            "mar de nubes",
+            "mármol blanco",
+            "jade",
+            "faroles"
+          ]
+        },
+        "fr": {
+          "title": "Observatoire Céleste de Jade",
+          "description": "Entrez dans un sanctuaire circulaire en jade blanc suspendu au-dessus des nuages 3D. Sous un ciel zénithal ouvert, une sphère armillaire en bronze antique de 4,8 m pivote sereinement au centre d'un anneau d'eau miroir, encadrée par un portique courbé aux lanternes ambrées.",
+          "searchTerms": [
+            "observatoire",
+            "sphère armillaire",
+            "Voie lactée",
+            "mer de nuages",
+            "marbre blanc",
+            "jade",
+            "lanternes"
+          ]
+        },
+        "ja": {
+          "title": "白玉観星壇",
+          "description": "果てしない3D雲海の上に広がる円形の白玉天球観測壇。開け放たれた天頂の下、中央の白玉基壇上で4.8mの古銅渾天儀が優美に回転し、周囲の静かな水鏡池に星空と琥珀色の宮灯を映し出します。",
+          "searchTerms": [
+            "観星壇",
+            "渾天儀",
+            "天体観測",
+            "天の川",
+            "雲海",
+            "白玉",
+            "水鏡",
+            "回廊",
+            "宮灯"
+          ]
+        },
+        "ko": {
+          "title": "백옥 관성단",
+          "description": "끝없는 3D 운해 위에 자리한 원형 백옥 관성단. 탁 트인 천정 아래 중앙 백옥 기단 위에서 4.8m 청동 혼천의가 우아하게 회전하며, 고요한 원형 수경 연못에 은하수와 호박빛 궁등이 비칩니다.",
+          "searchTerms": [
+            "관성단",
+            "혼천의",
+            "별자리",
+            "은하수",
+            "운해",
+            "백옥",
+            "수경",
+            "회랑",
+            "궁등"
+          ]
+        },
+        "zh-Hans": {
+          "title": "观星玉坛",
+          "description": "步入悬浮于无垠立体云海之上的圆形汉白玉天宫观星坛。头顶彻底敞开直面银河星海，中央六级白玉高台上4.8米古铜浑天仪三层谐波缓缓运转，倒映于环绕的静水玉镜池中；左后方18米高通天白玉弧廊与暖琥珀宫灯一路旋入云雾天际，前景设临云观星案几与雕玉长榻。",
+          "searchTerms": [
+            "观星玉坛",
+            "浑天仪",
+            "观星",
+            "银河",
+            "云阙",
+            "天宫",
+            "云海",
+            "汉白玉",
+            "水镜",
+            "弧形长廊",
+            "唐宋",
+            "古风",
+            "宫灯",
+            "巨构"
+          ]
+        },
+        "zh-Hant": {
+          "title": "觀星玉壇",
+          "description": "步入懸浮於無垠立體雲海之上的圓形漢白玉天宮觀星壇。頭頂徹底敞開直面銀河星海，中央六級白玉高台上4.8公尺古銅渾天儀三層諧波緩緩運轉，倒映於環繞的靜水玉鏡池中；左後方18公尺高通天白玉弧廊與暖琥珀宮燈一路旋入雲霧天際。",
+          "searchTerms": [
+            "觀星玉壇",
+            "渾天儀",
+            "觀星",
+            "銀河",
+            "雲闕",
+            "天宮",
+            "雲海",
+            "漢白玉",
+            "水鏡",
+            "弧形長廊",
+            "唐宋",
+            "古風",
+            "宮燈"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.cloud-promenade-terrace",
+      "slug": "cloud-promenade-terrace",
+      "type": "room",
+      "title": "Cloud Promenade Terrace",
+      "description": "Step onto a curved Tang and Song white-jade terrace suspended above billowing 3D clouds. Soaring 21-metre honed white-marble columns and dark-timber double eaves open wide to the horizon, anchored by a serene raked-sand dry garden with a Taihu scholar's stone triad, gnarled welcoming bonsai pine, and carved marble lantern, alongside antique palace lanterns curving into the vanishing point.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-c5ec325f7953eafd85bee2a087686a01a055e9dec0069817a1fed1abb3be0361.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "c5ec325f7953eafd85bee2a087686a01a055e9dec0069817a1fed1abb3be0361"
+      },
+      "access": "free",
+      "animated": false,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "2.0.11",
+      "addedAt": "2026-11-25T02:52:15Z",
+      "updatedAt": "2026-12-08T18:20:00Z",
+      "searchTerms": [
+        "Chinese palace",
+        "Tang",
+        "Song",
+        "infinite colonnade",
+        "curved colonnade",
+        "cloud sea",
+        "terrace",
+        "celestial",
+        "white marble",
+        "jade",
+        "double eaves",
+        "antique lanterns",
+        "zen garden",
+        "dry garden",
+        "bonsai",
+        "taihu stone",
+        "scholar rock",
+        "monumental"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Wolkenpromenade-Terrasse",
+          "description": "Betreten Sie eine weit geschwungene weiße Jadeterrasse hoch über dem 3D-Wolkenmeer: 21 m hohe Säulen aus weißem Marmor und klassische doppelte Traufen öffnen den Blick in den Sternenhimmel, während ein ruhiger Jade-Trockengarten mit Taihu-Gelehrtenstein-Triade, einem knorrigen Kiefern-Bonsai, Marmor-Gartenlaterne und geharkten Sandwellen sowie antike Laternen endlos bis zum Horizont schwingen.",
+          "searchTerms": [
+            "Palast",
+            "Kolonnade",
+            "Wolkenmeer",
+            "weißer Marmor",
+            "Terrasse",
+            "Laternen",
+            "Bonsai",
+            "Trockengarten",
+            "Taihu-Stein"
+          ]
+        },
+        "en": {
+          "title": "Cloud Promenade Terrace",
+          "description": "Step onto a curved Tang and Song white-jade terrace suspended above billowing 3D clouds. Soaring 21-metre honed white-marble columns and dark-timber double eaves open wide to the horizon, anchored by a serene raked-sand dry garden with a Taihu scholar's stone triad, gnarled welcoming bonsai pine, and carved marble lantern, alongside antique palace lanterns curving into the vanishing point.",
+          "searchTerms": [
+            "Chinese palace",
+            "Tang",
+            "Song",
+            "infinite colonnade",
+            "curved colonnade",
+            "cloud sea",
+            "terrace",
+            "celestial",
+            "white marble",
+            "jade",
+            "double eaves",
+            "antique lanterns",
+            "zen garden",
+            "dry garden",
+            "bonsai",
+            "taihu stone",
+            "scholar rock",
+            "monumental"
+          ]
+        },
+        "es": {
+          "title": "Terraza del Paseo de las Nubes",
+          "description": "Recorre una grandiosa terraza curva de mármol blanco suspendida sobre nubes 3D: monumentales columnas blancas de 21 m y refinados dobles aleros abren el cielo estrellado mientras un sereno patio seco de jade con tríada de rocas Taihu, bonsái de pino esculpido, farol de jardín en mármol y ondas de arena rastrillada acompaña los faroles antiguos hasta el horizonte.",
+          "searchTerms": [
+            "palacio",
+            "columnata infinita",
+            "mármol blanco",
+            "mar de nubes",
+            "terraza",
+            "jardín seco",
+            "bonsái",
+            "roca Taihu",
+            "faroles"
+          ]
+        },
+        "fr": {
+          "title": "Terrasse de la Promenade des Nuages",
+          "description": "Avancez sur une vaste terrasse incurvée en jade blanc suspendue au-dessus des nuages 3D : colonnes monumentales de 21 m et double avant-toit ouvrent le ciel étoilé, tandis qu'une cour sèche de jade sereine mêlant triade de rochers Taihu, pin bonsaï noueux, lanterne de jardin en marbre et vagues de sable ratissé accompagne les lanternes antiques jusqu'à l'horizon.",
+          "searchTerms": [
+            "palais",
+            "colonnade infinie",
+            "marbre blanc",
+            "mer de nuages",
+            "terrasse",
+            "jardin sec",
+            "bonsaï",
+            "rocher Taihu",
+            "lanternes"
+          ]
+        },
+        "ja": {
+          "title": "雲闕の回廊テラス",
+          "description": "果てしない3D雲海の上に広がる壮大な弧状白玉テラス。高さ21mの白大理石巨柱と深色組木の二重軒が星空と地平線を広く開き、余白の砂紋に太湖石三尊石・古松盆栽・白玉石灯籠が調和する枯山水玉庭と蓮華欄干、古雅な六角宮灯の列が遥か消失点まで連なります。",
+          "searchTerms": [
+            "雲海",
+            "無限回廊",
+            "天宮",
+            "宮殿",
+            "唐宋",
+            "白玉",
+            "二重軒",
+            "枯山水",
+            "三尊石",
+            "盆栽",
+            "宮灯"
+          ]
+        },
+        "ko": {
+          "title": "운궐 회랑 테라스",
+          "description": "끝없는 3D 운해 위에 떠 있는 웅장한 곡선 백옥 테라스. 21m 백옥 기둥과 고목 두공의 이중 처마 위로 밤하늘과 구름 바다가 탁 트여 있으며, 태호석 삼존석과 고송 분재·백옥 석등이 고요한 모래 물결 위에 놓인 고산수 정원과 연꽃 난간, 육각 궁등 행렬이 지평선 소실점까지 끝없이 이어집니다.",
+          "searchTerms": [
+            "운해",
+            "무한 회랑",
+            "천궁",
+            "궁전",
+            "당송",
+            "백옥",
+            "이중 처마",
+            "고산수",
+            "태호석",
+            "분재",
+            "궁등"
+          ]
+        },
+        "zh-Hans": {
+          "title": "云阙长廊",
+          "description": "步入凌驾无垠立体云海之上的弧形唐宋天宫玉台。逾二十米通天汉白玉巨柱与深色楠木斗拱撑起精炼双层重檐，将漫天星月与云霞完整敞开；中央汉白玉祥云枯山水玉庭以留白砂纹映衬太湖石三尊石、苍劲迎客古松与雕玉石灯，外层汉白玉平台与莲花栏杆伴随弧形大回廊一路绵延至远方视觉消失点，入夜时门廊高处一排中式古朴宫灯次第点亮。",
+          "searchTerms": [
+            "云阙",
+            "云海",
+            "无限长廊",
+            "天宫",
+            "天庭",
+            "唐宋",
+            "古风",
+            "中式建筑",
+            "汉白玉",
+            "白柱",
+            "双层重檐",
+            "露台",
+            "宫灯",
+            "枯山水",
+            "太湖石",
+            "三尊石",
+            "古松",
+            "巨构"
+          ]
+        },
+        "zh-Hant": {
+          "title": "雲闕長廊",
+          "description": "步入凌駕無垠立體雲海之上的弧形唐宋天宮玉台。逾二十公尺通天漢白玉巨柱與深色楠木斗拱撐起精煉雙層重簷，將漫天星月與雲霞完整敞開；中央漢白玉祥雲枯山水玉庭以留白砂紋映襯太湖石三尊石、蒼勁迎客古松與雕玉石燈，外層漢白玉平台與蓮花欄杆伴隨弧形大迴廊一路綿延至遠方視覺消失點，入夜時門廊高處一排中式古樸宮燈次第點亮。",
+          "searchTerms": [
+            "雲闕",
+            "雲海",
+            "無限長廊",
+            "天宮",
+            "天庭",
+            "唐宋",
+            "古風",
+            "中式建築",
+            "漢白玉",
+            "白柱",
+            "雙層重簷",
+            "露台",
+            "宮燈",
+            "枯山水",
+            "太湖石",
+            "三尊石",
+            "古松"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.aerial-coastal-town",
+      "slug": "aerial-coastal-town",
+      "type": "view",
+      "title": "Coastal Town Above Clouds",
+      "description": "Soaring high above coastal mountain peaks overlooking a sunlit Mediterranean cliffside harbor town and turquoise bay, with sculpted 3D clouds drifting below as warm town lights awaken from dusk to midnight.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-9d9e39a7edf090c97d6c5eeba5f7ee920ab1ed9b1fb65220bd804f395178aed0.jpg",
+        "width": 1280,
+        "height": 640,
+        "sha256": "9d9e39a7edf090c97d6c5eeba5f7ee920ab1ed9b1fb65220bd804f395178aed0"
+      },
+      "access": "supporter",
+      "animated": true,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "OpenAI GPT Image 2.5 Sunburst",
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.0.1",
+      "addedAt": "2026-12-07T22:50:00Z",
+      "updatedAt": "2026-12-07T22:50:00Z",
+      "searchTerms": [
+        "Coastal",
+        "Town",
+        "Mediterranean",
+        "Bay",
+        "Harbor",
+        "Clouds",
+        "Above Clouds",
+        "Aerial",
+        "Day & Night"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Küstenstadt über den Wolken",
+          "description": "Hoch über einer sonnigen mediterranen Klippen-Hafenstadt und einer türkisfarbenen Bucht schwebend, während unter Ihnen vereinzelte 3D-Wolken vom Tag in die beleuchtete Nacht ziehen.",
+          "searchTerms": [
+            "Coastal",
+            "Town",
+            "Mediterranean",
+            "Bay",
+            "Harbor",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "en": {
+          "title": "Coastal Town Above Clouds",
+          "description": "Hovering high above a sunlit Mediterranean cliffside harbor town and turquoise bay, with sparse 3D clouds drifting below as warm town lights awaken from dusk to midnight.",
+          "searchTerms": [
+            "Coastal",
+            "Town",
+            "Mediterranean",
+            "Bay",
+            "Harbor",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "es": {
+          "title": "Pueblo costero sobre las nubes",
+          "description": "Suspendido sobre un luminoso pueblo portuario mediterráneo y su bahía turquesa, con ligeras nubes 3D flotando debajo mientras las luces nocturnas despiertan al anochecer.",
+          "searchTerms": [
+            "Coastal",
+            "Town",
+            "Mediterranean",
+            "Bay",
+            "Harbor",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "fr": {
+          "title": "Village côtier au-dessus des nuages",
+          "description": "Suspendu haut au-dessus d'un port méditerranéen à flanc de falaise et d'une baie turquoise, avec de légers nuages 3D dérivant sous vos pieds du jour à la nuit illuminée.",
+          "searchTerms": [
+            "Coastal",
+            "Town",
+            "Mediterranean",
+            "Bay",
+            "Harbor",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ja": {
+          "title": "雲の上の海辺の町",
+          "description": "地中海の崖沿いの港町とターコイズブルーの湾をはるか上空から見下ろし、足元を漂う3Dの雲越しに昼から満天の星と夜景への移ろいを楽しめます。",
+          "searchTerms": [
+            "Coastal",
+            "Town",
+            "Mediterranean",
+            "Bay",
+            "Harbor",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ko": {
+          "title": "구름 위 해안 마을",
+          "description": "햇살 가득한 지중해 절벽 항구 마을과 터키색 만 상공에 떠서, 발아래 흩날리는 3D 구름 사이로 낮부터 반짝이는 야경까지의 변화를 감상합니다.",
+          "searchTerms": [
+            "Coastal",
+            "Town",
+            "Mediterranean",
+            "Bay",
+            "Harbor",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hans": {
+          "title": "云畔海湾小镇",
+          "description": "悬浮在阳光照耀的地中海悬崖港湾与碧蓝海湾高空，透过脚下稀疏飘动的 3D 立体碎云俯瞰小镇日夜流转与夜晚万家灯火。",
+          "searchTerms": [
+            "Coastal",
+            "Town",
+            "Mediterranean",
+            "Bay",
+            "Harbor",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hant": {
+          "title": "雲畔海灣小鎮",
+          "description": "懸浮在陽光照耀的地中海懸崖港灣與碧藍海灣高空，透過腳下稀疏飄動的 3D 立體碎雲俯瞰小鎮日夜流轉與夜晚萬家燈火。",
+          "searchTerms": [
+            "Coastal",
+            "Town",
+            "Mediterranean",
+            "Bay",
+            "Harbor",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.alpine-peaks-above-clouds",
+      "slug": "alpine-peaks-above-clouds",
+      "type": "view",
+      "title": "Alpine Peaks Above Clouds",
+      "description": "Suspended high above snow-clad Alpine peaks and a winding glacier valley, with 3D cumulus clouds drifting below under a 24-hour sky.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-f991a74d8dffa44c2e15d984ae84b891f5f3c1e797dab33ac4a77e42958434d7.jpg",
+        "width": 1280,
+        "height": 640,
+        "sha256": "f991a74d8dffa44c2e15d984ae84b891f5f3c1e797dab33ac4a77e42958434d7"
+      },
+      "access": "supporter",
+      "animated": true,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "OpenAI GPT Image 2.5 Sunburst",
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.0.1",
+      "addedAt": "2026-12-07T22:50:00Z",
+      "updatedAt": "2026-12-07T22:50:00Z",
+      "searchTerms": [
+        "Mountains",
+        "Alps",
+        "Peaks",
+        "Snow",
+        "Glacier",
+        "Clouds",
+        "Above Clouds",
+        "Aerial",
+        "Day & Night"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Alpengipfel über den Wolken",
+          "description": "Hoch über schneebedeckten Alpengipfeln und einem gewundenen Gletschertal, mit lockeren 3D-Wolken darunter unter einem 24-Stunden-Himmel.",
+          "searchTerms": [
+            "Mountains",
+            "Alps",
+            "Peaks",
+            "Snow",
+            "Glacier",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "en": {
+          "title": "Alpine Peaks Above Clouds",
+          "description": "Suspended high above snow-clad Alpine peaks and a winding glacier valley, with sparse 3D cumulus clouds drifting below under a 24-hour sky.",
+          "searchTerms": [
+            "Mountains",
+            "Alps",
+            "Peaks",
+            "Snow",
+            "Glacier",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "es": {
+          "title": "Cumbres alpinas sobre las nubes",
+          "description": "Suspendido sobre cumbres alpinas nevadas y un valle glaciar, con ligeras nubes 3D flotando debajo bajo un cielo de 24 horas.",
+          "searchTerms": [
+            "Mountains",
+            "Alps",
+            "Peaks",
+            "Snow",
+            "Glacier",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "fr": {
+          "title": "Sommets alpins au-dessus des nuages",
+          "description": "Suspendu au-dessus des sommets alpins enneigés et d’une vallée glaciaire, entre quelques nuages 3D dérivant sous un ciel de 24 heures.",
+          "searchTerms": [
+            "Mountains",
+            "Alps",
+            "Peaks",
+            "Snow",
+            "Glacier",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ja": {
+          "title": "雲上のアルプス雪峰",
+          "description": "アルプスの雪峰と氷河谷の上空に浮かび、足元を流れる立体3D雲の切れ間から大地を見下ろす24時間スカイビュー。",
+          "searchTerms": [
+            "Mountains",
+            "Alps",
+            "Peaks",
+            "Snow",
+            "Glacier",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "ko": {
+          "title": "구름 위 알프스 설봉",
+          "description": "알프스 설봉과 빙하 계곡 상공에 떠서 발아래 성기게 흐르는 3D 입체 구름 사이로 대지를 내려다보는 24시간 스카이 뷰.",
+          "searchTerms": [
+            "Mountains",
+            "Alps",
+            "Peaks",
+            "Snow",
+            "Glacier",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hans": {
+          "title": "云巅雪峰",
+          "description": "悬浮于阿尔卑斯雪峰与蜿蜒冰川河谷两千米高空，透过脚下稀疏飘动的 3D 碎云俯瞰大地，尽览 24 小时日照金山与月光星空。",
+          "searchTerms": [
+            "Mountains",
+            "Alps",
+            "Peaks",
+            "Snow",
+            "Glacier",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        },
+        "zh-Hant": {
+          "title": "雲巔雪峰",
+          "description": "懸浮於阿爾卑斯雪峰與蜿蜒冰川河谷兩千米高空，透過腳下稀疏飄動的 3D 碎雲俯瞰大地，盡覽 24 小時日照金山與月光星空。",
+          "searchTerms": [
+            "Mountains",
+            "Alps",
+            "Peaks",
+            "Snow",
+            "Glacier",
+            "Clouds",
+            "Above Clouds",
+            "Aerial",
+            "Day & Night"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.christmas-cabin-living-room",
+      "slug": "christmas-cabin-living-room",
+      "type": "room",
+      "title": "Christmas Cabin Living Room",
+      "description": "A warm timber holiday cabin living room with a glowing stone hearth, twinkling Christmas tree, and panoramic snowy winter views.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-169523499cb9defa7b06517332ed3643a0db4ab9f0ff7d065de83008ccd80146.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "169523499cb9defa7b06517332ed3643a0db4ab9f0ff7d065de83008ccd80146"
+      },
+      "access": "free",
+      "animated": false,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.4.4",
+      "addedAt": "2026-11-23T01:51:00Z",
+      "updatedAt": "2026-12-07T22:32:00Z",
+      "searchTerms": [
+        "Room",
+        "Cabin",
+        "Christmas",
+        "Holiday",
+        "Fireplace",
+        "Winter",
+        "Tree",
+        "Cozy",
+        "Snow",
+        "Desk"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Weihnachts-Blockhütte",
+          "description": "Ein warmes hölzernes Hütten-Wohnzimmer mit glühendem Steinkamin, funkelndem Weihnachtsbaum und Panoramablick auf verschneite Winterlandschaften.",
+          "searchTerms": [
+            "Raum",
+            "Hütte",
+            "Weihnachten",
+            "Feiertag",
+            "Kamin",
+            "Winter",
+            "Tannenbaum",
+            "Gemütlich",
+            "Schnee",
+            "Schreibtisch"
+          ]
+        },
+        "en": {
+          "title": "Christmas Cabin Living Room",
+          "description": "A warm timber holiday cabin living room with a glowing stone hearth, twinkling Christmas tree, and panoramic snowy winter views.",
+          "searchTerms": [
+            "Room",
+            "Cabin",
+            "Christmas",
+            "Holiday",
+            "Fireplace",
+            "Winter",
+            "Tree",
+            "Cozy",
+            "Snow",
+            "Desk"
+          ]
+        },
+        "es": {
+          "title": "Salón de cabaña navideña",
+          "description": "Un cálido salón de cabaña de madera con chimenea de piedra encendida, árbol de Navidad iluminado y ventanales panorámicos hacia paisajes invernales nevados.",
+          "searchTerms": [
+            "Sala",
+            "Cabaña",
+            "Navidad",
+            "Fiestas",
+            "Chimenea",
+            "Invierno",
+            "Árbol",
+            "Acogedor",
+            "Nieve",
+            "Escritorio"
+          ]
+        },
+        "fr": {
+          "title": "Salon de chalet de Noël",
+          "description": "Un chaleureux salon de chalet en bois avec cheminée en pierre, sapin de Noël scintillant et fenêtres panoramiques sur les paysages d’hiver enneigés.",
+          "searchTerms": [
+            "Pièce",
+            "Chalet",
+            "Noël",
+            "Fêtes",
+            "Cheminée",
+            "Hiver",
+            "Sapin",
+            "Chaleureux",
+            "Neige",
+            "Bureau"
+          ]
+        },
+        "ja": {
+          "title": "クリスマスキャビンのリビング",
+          "description": "暖かな石造りの暖炉、きらめくクリスマスツリー、そして雪景色を一望する大きな窓を備えた木造キャビンのリビングルーム。",
+          "searchTerms": [
+            "ルーム",
+            "キャビン",
+            "クリスマス",
+            "ホリデー",
+            "暖炉",
+            "冬",
+            "ツリー",
+            "居心地",
+            "雪",
+            "机"
+          ]
+        },
+        "ko": {
+          "title": "크리스마스 캐빈 거실",
+          "description": "따뜻하게 타오르는 석조 벽난로, 반짝이는 크리스마스 트리, 파노라마 설경 창문을 갖춘 아늑한 목조 캐빈 거실입니다.",
+          "searchTerms": [
+            "룸",
+            "캐빈",
+            "크리스마스",
+            "연말",
+            "벽난로",
+            "겨울",
+            "트리",
+            "아늑함",
+            "눈",
+            "책상"
+          ]
+        },
+        "zh-Hans": {
+          "title": "圣诞木屋客厅",
+          "description": "一间温暖的节日木屋客厅，拥有熊熊燃烧的石砌壁炉、点缀暖灯的圣诞树与全景雪景窗。",
+          "searchTerms": [
+            "房间",
+            "木屋",
+            "圣诞",
+            "节日",
+            "壁炉",
+            "冬天",
+            "圣诞树",
+            "温馨",
+            "雪景",
+            "书桌"
+          ]
+        },
+        "zh-Hant": {
+          "title": "聖誕木屋客廳",
+          "description": "一間溫暖的節日木屋客廳，擁有熊熊燃燒的石砌壁爐、點綴暖燈的聖誕樹與全景雪景窗。",
+          "searchTerms": [
+            "房間",
+            "木屋",
+            "聖誕",
+            "節日",
+            "壁爐",
+            "冬天",
+            "聖誕樹",
+            "溫馨",
+            "雪景",
+            "書桌"
+          ]
+        }
+      }
+    },
     {
       "id": "destination.snowy-alpine-ridge",
       "slug": "snowy-alpine-ridge",
@@ -236,7 +2197,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.0.4",
+      "contentVersion": "1.0.5",
       "addedAt": "2026-12-04T15:15:00Z",
       "updatedAt": "2026-12-04T15:15:00Z",
       "searchTerms": [
@@ -353,437 +2314,7 @@
             "Celestial"
           ]
         }
-      },
-      "photos": [
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-0ac570f138d47e9936fefc94bc4681449a6ed07a7913b4faf76b025f252e3e61.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "0ac570f138d47e9936fefc94bc4681449a6ed07a7913b4faf76b025f252e3e61",
-          "captureKind": "visionos-simulator",
-          "label": "front"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-ac2580506b0f732a3e4b45165ccd958dc4f20b3706b0111fec6745b43a26263b.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "ac2580506b0f732a3e4b45165ccd958dc4f20b3706b0111fec6745b43a26263b",
-          "captureKind": "visionos-simulator",
-          "label": "left"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-55e4bc92dc43a686bf79bbcf1111d9f15393f0270cc90588ff2596b05d185395.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "55e4bc92dc43a686bf79bbcf1111d9f15393f0270cc90588ff2596b05d185395",
-          "captureKind": "visionos-simulator",
-          "label": "right"
-        }
-      ]
-    },
-    {
-      "id": "space.cloud-archive-rotunda",
-      "slug": "cloud-archive-rotunda",
-      "type": "room",
-      "title": "Cloud Archive Rotunda",
-      "description": "Step inside a soaring circular Tang and Song celestial library floating above billowing 3D clouds. Three curved tiers of dark-nanmu scroll shelves glow with warm recessed gallery coves behind eight 14.6-metre veined white-jade columns, crowned by a gilded octagonal caisson dome with an open sky oculus, a floating circular silk palace chandelier, and a panoramic North cloud veranda.",
-      "image": {
-        "url": "https://media.enterlocus.net/gallery/library-28f5ca548c298d84b67089c67161445f93c596602b6e13a50298b0625cabfce3.jpg",
-        "width": 1280,
-        "height": 720,
-        "sha256": "28f5ca548c298d84b67089c67161445f93c596602b6e13a50298b0625cabfce3"
-      },
-      "access": "supporter",
-      "animated": false,
-      "hasSound": false,
-      "builtIn": false,
-      "credits": {},
-      "contentVersion": "1.0.3",
-      "addedAt": "2026-12-04T15:15:00Z",
-      "updatedAt": "2026-12-04T15:15:00Z",
-      "searchTerms": [
-        "library",
-        "archive",
-        "rotunda",
-        "books",
-        "scrolls",
-        "study",
-        "Chinese palace",
-        "Tang",
-        "Song",
-        "white marble",
-        "jade",
-        "cloud sea",
-        "caisson dome",
-        "chandelier",
-        "mezzanine",
-        "colonnade",
-        "monumental",
-        "scholar desk"
-      ],
-      "localizations": {
-        "de": {
-          "title": "Wolkenarchiv-Rotunde",
-          "description": "Betreten Sie eine monumentale runde Himmelsbibliothek hoch über einem 3D-Wolkenmeer. Drei geschwungene Etagen voller Schriftrollen und Folianten leuchten hinter acht 14,6 m hohen weißen Marmorsäulen unter einer vergoldeten achteckigen Kassettendecke mit offenem Himmelsokulus.",
-          "searchTerms": [
-            "Bibliothek",
-            "Archiv",
-            "Rotunde",
-            "Wolkenmeer",
-            "weißer Marmor",
-            "Kassettendecke",
-            "Kronleuchter",
-            "Schreibtisch"
-          ]
-        },
-        "en": {
-          "title": "Cloud Archive Rotunda",
-          "description": "Step inside a soaring circular Tang and Song celestial library floating above billowing 3D clouds. Three curved tiers of dark-nanmu scroll shelves glow with warm recessed gallery coves behind eight 14.6-metre veined white-jade columns, crowned by a gilded octagonal caisson dome with an open sky oculus, a floating circular silk palace chandelier, and a panoramic North cloud veranda.",
-          "searchTerms": [
-            "library",
-            "archive",
-            "rotunda",
-            "books",
-            "scrolls",
-            "study",
-            "Chinese palace",
-            "Tang",
-            "Song",
-            "white marble",
-            "jade",
-            "cloud sea",
-            "caisson dome",
-            "chandelier",
-            "mezzanine",
-            "colonnade",
-            "monumental",
-            "scholar desk"
-          ]
-        },
-        "es": {
-          "title": "Rotonda del Archivo Celestial",
-          "description": "Adéntrate en una majestuosa biblioteca circular suspendida sobre un mar de nubes 3D. Tres niveles curvos de estanterías de madera oscura brillan tras ocho columnas de mármol blanco de 14,6 m bajo una cúpula octogonal dorada abierta al cielo.",
-          "searchTerms": [
-            "biblioteca",
-            "archivo",
-            "rotonda",
-            "mar de nubes",
-            "mármol blanco",
-            "cúpula",
-            "escritorio",
-            "galería"
-          ]
-        },
-        "fr": {
-          "title": "Rotonde des Archives Célestes",
-          "description": "Entrez dans une majestueuse bibliothèque circulaire suspendue au-dessus des nuages 3D. Trois niveaux courbés de rayonnages en bois sombre s'illuminent derrière huit colonnes de marbre blanc de 14,6 m sous une coupole octogonale dorée ouverte sur le ciel.",
-          "searchTerms": [
-            "bibliothèque",
-            "archives",
-            "rotonde",
-            "mer de nuages",
-            "marbre blanc",
-            "coupole",
-            "lustre",
-            "bureau"
-          ]
-        },
-        "ja": {
-          "title": "凌霄・雲海蔵書閣",
-          "description": "果てしない3D雲海の上にそびえる円形の白玉天宮図書館。三層の楠木書棚が琥珀色の間接光に照らされ、8本の高さ14.6mの白大理石柱が八角藻井と開放天窓を支えます。",
-          "searchTerms": [
-            "蔵書閣",
-            "図書館",
-            "書斎",
-            "雲海",
-            "白玉",
-            "回廊",
-            "藻井",
-            "宮灯",
-            "唐宋"
-          ]
-        },
-        "ko": {
-          "title": "능소 장운각",
-          "description": "끝없는 3D 운해 위에 자리한 웅장한 원형 백옥 장서각. 은은한 호박빛 간접 조명이 3층 곡선 서가를 비추고, 14.6m 백옥 기둥 여덟 개가 팔각 금박 천장과 천창을 떠받칩니다.",
-          "searchTerms": [
-            "장서각",
-            "도서관",
-            "서재",
-            "운해",
-            "백옥",
-            "회랑",
-            "조우정",
-            "궁등",
-            "당송"
-          ]
-        },
-        "zh-Hans": {
-          "title": "凌霄藏云阁",
-          "description": "步入凌驾无垠立体云海之上的圆形汉白玉天宫藏书阁。三层深色楠木环弧书墙与白玉回廊层层叠起，藏入每层檐下的琥珀暗槽灯映照万卷典籍；八根14.6米通天白玉柱托起八角鎏金藻井与直通星汉的露天天窗，悬空环形宫灯洒下温润辉光，北侧150°全景无遮云海与左右翼弧廊尽收眼底。",
-          "searchTerms": [
-            "凌霄藏云阁",
-            "藏书阁",
-            "图书馆",
-            "书房",
-            "藻井",
-            "云阙",
-            "天宫",
-            "云海",
-            "汉白玉",
-            "楠木",
-            "古籍",
-            "书墙",
-            "二层回廊",
-            "环形宫灯",
-            "唐宋",
-            "古风",
-            "巨构"
-          ]
-        },
-        "zh-Hant": {
-          "title": "凌霄藏雲閣",
-          "description": "步入凌駕無垠立體雲海之上的圓形漢白玉天宮藏書閣。三層深色楠木環弧書牆與白玉迴廊層層疊起，藏入每層簷下的琥珀暗槽燈映照萬卷典籍；八根14.6公尺通天白玉柱托起八角鎏金藻井與直通星漢的露天天窗，北側150°全景雲海盡收眼底。",
-          "searchTerms": [
-            "凌霄藏雲閣",
-            "藏書閣",
-            "圖書館",
-            "書房",
-            "藻井",
-            "雲闕",
-            "天宮",
-            "雲海",
-            "漢白玉",
-            "楠木",
-            "古籍",
-            "書牆",
-            "二層迴廊",
-            "環形宮燈",
-            "唐宋"
-          ]
-        }
-      },
-      "photos": [
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-1d7174f2ef2d3ed24fe3a805418e9fd3055db6652b0c81a948227eaa72a73346.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "1d7174f2ef2d3ed24fe3a805418e9fd3055db6652b0c81a948227eaa72a73346",
-          "captureKind": "visionos-simulator",
-          "label": "front"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-0cd12b2bed68d21b1f985078a307a5914f550e1d1d4bb5b95729c767f7da9765.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "0cd12b2bed68d21b1f985078a307a5914f550e1d1d4bb5b95729c767f7da9765",
-          "captureKind": "visionos-simulator",
-          "label": "left"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-31f66b6f77931752538572a5306aa45d330e6291e1436f8d927f2a2da8502d39.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "31f66b6f77931752538572a5306aa45d330e6291e1436f8d927f2a2da8502d39",
-          "captureKind": "visionos-simulator",
-          "label": "right"
-        }
-      ]
-    },
-    {
-      "id": "space.jade-celestial-observatory",
-      "slug": "jade-celestial-observatory",
-      "type": "room",
-      "title": "Jade Celestial Observatory",
-      "description": "Step onto a circular Tang and Song white-jade observatory floating above billowing 3D clouds. Under an open zenith sky, a 4.8-metre antique-bronze armillary sphere rotates serenely above a stepped marble dais and concentric jade-mirror water ring, framed by a curved 18-metre veined white-marble portico with warm amber palace lanterns receding into the mist.",
-      "image": {
-        "url": "https://media.enterlocus.net/gallery/library-72cca44522066c852991969726824b13c51ed0a35adc83165f8a50be3f26f7eb.jpg",
-        "width": 1280,
-        "height": 720,
-        "sha256": "72cca44522066c852991969726824b13c51ed0a35adc83165f8a50be3f26f7eb"
-      },
-      "access": "supporter",
-      "animated": false,
-      "hasSound": false,
-      "builtIn": false,
-      "credits": {},
-      "contentVersion": "1.0.3",
-      "addedAt": "2026-12-04T15:15:00Z",
-      "updatedAt": "2026-12-04T15:15:00Z",
-      "searchTerms": [
-        "observatory",
-        "armillary sphere",
-        "stargazing",
-        "Milky Way",
-        "Chinese palace",
-        "Tang",
-        "Song",
-        "white marble",
-        "jade",
-        "cloud sea",
-        "reflecting pool",
-        "curved colonnade",
-        "celestial",
-        "lanterns",
-        "monumental"
-      ],
-      "localizations": {
-        "de": {
-          "title": "Jade-Sternwarte über den Wolken",
-          "description": "Betreten Sie eine kreisförmige weiße Jade-Sternwarte hoch über einem endlosen 3D-Wolkenmeer. Unter offenem Zenit dreht sich eine 4,8 m hohe antike Bronze-Armillarsphäre über einem gestuften Marmorsockel und einem stillen Spiegelwasser-Ring.",
-          "searchTerms": [
-            "Sternwarte",
-            "Armillarsphäre",
-            "Milchstraße",
-            "Wolkenmeer",
-            "weißer Marmor",
-            "Palast",
-            "Laternen"
-          ]
-        },
-        "en": {
-          "title": "Jade Celestial Observatory",
-          "description": "Step onto a circular Tang and Song white-jade observatory floating above billowing 3D clouds. Under an open zenith sky, a 4.8-metre antique-bronze armillary sphere rotates serenely above a stepped marble dais and concentric jade-mirror water ring, framed by a curved 18-metre veined white-marble portico with warm amber palace lanterns receding into the mist.",
-          "searchTerms": [
-            "observatory",
-            "armillary sphere",
-            "stargazing",
-            "Milky Way",
-            "Chinese palace",
-            "Tang",
-            "Song",
-            "white marble",
-            "jade",
-            "cloud sea",
-            "reflecting pool",
-            "curved colonnade",
-            "celestial",
-            "lanterns",
-            "monumental"
-          ]
-        },
-        "es": {
-          "title": "Observatorio Celestial de Jade",
-          "description": "Adéntrate en un observatorio circular de jade blanco suspendido sobre nubes 3D. Bajo un cielo abierto, una esfera armilar de bronce antiguo de 4,8 m gira serenamente sobre un estrado escalonado y un anillo de agua espejo rodeado de un pórtico curvo iluminado con faroles ámbar.",
-          "searchTerms": [
-            "observatorio",
-            "esfera armilar",
-            "Vía Láctea",
-            "mar de nubes",
-            "mármol blanco",
-            "jade",
-            "faroles"
-          ]
-        },
-        "fr": {
-          "title": "Observatoire Céleste de Jade",
-          "description": "Entrez dans un sanctuaire circulaire en jade blanc suspendu au-dessus des nuages 3D. Sous un ciel zénithal ouvert, une sphère armillaire en bronze antique de 4,8 m pivote sereinement au centre d'un anneau d'eau miroir, encadrée par un portique courbé aux lanternes ambrées.",
-          "searchTerms": [
-            "observatoire",
-            "sphère armillaire",
-            "Voie lactée",
-            "mer de nuages",
-            "marbre blanc",
-            "jade",
-            "lanternes"
-          ]
-        },
-        "ja": {
-          "title": "白玉観星壇",
-          "description": "果てしない3D雲海の上に広がる円形の白玉天球観測壇。開け放たれた天頂の下、中央の白玉基壇上で4.8mの古銅渾天儀が優美に回転し、周囲の静かな水鏡池に星空と琥珀色の宮灯を映し出します。",
-          "searchTerms": [
-            "観星壇",
-            "渾天儀",
-            "天体観測",
-            "天の川",
-            "雲海",
-            "白玉",
-            "水鏡",
-            "回廊",
-            "宮灯"
-          ]
-        },
-        "ko": {
-          "title": "백옥 관성단",
-          "description": "끝없는 3D 운해 위에 자리한 원형 백옥 관성단. 탁 트인 천정 아래 중앙 백옥 기단 위에서 4.8m 청동 혼천의가 우아하게 회전하며, 고요한 원형 수경 연못에 은하수와 호박빛 궁등이 비칩니다.",
-          "searchTerms": [
-            "관성단",
-            "혼천의",
-            "별자리",
-            "은하수",
-            "운해",
-            "백옥",
-            "수경",
-            "회랑",
-            "궁등"
-          ]
-        },
-        "zh-Hans": {
-          "title": "观星玉坛",
-          "description": "步入悬浮于无垠立体云海之上的圆形汉白玉天宫观星坛。头顶彻底敞开直面银河星海，中央六级白玉高台上4.8米古铜浑天仪三层谐波缓缓运转，倒映于环绕的静水玉镜池中；左后方18米高通天白玉弧廊与暖琥珀宫灯一路旋入云雾天际，前景设临云观星案几与雕玉长榻。",
-          "searchTerms": [
-            "观星玉坛",
-            "浑天仪",
-            "观星",
-            "银河",
-            "云阙",
-            "天宫",
-            "云海",
-            "汉白玉",
-            "水镜",
-            "弧形长廊",
-            "唐宋",
-            "古风",
-            "宫灯",
-            "巨构"
-          ]
-        },
-        "zh-Hant": {
-          "title": "觀星玉壇",
-          "description": "步入懸浮於無垠立體雲海之上的圓形漢白玉天宮觀星壇。頭頂徹底敞開直面銀河星海，中央六級白玉高台上4.8公尺古銅渾天儀三層諧波緩緩運轉，倒映於環繞的靜水玉鏡池中；左後方18公尺高通天白玉弧廊與暖琥珀宮燈一路旋入雲霧天際。",
-          "searchTerms": [
-            "觀星玉壇",
-            "渾天儀",
-            "觀星",
-            "銀河",
-            "雲闕",
-            "天宮",
-            "雲海",
-            "漢白玉",
-            "水鏡",
-            "弧形長廊",
-            "唐宋",
-            "古風",
-            "宮燈"
-          ]
-        }
-      },
-      "photos": [
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-c126ea7095ba50d5c16466068e3c09b17bed5e8500ebcdc1dbef6428c321616d.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "c126ea7095ba50d5c16466068e3c09b17bed5e8500ebcdc1dbef6428c321616d",
-          "captureKind": "visionos-simulator",
-          "label": "front"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-d98300ab3739c53f1b83f28c7e1bfd5c2ecf32cd12d7fe04b19eeed9bb706654.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "d98300ab3739c53f1b83f28c7e1bfd5c2ecf32cd12d7fe04b19eeed9bb706654",
-          "captureKind": "visionos-simulator",
-          "label": "left"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-a492468d82467db8fc3cfd08e4ccf7fab5753caaf7585af8d6b58ea80add7585.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "a492468d82467db8fc3cfd08e4ccf7fab5753caaf7585af8d6b58ea80add7585",
-          "captureKind": "visionos-simulator",
-          "label": "right"
-        }
-      ]
+      }
     },
     {
       "id": "space.coastal-pergola-patio",
@@ -2504,225 +4035,6 @@
       ]
     },
     {
-      "id": "space.cloud-promenade-terrace",
-      "slug": "cloud-promenade-terrace",
-      "type": "room",
-      "title": "Cloud Promenade Terrace",
-      "description": "Step onto a curved Tang and Song white-jade terrace suspended above billowing 3D clouds. Soaring 21-metre honed white-marble columns and dark-timber double eaves open wide to the horizon, anchored by a serene raked-sand dry garden with a Taihu scholar's stone triad, gnarled welcoming bonsai pine, and carved marble lantern, alongside antique palace lanterns curving into the vanishing point.",
-      "image": {
-        "url": "https://media.enterlocus.net/gallery/library-c5ec325f7953eafd85bee2a087686a01a055e9dec0069817a1fed1abb3be0361.jpg",
-        "width": 1280,
-        "height": 720,
-        "sha256": "c5ec325f7953eafd85bee2a087686a01a055e9dec0069817a1fed1abb3be0361"
-      },
-      "access": "free",
-      "animated": false,
-      "hasSound": false,
-      "builtIn": false,
-      "credits": {},
-      "contentVersion": "2.0.10",
-      "addedAt": "2026-11-25T02:52:15Z",
-      "updatedAt": "2026-11-25T02:52:15Z",
-      "searchTerms": [
-        "Chinese palace",
-        "Tang",
-        "Song",
-        "infinite colonnade",
-        "curved colonnade",
-        "cloud sea",
-        "terrace",
-        "celestial",
-        "white marble",
-        "jade",
-        "double eaves",
-        "antique lanterns",
-        "zen garden",
-        "dry garden",
-        "bonsai",
-        "taihu stone",
-        "scholar rock",
-        "monumental"
-      ],
-      "localizations": {
-        "de": {
-          "title": "Wolkenpromenade-Terrasse",
-          "description": "Betreten Sie eine weit geschwungene weiße Jadeterrasse hoch über dem 3D-Wolkenmeer: 21 m hohe Säulen aus weißem Marmor und klassische doppelte Traufen öffnen den Blick in den Sternenhimmel, während ein ruhiger Jade-Trockengarten mit Taihu-Gelehrtenstein-Triade, einem knorrigen Kiefern-Bonsai, Marmor-Gartenlaterne und geharkten Sandwellen sowie antike Laternen endlos bis zum Horizont schwingen.",
-          "searchTerms": [
-            "Palast",
-            "Kolonnade",
-            "Wolkenmeer",
-            "weißer Marmor",
-            "Terrasse",
-            "Laternen",
-            "Bonsai",
-            "Trockengarten",
-            "Taihu-Stein"
-          ]
-        },
-        "en": {
-          "title": "Cloud Promenade Terrace",
-          "description": "Step onto a curved Tang and Song white-jade terrace suspended above billowing 3D clouds. Soaring 21-metre honed white-marble columns and dark-timber double eaves open wide to the horizon, anchored by a serene raked-sand dry garden with a Taihu scholar's stone triad, gnarled welcoming bonsai pine, and carved marble lantern, alongside antique palace lanterns curving into the vanishing point.",
-          "searchTerms": [
-            "Chinese palace",
-            "Tang",
-            "Song",
-            "infinite colonnade",
-            "curved colonnade",
-            "cloud sea",
-            "terrace",
-            "celestial",
-            "white marble",
-            "jade",
-            "double eaves",
-            "antique lanterns",
-            "zen garden",
-            "dry garden",
-            "bonsai",
-            "taihu stone",
-            "scholar rock",
-            "monumental"
-          ]
-        },
-        "es": {
-          "title": "Terraza del Paseo de las Nubes",
-          "description": "Recorre una grandiosa terraza curva de mármol blanco suspendida sobre nubes 3D: monumentales columnas blancas de 21 m y refinados dobles aleros abren el cielo estrellado mientras un sereno patio seco de jade con tríada de rocas Taihu, bonsái de pino esculpido, farol de jardín en mármol y ondas de arena rastrillada acompaña los faroles antiguos hasta el horizonte.",
-          "searchTerms": [
-            "palacio",
-            "columnata infinita",
-            "mármol blanco",
-            "mar de nubes",
-            "terraza",
-            "jardín seco",
-            "bonsái",
-            "roca Taihu",
-            "faroles"
-          ]
-        },
-        "fr": {
-          "title": "Terrasse de la Promenade des Nuages",
-          "description": "Avancez sur une vaste terrasse incurvée en jade blanc suspendue au-dessus des nuages 3D : colonnes monumentales de 21 m et double avant-toit ouvrent le ciel étoilé, tandis qu'une cour sèche de jade sereine mêlant triade de rochers Taihu, pin bonsaï noueux, lanterne de jardin en marbre et vagues de sable ratissé accompagne les lanternes antiques jusqu'à l'horizon.",
-          "searchTerms": [
-            "palais",
-            "colonnade infinie",
-            "marbre blanc",
-            "mer de nuages",
-            "terrasse",
-            "jardin sec",
-            "bonsaï",
-            "rocher Taihu",
-            "lanternes"
-          ]
-        },
-        "ja": {
-          "title": "雲闕の回廊テラス",
-          "description": "果てしない3D雲海の上に広がる壮大な弧状白玉テラス。高さ21mの白大理石巨柱と深色組木の二重軒が星空と地平線を広く開き、余白の砂紋に太湖石三尊石・古松盆栽・白玉石灯籠が調和する枯山水玉庭と蓮華欄干、古雅な六角宮灯の列が遥か消失点まで連なります。",
-          "searchTerms": [
-            "雲海",
-            "無限回廊",
-            "天宮",
-            "宮殿",
-            "唐宋",
-            "白玉",
-            "二重軒",
-            "枯山水",
-            "三尊石",
-            "盆栽",
-            "宮灯"
-          ]
-        },
-        "ko": {
-          "title": "운궐 회랑 테라스",
-          "description": "끝없는 3D 운해 위에 떠 있는 웅장한 곡선 백옥 테라스. 21m 백옥 기둥과 고목 두공의 이중 처마 위로 밤하늘과 구름 바다가 탁 트여 있으며, 태호석 삼존석과 고송 분재·백옥 석등이 고요한 모래 물결 위에 놓인 고산수 정원과 연꽃 난간, 육각 궁등 행렬이 지평선 소실점까지 끝없이 이어집니다.",
-          "searchTerms": [
-            "운해",
-            "무한 회랑",
-            "천궁",
-            "궁전",
-            "당송",
-            "백옥",
-            "이중 처마",
-            "고산수",
-            "태호석",
-            "분재",
-            "궁등"
-          ]
-        },
-        "zh-Hans": {
-          "title": "云阙长廊",
-          "description": "步入凌驾无垠立体云海之上的弧形唐宋天宫玉台。逾二十米通天汉白玉巨柱与深色楠木斗拱撑起精炼双层重檐，将漫天星月与云霞完整敞开；中央汉白玉祥云枯山水玉庭以留白砂纹映衬太湖石三尊石、苍劲迎客古松与雕玉石灯，外层汉白玉平台与莲花栏杆伴随弧形大回廊一路绵延至远方视觉消失点，入夜时门廊高处一排中式古朴宫灯次第点亮。",
-          "searchTerms": [
-            "云阙",
-            "云海",
-            "无限长廊",
-            "天宫",
-            "天庭",
-            "唐宋",
-            "古风",
-            "中式建筑",
-            "汉白玉",
-            "白柱",
-            "双层重檐",
-            "露台",
-            "宫灯",
-            "枯山水",
-            "太湖石",
-            "三尊石",
-            "古松",
-            "巨构"
-          ]
-        },
-        "zh-Hant": {
-          "title": "雲闕長廊",
-          "description": "步入凌駕無垠立體雲海之上的弧形唐宋天宮玉台。逾二十公尺通天漢白玉巨柱與深色楠木斗拱撐起精煉雙層重簷，將漫天星月與雲霞完整敞開；中央漢白玉祥雲枯山水玉庭以留白砂紋映襯太湖石三尊石、蒼勁迎客古松與雕玉石燈，外層漢白玉平台與蓮花欄杆伴隨弧形大迴廊一路綿延至遠方視覺消失點，入夜時門廊高處一排中式古樸宮燈次第點亮。",
-          "searchTerms": [
-            "雲闕",
-            "雲海",
-            "無限長廊",
-            "天宮",
-            "天庭",
-            "唐宋",
-            "古風",
-            "中式建築",
-            "漢白玉",
-            "白柱",
-            "雙層重簷",
-            "露台",
-            "宮燈",
-            "枯山水",
-            "太湖石",
-            "三尊石",
-            "古松"
-          ]
-        }
-      },
-      "photos": [
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-c7d654c5d7a0c36cb68f11b783cb75616ed40068bdcd22789073c14998cb660f.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "c7d654c5d7a0c36cb68f11b783cb75616ed40068bdcd22789073c14998cb660f",
-          "captureKind": "visionos-simulator",
-          "label": "front"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-47f2dd687e0d845529b9c1aed4c5a9a7414d7fdc6c20a2fd0234ca8e8c6e334f.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "47f2dd687e0d845529b9c1aed4c5a9a7414d7fdc6c20a2fd0234ca8e8c6e334f",
-          "captureKind": "visionos-simulator",
-          "label": "left"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-2c05baa837ffb976b6e641f4730501e5737765b40ff64fe14de088a324b89f5c.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "2c05baa837ffb976b6e641f4730501e5737765b40ff64fe14de088a324b89f5c",
-          "captureKind": "visionos-simulator",
-          "label": "right"
-        }
-      ]
-    },
-    {
       "id": "destination.snowy-pine-valley",
       "slug": "snowy-pine-valley",
       "type": "view",
@@ -2933,203 +4245,6 @@
           "sha256": "d1938f5494a0df99d409ea0bcab067f205be57bdd2e5bb482d7ecb13920fee82",
           "captureKind": "visionos-simulator",
           "label": "right"
-        }
-      ]
-    },
-    {
-      "id": "space.christmas-cabin-living-room",
-      "slug": "christmas-cabin-living-room",
-      "type": "room",
-      "title": "Christmas Cabin Living Room",
-      "description": "A warm timber holiday cabin living room with a glowing stone hearth, twinkling Christmas tree, and panoramic snowy winter views.",
-      "image": {
-        "url": "https://media.enterlocus.net/gallery/library-169523499cb9defa7b06517332ed3643a0db4ab9f0ff7d065de83008ccd80146.jpg",
-        "width": 1280,
-        "height": 720,
-        "sha256": "169523499cb9defa7b06517332ed3643a0db4ab9f0ff7d065de83008ccd80146"
-      },
-      "access": "free",
-      "animated": false,
-      "hasSound": false,
-      "builtIn": false,
-      "credits": {},
-      "contentVersion": "1.4.3",
-      "addedAt": "2026-11-23T01:51:00Z",
-      "updatedAt": "2026-11-23T22:29:23Z",
-      "searchTerms": [
-        "Room",
-        "Cabin",
-        "Christmas",
-        "Holiday",
-        "Fireplace",
-        "Winter",
-        "Tree",
-        "Cozy",
-        "Snow",
-        "Desk"
-      ],
-      "localizations": {
-        "de": {
-          "title": "Weihnachts-Blockhütte",
-          "description": "Ein warmes hölzernes Hütten-Wohnzimmer mit glühendem Steinkamin, funkelndem Weihnachtsbaum und Panoramablick auf verschneite Winterlandschaften.",
-          "searchTerms": [
-            "Raum",
-            "Hütte",
-            "Weihnachten",
-            "Feiertag",
-            "Kamin",
-            "Winter",
-            "Tannenbaum",
-            "Gemütlich",
-            "Schnee",
-            "Schreibtisch"
-          ]
-        },
-        "en": {
-          "title": "Christmas Cabin Living Room",
-          "description": "A warm timber holiday cabin living room with a glowing stone hearth, twinkling Christmas tree, and panoramic snowy winter views.",
-          "searchTerms": [
-            "Room",
-            "Cabin",
-            "Christmas",
-            "Holiday",
-            "Fireplace",
-            "Winter",
-            "Tree",
-            "Cozy",
-            "Snow",
-            "Desk"
-          ]
-        },
-        "es": {
-          "title": "Salón de cabaña navideña",
-          "description": "Un cálido salón de cabaña de madera con chimenea de piedra encendida, árbol de Navidad iluminado y ventanales panorámicos hacia paisajes invernales nevados.",
-          "searchTerms": [
-            "Sala",
-            "Cabaña",
-            "Navidad",
-            "Fiestas",
-            "Chimenea",
-            "Invierno",
-            "Árbol",
-            "Acogedor",
-            "Nieve",
-            "Escritorio"
-          ]
-        },
-        "fr": {
-          "title": "Salon de chalet de Noël",
-          "description": "Un chaleureux salon de chalet en bois avec cheminée en pierre, sapin de Noël scintillant et fenêtres panoramiques sur les paysages d’hiver enneigés.",
-          "searchTerms": [
-            "Pièce",
-            "Chalet",
-            "Noël",
-            "Fêtes",
-            "Cheminée",
-            "Hiver",
-            "Sapin",
-            "Chaleureux",
-            "Neige",
-            "Bureau"
-          ]
-        },
-        "ja": {
-          "title": "クリスマスキャビンのリビング",
-          "description": "暖かな石造りの暖炉、きらめくクリスマスツリー、そして雪景色を一望する大きな窓を備えた木造キャビンのリビングルーム。",
-          "searchTerms": [
-            "ルーム",
-            "キャビン",
-            "クリスマス",
-            "ホリデー",
-            "暖炉",
-            "冬",
-            "ツリー",
-            "居心地",
-            "雪",
-            "机"
-          ]
-        },
-        "ko": {
-          "title": "크리스마스 캐빈 거실",
-          "description": "따뜻하게 타오르는 석조 벽난로, 반짝이는 크리스마스 트리, 파노라마 설경 창문을 갖춘 아늑한 목조 캐빈 거실입니다.",
-          "searchTerms": [
-            "룸",
-            "캐빈",
-            "크리스마스",
-            "연말",
-            "벽난로",
-            "겨울",
-            "트리",
-            "아늑함",
-            "눈",
-            "책상"
-          ]
-        },
-        "zh-Hans": {
-          "title": "圣诞木屋客厅",
-          "description": "一间温暖的节日木屋客厅，拥有熊熊燃烧的石砌壁炉、点缀暖灯的圣诞树与全景雪景窗。",
-          "searchTerms": [
-            "房间",
-            "木屋",
-            "圣诞",
-            "节日",
-            "壁炉",
-            "冬天",
-            "圣诞树",
-            "温馨",
-            "雪景",
-            "书桌"
-          ]
-        },
-        "zh-Hant": {
-          "title": "聖誕木屋客廳",
-          "description": "一間溫暖的節日木屋客廳，擁有熊熊燃燒的石砌壁爐、點綴暖燈的聖誕樹與全景雪景窗。",
-          "searchTerms": [
-            "房間",
-            "木屋",
-            "聖誕",
-            "節日",
-            "壁爐",
-            "冬天",
-            "聖誕樹",
-            "溫馨",
-            "雪景",
-            "書桌"
-          ]
-        }
-      },
-      "photos": [
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-fe0e6b309e345fa18912d5b8fbe8cf85870e634b23a61c5fea6c3b583d90f65c.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "fe0e6b309e345fa18912d5b8fbe8cf85870e634b23a61c5fea6c3b583d90f65c",
-          "captureKind": "visionos-simulator",
-          "label": "front"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-8441aab68cf8d02f29d522570a316ada011b7a2738f983acd214533958934d96.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "8441aab68cf8d02f29d522570a316ada011b7a2738f983acd214533958934d96",
-          "captureKind": "visionos-simulator",
-          "label": "left"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-143db2a369672ee36bdef917af22e12ca84000cf659be4f4dc29a44bac58b8e0.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "143db2a369672ee36bdef917af22e12ca84000cf659be4f4dc29a44bac58b8e0",
-          "captureKind": "visionos-simulator",
-          "label": "right"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-a4c64cc1de3ac836ab6c7a48740f05c4044e2ea49eeadacd515f1f94bb00ab2c.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "a4c64cc1de3ac836ab6c7a48740f05c4044e2ea49eeadacd515f1f94bb00ab2c",
-          "captureKind": "visionos-simulator",
-          "label": "alternate-seat"
         }
       ]
     },
@@ -3624,7 +4739,7 @@
       "hasSound": true,
       "builtIn": false,
       "credits": {},
-      "contentVersion": "1.1.2",
+      "contentVersion": "1.1.3",
       "addedAt": "2026-10-24T16:43:41Z",
       "updatedAt": "2026-11-19T04:51:56Z",
       "searchTerms": [
@@ -5627,7 +6742,7 @@
       "hasSound": true,
       "builtIn": false,
       "credits": {},
-      "contentVersion": "1.0.12",
+      "contentVersion": "1.0.13",
       "addedAt": "2026-11-02T17:11:52Z",
       "updatedAt": "2026-11-03T20:43:45Z",
       "searchTerms": [
@@ -5753,41 +6868,7 @@
             "屋頂"
           ]
         }
-      },
-      "photos": [
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-90862f30e10b8bb208b4fa812893fa18f5700465fbfa3dc93200970cbe17a2c7.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "90862f30e10b8bb208b4fa812893fa18f5700465fbfa3dc93200970cbe17a2c7",
-          "captureKind": "visionos-simulator",
-          "label": "front"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-e3000feafe3b4cf9e2e197f4ef3fd2a9e82503ad398d73b8c857b435d27859a7.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "e3000feafe3b4cf9e2e197f4ef3fd2a9e82503ad398d73b8c857b435d27859a7",
-          "captureKind": "visionos-simulator",
-          "label": "left"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-72e51ec03e36c196686f272799b8b2c402d25c34033db158dd696c273770d8d5.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "72e51ec03e36c196686f272799b8b2c402d25c34033db158dd696c273770d8d5",
-          "captureKind": "visionos-simulator",
-          "label": "right"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-d42364c3b4dded8f7b6436f62b5015ed5d74a2daffb95a8f69203c674fb550b9.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "d42364c3b4dded8f7b6436f62b5015ed5d74a2daffb95a8f69203c674fb550b9",
-          "captureKind": "visionos-simulator",
-          "label": "alternate-seat"
-        }
-      ]
+      }
     },
     {
       "id": "space.root-library",
@@ -6184,7 +7265,7 @@
       "hasSound": true,
       "builtIn": false,
       "credits": {},
-      "contentVersion": "1.1.3",
+      "contentVersion": "1.1.4",
       "addedAt": "2026-10-28T18:34:14Z",
       "updatedAt": "2026-10-29T03:24:26Z",
       "searchTerms": [
@@ -6373,7 +7454,7 @@
       "hasSound": true,
       "builtIn": false,
       "credits": {},
-      "contentVersion": "1.0.18",
+      "contentVersion": "1.0.19",
       "addedAt": "2026-10-28T00:01:42Z",
       "updatedAt": "2026-10-29T03:06:45Z",
       "searchTerms": [
@@ -7936,7 +9017,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.4.8",
+      "contentVersion": "1.4.9",
       "addedAt": "2026-09-27T00:00:00Z",
       "updatedAt": "2026-10-16T21:18:00Z",
       "searchTerms": [
@@ -8062,30 +9143,7 @@
             "日間"
           ]
         }
-      },
-      "photos": [
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-1dba06b5920aec7d8caeb3333aec2a4e0e2aa0e3c6a39421c852f37448c373fb.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "1dba06b5920aec7d8caeb3333aec2a4e0e2aa0e3c6a39421c852f37448c373fb",
-          "captureKind": "visionos-simulator"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-e66a53811a5464f8cfb96c4b22a342227d633d4624d86b6ef27af9aaa380f3c6.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "e66a53811a5464f8cfb96c4b22a342227d633d4624d86b6ef27af9aaa380f3c6",
-          "captureKind": "visionos-simulator"
-        },
-        {
-          "url": "https://media.enterlocus.net/gallery/rendered-60117b0d56e56c39cd136733880dbf860a57fee0203887de7ecb989bd93fb88f.jpg",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "60117b0d56e56c39cd136733880dbf860a57fee0203887de7ecb989bd93fb88f",
-          "captureKind": "visionos-simulator"
-        }
-      ]
+      }
     },
     {
       "id": "space.free-capsule",
@@ -17431,6 +18489,57 @@
         "space.jade-celestial-observatory"
       ],
       "type": "room"
+    },
+    {
+      "id": "above-the-world",
+      "title": "Above the World",
+      "description": "Soar above alpine peaks, coastal towns, red-rock canyons, coral atolls, volcanic calderas, and glacier fjords with 3D clouds drifting below.",
+      "localizations": {
+        "de": {
+          "description": "Hoch über Alpengipfeln, Küstenstädten, roten Canyons, Korallenatollen, Vulkankalderen und Gletscherfjorden mit 3D-Wolken unter den Füßen.",
+          "title": "Über der Welt"
+        },
+        "es": {
+          "description": "Sobrevuela cumbres, pueblos costeros, cañones rojos, atolones de coral, calderas volcánicas y fiordos glaciares con nubes 3D flotando bajo tus pies.",
+          "title": "Sobre el mundo"
+        },
+        "fr": {
+          "description": "Planez au-dessus des sommets, villages côtiers, canyons rouges, atolls coralliens, caldeiras volcaniques et fjords glaciaires, les nuages 3D dérivant sous vos pieds.",
+          "title": "Au-dessus du monde"
+        },
+        "ja": {
+          "description": "雪峰や海辺の町、赤岩の渓谷、サンゴ環礁、火山カルデラ、氷河フィヨルドの上空から、足元の3Dの雲越しに大地を見下ろす。",
+          "title": "雲の上から"
+        },
+        "ko": {
+          "description": "설봉과 해안 마을, 붉은 협곡, 산호 환초, 화산 칼데라, 빙하 피오르 상공에서 발아래 흐르는 3D 구름 너머로 세상을 내려다보세요.",
+          "title": "구름 위에서 본 세상"
+        },
+        "zh-Hans": {
+          "description": "悬浮于雪峰、海岸小镇、红岩峡谷、珊瑚环礁、火山口与冰川峡湾高空，透过脚下飘动的 3D 碎云俯瞰大地。",
+          "title": "云端俯瞰"
+        },
+        "zh-Hant": {
+          "description": "懸浮於雪峰、海岸小鎮、紅岩峽谷、珊瑚環礁、火山口與冰川峽灣高空，透過腳下飄動的 3D 碎雲俯瞰大地。",
+          "title": "雲端俯瞰"
+        }
+      },
+      "members": [
+        "destination.alpine-peaks-above-clouds",
+        "destination.aerial-coastal-town",
+        "destination.red-rock-canyon-above-clouds",
+        "destination.coral-atoll-above-clouds",
+        "destination.glacier-fjord-above-clouds",
+        "destination.volcanic-caldera-above-clouds",
+        "destination.night-metropolis-above-clouds"
+      ],
+      "type": "view",
+      "heroMember": "destination.alpine-peaks-above-clouds",
+      "cover": [
+        "destination.alpine-peaks-above-clouds",
+        "destination.aerial-coastal-town",
+        "destination.red-rock-canyon-above-clouds"
+      ]
     }
   ]
 }

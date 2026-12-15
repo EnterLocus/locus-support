@@ -96,7 +96,7 @@ PALETTES: Dict[str, List[str]] = {
 
 
 class Bulb:
-    """One light point: fixed position, colour, and how it animates."""
+    """One light point: fixed position, starting colour, and how it animates."""
 
     __slots__ = ("pos", "rgb", "intensity", "anim", "along", "group", "seed", "size", "yard")
 
@@ -601,6 +601,30 @@ def light_keys(bulb: Bulb, duration_ticks: int, tps: int) -> List[Tuple[int, RGB
         for i in range(total + 1):
             phase = cycles * i / float(total)
             keys.append((int(round(duration_ticks * i / float(total))), bulb.rgb, LIGHT_LINEAR, fn(phase)))
+        return keys
+
+    if kind == "colorWave":
+        # Each bulb fades between its own colour and the corresponding accent.
+        # An offset along the strand lets the crest travel without moving bulbs.
+        accents = _palette(anim.get("accents"))
+        accent = accents[bulb.group % len(accents)]
+        period = float(anim.get("period", 12.0))
+        low = float(anim.get("low", 0.55))
+        offset = float(anim.get("phase", 0)) - bulb.along * float(anim.get("waves", 1))
+        if not seconds / 6 <= period <= seconds or not 0 <= low <= 1 or not math.isfinite(offset):
+            raise ValueError("invalid colorWave period, brightness or phase")
+        cycles = round(seconds / period)
+        if not math.isclose(cycles * period, seconds):
+            raise ValueError("colorWave needs 1-6 whole cycles per loop")
+        steps = cycles * min(12, (MAX_LIGHT_KEYS_PER_BULB - 1) // cycles)
+        keys = []
+        for i in range(steps):
+            angle = math.tau * (cycles * i / steps + (offset % 1.0))
+            mix = 0.5 - 0.5 * math.cos(angle)
+            rgb = tuple(round(a + (b - a) * mix) for a, b in zip(bulb.rgb, accent))
+            level = base * (1 - (1 - low) * mix)
+            keys.append((round(duration_ticks * i / steps), rgb, LIGHT_LINEAR, level))
+        keys.append((duration_ticks, *keys[0][1:]))
         return keys
 
     if kind == "breathe":

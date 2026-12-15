@@ -29,14 +29,14 @@ test('Gallery folds eligible Series, then unfolds matching Places for filters an
   await page.goto('/gallery/');
   await expect(page.getByRole('heading', { name: 'Find a place for what’s next.' })).toBeVisible();
   await expect(page.locator('[data-gallery-card]')).toHaveCount(placeCount);
-  await expect(page.locator('[data-gallery-series-card]')).toHaveCount(13);
+  await expect(page.locator('[data-gallery-series-card]')).toHaveCount(14);
   await expect(page.locator('[data-gallery-card][data-series-member]:visible')).toHaveCount(0);
   await expect(page.locator('[data-gallery-status]')).toHaveText(`${placeCount} places`);
   await expect(page.getByRole('button', { name: 'Series' })).toHaveCount(0);
   expect((await page.locator('.gallery-grid > :visible img').first().boundingBox()).y).toBeLessThan(700);
 
   await page.getByRole('button', { name: 'Views' }).click();
-  await expect(page.locator('[data-gallery-series-card][data-type="view"]:visible')).toHaveCount(7);
+  await expect(page.locator('[data-gallery-series-card][data-type="view"]:visible')).toHaveCount(8);
   await expect(page.locator('[data-gallery-card][data-series-member]:visible')).toHaveCount(0);
   await expect(page.locator('[data-gallery-status]')).toHaveText(`${viewCount} places`);
 
@@ -50,7 +50,7 @@ test('Gallery folds eligible Series, then unfolds matching Places for filters an
 
   await page.getByRole('button', { name: 'Reset filters' }).last().click();
   await expect(search).toHaveValue('');
-  await expect(page.locator('[data-gallery-series-card]:visible')).toHaveCount(13);
+  await expect(page.locator('[data-gallery-series-card]:visible')).toHaveCount(14);
   await page.getByRole('button', { name: 'Rooms' }).click();
   await expect(page.locator('[data-gallery-status]')).toHaveText(`${roomCount} places`);
   await page.getByRole('button', { name: 'With sound' }).click();

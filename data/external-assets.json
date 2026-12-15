@@ -3444,6 +3444,54 @@
       "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/legacy-horizon-atelier-room.zip",
       "byteCount": 8644903,
       "sha256": "dd3551316cae67c01a114a6130db37823f03dcebcec703f15a8fedf7dc291fe7"
+    },
+    {
+      "path": "assets/gallery/library-9d9e39a7edf090c97d6c5eeba5f7ee920ab1ed9b1fb65220bd804f395178aed0.jpg",
+      "url": "https://media.enterlocus.net/gallery/library-9d9e39a7edf090c97d6c5eeba5f7ee920ab1ed9b1fb65220bd804f395178aed0.jpg",
+      "byteCount": 226222,
+      "sha256": "9d9e39a7edf090c97d6c5eeba5f7ee920ab1ed9b1fb65220bd804f395178aed0"
+    },
+    {
+      "path": "assets/gallery/library-f991a74d8dffa44c2e15d984ae84b891f5f3c1e797dab33ac4a77e42958434d7.jpg",
+      "url": "https://media.enterlocus.net/gallery/library-f991a74d8dffa44c2e15d984ae84b891f5f3c1e797dab33ac4a77e42958434d7.jpg",
+      "byteCount": 204498,
+      "sha256": "f991a74d8dffa44c2e15d984ae84b891f5f3c1e797dab33ac4a77e42958434d7"
+    },
+    {
+      "path": "assets/gallery/library-c12f9d81034e7801b7e4703b21dc774346cab4fa36697ef186f5f61c48ad955d.jpg",
+      "url": "https://media.enterlocus.net/gallery/library-c12f9d81034e7801b7e4703b21dc774346cab4fa36697ef186f5f61c48ad955d.jpg",
+      "byteCount": 168229,
+      "sha256": "c12f9d81034e7801b7e4703b21dc774346cab4fa36697ef186f5f61c48ad955d"
+    },
+    {
+      "path": "assets/gallery/library-4b3901b45d3550021184eeb8126d31fed3dbf746c37952b4175da8ab67aa3cde.jpg",
+      "url": "https://media.enterlocus.net/gallery/library-4b3901b45d3550021184eeb8126d31fed3dbf746c37952b4175da8ab67aa3cde.jpg",
+      "byteCount": 228891,
+      "sha256": "4b3901b45d3550021184eeb8126d31fed3dbf746c37952b4175da8ab67aa3cde"
+    },
+    {
+      "path": "assets/gallery/library-8ae2c8fa4960d8591f0b9d34444b72e074f86d9cbfcb5f07adaa2efdf65960e1.jpg",
+      "url": "https://media.enterlocus.net/gallery/library-8ae2c8fa4960d8591f0b9d34444b72e074f86d9cbfcb5f07adaa2efdf65960e1.jpg",
+      "byteCount": 236536,
+      "sha256": "8ae2c8fa4960d8591f0b9d34444b72e074f86d9cbfcb5f07adaa2efdf65960e1"
+    },
+    {
+      "path": "assets/gallery/library-63f62f9666cf9cf58ed133450b02dcc906ecc965f4f567fa4f76d2674c534884.jpg",
+      "url": "https://media.enterlocus.net/gallery/library-63f62f9666cf9cf58ed133450b02dcc906ecc965f4f567fa4f76d2674c534884.jpg",
+      "byteCount": 157299,
+      "sha256": "63f62f9666cf9cf58ed133450b02dcc906ecc965f4f567fa4f76d2674c534884"
+    },
+    {
+      "path": "assets/gallery/library-773d8e7c3719b95a7ce939341a950ff2647da8f1593c43d406daefab5219cf03.jpg",
+      "url": "https://media.enterlocus.net/gallery/library-773d8e7c3719b95a7ce939341a950ff2647da8f1593c43d406daefab5219cf03.jpg",
+      "byteCount": 142647,
+      "sha256": "773d8e7c3719b95a7ce939341a950ff2647da8f1593c43d406daefab5219cf03"
+    },
+    {
+      "path": "assets/gallery/library-7cf17970038b97c87dc53bd6e24fb291586b478074fd8442fcf187d96bd39936.jpg",
+      "url": "https://media.enterlocus.net/gallery/library-7cf17970038b97c87dc53bd6e24fb291586b478074fd8442fcf187d96bd39936.jpg",
+      "byteCount": 244013,
+      "sha256": "7cf17970038b97c87dc53bd6e24fb291586b478074fd8442fcf187d96bd39936"
     }
   ]
 }
