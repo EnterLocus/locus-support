@@ -93,11 +93,13 @@ and schema reject simultaneous active rain and snow):
 
 ### Drone Show (`viewAdjustments.droneShow`, Locus 2.0.0+)
 
-> **Opt-in vs. official-only choreography:** Public `.locusplace` Scenes can opt
-> into Locus's built-in picker shows (`"living-earth"` or `"drone-fireworks"`)
-> and tune placement, brightness, and repeat policy. Custom `.ldsh` drone tracks
-> and custom synchronized soundtracks (`showID: "scene"`) are **official-only**
-> catalog Scene features and cannot be bundled in `.locusplace`.
+> **Built-in vs. bundled custom shows (Locus 2.0.1+):** Public `.locusplace`
+> Scenes targeting `2.0.0` opt into built-in picker shows (`"living-earth"` or
+> `"drone-fireworks"`). Targeting `minimumAppVersion: "2.0.1"`, a Scene can also
+> bundle a custom `.ldsh` track (`<= 12 MiB`) and optional `.m4a` synchronized
+> soundtrack (`<= 16 MiB`) via top-level `droneShow`, or an inline Fireworks
+> script with optional `.m4a` soundtrack via top-level `fireworks`. Portable
+> Scenes with bundled shows also transfer ephemerally over SharePlay.
 
 - `enabled`: boolean (default `false`).
 - `showID`: `"living-earth"` (default) or `"drone-fireworks"` (`"scene"` only

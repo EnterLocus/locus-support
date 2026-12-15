@@ -72,6 +72,8 @@ MyScene/
             ├── provenance.json
             ├── thumbnail.jpg      # optional (recommended 16:9 JPEG/PNG)
             ├── lights.ldec        # optional (<= 4 MiB LDEC v1 track when decorLights is set; min app 1.7.1)
+            ├── show.ldsh          # optional (<= 12 MiB LDSH track when top-level droneShow.path is set; min app 2.0.1)
+            ├── show-music.m4a     # optional (<= 16 MiB .m4a synchronized soundtrack for droneShow or fireworks; min app 2.0.1)
             └── music.m4a          # optional (<= 32 MiB when roomMusicOverride.mode == "custom")
 ```
 

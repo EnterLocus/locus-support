@@ -120,8 +120,90 @@ class LocusPlaceSceneTests(unittest.TestCase):
         self.assertEqual(schema["$id"], "https://enterlocus.com/schemas/locusplace-scene-v1.schema.json")
         self.assertIn("viewID", schema["required"])
         self.assertIn("overrides", schema["properties"])
+        self.assertIn("droneShow", schema["properties"])
+        self.assertIn("fireworks", schema["properties"])
         envelope = json.loads((ROOT / "schemas/locusplace-v1.schema.json").read_text(encoding="utf-8"))
         self.assertIn("sceneIDs", envelope["properties"]["contents"]["properties"])
+
+    def test_pack_and_validate_scene_with_bundled_ldsh_and_m4a(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src = root / "editable"
+            scene_dir = src / "catalog/scenes/scene.ai-night"
+            scene_dir.mkdir(parents=True)
+            (scene_dir / "show.ldsh").write_bytes(b"LDSH" + b"\x00" * 124)
+            (scene_dir / "drone.m4a").write_bytes(b"\x00\x00\x00\x18ftypM4A " + b"\x00" * 64)
+            (scene_dir / "fw.m4a").write_bytes(b"\x00\x00\x00\x18ftypM4A " + b"\x00" * 64)
+            (scene_dir / "provenance.json").write_text(
+                json.dumps(build_examples.PROVENANCE, indent=2), encoding="utf-8"
+            )
+            (scene_dir / "scene.json").write_text(
+                json.dumps(
+                    {
+                        "formatVersion": 1,
+                        "id": "scene.ai-night",
+                        "title": "AI Sky Show",
+                        "provenance": "provenance.json",
+                        "viewID": "destination.example-view",
+                        "droneShow": {
+                            "title": "AI Drones",
+                            "path": "show.ldsh",
+                            "repeatMode": "once",
+                            "soundtrack": {"path": "drone.m4a", "offsetSeconds": 0.0, "gain": 0.85},
+                        },
+                        "fireworks": {
+                            "version": 1,
+                            "programID": "scene.ai-night.fw",
+                            "revision": 1,
+                            "title": "AI Fireworks",
+                            "durationSeconds": 20.0,
+                            "repeatMode": "once",
+                            "soundtrack": {"path": "fw.m4a", "offsetSeconds": 0.0},
+                            "cues": [
+                                {
+                                    "id": "c1",
+                                    "atSeconds": 2.0,
+                                    "kind": "shell",
+                                    "form": "peony",
+                                    "caliber": "medium",
+                                    "color": "gold",
+                                }
+                            ],
+                        },
+                    },
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+            (src / "locusplace.json").write_text(
+                json.dumps(
+                    {
+                        "formatVersion": 1,
+                        "packageID": "place.ai-night-scene",
+                        "contentVersion": "1.0.0",
+                        "minimumAppVersion": "2.0.1",
+                        "contents": {
+                            "destinationIDs": [],
+                            "spaceIDs": [],
+                            "experienceIDs": [],
+                            "sceneIDs": ["scene.ai-night"],
+                        },
+                        "files": [],
+                        "contentHash": "0" * 64,
+                    },
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+            out_zip = root / "ai-night.locusplace"
+            pack_locusplace.pack(src, out_zip, current_app_version="2.0.1")
+            summary = validate_locusplace.validate(out_zip, "2.0.1", check_bindings=False)
+            self.assertEqual(summary["scenes"], 1)
+            with zipfile.ZipFile(out_zip, "r") as zf:
+                names = set(zf.namelist())
+                self.assertIn("catalog/scenes/scene.ai-night/show.ldsh", names)
+                self.assertIn("catalog/scenes/scene.ai-night/drone.m4a", names)
+                self.assertIn("catalog/scenes/scene.ai-night/fw.m4a", names)
 
 
 if __name__ == "__main__":

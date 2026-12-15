@@ -87,6 +87,30 @@ SCENE_AUDIO_EXTENSIONS = frozenset({"m4a", "aac", "mp3", "wav", "caf"})
 SCENE_DECOR_LIGHTS_MINIMUM_APP = (1, 7, 1)
 SCENE_DECOR_LIGHTS_FIELDS = frozenset({"title", "path", "yardViewIDs", "localizations"})
 SCENE_DECOR_LIGHTS_MAX_YARD_VIEWS = 16
+SCENE_SHOW_MINIMUM_APP = (2, 0, 1)
+SCENE_DRONE_SHOW_MAX_BYTES = 12 * 1024 * 1024
+SCENE_SHOW_AUDIO_MAX_BYTES = 16 * 1024 * 1024
+SCENE_DRONE_SHOW_FIELDS = frozenset({
+    "id", "title", "localizations", "builtInShowID", "path",
+    "placement", "brightness", "repeatMode", "repeatIntervalMinutes", "soundtrack",
+})
+SCENE_FIREWORKS_FIELDS = frozenset({
+    "version", "programID", "revision", "title", "localizedTitles", "seed",
+    "durationSeconds", "repeatMode", "defaultIntermissionSeconds", "stage",
+    "palette", "soundtrack", "cues",
+})
+SCENE_FIREWORKS_REPEAT_MODES = frozenset({"once", "intermission", "continuous"})
+SCENE_FIREWORKS_CUE_KINDS = frozenset({"shell", "volley", "starmine", "soloSequence"})
+SCENE_FIREWORKS_SHELL_FORMS = frozenset({
+    "peony", "chrysanthemum", "kamuro", "willow", "ring", "palm",
+    "crossette", "strobe", "doubleRing", "senrin", "brocade",
+    "cometWall", "mineWall",
+})
+SCENE_FIREWORKS_CALIBERS = frozenset({"small", "medium", "large", "giant"})
+SCENE_FIREWORKS_COLORS = frozenset({
+    "gold", "crimson", "sapphire", "emerald", "silver", "violet", "peach", "mint", "amber",
+})
+SCENE_FIREWORKS_PALETTES = frozenset({"classic", "gold", "pastel"})
 SCENE_RAIN_LEVELS = frozenset({"off", "light", "moderate", "heavy", "storm"})
 SCENE_SNOW_LEVELS = frozenset({"off", "light", "moderate", "heavy", "blizzard"})
 SCENE_RAIN_SOUND_STYLES = frozenset({"gentle", "glass", "roof"})
@@ -5647,8 +5671,6 @@ def validate_payload(
         base_dir = f"catalog/scenes/{scene_id}"
         base = f"{base_dir}/scene.json"
         require_text(scene.get("title"), f"{base}.title", SCENE_TITLE_MAX)
-        for field in ("fireworks", "droneShow"):
-            require(field not in scene, f"{base}.{field} is catalog-only. Use overrides.viewAdjustments")
         translations = _scene_object(scene, "localizations", base)
         require(len(translations) <= 32, f"{base}.localizations exceeds 32 languages")
         for tag, entry in translations.items():
@@ -5712,9 +5734,13 @@ def validate_payload(
             catalog_fields = {"builtInShowID", "trackObjectPath", "trackByteCount", "trackSHA256", "soundtrack"}
             require(not catalog_fields.intersection(drone),
                     f"{base} droneShow uses catalog-only fields. Select a built-in showID instead")
+            if scene.get("droneShow") is None:
+                require(drone.get("showID") != "scene",
+                        f"{base} droneShow showID scene requires a bundled top-level droneShow")
             groups = view_settings.get("capabilityOverrides", {}).get("groups", {})
-            require(groups.get("fireworks", {}).get("choices", {}).get("program") != "scene",
-                    f"{base} fireworks program scene requires an official catalog script")
+            if scene.get("fireworks") is None:
+                require(groups.get("fireworks", {}).get("choices", {}).get("program") != "scene",
+                        f"{base} fireworks program scene requires a bundled fireworks script")
             custom_seats = overrides.get("customSeats")
             if custom_seats is not None:
                 require(isinstance(custom_seats, list) and len(custom_seats) <= SCENE_MAX_CUSTOM_SEATS,
@@ -5805,6 +5831,113 @@ def validate_payload(
                     require(isinstance(language, str) and language, f"{field}.localizations has an invalid language")
                     require_text(label, f"{field}.localizations.{language}", SCENE_TITLE_MAX)
 
+        top_drone = scene.get("droneShow")
+        if top_drone is not None:
+            field = f"{base}.droneShow"
+            require(isinstance(top_drone, dict) and set(top_drone) <= SCENE_DRONE_SHOW_FIELDS,
+                    f"{field} must be an object with supported droneShow fields")
+            require(
+                parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= SCENE_SHOW_MINIMUM_APP,
+                f"{field} requires minimumAppVersion >= "
+                + ".".join(map(str, SCENE_SHOW_MINIMUM_APP)),
+            )
+            require_text(top_drone.get("title"), f"{field}.title", SCENE_TITLE_MAX)
+            if "id" in top_drone:
+                require(valid_identifier(top_drone["id"]), f"{field}.id is invalid")
+            has_builtin = top_drone.get("builtInShowID") is not None
+            has_path = top_drone.get("path") is not None
+            require(has_builtin != has_path, f"{field} must set exactly one of builtInShowID or path")
+            if has_builtin:
+                require(valid_identifier(top_drone["builtInShowID"]), f"{field}.builtInShowID is invalid")
+            else:
+                track_path = referenced_asset(base_dir, top_drone.get("path"), "droneShow.path")
+                require(PurePosixPath(track_path).suffix.lower() == ".ldsh",
+                        f"{field}.path must be an .ldsh drone show track")
+                track_size = infos[track_path].file_size
+                require(0 < track_size <= SCENE_DRONE_SHOW_MAX_BYTES,
+                        f"{field}.path exceeds 12 MiB drone show track budget")
+                header = archive.read(infos[track_path])[:4]
+                require(header == b"LDSH", f"{field}.path must begin with LDSH magic header")
+            _require_present_ranges(top_drone, SCENE_DRONE_RANGES, field)
+            if "repeatMode" in top_drone:
+                require(top_drone["repeatMode"] in SCENE_DRONE_REPEAT_MODES, f"{field}.repeatMode is invalid")
+            if "placement" in top_drone:
+                validate_scene_drone_show({"placement": top_drone["placement"]}, field)
+            _validate_scene_titles(top_drone, field)
+            soundtrack = top_drone.get("soundtrack")
+            if soundtrack is not None:
+                st_field = f"{field}.soundtrack"
+                require(isinstance(soundtrack, dict) and set(soundtrack) <= {"path", "offsetSeconds", "gain"},
+                        f"{st_field} must be an object with path and optional offsetSeconds/gain")
+                audio_path = referenced_asset(base_dir, soundtrack.get("path"), "droneShow.soundtrack.path")
+                require(PurePosixPath(audio_path).suffix.lower() == ".m4a",
+                        f"{st_field}.path must be an .m4a file")
+                audio_size = infos[audio_path].file_size
+                require(0 < audio_size <= SCENE_SHOW_AUDIO_MAX_BYTES,
+                        f"{st_field}.path exceeds 16 MiB show audio budget")
+                _require_present_ranges(soundtrack, {"offsetSeconds": (-60.0, 60.0), "gain": (0.0, 1.0)}, st_field)
+
+        top_fireworks = scene.get("fireworks")
+        if top_fireworks is not None:
+            field = f"{base}.fireworks"
+            require(isinstance(top_fireworks, dict) and set(top_fireworks) <= SCENE_FIREWORKS_FIELDS,
+                    f"{field} must be an object with supported fireworks fields")
+            require(
+                parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= SCENE_SHOW_MINIMUM_APP,
+                f"{field} requires minimumAppVersion >= "
+                + ".".join(map(str, SCENE_SHOW_MINIMUM_APP)),
+            )
+            require(top_fireworks.get("version") == 1, f"{field}.version must be 1")
+            prog_id = top_fireworks.get("programID")
+            require(isinstance(prog_id, str) and 0 < len(prog_id) <= 96
+                    and re.fullmatch(r"[a-z0-9._-]+", prog_id) is not None,
+                    f"{field}.programID is invalid")
+            rev = top_fireworks.get("revision")
+            require(type(rev) is int and rev >= 1, f"{field}.revision must be a positive integer")
+            dur = top_fireworks.get("durationSeconds")
+            require(is_finite_number(dur) and 1.0 <= dur <= 1800.0,
+                    f"{field}.durationSeconds must be in [1, 1800]")
+            require(top_fireworks.get("repeatMode") in SCENE_FIREWORKS_REPEAT_MODES,
+                    f"{field}.repeatMode is invalid")
+            if "palette" in top_fireworks:
+                require(top_fireworks["palette"] in SCENE_FIREWORKS_PALETTES, f"{field}.palette is invalid")
+            cues = top_fireworks.get("cues")
+            require(isinstance(cues, list) and 0 < len(cues) <= 256,
+                    f"{field}.cues must be a non-empty list of at most 256 cues")
+            seen_cue_ids: set[str] = set()
+            total_shells = 0
+            for cue_idx, cue in enumerate(cues):
+                cctx = f"{field}.cues[{cue_idx}]"
+                require(isinstance(cue, dict), f"{cctx} must be an object")
+                cid = cue.get("id")
+                require(isinstance(cid, str) and cid and cid not in seen_cue_ids, f"{cctx}.id is invalid or duplicate")
+                seen_cue_ids.add(cid)
+                at = cue.get("atSeconds")
+                require(is_finite_number(at) and 0.0 <= at <= dur, f"{cctx}.atSeconds out of range")
+                require(cue.get("kind") in SCENE_FIREWORKS_CUE_KINDS, f"{cctx}.kind is invalid")
+                require(cue.get("form") in SCENE_FIREWORKS_SHELL_FORMS, f"{cctx}.form is invalid")
+                if "caliber" in cue:
+                    require(cue["caliber"] in SCENE_FIREWORKS_CALIBERS, f"{cctx}.caliber is invalid")
+                for color_key in ("color", "colorShift", "pistil"):
+                    if color_key in cue:
+                        require(cue[color_key] in SCENE_FIREWORKS_COLORS, f"{cctx}.{color_key} is invalid")
+                cnt = cue.get("count", 1)
+                require(type(cnt) is int and 1 <= cnt <= 120, f"{cctx}.count must be in 1..120")
+                total_shells += cnt
+            require(total_shells <= 1600, f"{field}.cues exceeds 1600 expanded shells")
+            soundtrack = top_fireworks.get("soundtrack")
+            if soundtrack is not None:
+                st_field = f"{field}.soundtrack"
+                require(isinstance(soundtrack, dict) and set(soundtrack) <= {"path", "offsetSeconds"},
+                        f"{st_field} must be an object with path and optional offsetSeconds")
+                audio_path = referenced_asset(base_dir, soundtrack.get("path"), "fireworks.soundtrack.path")
+                require(PurePosixPath(audio_path).suffix.lower() == ".m4a",
+                        f"{st_field}.path must be an .m4a file")
+                audio_size = infos[audio_path].file_size
+                require(0 < audio_size <= SCENE_SHOW_AUDIO_MAX_BYTES,
+                        f"{st_field}.path exceeds 16 MiB show audio budget")
+                _require_present_ranges(soundtrack, {"offsetSeconds": (-60.0, 60.0)}, st_field)
+
     payload_files = set(infos) - {"locusplace.json"}
     unreferenced = sorted(payload_files - referenced_files)
     require(
@@ -5886,8 +6019,8 @@ def validate_scene_drone_show(drone_show: Any, context: str) -> None:
         if field in drone_show:
             require(type(drone_show[field]) is bool, f"{context}.{field} must be a boolean")
     if "showID" in drone_show:
-        require(drone_show["showID"] in ("living-earth", "drone-fireworks"),
-                f"{context}.showID must be living-earth or drone-fireworks")
+        require(drone_show["showID"] in ("living-earth", "drone-fireworks", "scene"),
+                f"{context}.showID must be living-earth, drone-fireworks, or scene")
     if "placement" in drone_show:
         placement = drone_show["placement"]
         pctx = f"{context}.placement"

@@ -13,8 +13,6 @@
     "viewID"
   ],
   "properties": {
-    "droneShow": false,
-    "fireworks": false,
     "formatVersion": {
       "const": 1
     },
@@ -127,6 +125,12 @@
     },
     "decorLights": {
       "$ref": "#/$defs/decorLights"
+    },
+    "droneShow": {
+      "$ref": "#/$defs/sceneDroneShow"
+    },
+    "fireworks": {
+      "$ref": "#/$defs/sceneFireworks"
     }
   },
   "dependentSchemas": {
@@ -321,7 +325,7 @@
         "trackByteCount": false,
         "trackSHA256": false,
         "soundtrack": false,
-        "showID": { "enum": ["living-earth", "drone-fireworks"] },
+        "showID": { "enum": ["living-earth", "drone-fireworks", "scene"] },
         "placement": { "$ref": "#/$defs/droneShowPlacement" },
         "brightness": { "type": "number", "minimum": 0.25, "maximum": 1.5 },
         "repeatMode": { "type": "string", "enum": ["once", "loop", "interval"] },
@@ -749,7 +753,7 @@
             "choices": {
               "type": "object",
               "properties": {
-                "program": { "type": "string", "enum": ["golden-cascade", "quiet-evening"] },
+                "program": { "type": "string", "enum": ["golden-cascade", "quiet-evening", "scene"] },
                 "repeatMode": { "type": "string", "enum": ["once", "loop", "interval"] },
                 "programID": { "not": {}, "description": "Invalid alias. Use choices.program." }
               }
@@ -992,6 +996,143 @@
           "type": "object",
           "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 80 },
           "description": "Language-keyed titles."
+        }
+      }
+    },
+    "sceneDroneShow": {
+      "type": "object",
+      "description": "Night Sky Drone Show bundled with a portable Scene (App 2.0.1+): either a built-in show ID or a package-relative .ldsh binary track (<= 12 MiB), with an optional synchronized .m4a soundtrack (<= 16 MiB). Requires a package minimumAppVersion of 2.0.1 or later.",
+      "additionalProperties": false,
+      "required": ["title"],
+      "oneOf": [
+        { "required": ["builtInShowID"], "not": { "required": ["path"] } },
+        { "required": ["path"], "not": { "required": ["builtInShowID"] } }
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "localizations": {
+          "type": "object",
+          "maxProperties": 32,
+          "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 80 }
+        },
+        "builtInShowID": { "$ref": "#/$defs/identifier" },
+        "path": {
+          "$ref": "#/$defs/relativePath",
+          "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+\\.[Ll][Dd][Ss][Hh]$",
+          "description": "Package-relative .ldsh binary track (<= 12 MiB)."
+        },
+        "placement": { "$ref": "#/$defs/droneShowPlacement" },
+        "brightness": { "type": "number", "minimum": 0.25, "maximum": 1.5 },
+        "repeatMode": { "type": "string", "enum": ["once", "loop", "interval"] },
+        "repeatIntervalMinutes": { "type": "number", "minimum": 1, "maximum": 60 },
+        "soundtrack": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path"],
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/relativePath",
+              "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+\\.[Mm]4[Aa]$",
+              "description": "Package-relative .m4a audio soundtrack (<= 16 MiB)."
+            },
+            "offsetSeconds": { "type": "number", "minimum": -60, "maximum": 60 },
+            "gain": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "sceneFireworks": {
+      "type": "object",
+      "description": "Inline Night Sky Fireworks choreography script bundled with a portable Scene (App 2.0.1+), with an optional package-relative .m4a synchronized soundtrack (<= 16 MiB). Requires a package minimumAppVersion of 2.0.1 or later.",
+      "additionalProperties": false,
+      "required": ["version", "programID", "revision", "durationSeconds", "repeatMode", "cues"],
+      "properties": {
+        "version": { "const": 1 },
+        "programID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[a-z0-9._-]+$"
+        },
+        "revision": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "localizedTitles": {
+          "type": "object",
+          "maxProperties": 32,
+          "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 80 }
+        },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "durationSeconds": { "type": "number", "minimum": 1, "maximum": 1800 },
+        "repeatMode": { "type": "string", "enum": ["once", "intermission", "continuous"] },
+        "defaultIntermissionSeconds": { "type": "number", "minimum": 1, "maximum": 3600 },
+        "stage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "azimuthDegrees": { "type": "number", "minimum": -180, "maximum": 180 },
+            "distanceMeters": { "type": "number", "minimum": 12, "maximum": 1200 },
+            "elevationOffsetDegrees": { "type": "number", "minimum": -45, "maximum": 15 }
+          }
+        },
+        "palette": { "type": "string", "enum": ["classic", "gold", "pastel"] },
+        "soundtrack": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path"],
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/relativePath",
+              "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+\\.[Mm]4[Aa]$",
+              "description": "Package-relative .m4a synchronized soundtrack (<= 16 MiB)."
+            },
+            "offsetSeconds": { "type": "number", "minimum": -60, "maximum": 60 }
+          }
+        },
+        "cues": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "atSeconds", "kind", "form"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1, "maxLength": 96 },
+              "atSeconds": { "type": "number", "minimum": 0, "maximum": 1800 },
+              "kind": { "type": "string", "enum": ["shell", "volley", "starmine", "soloSequence"] },
+              "form": {
+                "type": "string",
+                "enum": [
+                  "peony", "chrysanthemum", "kamuro", "willow", "ring", "palm",
+                  "crossette", "strobe", "doubleRing", "senrin", "brocade",
+                  "cometWall", "mineWall"
+                ]
+              },
+              "caliber": { "type": "string", "enum": ["small", "medium", "large", "giant"] },
+              "color": {
+                "type": "string",
+                "enum": ["gold", "crimson", "sapphire", "emerald", "silver", "violet", "peach", "mint", "amber"]
+              },
+              "colorShift": {
+                "type": "string",
+                "enum": ["gold", "crimson", "sapphire", "emerald", "silver", "violet", "peach", "mint", "amber"]
+              },
+              "pistil": {
+                "type": "string",
+                "enum": ["gold", "crimson", "sapphire", "emerald", "silver", "violet", "peach", "mint", "amber"]
+              },
+              "azimuthOffsetDegrees": { "type": "number", "minimum": -180, "maximum": 180 },
+              "elevationOffsetDegrees": { "type": "number", "minimum": -45, "maximum": 45 },
+              "count": { "type": "integer", "minimum": 1, "maximum": 120 },
+              "spacingSeconds": { "type": "number", "minimum": 0, "maximum": 120 },
+              "spreadDegrees": { "type": "number", "minimum": 0, "maximum": 180 }
+            }
+          }
         }
       }
     }
