@@ -545,7 +545,8 @@ def scene_card(scene: dict, locale: str, series_titles: list[str] | None = None,
                    f'<span class="gallery-badge {"warm" if scene["access"] == "supporter" else ""}">{esc(c[scene["access"]])}</span>')
     if scene.get("dayCycleMode") == "fixed" and scene.get("fixedHour") is not None:
         badges_html += f'<span class="gallery-badge">{esc(sc["fixed_time"].format(hour=format_hour(scene["fixedHour"])))}</span>'
-    return f'''<article class="gallery-card" data-gallery-scene-card data-access="{esc(scene["access"])}" data-example="true" data-search="{esc(search)}"><a href="{path}">{img}<div class="gallery-card-copy"><span class="gallery-preview-note">{esc(sc["scene"])}</span><h3>{esc(scene["title"])}</h3><p>{esc(scene.get("description", ""))}</p><div class="gallery-badges">{badges_html}</div></div></a></article>'''
+    membership = ' data-series-member="true"' if series_titles else ''
+    return f'''<article class="gallery-card" data-gallery-scene-card{membership} data-access="{esc(scene["access"])}" data-example="true" data-search="{esc(search)}"><a href="{path}">{img}<div class="gallery-card-copy"><span class="gallery-preview-note">{esc(sc["scene"])}</span><h3>{esc(scene["title"])}</h3><p>{esc(scene.get("description", ""))}</p><div class="gallery-badges">{badges_html}</div></div></a></article>'''
 
 
 def scene_series_card(item: dict, members: list[dict], locale: str) -> str:
@@ -691,7 +692,6 @@ def gallery_page(manifest: dict, locale: str, examples: dict | None = None,
         source_scene_series = {item["id"]: item for item in scenes_manifest.get("series", [])}
         scene_member_series = {item["id"]: [] for item in localized_scenes}
         s_cards = []
-        claimed_scenes = set()
         for item in scene_series_list:
             members = [scene_by_id[mid] for mid in item.get("members", []) if mid in scene_by_id]
             if not members:
@@ -701,7 +701,6 @@ def gallery_page(manifest: dict, locale: str, examples: dict | None = None,
                       *(v["title"] for v in src_s.get("localizations", {}).values() if v.get("title"))]))
             for m in members:
                 scene_member_series[m["id"]].extend(st)
-                claimed_scenes.add(m["id"])
             s_cards.append(scene_series_card(item, members, locale))
         for s_item in localized_scenes:
             s_cards.append(scene_card(s_item, locale, scene_member_series.get(s_item["id"])))

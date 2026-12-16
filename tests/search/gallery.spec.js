@@ -207,18 +207,29 @@ test('Gallery without published examples has no Examples filter', async ({ page 
   await expect(page.locator('[data-gallery-card]:visible').first()).toBeVisible();
 });
 
-test('Scenes tab opens via #scenes hash, filters scenes, and links to downloadable Scene packages', async ({ page }) => {
+test('Scenes tab opens via #scenes hash, folds Scene Series, filters scenes, and links to downloadable Scene packages', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/gallery/#scenes');
   const scenesBtn = page.locator('[data-gallery-mode][data-value="scene"]');
   await expect(scenesBtn).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-gallery-scene-series-card]:visible')).toHaveCount(9);
+  await expect(page.locator('[data-gallery-scene-card][data-series-member]:visible')).toHaveCount(0);
+  await expect(page.locator('[data-gallery-scene-card]:visible')).toHaveCount(4);
+  await expect(page.locator('[data-gallery-scenes-status]')).toHaveText('41 scenes');
   await page.locator('[data-gallery-filter="access"][data-value="free"]').click();
   await expect(page.locator('[data-gallery-scene-series-card]:visible')).toHaveCount(0);
   await expect(page.locator('[data-gallery-scene-card]:visible')).toHaveCount(22);
   await expect(page.locator('[data-gallery-scene-card]:visible', { hasText: 'Christmas Snowfall' })).toHaveCount(1);
   await page.locator('[data-gallery-filter="access"][data-value="all"]').click();
   await expect(page.locator('[data-gallery-scene-series-card]:visible')).toHaveCount(9);
+  await expect(page.locator('[data-gallery-scene-card][data-series-member]:visible')).toHaveCount(0);
+  const search = page.locator('[data-gallery-search]');
+  await search.fill('Christmas');
+  await expect(page.locator('[data-gallery-scene-series-card]:visible')).toHaveCount(0);
+  await expect(page.locator('[data-gallery-scene-card]:visible')).toHaveCount(6);
+  await search.fill('');
+  await expect(page.locator('[data-gallery-scene-series-card]:visible')).toHaveCount(9);
+  await expect(page.locator('[data-gallery-scene-card][data-series-member]:visible')).toHaveCount(0);
   const firstSeries = page.locator('[data-gallery-scene-series-card] a').first();
   await firstSeries.click();
   await expect(page).toHaveURL(/\/gallery\/scene-series\/[^/]+\/$/);
