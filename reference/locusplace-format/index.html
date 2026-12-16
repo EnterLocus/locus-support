@@ -1360,7 +1360,10 @@ Library dependencies offer the normal <strong>Download</strong> / <strong>Unlock
 missing custom third-party dependencies display as <strong>Unavailable</strong> until the
 companion package is imported.</li>
 <li><strong>Locus Studio authoring &amp; live preview</strong>: Locus Studio can create, edit,
-preview, live-stream over LAN, and export <code>.locusplace</code> Scene packages directly.</li>
+preview, live-stream over LAN, and export <code>.locusplace</code> Scene packages directly.
+See the <a href="https://github.com/EnterLocus/locus-support/blob/main/.agents/skills/build-a-locus-scene/references/studio.md">Studio workflow</a>
+and <a href="https://github.com/EnterLocus/locus-support/blob/main/.agents/skills/build-a-locus-scene/references/scene-overrides.md">complete settings reference</a>
+for light colors, sound role arrays, animation intervals and capability groups.</li>
 </ul>
 <pre><code class="language-json">{
   &quot;formatVersion&quot;: 1,
@@ -1490,7 +1493,8 @@ preview, live-stream over LAN, and export <code>.locusplace</code> Scene package
 <li><code>skyBody</code>: <code>choices</code> <code>mode</code> (<code>&quot;off&quot;</code>, <code>&quot;moon&quot;</code>, <code>&quot;blackHole&quot;</code>, <code>&quot;planet&quot;</code>), <code>planetID</code>; <code>numbers</code> <code>azimuth</code> (<code>-180..180</code>), <code>elevation</code> (<code>-20..85</code>), <code>size</code> (<code>3..28</code>), <code>brightness</code> (<code>0.25..2</code>), <code>flowSpeed</code> (<code>0.25..3</code>), <code>doppler</code> (<code>0..1</code>), <code>glow</code> (<code>0..2</code>), <code>flares</code> (<code>0..2</code>), <code>roll</code> (<code>-180..180</code>), <code>driftSpeed</code> (<code>0..0.25</code>), <code>rotationSpeed</code> (<code>0..4</code>), <code>sunAzimuth</code> (<code>-180..180</code>), <code>sunElevation</code> (<code>-60..60</code>).</li>
 <li><code>fireworks</code>: <code>flags</code> <code>enabled</code>, <code>musicEnabled</code>; <code>choices</code> <code>program</code> (<code>&quot;golden-cascade&quot;</code>, <code>&quot;quiet-evening&quot;</code>), <code>repeatMode</code> (<code>&quot;once&quot;</code>, <code>&quot;loop&quot;</code>, <code>&quot;interval&quot;</code>); <code>numbers</code> <code>sound</code> (<code>0..1</code>), <code>distance</code> (<code>12..1200</code>), <code>repeatIntervalMinutes</code> (<code>1..60</code>), <code>intervalScale</code> (<code>0.25..4</code>), <code>brightness</code> (<code>0.25..1</code>), <code>direction</code> (<code>-180..180</code>), <code>height</code> (<code>-45..15</code>).</li>
 <li><code>meteors</code>: <code>flags</code> <code>enabled</code>; <code>numbers</code> <code>interval</code> (<code>1..60</code> minutes), <code>brightness</code> (<code>0.25..2</code>).</li>
-<li>Also <code>sunCycle</code>, <code>stars</code>, <code>twilight</code>, <code>moon</code>, <code>aurora</code>, <code>aurora-band/0..3</code>, <code>shore</code>, <code>clouds</code>, <code>water/&lt;regionID&gt;</code>, <code>flowingWater/&lt;index&gt;</code>, <code>fireflies/&lt;volumeID&gt;</code>, <code>pointLights</code>, <code>breeze</code>, <code>celestial</code>, <code>orbit</code>, <code>blackHole</code>, <code>animation/&lt;id&gt;</code>, <code>interactive/&lt;id&gt;</code>.</li>
+<li><code>sunCycle</code>: <code>flags</code> <code>automatic</code>, <code>disc</code>; <code>numbers</code> <code>duration</code> (<code>60..86400</code>), <code>hour</code> (<code>0..24</code>), <code>elevation</code> (<code>10..85</code>, peak noon altitude of the normal sine arc), <code>direction</code> (<code>-180..180</code>, horizontal azimuth offset rotating the solar arc independently of the panorama), <code>sunElevation</code> (<code>-18..85</code>, pins the geometric altitude of the sun disc, directional sunlight, shadows, and sky sun position while <code>hour</code> and time scrubbing still sweep azimuth horizontally—enabling constant-altitude horizontal sun motion or lifting a sunrise disc above a tall ridge), <code>dayPhaseElevation</code> (<code>-18..60</code>, decouples atmospheric sky tint, golden-hour warmth, lighting phase, and star visibility from <code>sunElevation</code>), <code>goldenHour</code> (<code>0..2</code>, extra low-sun warmth boost), <code>haze</code> (<code>0..1</code>), <code>skyExposure</code> (<code>0.25..4</code>), <code>night</code> (<code>0..1000</code>), <code>discSize</code> (<code>0.001..5</code>), <code>discIntensity</code> (<code>0..20</code>); <code>colors</code> <code>discColor</code> (<code>[r, g, b]</code> in <code>0..1</code>).</li>
+<li>Also <code>stars</code>, <code>twilight</code>, <code>moon</code>, <code>aurora</code>, <code>aurora-band/0..3</code>, <code>shore</code>, <code>clouds</code>, <code>water/&lt;regionID&gt;</code>, <code>flowingWater/&lt;index&gt;</code>, <code>fireflies/&lt;volumeID&gt;</code>, <code>pointLights</code>, <code>breeze</code>, <code>celestial</code>, <code>orbit</code>, <code>blackHole</code>, <code>animation/&lt;id&gt;</code>, <code>interactive/&lt;id&gt;</code>.</li>
 </ul>
 </li>
 </ul>
@@ -1551,6 +1555,27 @@ preview, live-stream over LAN, and export <code>.locusplace</code> Scene package
         &quot;numbers&quot;: {
           &quot;interval&quot;: 4,
           &quot;brightness&quot;: 1.2
+        }
+      }
+    }
+  }
+}
+</code></pre>
+<p>Ridge sunrise / constant-altitude golden-hour Scene <code>viewAdjustments</code> (lifts the sun disc to <code>9.2°</code> above a mountain ridge, keeps atmospheric sky and lighting at a <code>1.8°</code> sunrise phase, and sweeps azimuth horizontally if the visitor scrubs time):</p>
+<pre><code class="language-json">{
+  &quot;sunlightTemperatureKelvinOverride&quot;: 2350,
+  &quot;sunlightIlluminanceLuxOverride&quot;: 6200,
+  &quot;capabilityOverrides&quot;: {
+    &quot;groups&quot;: {
+      &quot;sunCycle&quot;: {
+        &quot;numbers&quot;: {
+          &quot;direction&quot;: 100.5,
+          &quot;sunElevation&quot;: 9.2,
+          &quot;dayPhaseElevation&quot;: 1.8,
+          &quot;goldenHour&quot;: 1.35,
+          &quot;haze&quot;: 0.48,
+          &quot;discSize&quot;: 2.6,
+          &quot;discIntensity&quot;: 2.2
         }
       }
     }

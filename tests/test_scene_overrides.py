@@ -168,7 +168,10 @@ class SceneOverridesTests(unittest.TestCase):
                                 "numbers": {"azimuth": 15, "elevation": 20, "brightness": 1.0, "flowSpeed": 1.0, "doppler": 0.1,
                                             "glow": 0.3, "flares": 1.0, "roll": 0, "driftSpeed": 0.04, "size": 12,
                                             "rotationSpeed": 1.0, "sunAzimuth": -30, "sunElevation": 10}},
-                    "sunCycle": {"numbers": {"sunElevation": 10, "goldenHour": 1.25}},
+                    "sunCycle": {"numbers": {
+                        "direction": 100.5, "sunElevation": 9.2, "dayPhaseElevation": 1.8,
+                        "goldenHour": 1.35, "haze": 0.48, "discSize": 2.6, "discIntensity": 2.2,
+                    }},
                     "futureGroup": {"numbers": {"x": 1}, "flags": {"on": True}},
                 }},
             },
