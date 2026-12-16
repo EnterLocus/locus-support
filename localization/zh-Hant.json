@@ -2738,7 +2738,7 @@
     "Play Locus promotional video": "播放Locus促銷影片",
     "Play Video": "播放影片",
     "Play What’s new in Locus 1.1": "播放 Locus 1.1 更新介紹",
-    "Play on TV": "Play on TV",
+    "Play on TV": "投放到房間電視",
     "Play the Glide demo video": "播放滑行示範影片",
     "Play the Locus 1.1.5 release film": "播放 Locus 1.1.5 發佈影片",
     "Play the Locus 1.2 release film": "播放 Locus 1.2 發佈影片",
@@ -5364,6 +5364,9 @@
     "rotate the solar arc horizontally with": "使用",
     "), pin the geometric altitude of the sun disc and directional light with": "水平旋轉太陽軌跡，使用",
     "; time scrubbing and automatic cycles still sweep azimuth horizontally at that fixed height), decouple atmospheric sky color and lighting phase with": "鎖定太陽圓盤與平行光的幾何仰角（拖曳時間或自動晝夜循環仍會在該固定高度上水平掃過方位角），使用",
-    "), and tune low-sun glow with": "解耦大氣天色與光照相位，並用"
+    "), and tune low-sun glow with": "解耦大氣天色與光照相位，並用",
+    "Movie night in a Room": "房間裡的電影之夜",
+    "Pinch a lamp": "捏合開關單盞燈",
+    "Open-Air Cinema": "露天影院"
   }
 }

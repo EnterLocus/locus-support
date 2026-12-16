@@ -2736,7 +2736,7 @@
     "Play Locus promotional video": "Locus 홍보 영상을 재생하세요",
     "Play Video": "비디오 재생",
     "Play What’s new in Locus 1.1": "Locus 1.1의 새로운 기능 재생하기 1.1",
-    "Play on TV": "Play on TV",
+    "Play on TV": "TV에서 재생",
     "Play the Glide demo video": "글라이드 시연 동영상 재생",
     "Play the Locus 1.1.5 release film": "Locus 1.1.5 릴리즈 영화를 재생하세요",
     "Play the Locus 1.2 release film": "Locus 1.2 릴리즈 영화를 재생하세요",
@@ -5362,6 +5362,9 @@
     "rotate the solar arc horizontally with": "태양 궤도를 수평으로 회전하는",
     "), pin the geometric altitude of the sun disc and directional light with": ", 태양 원반과 직사광의 기하학적 고도를 고정하는",
     "; time scrubbing and automatic cycles still sweep azimuth horizontally at that fixed height), decouple atmospheric sky color and lighting phase with": "(시간 스크럽과 자동 주기는 그 고정 높이에서 방위각을 수평으로 계속 이동시킴), 대기 하늘 색과 조명 위상을 분리하는",
-    "), and tune low-sun glow with": ", 저고도 노을 광채를 조절하는"
+    "), and tune low-sun glow with": ", 저고도 노을 광채를 조절하는",
+    "Movie night in a Room": "룸에서 즐기는 무비 나이트",
+    "Pinch a lamp": "조명 핀치",
+    "Open-Air Cinema": "야외 시네마"
   }
 }

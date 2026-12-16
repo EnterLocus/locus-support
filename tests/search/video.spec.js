@@ -84,6 +84,9 @@ test('tutorial chapters seek inline and switching lessons stops the first player
   await expect(player).toHaveAttribute('src', /embed\/emNkcofG-NQ\?.*start=179$/);
   await page.locator('#sky-video .youtube-video-cover').click();
   await expect(player).toHaveAttribute('src', /embed\/F6fckjdFfDk\?.*start=0$/);
+  await page.getByRole('link', { name: '0:22 Play on TV' }).click();
+  await expect(player).toHaveCount(1);
+  await expect(player).toHaveAttribute('src', /embed\/g5ntrONc-A4\?.*start=22$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
 
