@@ -120,6 +120,65 @@
       }
     },
     {
+      "id": "official.christmas-snowy-valley-snowfall",
+      "slug": "christmas-snowy-valley-snowfall",
+      "exampleID": "scene.example-christmas-snowy-valley-snowfall",
+      "title": "Christmas Snowfall",
+      "description": "Snow drifting down over the spruce valley beneath a low winter sky, watched from the window desk while the hearth and the tree lights glow behind you.",
+      "roomID": "space.christmas-cabin-living-room",
+      "viewID": "destination.snowy-pine-valley",
+      "roomTitle": "Christmas Cabin Living Room",
+      "viewTitle": "Snowy Pine Valley",
+      "seatID": "seat.window-desk",
+      "dayCycleMode": "fixed",
+      "fixedHour": 15.5,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-48e63bfff338a4624c6d7063430766e0b4554d3641eb486eb21697cfa3920388.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "48e63bfff338a4624c6d7063430766e0b4554d3641eb486eb21697cfa3920388"
+      },
+      "localizations": {
+        "zh-Hans": {
+          "description": "低垂的冬日云层下，雪花静静飘落在雪松山谷；坐在窗边书桌前，身后是壁炉暖火与圣诞树串灯。",
+          "title": "圣诞飘雪"
+        },
+        "zh-Hant": {
+          "description": "低垂的冬日雲層下，雪花靜靜飄落在雪松山谷；坐在窗邊書桌前，身後是壁爐暖火與聖誕樹串燈。",
+          "title": "聖誕飄雪"
+        },
+        "ja": {
+          "description": "低く垂れこめた冬空の下、モミの谷に静かに降る雪を、暖炉とツリーの灯りを背に窓辺のデスクから眺めます。",
+          "title": "クリスマス・雪降る午後"
+        },
+        "ko": {
+          "description": "낮게 드리운 겨울 하늘 아래 가문비 계곡에 조용히 내리는 눈을, 벽난로와 트리 불빛을 등지고 창가 책상에서 바라봅니다.",
+          "title": "크리스마스 눈 오는 날"
+        },
+        "de": {
+          "description": "Unter tiefem Winterhimmel fällt stetig Schnee über das Fichtental, vom Fensterschreibtisch aus gesehen, Kaminfeuer und Lichterketten im Rücken.",
+          "title": "Weihnachten · Schneefall"
+        },
+        "fr": {
+          "description": "Sous un ciel d’hiver bas, la neige tombe doucement sur la vallée d’épicéas, vue du bureau près de la fenêtre, la cheminée et le sapin illuminé derrière vous.",
+          "title": "Noël · Chute de neige"
+        },
+        "es": {
+          "description": "Bajo un cielo invernal bajo, la nieve cae sin prisa sobre el valle de abetos, vista desde el escritorio junto a la ventana, con la chimenea y el árbol iluminado a tu espalda.",
+          "title": "Navidad · Nevada"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-christmas-snowy-valley-snowfall-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-christmas-snowy-valley-snowfall/scene.example-christmas-snowy-valley-snowfall-1.0.0.locusplace",
+        "byteCount": 312594,
+        "sha256": "a1718af1b3000c4180aea62429ec98bfd1378218e1c396254c3411c04c6795ca",
+        "minimumAppVersion": "2.0.0",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
       "id": "official.christmas-snowy-valley",
       "slug": "christmas-snowy-valley",
       "exampleID": "scene.example-christmas-snowy-valley",
@@ -242,58 +301,58 @@
       "slug": "christmas-snowy-valley-aurora",
       "exampleID": "scene.example-christmas-snowy-valley-aurora",
       "title": "Christmas Aurora",
-      "description": "Shimmering northern lights sweeping across the winter sky above the warmly glowing Christmas cabin, viewed from an elevated snowy hillside outside.",
+      "description": "Seated at the warm window study desk beside the glowing lamp and candle, watch shimmering emerald and violet northern lights sweep above snow-laden pines and a winter alpine peak.",
       "roomID": "space.christmas-cabin-living-room",
       "viewID": "destination.snowy-pine-valley",
       "roomTitle": "Christmas Cabin Living Room",
       "viewTitle": "Snowy Pine Valley",
-      "seatID": "scene-seat.aurora-overlook",
+      "seatID": "seat.window-desk",
       "dayCycleMode": "fixed",
       "fixedHour": 22,
       "access": "free",
       "image": {
-        "url": "https://media.enterlocus.net/gallery/scene-7e67dca5a45235e511ae560032a0aa68ed87c249776a02fa8b5d3c3a8fefda09.jpg",
+        "url": "https://media.enterlocus.net/gallery/scene-2dbe8477bf7914bfeef1625f5ba53c4b0c4d226346c1b463ddb2c85912c8ca1c.jpg",
         "width": 1280,
         "height": 720,
-        "sha256": "7e67dca5a45235e511ae560032a0aa68ed87c249776a02fa8b5d3c3a8fefda09"
+        "sha256": "2dbe8477bf7914bfeef1625f5ba53c4b0c4d226346c1b463ddb2c85912c8ca1c"
       },
       "localizations": {
         "zh-Hans": {
-          "title": "圣诞极光",
-          "description": "立于屋外高处雪坡，隔着暖光闪耀的圣诞木屋仰望漫天舞动的翡翠绿极光。"
+          "description": "坐于圣诞木屋温暖的窗边书桌前，在台灯与烛光陪伴下，透过整面全景大窗欣赏翡翠与淡紫极光在雪松和雪峰之上漫天舞动。",
+          "title": "圣诞极光"
         },
         "zh-Hant": {
-          "title": "聖誕極光",
-          "description": "立於屋外高處雪坡，隔著暖光閃耀的聖誕木屋仰望漫天舞動的翡翠綠極光。"
+          "description": "坐於聖誕木屋溫暖的窗邊書桌前，在檯燈與燭光陪伴下，透過整面全景大窗欣賞翡翠與淡紫極光在雪松和雪峰之上漫天舞動。",
+          "title": "聖誕極光"
         },
         "ja": {
-          "title": "クリスマス・オーロラ",
-          "description": "雪の丘から、暖かく灯るクリスマス山小屋越しに冬空へ舞うオーロラを望みます。"
+          "description": "暖かなランプとキャンドルが灯る窓辺の書斎デスクに座り、雪をまとった松林と雪峰の上へ舞い上がるエメラルドと紫のオーロラを眺めます。",
+          "title": "クリスマス・オーロラ"
         },
         "ko": {
-          "title": "크리스마스 오로라",
-          "description": "눈 덮인 언덕에서 따뜻하게 불 켜진 크리스마스 오두막 너머 밤하늘을 수놓는 오로라를 감상합니다."
+          "description": "따뜻한 스탠드와 촛불이 켜진 창가 서재 책상에 앉아, 눈 덮인 소나무와 설봉 위로 춤추는 에메랄드빛과 보랏빛 오로라를 감상하세요.",
+          "title": "크리스마스 오로라"
         },
         "de": {
-          "title": "Weihnachten · Polarlicht",
-          "description": "Vom verschneiten Hang blickst du über die warm leuchtende Weihnachtshütte zu den tanzenden Polarlichtern."
+          "description": "Am warm beleuchteten Schreibtisch am großen Fenster beobachtest du, wie smaragdgrüne und violette Polarlichter über verschneiten Kiefern und dem Alpengipfel tanzen.",
+          "title": "Weihnachten · Polarlicht"
         },
         "fr": {
-          "title": "Noël · Aurore",
-          "description": "Depuis la pente enneigée, contemplez les aurores boréales au-dessus du chalet de Noël illuminé."
+          "description": "Installé au bureau chaleureux devant la grande baie vitrée, admirez les aurores boréales émeraude et violettes danser au-dessus des pins enneigés et du sommet alpin.",
+          "title": "Noël · Aurore"
         },
         "es": {
-          "title": "Navidad · Aurora",
-          "description": "Desde la ladera nevada, contempla las auroras boreales sobre la cálida cabaña navideña iluminada."
+          "description": "Sentado en el cálido escritorio junto al gran ventanal, contempla las auroras boreales esmeralda y violeta danzando sobre los pinos nevados y la cumbre alpina.",
+          "title": "Navidad · Aurora"
         }
       },
       "download": {
-        "fileName": "scene.example-christmas-snowy-valley-aurora-1.0.0.locusplace",
-        "url": "https://media.enterlocus.net/examples/scene.example-christmas-snowy-valley-aurora/scene.example-christmas-snowy-valley-aurora-1.0.0.locusplace",
-        "byteCount": 219987,
-        "sha256": "e52021424d306721da7dbcf7727f6b30331d98a810bcb24dddaafcca958a08ed",
-        "minimumAppVersion": "1.6.3",
-        "contentVersion": "1.0.0"
+        "fileName": "scene.example-christmas-snowy-valley-aurora-1.0.1.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-christmas-snowy-valley-aurora/scene.example-christmas-snowy-valley-aurora-1.0.1.locusplace",
+        "byteCount": 227380,
+        "sha256": "8419feb854e578735ddd7bfc3d649ac13f42f0be7238dde0d3090d86ca1aa0cc",
+        "minimumAppVersion": "1.7.0",
+        "contentVersion": "1.0.1"
       }
     },
     {
@@ -2121,7 +2180,7 @@
     {
       "id": "seasonal-christmas",
       "title": "Christmas",
-      "description": "Five winter moods in the Christmas cabin — golden sunrise, bright snow day, starry night, full moon, and northern lights.",
+      "description": "Six winter moods in the Christmas cabin — golden sunrise, bright snow day, falling snow, starry night, full moon, and northern lights.",
       "cover": [
         "official.christmas-snowy-valley-sunrise",
         "official.christmas-snowy-valley",
@@ -2130,37 +2189,38 @@
       "members": [
         "official.christmas-snowy-valley-sunrise",
         "official.christmas-snowy-valley-day",
+        "official.christmas-snowy-valley-snowfall",
         "official.christmas-snowy-valley",
         "official.christmas-snowy-valley-moon",
         "official.christmas-snowy-valley-aurora"
       ],
       "localizations": {
         "de": {
-          "description": "Fünf Winterstimmungen in der Weihnachtshütte: Morgenrot, Tag, Sternennacht, Vollmond und Polarlicht.",
+          "description": "Sechs Winterstimmungen in der Weihnachtshütte: Morgenrot, Tag, Schneefall, Sternennacht, Vollmond und Polarlicht.",
           "title": "Weihnachten"
         },
         "es": {
-          "description": "Cinco atmósferas navideñas en la cabaña: amanecer, día nevado, noche estrellada, luna llena y aurora.",
+          "description": "Seis atmósferas navideñas en la cabaña: amanecer, día nevado, nevada, noche estrellada, luna llena y aurora.",
           "title": "Navidad"
         },
         "fr": {
-          "description": "Cinq ambiances d’hiver au chalet : lever du soleil, jour enneigé, nuit étoilée, pleine lune et aurore.",
+          "description": "Six ambiances d’hiver au chalet : lever du soleil, jour enneigé, chute de neige, nuit étoilée, pleine lune et aurore.",
           "title": "Noël"
         },
         "ja": {
-          "description": "朝日、雪の昼、星空、満月、オーロラまで、5つのクリスマス山小屋シーン。",
+          "description": "朝日、雪の昼、雪降る午後、星空、満月、オーロラまで、6つのクリスマス山小屋シーン。",
           "title": "クリスマス"
         },
         "ko": {
-          "description": "일출, 눈 내리는 낮, 별밤, 보름달, 오로라까지 5가지 크리스마스 오두막 씬.",
+          "description": "일출, 눈 내리는 낮, 눈 오는 오후, 별밤, 보름달, 오로라까지 6가지 크리스마스 오두막 씬.",
           "title": "크리스마스"
         },
         "zh-Hans": {
-          "description": "圣诞木屋的五种冬日氛围：金色日出、晴雪白昼、星空雪夜、满月与极光。",
+          "description": "圣诞木屋的六种冬日氛围：金色日出、晴雪白昼、飘雪午后、星空雪夜、满月与极光。",
           "title": "圣诞季"
         },
         "zh-Hant": {
-          "description": "聖誕木屋的五種冬日氛圍：金色日出、晴雪白晝、星空雪夜、滿月與極光。",
+          "description": "聖誕木屋的六種冬日氛圍：金色日出、晴雪白晝、飄雪午後、星空雪夜、滿月與極光。",
           "title": "聖誕季"
         }
       }

@@ -213,6 +213,12 @@ test('Scenes tab opens via #scenes hash, filters scenes, and links to downloadab
   const scenesBtn = page.locator('[data-gallery-mode][data-value="scene"]');
   await expect(scenesBtn).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-gallery-scene-series-card]:visible')).toHaveCount(9);
+  await page.locator('[data-gallery-filter="access"][data-value="free"]').click();
+  await expect(page.locator('[data-gallery-scene-series-card]:visible')).toHaveCount(0);
+  await expect(page.locator('[data-gallery-scene-card]:visible')).toHaveCount(22);
+  await expect(page.locator('[data-gallery-scene-card]:visible', { hasText: 'Christmas Snowfall' })).toHaveCount(1);
+  await page.locator('[data-gallery-filter="access"][data-value="all"]').click();
+  await expect(page.locator('[data-gallery-scene-series-card]:visible')).toHaveCount(9);
   const firstSeries = page.locator('[data-gallery-scene-series-card] a').first();
   await firstSeries.click();
   await expect(page).toHaveURL(/\/gallery\/scene-series\/[^/]+\/$/);
