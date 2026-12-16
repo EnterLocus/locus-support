@@ -5343,6 +5343,25 @@
     "Move on the toolbar, curated and personal Scenes in Places, volumetric 3D Clouds, and live Mac previews with Locus Studio.": "도구 막대에 상주하는 이동, 장소의 큐레이션 및 개인 씬, 볼류메트릭 3D 구름, Locus Studio의 Mac 실시간 미리보기.",
     "New exports require Locus 2.0 or later on Apple Vision Pro.": "새로 내보낸 패키지에는 Apple Vision Pro용 Locus 2.0 이상이 필요합니다.",
     "Watch the 2.0.0 film": "2.0.0 영상 보기",
-    "Play the Locus 2.0.0 film": "Locus 2.0.0 영상 재생"
+    "Play the Locus 2.0.0 film": "Locus 2.0.0 영상 재생",
+    "Scene packages directly.\nSee the": "장면 패키지를 직접 내보낼 수 있습니다.\n조명 색상, 사운드 역할 배열, 애니메이션 간격 및 기능 그룹은",
+    "Studio workflow": "Studio 워크플로",
+    "complete settings reference": "전체 설정 레퍼런스",
+    "for light colors, sound role arrays, animation intervals and capability groups.": "를 참고하세요.",
+    ", peak noon altitude of the normal sine arc),": ", 일반 사인 궤도의 정오 최고 고도),",
+    ", horizontal azimuth offset rotating the solar arc independently of the panorama),": ", 파노라마와 독립적으로 태양 궤도 전체를 수평 회전시키는 방위각 오프셋),",
+    ", pins the geometric altitude of the sun disc, directional sunlight, shadows, and sky sun position while": ", 태양 원반·직사광·그림자·하늘 태양 위치의 기하학적 고도를 고정하며",
+    "and time scrubbing still sweep azimuth horizontally—enabling constant-altitude horizontal sun motion or lifting a sunrise disc above a tall ridge),": "및 시간 스크럽은 방위각을 계속 수평으로 이동시킵니다—일정 고도의 수평 태양 이동이나 높은 능선 위로 일출 원반을 올리는 연출 가능),",
+    ", decouples atmospheric sky tint, golden-hour warmth, lighting phase, and star visibility from": ", 대기 하늘 색감·골든아워 온기·조명 위상·별 가시성을 다음 값과 분리:",
+    ", extra low-sun warmth boost),": ", 추가 저고도 온기 부스트),",
+    "Ridge sunrise / constant-altitude golden-hour Scene": "능선 일출 / 일정 고도 골든아워 장면",
+    "(lifts the sun disc to": "(태양 원반을 산 능선 위",
+    "above a mountain ridge, keeps atmospheric sky and lighting at a": "로 올리고 대기 하늘과 조명은",
+    "sunrise phase, and sweeps azimuth horizontally if the visitor scrubs time):": "일출 위상으로 유지하며, 방문자가 시간을 조절하면 방위각이 수평으로 이동합니다):",
+    "Solar arc & golden hour (": "태양 궤도 및 골든아워(",
+    "rotate the solar arc horizontally with": "태양 궤도를 수평으로 회전하는",
+    "), pin the geometric altitude of the sun disc and directional light with": ", 태양 원반과 직사광의 기하학적 고도를 고정하는",
+    "; time scrubbing and automatic cycles still sweep azimuth horizontally at that fixed height), decouple atmospheric sky color and lighting phase with": "(시간 스크럽과 자동 주기는 그 고정 높이에서 방위각을 수평으로 계속 이동시킴), 대기 하늘 색과 조명 위상을 분리하는",
+    "), and tune low-sun glow with": ", 저고도 노을 광채를 조절하는"
   }
 }

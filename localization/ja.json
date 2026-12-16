@@ -5343,6 +5343,25 @@
     "Move on the toolbar, curated and personal Scenes in Places, volumetric 3D Clouds, and live Mac previews with Locus Studio.": "ツールバーに常駐する「移動」、「場所」の厳選＆マイシーン、立体的な 3D クラウド、Locus Studio による Mac ライブプレビュー。",
     "New exports require Locus 2.0 or later on Apple Vision Pro.": "新しい書き出しパッケージには Apple Vision Pro の Locus 2.0 以降が必要です。",
     "Watch the 2.0.0 film": "2.0.0 の映像を見る",
-    "Play the Locus 2.0.0 film": "Locus 2.0.0 の映像を再生"
+    "Play the Locus 2.0.0 film": "Locus 2.0.0 の映像を再生",
+    "Scene packages directly.\nSee the": "シーンパッケージを直接書き出せます。\nライトカラー、サウンドロール配列、アニメーション間隔、機能グループについては",
+    "Studio workflow": "Studio ワークフロー",
+    "complete settings reference": "完全な設定リファレンス",
+    "for light colors, sound role arrays, animation intervals and capability groups.": "を参照してください。",
+    ", peak noon altitude of the normal sine arc),": "、通常の正弦軌道における南中高度）、",
+    ", horizontal azimuth offset rotating the solar arc independently of the panorama),": "、パノラマとは独立して太陽軌道全体を水平回転させる方位角オフセット）、",
+    ", pins the geometric altitude of the sun disc, directional sunlight, shadows, and sky sun position while": "、太陽ディスク・平行太陽光・影・空の太陽位置の幾何学的高度を固定しつつ、",
+    "and time scrubbing still sweep azimuth horizontally—enabling constant-altitude horizontal sun motion or lifting a sunrise disc above a tall ridge),": "と時刻スクラブでは方位角が水平に掃引され続けます——一定高度での水平移動や、高い尾根の上に朝日ディスクを持ち上げる表現が可能）、",
+    ", decouples atmospheric sky tint, golden-hour warmth, lighting phase, and star visibility from": "、大気の色味・ゴールデンアワーの暖色・照明フェーズ・星の見え方を次から分離：",
+    ", extra low-sun warmth boost),": "、低高度時の追加暖色ブースト）、",
+    "Ridge sunrise / constant-altitude golden-hour Scene": "尾根の朝日 / 一定高度ゴールデンアワー・シーン",
+    "(lifts the sun disc to": "（太陽ディスクを山の尾根の上",
+    "above a mountain ridge, keeps atmospheric sky and lighting at a": "に持ち上げ、大気の空と照明は",
+    "sunrise phase, and sweeps azimuth horizontally if the visitor scrubs time):": "の朝日フェーズに保ったまま、時刻スクラブで方位角を水平に動かします）：",
+    "Solar arc & golden hour (": "太陽軌道とゴールデンアワー（",
+    "rotate the solar arc horizontally with": "太陽軌道を水平回転させる",
+    "), pin the geometric altitude of the sun disc and directional light with": "、太陽ディスクと平行光の幾何学的高度を固定する",
+    "; time scrubbing and automatic cycles still sweep azimuth horizontally at that fixed height), decouple atmospheric sky color and lighting phase with": "（時刻スクラブや自動サイクルでもその固定高度で方位角が水平に掃引されます）、大気の空色と照明フェーズを分離する",
+    "), and tune low-sun glow with": "、低高度の輝きを調整する"
   }
 }

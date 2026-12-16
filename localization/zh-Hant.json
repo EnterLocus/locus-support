@@ -5345,6 +5345,25 @@
     "Move on the toolbar, curated and personal Scenes in Places, volumetric 3D Clouds, and live Mac previews with Locus Studio.": "工具列常駐「移動」、空間新增精選與個人「場景」、即時體積 3D 雲層，以及透過 Locus Studio 從 Mac 即時串流預覽。",
     "New exports require Locus 2.0 or later on Apple Vision Pro.": "新匯出的套件需要在 Apple Vision Pro 上使用 Locus 2.0 或更新版本。",
     "Watch the 2.0.0 film": "觀看 2.0.0 影片",
-    "Play the Locus 2.0.0 film": "播放 Locus 2.0.0 影片"
+    "Play the Locus 2.0.0 film": "播放 Locus 2.0.0 影片",
+    "Scene packages directly.\nSee the": "場景套件。\n請參閱",
+    "Studio workflow": "Studio 工作流程",
+    "complete settings reference": "完整設定參考",
+    "for light colors, sound role arrays, animation intervals and capability groups.": "，了解燈光顏色、音訊角色陣列、動畫間隔與能力分組。",
+    ", peak noon altitude of the normal sine arc),": "，正常正弦弧線的正午最高仰角），",
+    ", horizontal azimuth offset rotating the solar arc independently of the panorama),": "，獨立於全景圖水平旋轉整條太陽軌跡的方位角偏移），",
+    ", pins the geometric altitude of the sun disc, directional sunlight, shadows, and sky sun position while": "，鎖定太陽圓盤、平行日光、陰影與天空太陽位置的幾何仰角，而",
+    "and time scrubbing still sweep azimuth horizontally—enabling constant-altitude horizontal sun motion or lifting a sunrise disc above a tall ridge),": "與時間拖曳仍會水平掃過方位角——從而實現恆定仰角的水平太陽移動，或將日出太陽圓盤托高至高聳山脊之上），",
+    ", decouples atmospheric sky tint, golden-hour warmth, lighting phase, and star visibility from": "，將大氣天色、黃金時刻暖度、光照相位與星夜顯隱解耦，不再受限於",
+    ", extra low-sun warmth boost),": "，額外的低仰角暖色增益），",
+    "Ridge sunrise / constant-altitude golden-hour Scene": "山脊日出 / 恆定仰角黃金時刻場景",
+    "(lifts the sun disc to": "（將太陽圓盤抬升至山脊上方",
+    "above a mountain ridge, keeps atmospheric sky and lighting at a": "，同時讓大氣天空與光照維持在",
+    "sunrise phase, and sweeps azimuth horizontally if the visitor scrubs time):": "的日出相位，訪客拖曳時間時太陽會沿水平方位掃過）：",
+    "Solar arc & golden hour (": "太陽軌跡與黃金時刻（",
+    "rotate the solar arc horizontally with": "使用",
+    "), pin the geometric altitude of the sun disc and directional light with": "水平旋轉太陽軌跡，使用",
+    "; time scrubbing and automatic cycles still sweep azimuth horizontally at that fixed height), decouple atmospheric sky color and lighting phase with": "鎖定太陽圓盤與平行光的幾何仰角（拖曳時間或自動晝夜循環仍會在該固定高度上水平掃過方位角），使用",
+    "), and tune low-sun glow with": "解耦大氣天色與光照相位，並用"
   }
 }

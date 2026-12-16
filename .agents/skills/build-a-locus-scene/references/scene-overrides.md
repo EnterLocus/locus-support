@@ -210,13 +210,51 @@ Each group holds optional `numbers`, `flags`, `colors`, and `choices` maps:
   - `numbers`: `interval` (`1..60` mean minutes, default `7`), `brightness`
     (`0.25..2`, default `1`).
 - **`sunCycle`**:
-  - `flags`: `automatic`, `disc`.
-  - `numbers`: `duration` (`60..86400`), `hour` (`0..24`), `elevation`
-    (`10..85`), `direction` (`-180..180`), `sunElevation` (`-18..85`),
-    `dayPhaseElevation` (`-18..60`), `goldenHour` (`0..2`), `haze` (`0..1`),
-    `skyExposure` (`0.25..4`), `night` (`0..1000`), `discSize` (`0.001..5`),
-    `discIntensity` (`0..20`).
+  - `flags`: `automatic` (run or pause the 24-hour clock), `disc` (show or hide
+    the solar disc).
+  - `numbers`:
+    - `duration` (`60..86400` s): full 24-hour cycle length.
+    - `hour` (`0..24`): solar clock hour; drives the sun's horizontal azimuth
+      (`-90°` at `06:00` → `+90°` at `18:00`) and, unless overridden by
+      `sunElevation`, its sinusoidal altitude.
+    - `elevation` (`10..85` deg): peak noon altitude (`maxElevationDegrees`) of
+      the normal sine arc; the sun still rises and sets as `hour` changes.
+    - `direction` (`-180..180` deg): horizontal azimuth offset
+      (`azimuthOffsetDegrees`) rotating the entire solar arc independently of
+      the panorama so sunrise or sunset frames cleanly in a window or valley.
+    - `sunElevation` (`-18..85` deg): **pins the geometric altitude** of the sun
+      disc, glare, directional sunlight, shadows, and sky sun position instead
+      of computing altitude from `sin(π · (hour - 6) / 12)`. Because azimuth
+      still advances with `hour` (both during automatic cycles and when a
+      visitor drags the time slider), setting `sunElevation` makes the sun sweep
+      **horizontally at a constant altitude** (e.g., polar/midnight-sun motion,
+      or lifting a sunrise sun disc above a tall mountain ridge).
+    - `dayPhaseElevation` (`-18..60` deg): **decouples atmospheric lighting
+      phase** (Rayleigh/Mie sky tint, golden-hour warmth, panorama grade, 3D
+      midground and Room IBL exposure, and twilight star visibility) from
+      `sunElevation`. For example, `sunElevation: 9.2` lifts the visible sun
+      disc above an alpine ridge while `dayPhaseElevation: 1.8` keeps the entire
+      sky and interior bathed in low-horizon sunrise light.
+    - `goldenHour` (`0..2`): extra low-sun warmth boost on top of the natural
+      elevation curve (combined warmth clamps at `1.25`).
+    - `haze` (`0..1`), `skyExposure` (`0.25..4`), `night` (`0..1000` lux),
+      `discSize` (`0.001..5` deg), `discIntensity` (`0..20`).
   - `colors`: `discColor` (`[r, g, b]` in `0..1`).
+  - Example — ridge sunrise with lifted disc, low-horizon golden atmosphere, and
+    horizontal time-scrub sweep:
+    ```json
+    "sunCycle": {
+      "numbers": {
+        "direction": 100.5,
+        "sunElevation": 9.2,
+        "dayPhaseElevation": 1.8,
+        "goldenHour": 1.35,
+        "haze": 0.48,
+        "discSize": 2.6,
+        "discIntensity": 2.2
+      }
+    }
+    ```
 - **Night-sky capability groups**:
   - `stars`: `numbers` `twinkle` (`0..1.5`), `density` (`4.5..7.0`), `size`
     (`0..2`), `color` (`0..1.5`).

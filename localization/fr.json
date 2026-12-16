@@ -5344,6 +5344,25 @@
     "Move on the toolbar, curated and personal Scenes in Places, volumetric 3D Clouds, and live Mac previews with Locus Studio.": "Déplacer dans la barre d’outils, Scènes sélectionnées et personnelles dans Lieux, Nuages 3D volumétriques et aperçus en direct depuis votre Mac avec Locus Studio.",
     "New exports require Locus 2.0 or later on Apple Vision Pro.": "Les nouveaux exports nécessitent Locus 2.0 ou version ultérieure sur Apple Vision Pro.",
     "Watch the 2.0.0 film": "Regarder le film 2.0.0",
-    "Play the Locus 2.0.0 film": "Lire le film Locus 2.0.0"
+    "Play the Locus 2.0.0 film": "Lire le film Locus 2.0.0",
+    "Scene packages directly.\nSee the": "directement.\nConsultez le",
+    "Studio workflow": "flux de travail Studio",
+    "complete settings reference": "référence complète des réglages",
+    "for light colors, sound role arrays, animation intervals and capability groups.": "pour les couleurs de lumière, les tableaux de rôles sonores, les intervalles d’animation et les groupes de capacités.",
+    ", peak noon altitude of the normal sine arc),": ", altitude maximale à midi de l’arc sinusoïdal normal),",
+    ", horizontal azimuth offset rotating the solar arc independently of the panorama),": ", décalage d’azimut horizontal faisant pivoter l’arc solaire indépendamment du panorama),",
+    ", pins the geometric altitude of the sun disc, directional sunlight, shadows, and sky sun position while": ", verrouille l’altitude géométrique du disque solaire, de la lumière directionnelle, des ombres et de la position solaire du ciel tandis que",
+    "and time scrubbing still sweep azimuth horizontally—enabling constant-altitude horizontal sun motion or lifting a sunrise disc above a tall ridge),": "et le défilement de l’heure continuent de balayer l’azimut horizontalement — permettant un déplacement horizontal du soleil à altitude constante ou d’élever un soleil levant au-dessus d’une haute crête),",
+    ", decouples atmospheric sky tint, golden-hour warmth, lighting phase, and star visibility from": ", découple la teinte atmosphérique du ciel, la chaleur de l’heure dorée, la phase d’éclairage et la visibilité des étoiles de",
+    ", extra low-sun warmth boost),": ", renfort supplémentaire de chaleur de soleil rasant),",
+    "Ridge sunrise / constant-altitude golden-hour Scene": "Scène lever de soleil sur crête / heure dorée à altitude constante",
+    "(lifts the sun disc to": "(élève le disque solaire à",
+    "above a mountain ridge, keeps atmospheric sky and lighting at a": "au-dessus d’une crête montagneuse, maintient le ciel atmosphérique et l’éclairage à une phase de lever de soleil de",
+    "sunrise phase, and sweeps azimuth horizontally if the visitor scrubs time):": "et balaie l’azimut horizontalement si le visiteur déplace l’heure) :",
+    "Solar arc & golden hour (": "Arc solaire et heure dorée (",
+    "rotate the solar arc horizontally with": "faites pivoter l’arc solaire horizontalement avec",
+    "), pin the geometric altitude of the sun disc and directional light with": "), verrouillez l’altitude géométrique du disque solaire et de la lumière directionnelle avec",
+    "; time scrubbing and automatic cycles still sweep azimuth horizontally at that fixed height), decouple atmospheric sky color and lighting phase with": " ; le défilement de l’heure et les cycles automatiques continuent de balayer l’azimut horizontalement à cette hauteur fixe), découplez la couleur du ciel atmosphérique et la phase d’éclairage avec",
+    "), and tune low-sun glow with": "), et ajustez l’éclat du soleil rasant avec"
   }
 }

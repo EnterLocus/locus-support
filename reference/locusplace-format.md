@@ -974,7 +974,8 @@ Public `.locusplace` Scenes can opt into Locus 2.0.0's universal weather and bui
   - `skyBody`: `choices` `mode` (`"off"`, `"moon"`, `"blackHole"`, `"planet"`), `planetID`; `numbers` `azimuth` (`-180..180`), `elevation` (`-20..85`), `size` (`3..28`), `brightness` (`0.25..2`), `flowSpeed` (`0.25..3`), `doppler` (`0..1`), `glow` (`0..2`), `flares` (`0..2`), `roll` (`-180..180`), `driftSpeed` (`0..0.25`), `rotationSpeed` (`0..4`), `sunAzimuth` (`-180..180`), `sunElevation` (`-60..60`).
   - `fireworks`: `flags` `enabled`, `musicEnabled`; `choices` `program` (`"golden-cascade"`, `"quiet-evening"`), `repeatMode` (`"once"`, `"loop"`, `"interval"`); `numbers` `sound` (`0..1`), `distance` (`12..1200`), `repeatIntervalMinutes` (`1..60`), `intervalScale` (`0.25..4`), `brightness` (`0.25..1`), `direction` (`-180..180`), `height` (`-45..15`).
   - `meteors`: `flags` `enabled`; `numbers` `interval` (`1..60` minutes), `brightness` (`0.25..2`).
-  - Also `sunCycle`, `stars`, `twilight`, `moon`, `aurora`, `aurora-band/0..3`, `shore`, `clouds`, `water/<regionID>`, `flowingWater/<index>`, `fireflies/<volumeID>`, `pointLights`, `breeze`, `celestial`, `orbit`, `blackHole`, `animation/<id>`, `interactive/<id>`.
+  - `sunCycle`: `flags` `automatic`, `disc`; `numbers` `duration` (`60..86400`), `hour` (`0..24`), `elevation` (`10..85`, peak noon altitude of the normal sine arc), `direction` (`-180..180`, horizontal azimuth offset rotating the solar arc independently of the panorama), `sunElevation` (`-18..85`, pins the geometric altitude of the sun disc, directional sunlight, shadows, and sky sun position while `hour` and time scrubbing still sweep azimuth horizontally—enabling constant-altitude horizontal sun motion or lifting a sunrise disc above a tall ridge), `dayPhaseElevation` (`-18..60`, decouples atmospheric sky tint, golden-hour warmth, lighting phase, and star visibility from `sunElevation`), `goldenHour` (`0..2`, extra low-sun warmth boost), `haze` (`0..1`), `skyExposure` (`0.25..4`), `night` (`0..1000`), `discSize` (`0.001..5`), `discIntensity` (`0..20`); `colors` `discColor` (`[r, g, b]` in `0..1`).
+  - Also `stars`, `twilight`, `moon`, `aurora`, `aurora-band/0..3`, `shore`, `clouds`, `water/<regionID>`, `flowingWater/<index>`, `fireflies/<volumeID>`, `pointLights`, `breeze`, `celestial`, `orbit`, `blackHole`, `animation/<id>`, `interactive/<id>`.
 
 Rain and cloud-sea Scene `viewAdjustments`:
 
@@ -1038,6 +1039,30 @@ Clear-night Sky Show Scene `viewAdjustments`:
         "numbers": {
           "interval": 4,
           "brightness": 1.2
+        }
+      }
+    }
+  }
+}
+```
+
+Ridge sunrise / constant-altitude golden-hour Scene `viewAdjustments` (lifts the sun disc to `9.2°` above a mountain ridge, keeps atmospheric sky and lighting at a `1.8°` sunrise phase, and sweeps azimuth horizontally if the visitor scrubs time):
+
+```json
+{
+  "sunlightTemperatureKelvinOverride": 2350,
+  "sunlightIlluminanceLuxOverride": 6200,
+  "capabilityOverrides": {
+    "groups": {
+      "sunCycle": {
+        "numbers": {
+          "direction": 100.5,
+          "sunElevation": 9.2,
+          "dayPhaseElevation": 1.8,
+          "goldenHour": 1.35,
+          "haze": 0.48,
+          "discSize": 2.6,
+          "discIntensity": 2.2
         }
       }
     }
