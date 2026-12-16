@@ -179,7 +179,7 @@ FEATURE_COPY = {
 
 SCENE_COPY = {
     "en": {"scenes": "Scenes", "scene": "Scene", "scene_series": "Scene Series", "scene_count": "{count} scenes",
-           "scene_intro": "Curated Room and View pairings you can open in Locus 1.7 or download as pure-recipe .locusplace templates.",
+           "scene_intro": "Curated Room and View pairings you can open in Locus or download as pure-recipe .locusplace templates.",
            "paired_room": "Room", "paired_view": "View", "room_portal": "Room Portal",
            "fixed_time": "Fixed time · {hour}", "download_heading": "Scene package",
            "download_label": "Scene recipe (.locusplace)",
@@ -187,7 +187,7 @@ SCENE_COPY = {
            "members": "Scenes in this series", "back_scenes": "Back to Scenes",
            "guide_link": "How Scenes work", "create_link": "Make your own Scene"},
     "zh-Hans": {"scenes": "场景", "scene": "场景", "scene_series": "场景系列", "scene_count": "{count} 个场景",
-                "scene_intro": "精选房间与景观搭配，可在 Locus 1.7 中直接体验，或下载为纯配方 .locusplace 模板。",
+                "scene_intro": "精选房间与景观搭配，可在 Locus 中直接体验，或下载为纯配方 .locusplace 模板。",
                 "paired_room": "房间", "paired_view": "景观", "room_portal": "房间传送门",
                 "fixed_time": "固定时间 · {hour}", "download_heading": "场景包下载",
                 "download_label": "场景配方（.locusplace）",
@@ -195,7 +195,7 @@ SCENE_COPY = {
                 "members": "此系列中的场景", "back_scenes": "返回场景",
                 "guide_link": "如何使用场景", "create_link": "创作你自己的场景"},
     "zh-Hant": {"scenes": "場景", "scene": "場景", "scene_series": "場景系列", "scene_count": "{count} 個場景",
-                "scene_intro": "精選房間與景觀搭配，可在 Locus 1.7 中直接體驗，或下載為純配方 .locusplace 範本。",
+                "scene_intro": "精選房間與景觀搭配，可在 Locus 中直接體驗，或下載為純配方 .locusplace 範本。",
                 "paired_room": "房間", "paired_view": "景觀", "room_portal": "房間傳送門",
                 "fixed_time": "固定時間 · {hour}", "download_heading": "場景套件下載",
                 "download_label": "場景配方（.locusplace）",
@@ -203,7 +203,7 @@ SCENE_COPY = {
                 "members": "此系列中的場景", "back_scenes": "返回場景",
                 "guide_link": "如何使用場景", "create_link": "創作你自己的場景"},
     "ja": {"scenes": "シーン", "scene": "シーン", "scene_series": "シーンシリーズ", "scene_count": "{count} 件のシーン",
-           "scene_intro": "Locus 1.7 で開いたり、純レシピの .locusplace テンプレートとしてダウンロードできるルームとビューの組み合わせ。",
+           "scene_intro": "Locus で開いたり、純レシピの .locusplace テンプレートとしてダウンロードできるルームとビューの組み合わせ。",
            "paired_room": "ルーム", "paired_view": "ビュー", "room_portal": "ルームポータル",
            "fixed_time": "固定時刻 · {hour}", "download_heading": "シーンパッケージ",
            "download_label": "シーンレシピ（.locusplace）",
@@ -211,7 +211,7 @@ SCENE_COPY = {
            "members": "このシリーズのシーン", "back_scenes": "シーンに戻る",
            "guide_link": "シーンの使い方", "create_link": "独自のシーンを作る"},
     "ko": {"scenes": "씬", "scene": "씬", "scene_series": "씬 시리즈", "scene_count": "{count}개의 씬",
-           "scene_intro": "Locus 1.7에서 바로 열거나 순수 레시피 .locusplace 템플릿으로 다운로드할 수 있는 룸과 뷰 조합입니다.",
+           "scene_intro": "Locus에서 바로 열거나 순수 레시피 .locusplace 템플릿으로 다운로드할 수 있는 룸과 뷰 조합입니다.",
            "paired_room": "룸", "paired_view": "뷰", "room_portal": "룸 포털",
            "fixed_time": "고정 시각 · {hour}", "download_heading": "씬 패키지",
            "download_label": "씬 레시피 (.locusplace)",
@@ -219,7 +219,7 @@ SCENE_COPY = {
            "members": "이 시리즈의 씬", "back_scenes": "씬으로 돌아가기",
            "guide_link": "씬 사용 방법", "create_link": "나만의 씬 만들기"},
     "de": {"scenes": "Szenen", "scene": "Szene", "scene_series": "Szenen-Serie", "scene_count": "{count} Szenen",
-           "scene_intro": "Kuratierte Room- und View-Kombinationen für Locus 1.7 — direkt nutzbar oder als reine Rezept-Vorlage (.locusplace) zum Herunterladen.",
+           "scene_intro": "Kuratierte Room- und View-Kombinationen für Locus — direkt nutzbar oder als reine Rezept-Vorlage (.locusplace) zum Herunterladen.",
            "paired_room": "Room", "paired_view": "View", "room_portal": "Room Portal",
            "fixed_time": "Feste Uhrzeit · {hour}", "download_heading": "Szenen-Paket",
            "download_label": "Szenen-Rezept (.locusplace)",
@@ -227,7 +227,7 @@ SCENE_COPY = {
            "members": "Szenen in dieser Serie", "back_scenes": "Zurück zu Szenen",
            "guide_link": "So funktionieren Szenen", "create_link": "Eigene Szene erstellen"},
     "fr": {"scenes": "Scènes", "scene": "Scène", "scene_series": "Série de scènes", "scene_count": "{count} scènes",
-           "scene_intro": "Associations Room et View sélectionnées pour Locus 1.7, prêtes à ouvrir ou à télécharger comme modèles .locusplace.",
+           "scene_intro": "Associations Room et View sélectionnées pour Locus, prêtes à ouvrir ou à télécharger comme modèles .locusplace.",
            "paired_room": "Room", "paired_view": "View", "room_portal": "Room Portal",
            "fixed_time": "Heure fixe · {hour}", "download_heading": "Paquet de scène",
            "download_label": "Recette de scène (.locusplace)",
@@ -235,7 +235,7 @@ SCENE_COPY = {
            "members": "Scènes de cette série", "back_scenes": "Retour aux Scènes",
            "guide_link": "Utiliser les Scènes", "create_link": "Créer votre propre Scène"},
     "es": {"scenes": "Escenas", "scene": "Escena", "scene_series": "Serie de escenas", "scene_count": "{count} escenas",
-           "scene_intro": "Combinaciones seleccionadas de Room y View para Locus 1.7, listas para abrir o descargar como plantillas .locusplace.",
+           "scene_intro": "Combinaciones seleccionadas de Room y View para Locus, listas para abrir o descargar como plantillas .locusplace.",
            "paired_room": "Room", "paired_view": "View", "room_portal": "Room Portal",
            "fixed_time": "Hora fija · {hour}", "download_heading": "Paquete de escena",
            "download_label": "Receta de escena (.locusplace)",
@@ -556,7 +556,14 @@ def scene_series_card(item: dict, members: list[dict], locale: str) -> str:
     return f'''<article class="gallery-card gallery-series-card" data-gallery-scene-series-card><a href="{path}"><div class="gallery-series-collage" aria-hidden="true">{covers}</div><div class="gallery-card-copy"><span class="gallery-preview-note">{esc(sc["scene_series"])}</span><h3>{esc(item["title"])}</h3><p>{esc(item.get("description", sc["scene_intro"]))}</p></div></a></article>'''
 
 
-def scene_page(scene: dict, places_by_id: dict, scenes_manifest: dict, locale: str) -> str:
+def scene_min_app_display(download: dict) -> str:
+    raw = download.get("minimumAppVersion", "1.7.0")
+    parts = tuple(int(x) for x in raw.split("."))
+    return "1.7.0" if parts < (1, 7, 0) else raw
+
+
+def scene_page(scene: dict, places_by_id: dict, scenes_manifest: dict, locale: str,
+               app_version: str = "2.0.0") -> str:
     c = COPY[locale]
     sc = SCENE_COPY[locale]
     ec = EXAMPLE_COPY[locale]
@@ -584,10 +591,11 @@ def scene_page(scene: dict, places_by_id: dict, scenes_manifest: dict, locale: s
     if scene.get("dayCycleMode") == "fixed" and scene.get("fixedHour") is not None:
         badge_items.append(f'<span class="gallery-badge">{esc(sc["fixed_time"].format(hour=format_hour(scene["fixedHour"])))}</span>')
     dl = scene["download"]
+    dl_min = scene_min_app_display(dl)
     dl_meta = " · ".join([
         dl["contentVersion"],
         format_size_short(dl["byteCount"], locale),
-        ec["minimum"].format(version="1.7.0").replace("Locus ", "Locus\u00a0"),
+        ec["minimum"].format(version=dl_min).replace("Locus ", "Locus\u00a0"),
     ])
     license_link = (f'<a class="gallery-example-license" href="{locale_url("/asset-rights/#example-license", locale)}">'
                     f'{esc(ec["license"])}</a>')
@@ -610,7 +618,7 @@ def scene_page(scene: dict, places_by_id: dict, scenes_manifest: dict, locale: s
             f'<p>{esc(scene.get("description", ""))}</p>'
             f'<div class="gallery-meta">{"".join(badge_items)}</div>'
             f'{pair_markup}{membership_markup}'
-            f'<p>{esc(c["available"].format(version="1.7.0"))}</p>'
+            f'<p>{esc(c["available"].format(version=app_version))}</p>'
             f'<a class="gallery-cta" href="{APP_STORE}">{esc(c["get_app"])}</a>'
             f'<a class="gallery-back" data-gallery-back data-gallery-return-options="{return_data}" href="{locale_url("/gallery/#scenes", locale)}">← {esc(sc["back_scenes"])}</a>'
             f'{download_section}</section></div>')
@@ -849,7 +857,7 @@ def build(root: Path, output: Path, catalogs: dict | None = None, translator=Non
                 path = f'/gallery/scene/{quote(scene["slug"])}/'
                 target = output / ('' if locale == 'en' else locale) / 'gallery' / 'scene' / scene['slug'] / 'index.html'
                 target.parent.mkdir(parents=True, exist_ok=True)
-                page = scene_page(scene, places_by_id, scenes_manifest, locale)
+                page = scene_page(scene, places_by_id, scenes_manifest, locale, manifest.get("appVersion", "2.0.0"))
                 if translator:
                     page = translator(page, Path('gallery/scene') / scene['slug'] / 'index.html', locale, catalogs[locale])
                 target.write_text(page, encoding='utf-8')

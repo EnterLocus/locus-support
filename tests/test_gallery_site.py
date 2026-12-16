@@ -234,3 +234,50 @@ class GallerySiteTests(unittest.TestCase):
             self.assertIn(f'https://enterlocus.com/gallery/scene/{first_scene["slug"]}/', sitemap)
             self.assertIn(f'https://enterlocus.com/zh-Hans/gallery/scene/{first_scene["slug"]}/', sitemap)
             self.assertIn(f'https://enterlocus.com/gallery/scene-series/{first_series["id"]}/', sitemap)
+
+    def test_gallery_scenes_include_200_free_christmas_updates_and_exclude_blind_box_surprises(self):
+        from tools import external_assets, render_gallery
+        scenes_manifest = json.loads((ROOT / "data" / "gallery-scenes.json").read_text())
+        by_id = {s["id"]: s for s in scenes_manifest["scenes"]}
+        series_by_id = {sr["id"]: sr for sr in scenes_manifest["series"]}
+
+        # 2.0.0 Free Scene addition: Christmas Snowfall
+        snowfall = by_id["official.christmas-snowy-valley-snowfall"]
+        self.assertEqual(snowfall["access"], "free")
+        self.assertEqual(snowfall["download"]["minimumAppVersion"], "2.0.0")
+        self.assertEqual(len(series_by_id["seasonal-christmas"]["members"]), 6)
+        self.assertIn("official.christmas-snowy-valley-snowfall", series_by_id["seasonal-christmas"]["members"])
+
+        # 2.0.0 Free Scene refresh: Christmas Aurora window study desk view
+        aurora = by_id["official.christmas-snowy-valley-aurora"]
+        self.assertEqual(aurora["seatID"], "seat.window-desk")
+        self.assertEqual(aurora["download"]["contentVersion"], "1.0.1")
+
+        # Every Scene thumbnail is registered in external-assets.json with matching SHA-256
+        assets = external_assets.load_manifest()
+        by_url = {asset["url"]: asset for asset in assets.values()}
+        for scene in scenes_manifest["scenes"]:
+            img = scene["image"]
+            self.assertTrue(img["url"].startswith("https://media.enterlocus.net/gallery/scene-"))
+            self.assertEqual(img["sha256"], by_url[img["url"]]["sha256"])
+
+        # Strictly exclude blind-box-only surprises from the public Gallery
+        blind_box_only_ids = {
+            "official.rainy-crescent-bay", "official.snowfall-onsen", "official.event-horizon-shore",
+            "official.jupiter-night-lake", "official.tea-deck-fireworks", "official.lakeside-camp-finale",
+            "official.cloud-palace-whale-dragon", "official.jade-ring-grand-show", "official.hanabi-night-lake",
+            "official.event-horizon-bay", "official.jupiter-bay", "official.neptune-bay",
+            "official.campsite-canyon-grand-finale", "official.villa-bay-starmine",
+            "official.alpine-ridge-closeup-fireworks", "official.red-rock-clouds-below-fireworks",
+            "official.metropolis-clouds-below-fireworks", "official.atrium-secret-roof-garden",
+            "official.cascade-secret-roof-garden",
+        }
+        self.assertEqual(set(by_id) & blind_box_only_ids, set())
+        self.assertFalse(any(sid.startswith("official.holiday-lights-") for sid in by_id))
+        self.assertFalse(any(s.get("browseVisibility") == "blindBoxOnly" for s in scenes_manifest["scenes"]))
+
+        # Rendered snowfall detail page advertises 2.0.0 accurately
+        places_by_id = {place["id"]: place for place in self.manifest["places"]}
+        snowfall_html = render_gallery.scene_page(snowfall, places_by_id, scenes_manifest, "en", self.manifest["appVersion"])
+        self.assertIn("Available in Locus 2.0.0.", snowfall_html)
+        self.assertIn("Locus\u00a02.0.0 or later", snowfall_html)
