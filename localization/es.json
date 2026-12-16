@@ -2736,7 +2736,7 @@
     "Play Locus promotional video": "Reproducir el video promocional de Locus",
     "Play Video": "Reproducir video",
     "Play What’s new in Locus 1.1": "Reproducir Lo último en Locus 1.1",
-    "Play on TV": "Play on TV",
+    "Play on TV": "Reproducir en el TV",
     "Play the Glide demo video": "Reproducir el vídeo de demostración de Deslizamiento",
     "Play the Locus 1.1.5 release film": "Reproduce la película de lanzamiento de Locus 1.1.5",
     "Play the Locus 1.2 release film": "Reproduce la película del lanzamiento Locus 1.2",
@@ -5362,6 +5362,9 @@
     "rotate the solar arc horizontally with": "gira el arco solar horizontalmente con",
     "), pin the geometric altitude of the sun disc and directional light with": "), fija la altitud geométrica del disco solar y la luz direccional con",
     "; time scrubbing and automatic cycles still sweep azimuth horizontally at that fixed height), decouple atmospheric sky color and lighting phase with": "; mover la hora y los ciclos automáticos siguen barriendo el acimut horizontalmente a esa altura fija), desacopla el color del cielo atmosférico y la fase de iluminación con",
-    "), and tune low-sun glow with": "), y ajusta el resplandor de sol bajo con"
+    "), and tune low-sun glow with": "), y ajusta el resplandor de sol bajo con",
+    "Movie night in a Room": "Noche de cine en una habitación",
+    "Pinch a lamp": "Pellizcar una lámpara",
+    "Open-Air Cinema": "Cine al aire libre"
   }
 }

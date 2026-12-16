@@ -2736,7 +2736,7 @@
     "Play Locus promotional video": "Locusのプロモーションビデオを再生する",
     "Play Video": "ビデオを再生する",
     "Play What’s new in Locus 1.1": "Locus 1.1の新しいものをプレイする",
-    "Play on TV": "Play on TV",
+    "Play on TV": "テレビで再生",
     "Play the Glide demo video": "グライドのデモ動画を再生",
     "Play the Locus 1.1.5 release film": "Locus 1.1.5 リリースフィルムを再生する",
     "Play the Locus 1.2 release film": "Locus 1.2 リリース映画を再生する",
@@ -5362,6 +5362,9 @@
     "rotate the solar arc horizontally with": "太陽軌道を水平回転させる",
     "), pin the geometric altitude of the sun disc and directional light with": "、太陽ディスクと平行光の幾何学的高度を固定する",
     "; time scrubbing and automatic cycles still sweep azimuth horizontally at that fixed height), decouple atmospheric sky color and lighting phase with": "（時刻スクラブや自動サイクルでもその固定高度で方位角が水平に掃引されます）、大気の空色と照明フェーズを分離する",
-    "), and tune low-sun glow with": "、低高度の輝きを調整する"
+    "), and tune low-sun glow with": "、低高度の輝きを調整する",
+    "Movie night in a Room": "ルームで映画ナイト",
+    "Pinch a lamp": "ランプをピンチ",
+    "Open-Air Cinema": "屋外シネマ"
   }
 }
