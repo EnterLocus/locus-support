@@ -98,7 +98,7 @@
           const matchQuery = !query || card.dataset.search.includes(query);
           const matchAccess = active.access === 'all' || card.dataset.access === active.access;
           const show = matchQuery && matchAccess;
-          card.hidden = !show;
+          card.hidden = sceneNarrowed ? !show : Boolean(card.dataset.seriesMember) || !show;
           if (show) scenesVisible += 1;
         });
         sceneSeriesCards.forEach(card => { card.hidden = sceneNarrowed; });

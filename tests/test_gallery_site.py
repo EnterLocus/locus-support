@@ -281,3 +281,9 @@ class GallerySiteTests(unittest.TestCase):
         snowfall_html = render_gallery.scene_page(snowfall, places_by_id, scenes_manifest, "en", self.manifest["appVersion"])
         self.assertIn("Available in Locus 2.0.0.", snowfall_html)
         self.assertIn("Locus\u00a02.0.0 or later", snowfall_html)
+
+        # Gallery index marks Scene Series members so they fold into their Series cards by default
+        index_html = render_gallery.gallery_page(self.manifest, "en", scenes_manifest=scenes_manifest)
+        claimed = {mid for sr in scenes_manifest["series"] for mid in sr["members"]}
+        self.assertEqual(index_html.count('data-gallery-scene-card data-series-member="true"'), len(claimed))
+        self.assertEqual(index_html.count('data-gallery-scene-card data-access='), len(scenes_manifest["scenes"]) - len(claimed))
