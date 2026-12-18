@@ -2,6 +2,90 @@
   "formatVersion": 1,
   "assets": [
     {
+      "path": "examples/atrium-loft-room.zip",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/atrium-loft-room.zip",
+      "byteCount": 10091485,
+      "sha256": "9e448784ffe8814729b3eab5407173ed352b6dc1ca8d7451ee725c4fd6b74bf4"
+    },
+    {
+      "path": "examples/cloud-fan-pavilion.locusplace",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/cloud-fan-pavilion.locusplace",
+      "byteCount": 22181369,
+      "sha256": "db170fb09c6cd71a76e850524da1395c7f47b2490fa0c90933fb6f10b2683f2b"
+    },
+    {
+      "path": "examples/courtyard-gallery-room.zip",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/courtyard-gallery-room.zip",
+      "byteCount": 10670375,
+      "sha256": "6981d3e796d7844383aead0d842f3eb6cda6b88014cd4e87f9856875c3854fa3"
+    },
+    {
+      "path": "examples/demo-room.zip",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/demo-room.zip",
+      "byteCount": 10091485,
+      "sha256": "9e448784ffe8814729b3eab5407173ed352b6dc1ca8d7451ee725c4fd6b74bf4"
+    },
+    {
+      "path": "examples/horizon-atelier-room.zip",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/horizon-atelier-room.zip",
+      "byteCount": 12897149,
+      "sha256": "cda45e58f29762a2e3a9eb44a2a3a1a824c33ec9e70531ef9fa33a7ecfa1bde9"
+    },
+    {
+      "path": "legacy-examples/atrium-loft-room.zip",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/legacy-atrium-loft-room.zip",
+      "byteCount": 8176551,
+      "sha256": "588c14c5b1226ec677fada112df1346bb105f0cbdb0344db9d1e1be03b3b9ff1"
+    },
+    {
+      "path": "legacy-examples/courtyard-gallery-room.zip",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/legacy-courtyard-gallery-room.zip",
+      "byteCount": 8510411,
+      "sha256": "1d4be79f0c69c6d34e285729c02bd1870bf11133497277a1f1d94d7b0dd9f21f"
+    },
+    {
+      "path": "legacy-examples/horizon-atelier-room.zip",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/legacy-horizon-atelier-room.zip",
+      "byteCount": 8644903,
+      "sha256": "dd3551316cae67c01a114a6130db37823f03dcebcec703f15a8fedf7dc291fe7"
+    },
+    {
+      "path": "assets/tutorials/build-view/nano-banana-21-comparison-17d8f14e3cca.jpg",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-comparison-17d8f14e3cca.jpg",
+      "byteCount": 524214,
+      "sha256": "17d8f14e3ccafb5f5e6da3933385bc448ba97f708568d0df53c1a9f5823f7c5d"
+    },
+    {
+      "path": "assets/tutorials/build-view/nano-banana-21-comparison-672-5a927f52b3ba.jpg",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-comparison-672-5a927f52b3ba.jpg",
+      "byteCount": 202323,
+      "sha256": "5a927f52b3badfadafba298d110da1d6c9c7314cea6aa58c7c4af18c2c2eb0b5"
+    },
+    {
+      "path": "assets/tutorials/build-view/nano-banana-21-panorama-672-03e185f05312.jpg",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-panorama-672-03e185f05312.jpg",
+      "byteCount": 55616,
+      "sha256": "03e185f0531205e8a637f889c59d00d5ac5746ce028b803627c1acd0c3b0b953"
+    },
+    {
+      "path": "assets/tutorials/build-view/nano-banana-21-panorama-b97fb63bb25e.jpg",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-panorama-b97fb63bb25e.jpg",
+      "byteCount": 162468,
+      "sha256": "b97fb63bb25e6f59f972c3776cbe19c0a19b9e293fe9e393dd4f45858ea77d7f"
+    },
+    {
+      "path": "assets/tutorials/build-view/nano-banana-21-repairs-2359ac4202dc.jpg",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-repairs-2359ac4202dc.jpg",
+      "byteCount": 267475,
+      "sha256": "2359ac4202dc2095b140a62b03848bdb16bbd7ebc64053b627b316e1b376ccbb"
+    },
+    {
+      "path": "assets/tutorials/build-view/nano-banana-21-repairs-672-7936001386c3.jpg",
+      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-repairs-672-7936001386c3.jpg",
+      "byteCount": 91065,
+      "sha256": "7936001386c3cc4979bf57fb0e79bf923e6578f969fc4272e7aba8536cde69f0"
+    },
+    {
       "path": "assets/gallery/builtin-5b9ed6ef278e122b7d3c9335109de1e4a41eb461590372443ba560b2232f8d3b.jpg",
       "url": "https://media.enterlocus.net/gallery/builtin-5b9ed6ef278e122b7d3c9335109de1e4a41eb461590372443ba560b2232f8d3b.jpg",
       "byteCount": 227114,
@@ -3032,6 +3116,12 @@
       "sha256": "2f1fb8c7e80e9fcadfb2d86157c69f37579802a6d9313a031496ea6eb9126941"
     },
     {
+      "path": "assets/gallery/scene-39507e29dca91debd39e604e303e2f0b99fc7b388f846897d67c52b8e5250cc4.jpg",
+      "url": "https://media.enterlocus.net/gallery/scene-39507e29dca91debd39e604e303e2f0b99fc7b388f846897d67c52b8e5250cc4.jpg",
+      "byteCount": 219763,
+      "sha256": "39507e29dca91debd39e604e303e2f0b99fc7b388f846897d67c52b8e5250cc4"
+    },
+    {
       "path": "assets/gallery/scene-39fdde59f954b02b290f6a15f8730a05a2c0387667f1a331c7aca6537b5441fb.jpg",
       "url": "https://media.enterlocus.net/gallery/scene-39fdde59f954b02b290f6a15f8730a05a2c0387667f1a331c7aca6537b5441fb.jpg",
       "byteCount": 321934,
@@ -3092,6 +3182,24 @@
       "sha256": "5ba8072f86027ea3bac2942a7837466cd8afa98a37d02eed4d3a2582c8499ed1"
     },
     {
+      "path": "assets/gallery/scene-5cfedca8a30eb2a4d4b8870f6f13cbce89ee558de6c3c5a674728f93ca3316d5.jpg",
+      "url": "https://media.enterlocus.net/gallery/scene-5cfedca8a30eb2a4d4b8870f6f13cbce89ee558de6c3c5a674728f93ca3316d5.jpg",
+      "byteCount": 149104,
+      "sha256": "5cfedca8a30eb2a4d4b8870f6f13cbce89ee558de6c3c5a674728f93ca3316d5"
+    },
+    {
+      "path": "assets/gallery/scene-5d0eee6ddee5001bc953e21083a0def222aa7e5278e7567b7e140cd0d8ee54bf.jpg",
+      "url": "https://media.enterlocus.net/gallery/scene-5d0eee6ddee5001bc953e21083a0def222aa7e5278e7567b7e140cd0d8ee54bf.jpg",
+      "byteCount": 243194,
+      "sha256": "5d0eee6ddee5001bc953e21083a0def222aa7e5278e7567b7e140cd0d8ee54bf"
+    },
+    {
+      "path": "assets/gallery/scene-5fc1e2fa5b0bf613d7f66ef8614cfedf885c5a8ded8f8c45d43b2c14c8eb1e16.jpg",
+      "url": "https://media.enterlocus.net/gallery/scene-5fc1e2fa5b0bf613d7f66ef8614cfedf885c5a8ded8f8c45d43b2c14c8eb1e16.jpg",
+      "byteCount": 321434,
+      "sha256": "5fc1e2fa5b0bf613d7f66ef8614cfedf885c5a8ded8f8c45d43b2c14c8eb1e16"
+    },
+    {
       "path": "assets/gallery/scene-656079062b0a945eab6a66b777ba8f511b82642934255d7c236d7d707f610597.jpg",
       "url": "https://media.enterlocus.net/gallery/scene-656079062b0a945eab6a66b777ba8f511b82642934255d7c236d7d707f610597.jpg",
       "byteCount": 321307,
@@ -3134,6 +3242,12 @@
       "sha256": "75a702c7ea4674d0f38380347b89715f9cf3a7e4b13bd74fc0e5f6a79f5fefc3"
     },
     {
+      "path": "assets/gallery/scene-81630532b75443b9aee89ca24c93c3d3396cc9b8bf5bcc103b2906d921682c6c.jpg",
+      "url": "https://media.enterlocus.net/gallery/scene-81630532b75443b9aee89ca24c93c3d3396cc9b8bf5bcc103b2906d921682c6c.jpg",
+      "byteCount": 88367,
+      "sha256": "81630532b75443b9aee89ca24c93c3d3396cc9b8bf5bcc103b2906d921682c6c"
+    },
+    {
       "path": "assets/gallery/scene-8b63ede66daa20e6286d298c10f2c744fef62c2e105e349fc7bba5b00c5b3e1f.jpg",
       "url": "https://media.enterlocus.net/gallery/scene-8b63ede66daa20e6286d298c10f2c744fef62c2e105e349fc7bba5b00c5b3e1f.jpg",
       "byteCount": 273271,
@@ -3150,6 +3264,12 @@
       "url": "https://media.enterlocus.net/gallery/scene-914f2a4767be3bc07b4880b464c1122c21e98294c0082f46ec1574a984638e84.jpg",
       "byteCount": 233447,
       "sha256": "914f2a4767be3bc07b4880b464c1122c21e98294c0082f46ec1574a984638e84"
+    },
+    {
+      "path": "assets/gallery/scene-991b3351324b72166698960e0cb4ad0e675e426709ddd71357a455e7574f464c.jpg",
+      "url": "https://media.enterlocus.net/gallery/scene-991b3351324b72166698960e0cb4ad0e675e426709ddd71357a455e7574f464c.jpg",
+      "byteCount": 212386,
+      "sha256": "991b3351324b72166698960e0cb4ad0e675e426709ddd71357a455e7574f464c"
     },
     {
       "path": "assets/gallery/scene-9d04d15e6b3fc5d93926fcd84324987ae9690abb38afa812ddc074490d13e703.jpg",
@@ -3228,6 +3348,12 @@
       "url": "https://media.enterlocus.net/gallery/scene-cd75f3c03913cda67d44f5967065037ff39cf17bc37aa84ca7f6860de13c1bfa.jpg",
       "byteCount": 225440,
       "sha256": "cd75f3c03913cda67d44f5967065037ff39cf17bc37aa84ca7f6860de13c1bfa"
+    },
+    {
+      "path": "assets/gallery/scene-cf074664824a798e2d7bb2a374b1b98bfb626c65614a497319bbcb4433d9e139.jpg",
+      "url": "https://media.enterlocus.net/gallery/scene-cf074664824a798e2d7bb2a374b1b98bfb626c65614a497319bbcb4433d9e139.jpg",
+      "byteCount": 151433,
+      "sha256": "cf074664824a798e2d7bb2a374b1b98bfb626c65614a497319bbcb4433d9e139"
     },
     {
       "path": "assets/gallery/scene-d2fdec15f327acbe73684bb0132b6bba5c0c8c0e1717a0b26737f6fae0448fc3.jpg",
@@ -3440,42 +3566,6 @@
       "sha256": "a719d3ed94559f0d54e350c9681a1320f1118f9bade24baa8bfcf80a3771603a"
     },
     {
-      "path": "assets/tutorials/build-view/nano-banana-21-comparison-17d8f14e3cca.jpg",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-comparison-17d8f14e3cca.jpg",
-      "byteCount": 524214,
-      "sha256": "17d8f14e3ccafb5f5e6da3933385bc448ba97f708568d0df53c1a9f5823f7c5d"
-    },
-    {
-      "path": "assets/tutorials/build-view/nano-banana-21-comparison-672-5a927f52b3ba.jpg",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-comparison-672-5a927f52b3ba.jpg",
-      "byteCount": 202323,
-      "sha256": "5a927f52b3badfadafba298d110da1d6c9c7314cea6aa58c7c4af18c2c2eb0b5"
-    },
-    {
-      "path": "assets/tutorials/build-view/nano-banana-21-panorama-672-03e185f05312.jpg",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-panorama-672-03e185f05312.jpg",
-      "byteCount": 55616,
-      "sha256": "03e185f0531205e8a637f889c59d00d5ac5746ce028b803627c1acd0c3b0b953"
-    },
-    {
-      "path": "assets/tutorials/build-view/nano-banana-21-panorama-b97fb63bb25e.jpg",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-panorama-b97fb63bb25e.jpg",
-      "byteCount": 162468,
-      "sha256": "b97fb63bb25e6f59f972c3776cbe19c0a19b9e293fe9e393dd4f45858ea77d7f"
-    },
-    {
-      "path": "assets/tutorials/build-view/nano-banana-21-repairs-2359ac4202dc.jpg",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-repairs-2359ac4202dc.jpg",
-      "byteCount": 267475,
-      "sha256": "2359ac4202dc2095b140a62b03848bdb16bbd7ebc64053b627b316e1b376ccbb"
-    },
-    {
-      "path": "assets/tutorials/build-view/nano-banana-21-repairs-672-7936001386c3.jpg",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/skybox-comparison-2026-11-13/nano-banana-21-repairs-672-7936001386c3.jpg",
-      "byteCount": 91065,
-      "sha256": "7936001386c3cc4979bf57fb0e79bf923e6578f969fc4272e7aba8536cde69f0"
-    },
-    {
       "path": "assets/tutorials/current-place.png",
       "url": "https://media.enterlocus.net/tutorials/current-place-58c75c169a039447436634d18913006f47fbc20085dc63912efe55c0c352266e.png",
       "byteCount": 361000,
@@ -3540,54 +3630,6 @@
       "url": "https://media.enterlocus.net/tutorials/seats-bee51c18f9c8d2f60b16172e024f99a3418644035e0b90138b4d1c382dfd3bee.png",
       "byteCount": 221964,
       "sha256": "bee51c18f9c8d2f60b16172e024f99a3418644035e0b90138b4d1c382dfd3bee"
-    },
-    {
-      "path": "examples/atrium-loft-room.zip",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/atrium-loft-room.zip",
-      "byteCount": 10091485,
-      "sha256": "9e448784ffe8814729b3eab5407173ed352b6dc1ca8d7451ee725c4fd6b74bf4"
-    },
-    {
-      "path": "examples/cloud-fan-pavilion.locusplace",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/cloud-fan-pavilion.locusplace",
-      "byteCount": 22181369,
-      "sha256": "db170fb09c6cd71a76e850524da1395c7f47b2490fa0c90933fb6f10b2683f2b"
-    },
-    {
-      "path": "examples/courtyard-gallery-room.zip",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/courtyard-gallery-room.zip",
-      "byteCount": 10670375,
-      "sha256": "6981d3e796d7844383aead0d842f3eb6cda6b88014cd4e87f9856875c3854fa3"
-    },
-    {
-      "path": "examples/demo-room.zip",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/demo-room.zip",
-      "byteCount": 10091485,
-      "sha256": "9e448784ffe8814729b3eab5407173ed352b6dc1ca8d7451ee725c4fd6b74bf4"
-    },
-    {
-      "path": "examples/horizon-atelier-room.zip",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/horizon-atelier-room.zip",
-      "byteCount": 12897149,
-      "sha256": "cda45e58f29762a2e3a9eb44a2a3a1a824c33ec9e70531ef9fa33a7ecfa1bde9"
-    },
-    {
-      "path": "legacy-examples/atrium-loft-room.zip",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/legacy-atrium-loft-room.zip",
-      "byteCount": 8176551,
-      "sha256": "588c14c5b1226ec677fada112df1346bb105f0cbdb0344db9d1e1be03b3b9ff1"
-    },
-    {
-      "path": "legacy-examples/courtyard-gallery-room.zip",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/legacy-courtyard-gallery-room.zip",
-      "byteCount": 8510411,
-      "sha256": "1d4be79f0c69c6d34e285729c02bd1870bf11133497277a1f1d94d7b0dd9f21f"
-    },
-    {
-      "path": "legacy-examples/horizon-atelier-room.zip",
-      "url": "https://github.com/EnterLocus/locus-support/releases/download/site-downloads-2026-11-05/legacy-horizon-atelier-room.zip",
-      "byteCount": 8644903,
-      "sha256": "dd3551316cae67c01a114a6130db37823f03dcebcec703f15a8fedf7dc291fe7"
     }
   ]
 }
