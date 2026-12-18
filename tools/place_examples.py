@@ -183,12 +183,37 @@ def all_notes(manifest: dict) -> list[str]:
     return result
 
 
+def check_redistribution(manifest: dict, reviews: dict) -> None:
+    """Bind clearance to each immutable download, even hidden and upcoming files."""
+    for example in manifest['examples']:
+        for revision in (example, example.get('upcoming') or {}):
+            for role in ('package', 'source'):
+                record = revision.get(role)
+                if not record:
+                    continue
+                key = f"{example['packageID']}/{record['fileName']}"
+                review = reviews.get(key)
+                if not isinstance(review, dict) or not (
+                    review.get('role') == role
+                    and review.get('license') == example['license']
+                    and review.get('sha256') == record['sha256']
+                    and review.get('byteCount') == record['byteCount']
+                    and isinstance(review.get('evidence'), str)
+                    and review['evidence'].strip()
+                ):
+                    raise ValueError(f'{key}: missing or stale public redistribution review for {role}')
+
+
 def load(path: Path = MANIFEST_PATH) -> dict:
     """Load the manifest; a missing file means no examples are published."""
     path = Path(path)
     if not path.is_file():
         return empty_manifest()
-    return validate(json.loads(path.read_text(encoding='utf-8')))
+    manifest = validate(json.loads(path.read_text(encoding='utf-8')))
+    if manifest['examples']:
+        reviews = ROOT / '.github' / 'place-redistribution.json'
+        check_redistribution(manifest, json.loads(reviews.read_text(encoding='utf-8')))
+    return manifest
 
 
 def installable(example: dict, app_version: str) -> bool:

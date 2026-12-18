@@ -363,6 +363,15 @@ download because it installs today. The public `tools/validate_locusplace.py`
 may reject an upcoming package until that release's format changes are
 published, so check it with the matching release's tools.
 
+Before uploading a new or changed file, verify public redistribution rights
+for all inputs, including embedded models, textures, sound and editable sources.
+Check the restricted asset inventory and inspect the staged archives. Withhold
+restricted or uncertain files. Record each cleared file in
+`.github/place-redistribution.json` with its role, license, byte count, SHA-256
+and a public-safe review reference. Never regenerate approvals from the manifest.
+Use fresh immutable URLs for replacements. The build checks these approvals
+even for hidden and upcoming examples. Removing a download needs no new approval.
+
 After changing the manifest, run `python3 tools/place_examples.py` to validate
 it and see where each example appears, `python3 tools/place_examples.py
 --verify` to check every URL and byte count over HTTPS (add `--hash` to compare
