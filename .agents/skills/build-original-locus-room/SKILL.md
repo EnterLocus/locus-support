@@ -141,8 +141,37 @@ The creator can also provide assets or use ChatGPT or another image model to
 generate textures. Select only useful assets, verify their individual terms,
 record provenance, and prepare them for Blender and USDZ export. Free or
 generated inputs are optional, and no paid provider is a prerequisite.
-Tripo is an optional image-to-3D route, never a prerequisite; see
+
+**Choosing how to make complex objects.** Ask only when a standalone prop
+such as a sculpted chair or a plant could benefit from generation. Skip this
+for architecture, simple geometry and objects already supplied by the creator.
+
+Honor an existing choice for this project across the Room and View. If the
+choice is still open, check for a configured 3D generation API without exposing
+secrets or starting a job. Do not recommend a model or provider.
+
+- If an API is available, confirm only whether to use it and the spending limit.
+- If none is configured, ask once in the creator's language, with two options:
+
+  **How would you like to make the 3D models?**
+  - Use free assets and model in Blender.
+  - I have a 3D generation API. Use it for complex objects.
+
+  Simplified Chinese wording
+
+  **你想如何制作 3D 模型？**
+  - 使用免费资源和 Blender 建模。
+  - 我有可用的 3D 生成 API，复杂物体可以使用 API 生成。
+
+Use free assets licensed for the intended use and Blender for the first option.
+For the second, ask only for missing access instructions (a tool name, environment
+variable name or credential file location) and budget. Never ask for a key in chat.
+Limit generation to the agreed objects. Quote paid work, including retries, and
+wait for explicit approval unless the agreed plan and cap already cover it.
+Record rights, costs and provenance. If the creator declines or the API is
+unavailable, use free assets and Blender. For mesh preparation, see
 [optional paid generation](references/optional-paid-generation.md).
+
 Match the comparison camera to the concept image, review the blockout before
 detail, and review the finished Room against both the image and layout.
 
