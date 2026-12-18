@@ -5,6 +5,25 @@ description: Plan, compose, validate, preview, and package Locus Scenes (in `.lo
 
 # Build a Locus Scene
 
+## Local Studio review
+
+For local delivery, check for Studio MCP or the bundled CLI before choosing a
+destination. Call `get_workspace` and use its confirmed `dropFolder`. Keep one
+connection per work, use unique IDs and stable names, and leave sibling files
+alone. Follow [Studio checks](https://github.com/EnterLocus/locus-support/blob/main/docs/studio-agent-preview.md)
+(the project copy is in `docs/studio-agent-preview.md`).
+Require `validate_drop` to pass. Confirm `submit_update` is ready for the same
+revision before claiming pickup. Pass `drops` with only the validated target and
+required dependencies to `load_revision`. Inspect real `capture_viewport` images
+and record moving elements. Respect opt-outs and leave Share under user control.
+
+On “continue” or “继续”, check `get_feedback` for the assigned `targetID` with
+`status=open` **before editing**. Read every note and attachment, replay the
+relevant view, and use `report_progress` per `feedbackID`. Mark addressed only
+after rechecking the replacement and supplying its `newRevision`. Wait in the
+original chat between reviews. Do not poll.
+
+
 Compose, validate, preview, and package reusable **Locus Scenes** inside a
 Package v2 `.locusplace` archive (Locus 1.7.0+, protocol floor `1.6.3`;
 Locus 2.0.0 adds Scene-attached `decorLights` at protocol floor `1.7.1` plus

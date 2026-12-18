@@ -5,6 +5,25 @@ description: Plan, author, repair, and package any Locus View — routing across
 
 # Build a View
 
+## Local Studio review
+
+For local delivery, check for Studio MCP or the bundled CLI before choosing a
+destination. Call `get_workspace` and use its confirmed `dropFolder`. Keep one
+connection per work, use unique IDs and stable names, and leave sibling files
+alone. Follow [Studio checks](https://github.com/EnterLocus/locus-support/blob/main/docs/studio-agent-preview.md)
+(the project copy is in `docs/studio-agent-preview.md`).
+Require `validate_drop` to pass. Confirm `submit_update` is ready for the same
+revision before claiming pickup. Pass `drops` with only the validated target and
+required dependencies to `load_revision`. Inspect real `capture_viewport` images
+and record moving elements. Respect opt-outs and leave Share under user control.
+
+On “continue” or “继续”, check `get_feedback` for the assigned `targetID` with
+`status=open` **before editing**. Read every note and attachment, replay the
+relevant view, and use `report_progress` per `feedbackID`. Mark addressed only
+after rechecking the replacement and supplying its `newRevision`. Wait in the
+original chat between reviews. Do not poll.
+
+
 Plan, author, refine, and package any Locus View into a validated Package v2
 (`.locusplace`) archive — from a standalone 360° × 180° SDR equirectangular
 skybox to a full multi-layer world with 3D midground, water or breaking surf,
@@ -98,26 +117,10 @@ under `tools/` are CLIs versus importable Python helpers.
   - Always pass `--current-app-version <target-version>` explicitly to
     `tools/pack_locusplace.py` and `tools/validate_locusplace.py` (default is
     conservatively `1.0.0`).
-- **Default Mac Live Preview output (Locus Studio / `~/LocusPreview/`) & post-publish self-check**: after
-  packing and validating any new or revised View `.locusplace` archive, **by
-  default always** drop an atomic real-file copy via APFS zero-copy clone
-  (`cp -c <src> <dir>/.<view-id>.tmp || cp <src> <dir>/.<view-id>.tmp; mv -f <dir>/.<view-id>.tmp <dir>/<view-id>.locusplace`
-  — **never** `ln -s` pointing outside the App Sandbox, which Locus Studio
-  rejects as `invalid`) into
-  `~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/<view-id>.locusplace`
-  when Locus Studio is installed, else `~/LocusPreview/<view-id>.locusplace`
-  (overridable via `LOCUS_PREVIEW_DIR`), and immediately verify the dropped file:
-  ```sh
-  python3 tools/verify_mac_preview.py --require-server <dir>/<view-id>.locusplace --app-version <target-version>
-  ```
-  Confirm `RESULT: PASS` before telling the creator it is ready to open on Apple
-  Vision Pro (checks sandbox symlink safety, ZIP integrity, target app-version
-  validation, and live Locus Studio / `locus_preview.py` pickup). Locus Studio
-  (<https://enterlocus.com/locus-studio/>) previews it live on Mac, streams it
-  to paired Apple Vision Pro headsets (Locus 1.6.3+) and remote Macs, and
-  writes review rounds back into `<preview-dir>/_feedback/<view-id>/latest.json`.
-  Skip only if the creator explicitly opts out; the preview folder is
-  disposable and never a source input.
+- After packing and validating a View, deliver an atomic real-file copy by
+  default unless the creator opts out. Follow the [delivery checks](references/package-v2-delivery.md)
+  and require `tools/verify_mac_preview.py --require-server` to pass for live pickup.
+  For a standalone View use `viewID` and `isRoomVisible: false`.
 - **Keep verification boundaries honest**: metrics (seam ratios, sharpness
   scores, NCC) locate defects but never certify visual quality; flat renders and
   perspective audits are distinct from Locus import and physical Apple Vision

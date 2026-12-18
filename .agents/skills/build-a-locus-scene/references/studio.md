@@ -1,4 +1,4 @@
-# Locus Studio 1.1 and Locus 2.0
+# Locus Studio 1.2 and Locus 2.0
 
 Use [Locus Studio on Apple silicon](https://enterlocus.com/locus-studio/) for
 Mac authoring and inspection. Choose the route that matches the request.
@@ -23,7 +23,7 @@ are separate results.
   .locusplace…** for a portable archive. Inspect the exported provenance,
   especially when a default original-work credit needs to reflect licensed
   assets or AI generation.
-- Studio 1.1 exports target Locus 2.0+.
+- Studio 1.2 exports target Locus 2.0+.
   Validate the exported archive directly. For a scripted edit, unpack a trusted
   export into a fresh source directory, preserve IDs, resources and credits,
   and change only the intended fields. The packer refuses to overwrite an
@@ -38,13 +38,13 @@ are separate results.
 ## Preview the exact archive
 
 From the repository root set `PACKAGE` to the absolute archive path. Set
-`PREVIEW_DIR` to the **Preview Drop Folder** copied from Studio's sidebar.
-The usual path is shown below. Use the actual watched directory if different.
+`PREVIEW_DIR` to the **Preview Drop Folder** returned by `get_workspace` or confirmed in Studio’s sidebar.
+Use the actual watched directory.
 Choose a unique filename per package, then reuse it for that package's updates.
 Avoid replacing another creator's file. Keep editable sources outside the folder.
 
 ```sh
-PREVIEW_DIR="${PREVIEW_DIR:-$HOME/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview}"
+: "${PREVIEW_DIR:?Set PREVIEW_DIR to the confirmed folder}"
 (
   set -eu
   : "${PACKAGE:?Set PACKAGE to the validated archive}"
@@ -62,9 +62,9 @@ Use a real file inside the sandbox. External symlinks and partially written
 ZIPs can fail. Open the new sidebar item. Inspect the selected Scene and
 initial seat, then compare with the base pairing. Check wall clearance, horizon,
 lights, weather, moving effects, sound and the return to defaults on exit.
-Press ⌘R to rescan. Use **F → Annotate → Drop Feedback Now** to record an issue.
-When supplied, use the clipboard summary or the matching
-`_feedback/<id>/latest.json` to locate the viewpoint. Repack and repeat.
+Press ⌘R to rescan. Choose **Annotate** or press F, then **Add Feedback**.
+Follow [the skill](../SKILL.md) to continue. Verify `feedbackTargetID` is the
+Scene ID. Revalidate dependencies and inspect the revised Scene.
 
 ## Share a temporary preview when requested
 
