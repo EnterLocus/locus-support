@@ -8,9 +8,12 @@ description: Plan, compose, validate, preview, and package Locus Scenes (in `.lo
 Compose, validate, preview, and package reusable **Locus Scenes** inside a
 Package v2 `.locusplace` archive (Locus 1.7.0+, protocol floor `1.6.3`;
 Locus 2.0.0 adds Scene-attached `decorLights` at protocol floor `1.7.1` plus
-universal Rain/Snowfall/Lightning weather and opt-in built-in Sky Show
+universal Rain/Snowfall/Lightning weather and built-in Sky Show
 `droneShow`, `fireworks`, and `meteors` overrides — set
-`"minimumAppVersion": "2.0.0"` for Scenes relying on 2.0 weather or Sky Shows).
+`"minimumAppVersion": "2.0.0"` for Scenes relying on 2.0 weather or Sky Shows.
+Locus 2.0.1 adds top-level bundled `droneShow` (`.ldsh` + `.m4a`) and inline
+`fireworks` scripts (`minimumAppVersion >= "2.0.1"`), `eclipse` overrides, and
+`sunCycle` solar orbit (`latitude`/`season`) and `horizon` alignment).
 
 A **Scene** pairs a **Room** (`roomID`, or omit/`null` for **Room Portal / Your
 Room**) with a **View** (`viewID`), plus an optional starting seat, solar time
@@ -131,8 +134,7 @@ and `viewID`.
             "numbers": { "sunElevation": 10.0, "goldenHour": 1.25 }
           },
           "cloudSea": {
-            "numbers": { "altitude": -22.0, "horizonReach": 10.0 },
-            "flags": { "baseDeck": true }
+            "numbers": { "altitude": -22.0, "horizonReach": 10.0, "coverage": 0.85 }
           }
         }
       }

@@ -13,8 +13,6 @@
     "viewID"
   ],
   "properties": {
-    "droneShow": false,
-    "fireworks": false,
     "formatVersion": {
       "const": 1
     },
@@ -38,8 +36,12 @@
     },
     "roomID": {
       "oneOf": [
-        { "type": "null" },
-        { "$ref": "#/$defs/identifier" }
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/identifier"
+        }
       ],
       "description": "Optional Room (space.*) ID. Omit or set null for Room Portal (Your Room). May reference a Space in the same archive, built-in catalog, Official Library, or another installed import."
     },
@@ -49,14 +51,21 @@
     },
     "seatID": {
       "oneOf": [
-        { "type": "null" },
-        { "$ref": "#/$defs/identifier" }
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/identifier"
+        }
       ],
       "description": "Optional initial seat ID (either an authored Room seat or an overrides.customSeats entry)."
     },
     "dayCycleMode": {
       "type": "string",
-      "enum": ["followSystem", "fixed"],
+      "enum": [
+        "followSystem",
+        "fixed"
+      ],
       "default": "followSystem"
     },
     "fixedHour": {
@@ -83,7 +92,11 @@
             "minLength": 1,
             "maxLength": 80
           },
-          "caption": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "caption": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
           "description": {
             "type": "string",
             "minLength": 1,
@@ -100,19 +113,39 @@
         "droneShow": false,
         "rain": false,
         "capabilityOverrides": false,
-        "viewAdjustments": { "$ref": "#/$defs/viewAdjustments" },
-        "viewSoundAdjustments": { "$ref": "#/$defs/soundAdjustments" },
-        "viewVideoPlaybackEnabled": { "type": "boolean" },
-        "roomLightsOn": { "type": "boolean" },
-        "roomLightingAdjustments": { "$ref": "#/$defs/roomLightingAdjustments" },
+        "viewAdjustments": {
+          "$ref": "#/$defs/viewAdjustments"
+        },
+        "viewSoundAdjustments": {
+          "$ref": "#/$defs/soundAdjustments"
+        },
+        "viewVideoPlaybackEnabled": {
+          "type": "boolean"
+        },
+        "roomLightsOn": {
+          "type": "boolean"
+        },
+        "roomLightingAdjustments": {
+          "$ref": "#/$defs/roomLightingAdjustments"
+        },
         "roomInteractiveStates": {
           "type": "object",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": {
+            "type": "string"
+          }
         },
-        "roomSoundAdjustments": { "$ref": "#/$defs/soundAdjustments" },
-        "roomAmbientAnimations": { "$ref": "#/$defs/roomAmbientAnimations" },
-        "roomCapabilityOverrides": { "$ref": "#/$defs/viewCapabilityOverrides" },
-        "deskHidden": { "type": "boolean" },
+        "roomSoundAdjustments": {
+          "$ref": "#/$defs/soundAdjustments"
+        },
+        "roomAmbientAnimations": {
+          "$ref": "#/$defs/roomAmbientAnimations"
+        },
+        "roomCapabilityOverrides": {
+          "$ref": "#/$defs/viewCapabilityOverrides"
+        },
+        "deskHidden": {
+          "type": "boolean"
+        },
         "customSeats": {
           "type": "array",
           "maxItems": 16,
@@ -127,10 +160,25 @@
     },
     "decorLights": {
       "$ref": "#/$defs/decorLights"
+    },
+    "droneShow": {
+      "$ref": "#/$defs/sceneDroneShow"
+    },
+    "fireworks": {
+      "$ref": "#/$defs/sceneFireworks"
     }
   },
   "dependentSchemas": {
-    "fixedHour": { "properties": { "dayCycleMode": { "const": "fixed" } }, "required": ["dayCycleMode"] }
+    "fixedHour": {
+      "properties": {
+        "dayCycleMode": {
+          "const": "fixed"
+        }
+      },
+      "required": [
+        "dayCycleMode"
+      ]
+    }
   },
   "$defs": {
     "identifier": {
@@ -153,41 +201,110 @@
     "soundAdjustments": {
       "type": "object",
       "properties": {
-        "isEnabledByID": { "$ref": "#/$defs/enabledMap" },
-        "volumeByID": { "type": "object", "additionalProperties": { "$ref": "#/$defs/gain" } },
+        "isEnabledByID": {
+          "$ref": "#/$defs/enabledMap"
+        },
+        "volumeByID": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/gain"
+          }
+        },
         "masterByRole": {
           "description": "Swift enum-keyed dictionary, encoded as alternating role and gain values.",
           "type": "array",
           "prefixItems": [
-            { "$ref": "#/$defs/soundRole" }, { "$ref": "#/$defs/gain" },
-            { "$ref": "#/$defs/soundRole" }, { "$ref": "#/$defs/gain" },
-            { "$ref": "#/$defs/soundRole" }, { "$ref": "#/$defs/gain" }
+            {
+              "$ref": "#/$defs/soundRole"
+            },
+            {
+              "$ref": "#/$defs/gain"
+            },
+            {
+              "$ref": "#/$defs/soundRole"
+            },
+            {
+              "$ref": "#/$defs/gain"
+            },
+            {
+              "$ref": "#/$defs/soundRole"
+            },
+            {
+              "$ref": "#/$defs/gain"
+            }
           ],
           "items": false,
           "anyOf": [
-            { "maxItems": 0 }, { "minItems": 2, "maxItems": 2 },
-            { "minItems": 4, "maxItems": 4 }, { "minItems": 6 }
+            {
+              "maxItems": 0
+            },
+            {
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "minItems": 6
+            }
           ]
         }
       }
     },
-    "soundRole": { "enum": ["background", "effect", "music"] },
-    "gain": { "type": "number", "minimum": 0, "maximum": 1 },
-    "enabledMap": { "type": "object", "additionalProperties": { "type": "boolean" } },
+    "soundRole": {
+      "enum": [
+        "background",
+        "effect",
+        "music"
+      ]
+    },
+    "gain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "enabledMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
     "roomAmbientAnimations": {
       "type": "object",
       "properties": {
-        "isEnabledByID": { "$ref": "#/$defs/enabledMap" },
-        "speedByID": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0.25, "maximum": 2 } },
+        "isEnabledByID": {
+          "$ref": "#/$defs/enabledMap"
+        },
+        "speedByID": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 2
+          }
+        },
         "intervalByID": {
           "type": "object",
           "additionalProperties": {
             "type": "object",
             "description": "The CLI also checks minimumSeconds <= maximumSeconds. Both zero means continuous.",
-            "required": ["minimumSeconds", "maximumSeconds"],
+            "required": [
+              "minimumSeconds",
+              "maximumSeconds"
+            ],
             "properties": {
-              "minimumSeconds": { "type": "number", "minimum": 0, "maximum": 3600 },
-              "maximumSeconds": { "type": "number", "minimum": 0, "maximum": 3600 }
+              "minimumSeconds": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "maximumSeconds": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              }
             }
           }
         }
@@ -196,32 +313,72 @@
     "roomLightingAdjustments": {
       "type": "object",
       "properties": {
-        "overallBrightnessOffsetEV": { "type": "number", "minimum": -4, "maximum": 4 },
+        "overallBrightnessOffsetEV": {
+          "type": "number",
+          "minimum": -4,
+          "maximum": 4
+        },
         "lightsByID": {
           "type": "object",
           "additionalProperties": {
             "type": "object",
             "properties": {
-              "isEnabledOverride": { "type": "boolean" },
-              "brightnessOffsetEV": { "type": "number", "minimum": -4, "maximum": 1 },
+              "isEnabledOverride": {
+                "type": "boolean"
+              },
+              "brightnessOffsetEV": {
+                "type": "number",
+                "minimum": -4,
+                "maximum": 1
+              },
               "colorOverride": {
                 "type": "object",
-                "required": ["mode"],
+                "required": [
+                  "mode"
+                ],
                 "oneOf": [
                   {
-                    "required": ["kelvin"], "not": { "required": ["components"] },
+                    "required": [
+                      "kelvin"
+                    ],
+                    "not": {
+                      "required": [
+                        "components"
+                      ]
+                    },
                     "properties": {
-                      "mode": { "const": "temperature" },
-                      "kelvin": { "type": "number", "minimum": 1000, "maximum": 12000 }
+                      "mode": {
+                        "const": "temperature"
+                      },
+                      "kelvin": {
+                        "type": "number",
+                        "minimum": 1000,
+                        "maximum": 12000
+                      }
                     }
                   },
                   {
-                    "required": ["components"], "not": { "required": ["kelvin"] },
+                    "required": [
+                      "components"
+                    ],
+                    "not": {
+                      "required": [
+                        "kelvin"
+                      ]
+                    },
                     "properties": {
-                      "mode": { "const": "srgb" },
+                      "mode": {
+                        "const": "srgb"
+                      },
                       "components": {
-                        "type": "array", "minItems": 3, "maxItems": 3,
-                        "items": { "type": "number", "minimum": 0, "maximum": 1 }
+                        "type": "array",
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "items": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
                       }
                     }
                   }
@@ -237,41 +394,164 @@
       "additionalProperties": true,
       "description": "Sparse View adjustments. Types Scene 2.0 rain/snow/lightning, droneShow, and capabilityOverrides while preserving older and future fields.",
       "properties": {
-        "visibleSkyOffsetEV": { "type": "number", "minimum": -4, "maximum": 4 },
-        "roomLightingOffsetEV": { "type": "number", "minimum": -4, "maximum": 4 },
-        "contrastOffset": { "type": "number", "minimum": -0.5, "maximum": 0.5 },
-        "saturationOffset": { "type": "number", "minimum": -1, "maximum": 1 },
-        "viewDirectionOffsetDegrees": { "type": "number", "minimum": -180, "maximum": 180 },
-        "sunPositionProgressOverride": { "type": "number", "minimum": 0, "maximum": 1 },
-        "sunlightIlluminanceLuxOverride": { "type": "number", "minimum": 0, "maximum": 120000 },
-        "sunlightTemperatureKelvinOverride": { "type": "number", "minimum": 2000, "maximum": 8000 },
-        "realSkyLatitudeDegrees": { "type": "number", "minimum": -90, "maximum": 90 },
-        "realSkyLongitudeDegrees": { "type": "number", "minimum": -180, "maximum": 180 },
-        "realSkyTimeOffsetHours": { "type": "number", "minimum": -12, "maximum": 12 },
-        "milkyWayBrightnessOverride": { "type": "number", "minimum": 0, "maximum": 2 },
-        "starBrightnessOverride": { "type": "number", "minimum": 0.25, "maximum": 2 },
-        "starAzimuthOverride": { "type": "number", "minimum": -180, "maximum": 180 },
-        "moonSizeScaleOverride": { "type": "number", "minimum": 1, "maximum": 3 },
-        "moonDrawnDiameterDegreesOverride": { "type": "number", "minimum": 0.5172, "maximum": 11.844647904853263 },
-        "moonBrightnessOverride": { "type": "number", "minimum": 0, "maximum": 2 },
-        "moonIlluminationOverride": { "type": "number", "minimum": 0, "maximum": 1 },
-        "moonAzimuthOverride": { "type": "number", "minimum": -180, "maximum": 180 },
-        "moonElevationOverride": { "type": "number", "minimum": 0, "maximum": 85 },
-        "milkyWayCenterAzimuthOverride": { "type": "number", "minimum": -180, "maximum": 180 },
-        "milkyWayCenterElevationOverride": { "type": "number", "minimum": -90, "maximum": 90 },
-        "milkyWayTiltOverride": { "type": "number", "minimum": -180, "maximum": 180 },
-        "auroraIntensityOverride": { "type": "number", "minimum": 0, "maximum": 2 },
-        "environmentBrightness": { "type": "number", "deprecated": true },
-        "sunlightOffsetEV": { "type": "number", "deprecated": true },
-        "realSkyPlaceID": { "type": "string" },
-        "milkyWayStyleOverride": { "enum": ["realistic", "vivid"] },
-        "sunlightEnabledOverride": { "type": "boolean" },
-        "realSkyEnabled": { "type": "boolean" },
-        "moonEnabledOverride": { "type": "boolean" },
-        "auroraEnabledOverride": { "type": "boolean" },
-        "rain": { "$ref": "#/$defs/rainAdjustments" },
-        "droneShow": { "$ref": "#/$defs/droneShowSceneSettings" },
-        "capabilityOverrides": { "$ref": "#/$defs/viewCapabilityOverrides" },
+        "visibleSkyOffsetEV": {
+          "type": "number",
+          "minimum": -4,
+          "maximum": 4
+        },
+        "roomLightingOffsetEV": {
+          "type": "number",
+          "minimum": -4,
+          "maximum": 4
+        },
+        "contrastOffset": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5
+        },
+        "saturationOffset": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "viewDirectionOffsetDegrees": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "sunPositionProgressOverride": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sunlightIlluminanceLuxOverride": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 120000
+        },
+        "sunlightTemperatureKelvinOverride": {
+          "type": "number",
+          "minimum": 2000,
+          "maximum": 8000
+        },
+        "realSkyLatitudeDegrees": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "realSkyLongitudeDegrees": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "realSkyTimeOffsetHours": {
+          "type": "number",
+          "minimum": -12,
+          "maximum": 12
+        },
+        "milkyWayBrightnessOverride": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "starBrightnessOverride": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 2
+        },
+        "starAzimuthOverride": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "moonSizeScaleOverride": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "moonDrawnDiameterDegreesOverride": {
+          "type": "number",
+          "minimum": 0.5172,
+          "maximum": 11.844647904853263
+        },
+        "moonBrightnessOverride": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "moonIlluminationOverride": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "moonAzimuthOverride": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "moonElevationOverride": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 85
+        },
+        "milkyWayCenterAzimuthOverride": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "milkyWayCenterElevationOverride": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "milkyWayTiltOverride": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "auroraIntensityOverride": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "environmentBrightness": {
+          "type": "number",
+          "deprecated": true
+        },
+        "sunlightOffsetEV": {
+          "type": "number",
+          "deprecated": true
+        },
+        "realSkyPlaceID": {
+          "type": "string"
+        },
+        "milkyWayStyleOverride": {
+          "enum": [
+            "realistic",
+            "vivid"
+          ]
+        },
+        "sunlightEnabledOverride": {
+          "type": "boolean"
+        },
+        "realSkyEnabled": {
+          "type": "boolean"
+        },
+        "moonEnabledOverride": {
+          "type": "boolean"
+        },
+        "auroraEnabledOverride": {
+          "type": "boolean"
+        },
+        "rain": {
+          "$ref": "#/$defs/rainAdjustments"
+        },
+        "droneShow": {
+          "$ref": "#/$defs/droneShowSceneSettings"
+        },
+        "capabilityOverrides": {
+          "$ref": "#/$defs/viewCapabilityOverrides"
+        },
         "exposureOffsetEV": {
           "not": {},
           "description": "Invalid alias. Use visibleSkyOffsetEV and/or roomLightingOffsetEV."
@@ -287,17 +567,65 @@
       "additionalProperties": true,
       "description": "Sparse weather overrides (rain, snowfall, sound, and lightning). Active rain level and snow are mutually exclusive.",
       "properties": {
-        "level": { "type": "string", "enum": ["off", "light", "moderate", "heavy", "storm"] },
-        "snow": { "type": "string", "enum": ["off", "light", "moderate", "heavy", "blizzard"] },
-        "soundStyle": { "type": "string", "enum": ["gentle", "glass", "roof"] },
-        "soundVolume": { "type": "number", "minimum": 0, "maximum": 1 },
-        "lightning": { "$ref": "#/$defs/lightningAdjustments" }
+        "level": {
+          "type": "string",
+          "enum": [
+            "off",
+            "light",
+            "moderate",
+            "heavy",
+            "storm"
+          ]
+        },
+        "snow": {
+          "type": "string",
+          "enum": [
+            "off",
+            "light",
+            "moderate",
+            "heavy",
+            "blizzard"
+          ]
+        },
+        "soundStyle": {
+          "type": "string",
+          "enum": [
+            "gentle",
+            "glass",
+            "roof"
+          ]
+        },
+        "soundVolume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "lightning": {
+          "$ref": "#/$defs/lightningAdjustments"
+        }
       },
       "not": {
-        "required": ["level", "snow"],
+        "required": [
+          "level",
+          "snow"
+        ],
         "properties": {
-          "level": { "enum": ["light", "moderate", "heavy", "storm"] },
-          "snow": { "enum": ["light", "moderate", "heavy", "blizzard"] }
+          "level": {
+            "enum": [
+              "light",
+              "moderate",
+              "heavy",
+              "storm"
+            ]
+          },
+          "snow": {
+            "enum": [
+              "light",
+              "moderate",
+              "heavy",
+              "blizzard"
+            ]
+          }
         }
       }
     },
@@ -305,46 +633,117 @@
       "type": "object",
       "additionalProperties": true,
       "properties": {
-        "enabled": { "type": "boolean" },
-        "frequency": { "type": "number", "minimum": 0, "maximum": 1 },
-        "distanceKilometers": { "type": "number", "minimum": 0.5, "maximum": 5 },
-        "flashBrightness": { "type": "number", "minimum": 0, "maximum": 1 }
+        "enabled": {
+          "type": "boolean"
+        },
+        "frequency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "distanceKilometers": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 5
+        },
+        "flashBrightness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
       }
     },
     "droneShowSceneSettings": {
       "type": "object",
       "additionalProperties": true,
       "properties": {
-        "enabled": { "type": "boolean" },
+        "enabled": {
+          "type": "boolean"
+        },
         "builtInShowID": false,
         "trackObjectPath": false,
         "trackByteCount": false,
         "trackSHA256": false,
         "soundtrack": false,
-        "showID": { "enum": ["living-earth", "drone-fireworks"] },
-        "placement": { "$ref": "#/$defs/droneShowPlacement" },
-        "brightness": { "type": "number", "minimum": 0.25, "maximum": 1.5 },
-        "repeatMode": { "type": "string", "enum": ["once", "loop", "interval"] },
-        "repeatIntervalMinutes": { "type": "number", "minimum": 1, "maximum": 60 },
-        "musicEnabled": { "type": "boolean" }
+        "showID": {
+          "enum": [
+            "living-earth",
+            "drone-fireworks",
+            "scene"
+          ]
+        },
+        "placement": {
+          "$ref": "#/$defs/droneShowPlacement"
+        },
+        "brightness": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1.5
+        },
+        "repeatMode": {
+          "type": "string",
+          "enum": [
+            "once",
+            "loop",
+            "interval"
+          ]
+        },
+        "repeatIntervalMinutes": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "musicEnabled": {
+          "type": "boolean"
+        }
       }
     },
     "droneShowPlacement": {
       "type": "object",
       "additionalProperties": true,
       "properties": {
-        "azimuthDegrees": { "type": "number", "minimum": -180, "maximum": 180 },
-        "headingDegrees": { "type": "number", "minimum": -180, "maximum": 180 },
-        "distanceMeters": { "type": "number", "minimum": 40, "maximum": 600 },
-        "altitudeOffsetMeters": { "type": "number", "minimum": -40, "maximum": 80 },
-        "stageMode": { "type": "string", "enum": ["sky", "courtyard"] },
+        "azimuthDegrees": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "headingDegrees": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "distanceMeters": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 600
+        },
+        "altitudeOffsetMeters": {
+          "type": "number",
+          "minimum": -40,
+          "maximum": 80
+        },
+        "stageMode": {
+          "type": "string",
+          "enum": [
+            "sky",
+            "courtyard"
+          ]
+        },
         "anchorMeters": {
           "type": "array",
           "minItems": 3,
           "maxItems": 3,
-          "items": { "type": "number", "minimum": -600, "maximum": 600 }
+          "items": {
+            "type": "number",
+            "minimum": -600,
+            "maximum": 600
+          }
         },
-        "worldScale": { "type": "number", "minimum": 0.1, "maximum": 8 }
+        "worldScale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8
+        }
       }
     },
     "viewCapabilityOverrides": {
@@ -353,37 +752,89 @@
       "properties": {
         "groups": {
           "type": "object",
-          "propertyNames": { "minLength": 1, "maxLength": 240 },
-          "additionalProperties": { "$ref": "#/$defs/capabilityOverrideGroup" },
+          "propertyNames": {
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/capabilityOverrideGroup"
+          },
           "patternProperties": {
-            "^aurora-band/": { "$ref": "#/$defs/aurorabandOverrideGroup" },
-            "^water/": { "$ref": "#/$defs/waterOverrideGroup" },
-            "^flowingWater/": { "$ref": "#/$defs/flowingWaterOverrideGroup" },
-            "^animation/": { "$ref": "#/$defs/animationOverrideGroup" },
-            "^fireflies/": { "$ref": "#/$defs/firefliesOverrideGroup" }
+            "^aurora-band/": {
+              "$ref": "#/$defs/aurorabandOverrideGroup"
+            },
+            "^water/": {
+              "$ref": "#/$defs/waterOverrideGroup"
+            },
+            "^flowingWater/": {
+              "$ref": "#/$defs/flowingWaterOverrideGroup"
+            },
+            "^animation/": {
+              "$ref": "#/$defs/animationOverrideGroup"
+            },
+            "^fireflies/": {
+              "$ref": "#/$defs/firefliesOverrideGroup"
+            }
           },
           "properties": {
-            "aurora": { "$ref": "#/$defs/auroraOverrideGroup" },
-            "stars": { "$ref": "#/$defs/starsOverrideGroup" },
-            "twilight": { "$ref": "#/$defs/twilightOverrideGroup" },
-            "moon": { "$ref": "#/$defs/moonOverrideGroup" },
-            "clouds": { "$ref": "#/$defs/cloudsOverrideGroup" },
-            "celestial": { "$ref": "#/$defs/celestialOverrideGroup" },
-            "blackHole": { "$ref": "#/$defs/blackHoleOverrideGroup" },
-            "orbit": { "$ref": "#/$defs/orbitOverrideGroup" },
-            "sunCycle": { "$ref": "#/$defs/sunCycleOverrideGroup" },
-            "pointLights": { "$ref": "#/$defs/pointLightsOverrideGroup" },
-            "shore": { "$ref": "#/$defs/shoreOverrideGroup" },
-            "breeze": { "$ref": "#/$defs/breezeOverrideGroup" },
+            "aurora": {
+              "$ref": "#/$defs/auroraOverrideGroup"
+            },
+            "stars": {
+              "$ref": "#/$defs/starsOverrideGroup"
+            },
+            "twilight": {
+              "$ref": "#/$defs/twilightOverrideGroup"
+            },
+            "moon": {
+              "$ref": "#/$defs/moonOverrideGroup"
+            },
+            "clouds": {
+              "$ref": "#/$defs/cloudsOverrideGroup"
+            },
+            "celestial": {
+              "$ref": "#/$defs/celestialOverrideGroup"
+            },
+            "blackHole": {
+              "$ref": "#/$defs/blackHoleOverrideGroup"
+            },
+            "orbit": {
+              "$ref": "#/$defs/orbitOverrideGroup"
+            },
+            "sunCycle": {
+              "$ref": "#/$defs/sunCycleOverrideGroup"
+            },
+            "pointLights": {
+              "$ref": "#/$defs/pointLightsOverrideGroup"
+            },
+            "shore": {
+              "$ref": "#/$defs/shoreOverrideGroup"
+            },
+            "breeze": {
+              "$ref": "#/$defs/breezeOverrideGroup"
+            },
             "nightSky": {
               "not": {},
               "description": "Invalid capability group. Use viewAdjustments sky overrides and individual groups (stars, moon, aurora, twilight, meteors, fireworks, skyBody)."
             },
-            "fireworks": { "$ref": "#/$defs/fireworksOverrideGroup" },
-            "meteors": { "$ref": "#/$defs/meteorsOverrideGroup" },
-            "cloudSea": { "$ref": "#/$defs/cloudSeaOverrideGroup" },
-            "mist": { "$ref": "#/$defs/mistOverrideGroup" },
-            "skyBody": { "$ref": "#/$defs/skyBodyOverrideGroup" }
+            "fireworks": {
+              "$ref": "#/$defs/fireworksOverrideGroup"
+            },
+            "meteors": {
+              "$ref": "#/$defs/meteorsOverrideGroup"
+            },
+            "cloudSea": {
+              "$ref": "#/$defs/cloudSeaOverrideGroup"
+            },
+            "mist": {
+              "$ref": "#/$defs/mistOverrideGroup"
+            },
+            "skyBody": {
+              "$ref": "#/$defs/skyBodyOverrideGroup"
+            },
+            "eclipse": {
+              "$ref": "#/$defs/eclipseOverrideGroup"
+            }
           }
         }
       }
@@ -392,366 +843,1038 @@
       "type": "object",
       "additionalProperties": true,
       "properties": {
-        "numbers": { "type": "object", "additionalProperties": { "type": "number" } },
-        "flags": { "type": "object", "additionalProperties": { "type": "boolean" } },
+        "numbers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "flags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
         "colors": {
           "type": "object",
           "additionalProperties": {
             "type": "array",
             "minItems": 3,
             "maxItems": 3,
-            "items": { "type": "number" }
+            "items": {
+              "type": "number"
+            }
           }
         },
-        "choices": { "type": "object", "additionalProperties": { "type": "string" } }
+        "choices": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
       }
     },
     "auroraOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "north": { "type": "number", "minimum": -180, "maximum": 180 },
-              "period": { "type": "number", "minimum": 120, "maximum": 3600 },
-              "onset": { "type": "number", "minimum": 0, "maximum": 3600 },
-              "strength": { "type": "number", "minimum": 0, "maximum": 1.5 },
-              "speedup": { "type": "number", "minimum": 0, "maximum": 2 }
-            } },
-            "choices": { "properties": { "palette": { "enum": ["classic", "storm", "low-latitude"] } } }
+            "numbers": {
+              "properties": {
+                "north": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "period": {
+                  "type": "number",
+                  "minimum": 120,
+                  "maximum": 3600
+                },
+                "onset": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3600
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.5
+                },
+                "speedup": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              }
+            },
+            "choices": {
+              "properties": {
+                "palette": {
+                  "enum": [
+                    "classic",
+                    "storm",
+                    "low-latitude"
+                  ]
+                }
+              }
+            }
           }
         }
       ]
     },
     "starsOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "twinkle": { "type": "number", "minimum": 0, "maximum": 1.5 },
-              "density": { "type": "number", "minimum": 4.5, "maximum": 7 },
-              "size": { "type": "number", "minimum": 0, "maximum": 2 },
-              "color": { "type": "number", "minimum": 0, "maximum": 1.5 }
-            } }
+            "numbers": {
+              "properties": {
+                "twinkle": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.5
+                },
+                "density": {
+                  "type": "number",
+                  "minimum": 4.5,
+                  "maximum": 7
+                },
+                "size": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "color": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.5
+                }
+              }
+            }
           }
         }
       ]
     },
     "twilightOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "colors": { "properties": {
-              "color": { "items": { "type": "number", "minimum": 0, "maximum": 0.2 } }
-            } },
-            "numbers": { "properties": {
-              "direction": { "type": "number", "minimum": -180, "maximum": 180 },
-              "strength": { "type": "number", "minimum": 0, "maximum": 2 },
-              "height": { "type": "number", "minimum": 0.5, "maximum": 3 }
-            } }
+            "colors": {
+              "properties": {
+                "color": {
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 0.2
+                  }
+                }
+              }
+            },
+            "numbers": {
+              "properties": {
+                "direction": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 3
+                }
+              }
+            }
           }
         }
       ]
     },
     "moonOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "cap": { "type": "number", "minimum": 0, "maximum": 1 }
-            } }
+            "numbers": {
+              "properties": {
+                "cap": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
           }
         }
       ]
     },
     "cloudsOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "wind": { "type": "number", "minimum": 0, "maximum": 30 },
-              "direction": { "type": "number", "minimum": -360, "maximum": 360 },
-              "evolution": { "type": "number", "minimum": 0, "maximum": 5 },
-              "breathing": { "type": "number", "minimum": 0, "maximum": 0.15 },
-              "cycle": { "type": "number", "minimum": 5, "maximum": 120 },
-              "fade": { "type": "number", "minimum": 0, "maximum": 1 },
-              "altitude": { "type": "number", "minimum": 200, "maximum": 12000 },
-              "seaDepth": { "type": "number", "minimum": 0, "maximum": 5000 }
-            } }
+            "numbers": {
+              "properties": {
+                "wind": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 30
+                },
+                "direction": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "evolution": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "breathing": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.15
+                },
+                "cycle": {
+                  "type": "number",
+                  "minimum": 5,
+                  "maximum": 120
+                },
+                "fade": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "altitude": {
+                  "type": "number",
+                  "minimum": 200,
+                  "maximum": 12000
+                },
+                "seaDepth": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5000
+                }
+              }
+            }
           }
         }
       ]
     },
     "celestialOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "period": { "type": "number", "minimum": 120, "maximum": 86400 },
-              "longitude": { "type": "number", "minimum": -360, "maximum": 360 },
-              "direction": { "type": "number", "minimum": -360, "maximum": 360 },
-              "sunDirection": { "type": "number", "minimum": -360, "maximum": 360 },
-              "tilt": { "type": "number", "minimum": -180, "maximum": 180 },
-              "elevation": { "type": "number", "minimum": -90, "maximum": 90 },
-              "sunElevation": { "type": "number", "minimum": -90, "maximum": 90 },
-              "size": { "type": "number", "minimum": 1, "maximum": 60 },
-              "night": { "type": "number", "minimum": 0, "maximum": 2 },
-              "atmosphere": { "type": "number", "minimum": 0, "maximum": 1 },
-              "discSize": { "type": "number", "minimum": 0.001, "maximum": 5 },
-              "discIntensity": { "type": "number", "minimum": 0, "maximum": 20 },
-              "cloudDrift": { "type": "number", "minimum": 0.5, "maximum": 2 },
-              "cloudEvolution": { "type": "number", "minimum": 0, "maximum": 1 },
-              "cloudShadow": { "type": "number", "minimum": 0, "maximum": 1 }
-            } }
+            "numbers": {
+              "properties": {
+                "period": {
+                  "type": "number",
+                  "minimum": 120,
+                  "maximum": 86400
+                },
+                "longitude": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "direction": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "sunDirection": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "tilt": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "elevation": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "sunElevation": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "size": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 60
+                },
+                "night": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "atmosphere": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "discSize": {
+                  "type": "number",
+                  "minimum": 0.001,
+                  "maximum": 5
+                },
+                "discIntensity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "cloudDrift": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 2
+                },
+                "cloudEvolution": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "cloudShadow": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
           }
         }
       ]
     },
     "blackHoleOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "driftSpeed": { "type": "number", "minimum": 0, "maximum": 2 },
-              "flowSpeed": { "type": "number", "minimum": 0.25, "maximum": 3 },
-              "doppler": { "type": "number", "minimum": 0, "maximum": 1 },
-              "glow": { "type": "number", "minimum": 0, "maximum": 2 },
-              "flares": { "type": "number", "minimum": 0, "maximum": 2 },
-              "detail": { "type": "number", "minimum": 0.5, "maximum": 2 },
-              "brightness": { "type": "number", "minimum": 0.5, "maximum": 2 }
-            } }
+            "numbers": {
+              "properties": {
+                "driftSpeed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "flowSpeed": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 3
+                },
+                "doppler": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "glow": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "flares": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "detail": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 2
+                },
+                "brightness": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 2
+                }
+              }
+            }
           }
         }
       ]
     },
     "orbitOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "period": { "type": "number", "minimum": 3600, "maximum": 86400 },
-              "cloudDrift": { "type": "number", "minimum": 0.5, "maximum": 2 }
-            } }
+            "numbers": {
+              "properties": {
+                "period": {
+                  "type": "number",
+                  "minimum": 3600,
+                  "maximum": 86400
+                },
+                "cloudDrift": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 2
+                }
+              }
+            }
           }
         }
       ]
     },
     "sunCycleOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "duration": { "type": "number", "minimum": 60, "maximum": 86400 },
-              "hour": { "type": "number", "minimum": 0, "maximum": 24 },
-              "elevation": { "type": "number", "minimum": 10, "maximum": 85 },
-              "direction": { "type": "number", "minimum": -180, "maximum": 180 },
-              "sunElevation": { "type": "number", "minimum": -18, "maximum": 85 },
-              "dayPhaseElevation": { "type": "number", "minimum": -18, "maximum": 60 },
-              "goldenHour": { "type": "number", "minimum": 0, "maximum": 2 },
-              "haze": { "type": "number", "minimum": 0, "maximum": 1 },
-              "skyExposure": { "type": "number", "minimum": 0.25, "maximum": 4 },
-              "night": { "type": "number", "minimum": 0, "maximum": 1000 },
-              "discSize": { "type": "number", "minimum": 0.001, "maximum": 5 },
-              "discIntensity": { "type": "number", "minimum": 0, "maximum": 20 }
-            } }
+            "numbers": {
+              "properties": {
+                "duration": {
+                  "type": "number",
+                  "minimum": 60,
+                  "maximum": 86400
+                },
+                "hour": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 24
+                },
+                "latitude": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "season": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+                },
+                "elevation": {
+                  "type": "number",
+                  "minimum": 10,
+                  "maximum": 85
+                },
+                "direction": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "sunElevation": {
+                  "type": "number",
+                  "minimum": -18,
+                  "maximum": 85
+                },
+                "dayPhaseElevation": {
+                  "type": "number",
+                  "minimum": -18,
+                  "maximum": 60
+                },
+                "goldenHour": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "haze": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "skyExposure": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 4
+                },
+                "night": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "discSize": {
+                  "type": "number",
+                  "minimum": 0.001,
+                  "maximum": 5
+                },
+                "discIntensity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 20
+                }
+              }
+            },
+            "choices": {
+              "properties": {
+                "horizon": {
+                  "enum": [
+                    "terrainRidge",
+                    "seaLevel"
+                  ]
+                }
+              }
+            }
           }
         }
       ]
     },
     "pointLightsOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "brightness": { "type": "number", "minimum": 0, "maximum": 2 },
-              "speed": { "type": "number", "minimum": 0, "maximum": 2 }
-            } }
+            "numbers": {
+              "properties": {
+                "brightness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "speed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              }
+            }
           }
         }
       ]
     },
     "shoreOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "height": { "type": "number", "minimum": 0.35, "maximum": 1.65 },
-              "chop": { "type": "number", "minimum": 0, "maximum": 1.6 },
-              "curl": { "type": "number", "minimum": 0, "maximum": 1.6 },
-              "clarity": { "type": "number", "minimum": 0.5, "maximum": 1.6 },
-              "foam": { "type": "number", "minimum": 0.25, "maximum": 1.6 },
-              "sparkle": { "type": "number", "minimum": 0, "maximum": 1.8 }
-            } },
-            "choices": { "properties": { "palette": { "enum": ["olive", "jade", "turquoise", "pacific"] } } }
+            "numbers": {
+              "properties": {
+                "height": {
+                  "type": "number",
+                  "minimum": 0.35,
+                  "maximum": 1.65
+                },
+                "chop": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.6
+                },
+                "curl": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.6
+                },
+                "clarity": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.6
+                },
+                "foam": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.6
+                },
+                "sparkle": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.8
+                }
+              }
+            },
+            "choices": {
+              "properties": {
+                "palette": {
+                  "enum": [
+                    "olive",
+                    "jade",
+                    "turquoise",
+                    "pacific"
+                  ]
+                }
+              }
+            }
           }
         }
       ]
     },
     "breezeOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "amount": { "type": "number", "minimum": 0, "maximum": 15 },
-              "period": { "type": "number", "minimum": 0.5, "maximum": 30 },
-              "direction": { "type": "number", "minimum": -360, "maximum": 360 }
-            } }
+            "numbers": {
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 15
+                },
+                "period": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 30
+                },
+                "direction": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                }
+              }
+            }
           }
         }
       ]
     },
     "aurorabandOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "elevationDegrees": { "type": "number", "minimum": 2, "maximum": 178 },
-              "brightness": { "type": "number", "minimum": 0, "maximum": 2 },
-              "thicknessKm": { "type": "number", "minimum": 0.8, "maximum": 12 },
-              "raySpeedKmPerSecond": { "type": "number", "minimum": 0, "maximum": 8 },
-              "rayWidthKm": { "type": "number", "minimum": 2, "maximum": 40 },
-              "rayContrast": { "type": "number", "minimum": 0, "maximum": 15 },
-              "waviness": { "type": "number", "minimum": 0, "maximum": 2 }
-            } }
+            "numbers": {
+              "properties": {
+                "elevationDegrees": {
+                  "type": "number",
+                  "minimum": 2,
+                  "maximum": 178
+                },
+                "brightness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "thicknessKm": {
+                  "type": "number",
+                  "minimum": 0.8,
+                  "maximum": 12
+                },
+                "raySpeedKmPerSecond": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 8
+                },
+                "rayWidthKm": {
+                  "type": "number",
+                  "minimum": 2,
+                  "maximum": 40
+                },
+                "rayContrast": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 15
+                },
+                "waviness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              }
+            }
           }
         }
       ]
     },
     "waterOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "height": { "type": "number", "minimum": 0, "maximum": 20 },
-              "length": { "type": "number", "minimum": 0.05, "maximum": 1000 },
-              "speed": { "type": "number", "minimum": -100, "maximum": 100 },
-              "flowX": { "type": "number", "minimum": -100, "maximum": 100 },
-              "flowZ": { "type": "number", "minimum": -100, "maximum": 100 },
-              "direction": { "type": "number", "minimum": -360, "maximum": 360 },
-              "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
-              "density": { "type": "number", "minimum": 0, "maximum": 1 },
-              "halo": { "type": "number", "minimum": 0, "maximum": 1 },
-              "patchiness": { "type": "number", "minimum": 0, "maximum": 1 },
-              "absorptionR": { "type": "number", "minimum": 0, "maximum": 50 },
-              "absorptionG": { "type": "number", "minimum": 0, "maximum": 50 },
-              "absorptionB": { "type": "number", "minimum": 0, "maximum": 50 },
-              "reflection": { "type": "number", "minimum": 0, "maximum": 8 },
-              "glint": { "type": "number", "minimum": 0, "maximum": 20 },
-              "caustics": { "type": "number", "minimum": 0, "maximum": 4 },
-              "foam": { "type": "number", "minimum": 0, "maximum": 4 },
-              "glow": { "type": "number", "minimum": 0, "maximum": 4 },
-              "sparkle": { "type": "number", "minimum": 0, "maximum": 4 },
-              "swash": { "type": "number", "minimum": 0, "maximum": 0.5 },
-              "shorePeriod": { "type": "number", "minimum": 0.5, "maximum": 60 },
-              "pulse": { "type": "number", "minimum": 0.02, "maximum": 2 },
-              "patchSize": { "type": "number", "minimum": 2, "maximum": 50 },
-              "bedTile": { "type": "number", "minimum": 0.25, "maximum": 100 },
-              "particleTile": { "type": "number", "minimum": 0.25, "maximum": 100 },
-              "sparkleTile": { "type": "number", "minimum": 0.25, "maximum": 100 },
-              "bedScale": { "type": "number", "minimum": 0.1, "maximum": 1000 },
-              "glowNear": { "type": "number", "minimum": 0, "maximum": 5 },
-              "glowFar": { "type": "number", "minimum": 0, "maximum": 5 },
-              "bedGlow": { "type": "number", "minimum": 0, "maximum": 2 },
-              "particles": { "type": "number", "minimum": 0, "maximum": 2 },
-              "sparkleWave": { "type": "number", "minimum": 0, "maximum": 2 },
-              "flashes": { "type": "number", "minimum": 0, "maximum": 2 }
-            } }
+            "numbers": {
+              "properties": {
+                "height": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "length": {
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 1000
+                },
+                "speed": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "flowX": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "flowZ": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "direction": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "roughness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "density": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "halo": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "patchiness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "absorptionR": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 50
+                },
+                "absorptionG": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 50
+                },
+                "absorptionB": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 50
+                },
+                "reflection": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 8
+                },
+                "glint": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "caustics": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "foam": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "glow": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "sparkle": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "swash": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.5
+                },
+                "shorePeriod": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 60
+                },
+                "pulse": {
+                  "type": "number",
+                  "minimum": 0.02,
+                  "maximum": 2
+                },
+                "patchSize": {
+                  "type": "number",
+                  "minimum": 2,
+                  "maximum": 50
+                },
+                "bedTile": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 100
+                },
+                "particleTile": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 100
+                },
+                "sparkleTile": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 100
+                },
+                "bedScale": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1000
+                },
+                "glowNear": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "glowFar": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "bedGlow": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "particles": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "sparkleWave": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "flashes": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              }
+            }
           }
         }
       ]
     },
     "flowingWaterOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "whiteness": { "type": "number", "minimum": 0, "maximum": 1.5 }
-            } }
+            "numbers": {
+              "properties": {
+                "whiteness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.5
+                }
+              }
+            }
           }
         }
       ]
     },
     "animationOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "speed": { "type": "number", "minimum": 0.25, "maximum": 2 },
-              "intervalMin": { "type": "number", "minimum": 0, "maximum": 3600 },
-              "intervalMax": { "type": "number", "minimum": 0, "maximum": 3600 }
-            } }
+            "numbers": {
+              "properties": {
+                "speed": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 2
+                },
+                "intervalMin": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3600
+                },
+                "intervalMax": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3600
+                }
+              }
+            }
           }
         }
       ]
     },
     "firefliesOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "properties": {
-            "numbers": { "properties": {
-              "density": { "type": "number", "minimum": 0, "maximum": 1 },
-              "size": { "type": "number", "minimum": 1, "maximum": 20 },
-              "period": { "type": "number", "minimum": 1.5, "maximum": 20 },
-              "duty": { "type": "number", "minimum": 0.05, "maximum": 0.8 },
-              "jitter": { "type": "number", "minimum": 0, "maximum": 1 },
-              "drift": { "type": "number", "minimum": 0, "maximum": 0.5 }
-            } }
+            "numbers": {
+              "properties": {
+                "density": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "size": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "period": {
+                  "type": "number",
+                  "minimum": 1.5,
+                  "maximum": 20
+                },
+                "duty": {
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 0.8
+                },
+                "jitter": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "drift": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.5
+                }
+              }
+            }
           }
         }
       ]
     },
     "fireworksOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "type": "object",
           "properties": {
             "flags": {
               "type": "object",
               "properties": {
-                "enabled": { "type": "boolean" },
-                "musicEnabled": { "type": "boolean" },
-                "visible": { "not": {}, "description": "Invalid alias. Use flags.enabled." }
+                "enabled": {
+                  "type": "boolean"
+                },
+                "musicEnabled": {
+                  "type": "boolean"
+                },
+                "visible": {
+                  "not": {},
+                  "description": "Invalid alias. Use flags.enabled."
+                }
               }
             },
             "numbers": {
               "type": "object",
               "properties": {
-                "sound": { "type": "number", "minimum": 0, "maximum": 1 },
-                "distance": { "type": "number", "minimum": 12, "maximum": 1200 },
-                "repeatIntervalMinutes": { "type": "number", "minimum": 1, "maximum": 60 },
-                "intervalScale": { "type": "number", "minimum": 0.25, "maximum": 4 },
-                "brightness": { "type": "number", "minimum": 0.25, "maximum": 1 },
-                "direction": { "type": "number", "minimum": -180, "maximum": 180 },
-                "height": { "type": "number", "minimum": -45, "maximum": 15 },
-                "soundLevel": { "not": {}, "description": "Invalid alias. Use numbers.sound." },
-                "distanceMeters": { "not": {}, "description": "Invalid alias. Use numbers.distance." },
-                "directionDegrees": { "not": {}, "description": "Invalid alias. Use numbers.direction." },
-                "heightOffsetDegrees": { "not": {}, "description": "Invalid alias. Use numbers.height." }
+                "sound": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "distance": {
+                  "type": "number",
+                  "minimum": 12,
+                  "maximum": 1200
+                },
+                "repeatIntervalMinutes": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 60
+                },
+                "intervalScale": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 4
+                },
+                "brightness": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1
+                },
+                "direction": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": -45,
+                  "maximum": 15
+                },
+                "soundLevel": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.sound."
+                },
+                "distanceMeters": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.distance."
+                },
+                "directionDegrees": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.direction."
+                },
+                "heightOffsetDegrees": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.height."
+                }
               }
             },
             "choices": {
               "type": "object",
               "properties": {
-                "program": { "type": "string", "enum": ["golden-cascade", "quiet-evening"] },
-                "repeatMode": { "type": "string", "enum": ["once", "loop", "interval"] },
-                "programID": { "not": {}, "description": "Invalid alias. Use choices.program." }
+                "program": {
+                  "type": "string",
+                  "enum": [
+                    "golden-cascade",
+                    "quiet-evening",
+                    "scene"
+                  ]
+                },
+                "repeatMode": {
+                  "type": "string",
+                  "enum": [
+                    "once",
+                    "loop",
+                    "interval"
+                  ]
+                },
+                "programID": {
+                  "not": {},
+                  "description": "Invalid alias. Use choices.program."
+                }
               }
             }
           }
@@ -760,24 +1883,45 @@
     },
     "meteorsOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "type": "object",
           "properties": {
             "flags": {
               "type": "object",
               "properties": {
-                "enabled": { "type": "boolean" },
-                "visible": { "not": {}, "description": "Invalid alias. Use flags.enabled." }
+                "enabled": {
+                  "type": "boolean"
+                },
+                "visible": {
+                  "not": {},
+                  "description": "Invalid alias. Use flags.enabled."
+                }
               }
             },
             "numbers": {
               "type": "object",
               "properties": {
-                "interval": { "type": "number", "minimum": 1, "maximum": 60 },
-                "brightness": { "type": "number", "minimum": 0.25, "maximum": 2 },
-                "meanIntervalMinutes": { "not": {}, "description": "Invalid alias. Use numbers.interval." },
-                "intervalMinutes": { "not": {}, "description": "Invalid alias. Use numbers.interval." }
+                "interval": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 60
+                },
+                "brightness": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 2
+                },
+                "meanIntervalMinutes": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.interval."
+                },
+                "intervalMinutes": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.interval."
+                }
               }
             }
           }
@@ -786,35 +1930,94 @@
     },
     "cloudSeaOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "type": "object",
           "properties": {
             "flags": {
               "type": "object",
               "properties": {
-                "visible": { "type": "boolean" },
-                "enabled": { "type": "boolean" },
-                "baseDeck": { "type": "boolean" },
-                "solidLayer": { "not": {}, "description": "Invalid alias. Use flags.baseDeck." }
+                "visible": {
+                  "type": "boolean"
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "baseDeck": {
+                  "type": "boolean",
+                  "deprecated": true,
+                  "description": "Ignored by the viewer."
+                },
+                "solidLayer": {
+                  "not": {},
+                  "description": "Obsolete cloud layer flag. Omit it."
+                }
               }
             },
             "numbers": {
               "type": "object",
               "properties": {
-                "wind": { "type": "number", "minimum": 0, "maximum": 40 },
-                "direction": { "type": "number", "minimum": -360, "maximum": 360 },
-                "altitude": { "type": "number", "minimum": -250, "maximum": 250 },
-                "coverage": { "type": "number", "minimum": 0, "maximum": 1 },
-                "opacity": { "type": "number", "minimum": 0.2, "maximum": 1 },
-                "horizonReach": { "type": "number", "minimum": 1.5, "maximum": 15 },
-                "detail": { "type": "number", "minimum": 0.4, "maximum": 1.5 },
-                "altitudeMeters": { "not": {}, "description": "Invalid alias. Use numbers.altitude." },
-                "reach": { "not": {}, "description": "Invalid alias. Use numbers.horizonReach." },
-                "horizonReachKilometers": { "not": {}, "description": "Invalid alias. Use numbers.horizonReach." },
-                "windMetersPerSecond": { "not": {}, "description": "Invalid alias. Use numbers.wind." },
-                "windTowardDegrees": { "not": {}, "description": "Invalid alias. Use numbers.direction." },
-                "solidLayer": { "not": {}, "description": "Invalid alias. Use flags.baseDeck." }
+                "wind": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 40
+                },
+                "direction": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "altitude": {
+                  "type": "number",
+                  "minimum": -250,
+                  "maximum": 250
+                },
+                "coverage": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 1
+                },
+                "horizonReach": {
+                  "type": "number",
+                  "minimum": 1.5,
+                  "maximum": 15
+                },
+                "detail": {
+                  "type": "number",
+                  "minimum": 0.4,
+                  "maximum": 1.5
+                },
+                "altitudeMeters": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.altitude."
+                },
+                "reach": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.horizonReach."
+                },
+                "horizonReachKilometers": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.horizonReach."
+                },
+                "windMetersPerSecond": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.wind."
+                },
+                "windTowardDegrees": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.direction."
+                },
+                "solidLayer": {
+                  "not": {},
+                  "description": "Obsolete cloud layer flag. Omit it."
+                }
               }
             }
           }
@@ -823,28 +2026,63 @@
     },
     "mistOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "type": "object",
           "properties": {
             "flags": {
               "type": "object",
               "properties": {
-                "enabled": { "type": "boolean" },
-                "visible": { "not": {}, "description": "Invalid alias. Use flags.enabled." }
+                "enabled": {
+                  "type": "boolean"
+                },
+                "visible": {
+                  "not": {},
+                  "description": "Invalid alias. Use flags.enabled."
+                }
               }
             },
             "numbers": {
               "type": "object",
               "properties": {
-                "density": { "type": "number", "minimum": 0, "maximum": 1 },
-                "sunScattering": { "type": "number", "minimum": 0, "maximum": 1 },
-                "startDistance": { "type": "number", "minimum": 0, "maximum": 1000 },
-                "heightFalloff": { "type": "number", "minimum": 1, "maximum": 2000 },
-                "distance": { "not": {}, "description": "Invalid alias. Use numbers.startDistance." },
-                "startDistanceMeters": { "not": {}, "description": "Invalid alias. Use numbers.startDistance." },
-                "heightFalloffMeters": { "not": {}, "description": "Invalid alias. Use numbers.heightFalloff." },
-                "maxOpacity": { "not": {}, "description": "Invalid alias. Use numbers.density." }
+                "density": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "sunScattering": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "startDistance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "heightFalloff": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 2000
+                },
+                "distance": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.startDistance."
+                },
+                "startDistanceMeters": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.startDistance."
+                },
+                "heightFalloffMeters": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.heightFalloff."
+                },
+                "maxOpacity": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.density."
+                }
               }
             }
           }
@@ -853,48 +2091,278 @@
     },
     "skyBodyOverrideGroup": {
       "allOf": [
-        { "$ref": "#/$defs/capabilityOverrideGroup" },
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
         {
           "type": "object",
           "properties": {
             "flags": {
               "type": "object",
               "properties": {
-                "visible": { "not": {}, "description": "Invalid alias. Use choices.mode." },
-                "enabled": { "not": {}, "description": "Invalid alias. Use choices.mode." }
+                "visible": {
+                  "not": {},
+                  "description": "Invalid alias. Use choices.mode."
+                },
+                "enabled": {
+                  "not": {},
+                  "description": "Invalid alias. Use choices.mode."
+                }
               }
             },
             "numbers": {
               "type": "object",
               "properties": {
-                "azimuth": { "type": "number", "minimum": -180, "maximum": 180 },
-                "elevation": { "type": "number", "minimum": -20, "maximum": 85 },
-                "brightness": { "type": "number", "minimum": 0.25, "maximum": 2 },
-                "flowSpeed": { "type": "number", "minimum": 0.25, "maximum": 3 },
-                "doppler": { "type": "number", "minimum": 0, "maximum": 1 },
-                "glow": { "type": "number", "minimum": 0, "maximum": 2 },
-                "flares": { "type": "number", "minimum": 0, "maximum": 2 },
-                "roll": { "type": "number", "minimum": -180, "maximum": 180 },
-                "driftSpeed": { "type": "number", "minimum": 0, "maximum": 0.25 },
-                "size": { "type": "number", "minimum": 3, "maximum": 28 },
-                "rotationSpeed": { "type": "number", "minimum": 0, "maximum": 4 },
-                "sunAzimuth": { "type": "number", "minimum": -180, "maximum": 180 },
-                "sunElevation": { "type": "number", "minimum": -60, "maximum": 60 },
-                "azimuthDegrees": { "not": {}, "description": "Invalid alias. Use numbers.azimuth." },
-                "elevationDegrees": { "not": {}, "description": "Invalid alias. Use numbers.elevation." },
-                "angularDiameterDegrees": { "not": {}, "description": "Invalid alias. Use numbers.size." },
-                "rollDegrees": { "not": {}, "description": "Invalid alias. Use numbers.roll." },
-                "skyDriftDegreesPerSecond": { "not": {}, "description": "Invalid alias. Use numbers.driftSpeed." },
-                "sunAzimuthDegrees": { "not": {}, "description": "Invalid alias. Use numbers.sunAzimuth." },
-                "sunElevationDegrees": { "not": {}, "description": "Invalid alias. Use numbers.sunElevation." }
+                "azimuth": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "elevation": {
+                  "type": "number",
+                  "minimum": -20,
+                  "maximum": 85
+                },
+                "brightness": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 2
+                },
+                "flowSpeed": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 3
+                },
+                "doppler": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "glow": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "flares": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "roll": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "driftSpeed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.25
+                },
+                "size": {
+                  "type": "number",
+                  "minimum": 3,
+                  "maximum": 28
+                },
+                "rotationSpeed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "sunAzimuth": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "sunElevation": {
+                  "type": "number",
+                  "minimum": -60,
+                  "maximum": 60
+                },
+                "azimuthDegrees": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.azimuth."
+                },
+                "elevationDegrees": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.elevation."
+                },
+                "angularDiameterDegrees": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.size."
+                },
+                "rollDegrees": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.roll."
+                },
+                "skyDriftDegreesPerSecond": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.driftSpeed."
+                },
+                "sunAzimuthDegrees": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.sunAzimuth."
+                },
+                "sunElevationDegrees": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.sunElevation."
+                }
               }
             },
             "choices": {
               "type": "object",
               "properties": {
-                "mode": { "type": "string", "enum": ["off", "moon", "blackHole", "planet"] },
-                "planetID": { "$ref": "#/$defs/interactiveIdentifier" },
-                "sourceViewID": { "not": {}, "description": "Invalid alias. Use choices.planetID." }
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "moon",
+                    "blackHole",
+                    "planet"
+                  ]
+                },
+                "planetID": {
+                  "$ref": "#/$defs/interactiveIdentifier"
+                },
+                "sourceViewID": {
+                  "not": {},
+                  "description": "Invalid alias. Use choices.planetID."
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "eclipseOverrideGroup": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/capabilityOverrideGroup"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "choices": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "solar",
+                    "lunar"
+                  ]
+                },
+                "playbackMode": {
+                  "type": "string",
+                  "enum": [
+                    "cinematic",
+                    "realTime"
+                  ]
+                }
+              }
+            },
+            "flags": {
+              "type": "object",
+              "properties": {
+                "isPlaying": {
+                  "type": "boolean"
+                },
+                "isFinished": {
+                  "type": "boolean"
+                },
+                "weatherOverridden": {
+                  "type": "boolean"
+                },
+                "enabled": {
+                  "not": {},
+                  "description": "Invalid alias. Use choices.kind ('solar' or 'lunar')."
+                },
+                "visible": {
+                  "not": {},
+                  "description": "Invalid alias. Use choices.kind ('solar' or 'lunar')."
+                }
+              }
+            },
+            "numbers": {
+              "type": "object",
+              "properties": {
+                "progress": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "durationSeconds": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 600
+                },
+                "trajectoryTiltDegrees": {
+                  "type": "number",
+                  "minimum": -45,
+                  "maximum": 45
+                },
+                "solarRadiusRatio": {
+                  "type": "number",
+                  "minimum": 1.03,
+                  "maximum": 1.05
+                },
+                "danjon": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "timelineVersion": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 2
+                },
+                "anchorHour": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 24
+                },
+                "eventDayOffset": {
+                  "type": "number",
+                  "minimum": -365,
+                  "maximum": 365
+                },
+                "savedWorldHour": {
+                  "type": "number",
+                  "minimum": -8784,
+                  "maximum": 8784
+                },
+                "resolvedSolarHour": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 24
+                },
+                "resolvedSolarElevationDegrees": {
+                  "type": "number",
+                  "minimum": 8,
+                  "maximum": 85
+                },
+                "resolvedMoonAzimuthDegrees": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "resolvedMoonElevationDegrees": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 85
+                },
+                "visualSkyBiasHours": {
+                  "type": "number",
+                  "minimum": -48,
+                  "maximum": 48
+                },
+                "duration": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.durationSeconds."
+                },
+                "tilt": {
+                  "not": {},
+                  "description": "Invalid alias. Use numbers.trajectoryTiltDegrees."
+                }
               }
             }
           }
@@ -903,9 +2371,15 @@
     },
     "customSeat": {
       "type": "object",
-      "required": ["id", "title", "positionMeters"],
+      "required": [
+        "id",
+        "title",
+        "positionMeters"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/identifier" },
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -915,43 +2389,93 @@
           "type": "array",
           "minItems": 3,
           "maxItems": 3,
-          "items": { "type": "number" }
+          "items": {
+            "type": "number"
+          }
         },
-        "yawDegrees": { "type": "number", "default": 0 },
+        "yawDegrees": {
+          "type": "number",
+          "default": 0
+        },
         "eyeHeightMeters": {
           "type": "number",
           "minimum": 0.3,
           "maximum": 3.0,
           "default": 1.2
         },
-        "allowsOutsideRoom": { "type": "boolean", "default": true },
+        "allowsOutsideRoom": {
+          "type": "boolean",
+          "default": true
+        },
         "localizations": {
           "type": "object",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": {
+            "type": "string"
+          }
         }
       }
     },
     "roomMusicOverride": {
       "type": "object",
-      "required": ["mode"],
+      "required": [
+        "mode"
+      ],
       "oneOf": [
-        { "properties": { "mode": { "const": "off" }, "trackID": false, "path": false } },
-        { "properties": { "mode": { "const": "track" }, "path": false }, "required": ["trackID"] },
-        { "properties": { "mode": { "const": "custom" }, "trackID": false }, "required": ["path"] }
+        {
+          "properties": {
+            "mode": {
+              "const": "off"
+            },
+            "trackID": false,
+            "path": false
+          }
+        },
+        {
+          "properties": {
+            "mode": {
+              "const": "track"
+            },
+            "path": false
+          },
+          "required": [
+            "trackID"
+          ]
+        },
+        {
+          "properties": {
+            "mode": {
+              "const": "custom"
+            },
+            "trackID": false
+          },
+          "required": [
+            "path"
+          ]
+        }
       ],
       "properties": {
         "mode": {
           "type": "string",
-          "enum": ["off", "track", "custom"]
+          "enum": [
+            "off",
+            "track",
+            "custom"
+          ]
         },
         "trackID": {
           "type": "string",
           "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$"
         },
-        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
         "localizations": {
           "type": "object",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "gain": {
           "type": "number",
@@ -968,7 +2492,10 @@
       "type": "object",
       "description": "Lights the Scene hangs on its Room (App 1.7.1+): an LDEC v1 track drawn in the Room's own coordinates. Requires roomID and a package minimumAppVersion of 1.7.1 or later.",
       "additionalProperties": false,
-      "required": ["title", "path"],
+      "required": [
+        "title",
+        "path"
+      ],
       "properties": {
         "title": {
           "type": "string",
@@ -985,13 +2512,364 @@
           "minItems": 1,
           "maxItems": 16,
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/identifier" },
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
           "description": "Views whose ground the yard pieces stand on. Absent: the Scene's own viewID."
         },
         "localizations": {
           "type": "object",
-          "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
           "description": "Language-keyed titles."
+        }
+      }
+    },
+    "sceneDroneShow": {
+      "type": "object",
+      "description": "Night Sky Drone Show bundled with a portable Scene (App 2.0.1+): either a built-in show ID or a package-relative .ldsh binary track (<= 12 MiB), with an optional synchronized .m4a soundtrack (<= 16 MiB). Requires a package minimumAppVersion of 2.0.1 or later.",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "builtInShowID"
+          ],
+          "not": {
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "required": [
+            "path"
+          ],
+          "not": {
+            "required": [
+              "builtInShowID"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "localizations": {
+          "type": "object",
+          "maxProperties": 32,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "builtInShowID": {
+          "$ref": "#/$defs/identifier"
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath",
+          "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+\\.[Ll][Dd][Ss][Hh]$",
+          "description": "Package-relative .ldsh binary track (<= 12 MiB)."
+        },
+        "placement": {
+          "$ref": "#/$defs/droneShowPlacement"
+        },
+        "brightness": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1.5
+        },
+        "repeatMode": {
+          "type": "string",
+          "enum": [
+            "once",
+            "loop",
+            "interval"
+          ]
+        },
+        "repeatIntervalMinutes": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "soundtrack": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/relativePath",
+              "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+\\.[Mm]4[Aa]$",
+              "description": "Package-relative .m4a audio soundtrack (<= 16 MiB)."
+            },
+            "offsetSeconds": {
+              "type": "number",
+              "minimum": -60,
+              "maximum": 60
+            },
+            "gain": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "sceneFireworks": {
+      "type": "object",
+      "description": "Inline Night Sky Fireworks choreography script bundled with a portable Scene (App 2.0.1+), with an optional package-relative .m4a synchronized soundtrack (<= 16 MiB). Requires a package minimumAppVersion of 2.0.1 or later.",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "programID",
+        "revision",
+        "durationSeconds",
+        "repeatMode",
+        "cues"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "programID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[a-z0-9._-]+$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "localizedTitles": {
+          "type": "object",
+          "maxProperties": 32,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "durationSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1800
+        },
+        "repeatMode": {
+          "type": "string",
+          "enum": [
+            "once",
+            "intermission",
+            "continuous"
+          ]
+        },
+        "defaultIntermissionSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "stage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "azimuthDegrees": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "distanceMeters": {
+              "type": "number",
+              "minimum": 12,
+              "maximum": 1200
+            },
+            "elevationOffsetDegrees": {
+              "type": "number",
+              "minimum": -45,
+              "maximum": 15
+            }
+          }
+        },
+        "palette": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "gold",
+            "pastel"
+          ]
+        },
+        "soundtrack": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/relativePath",
+              "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+\\.[Mm]4[Aa]$",
+              "description": "Package-relative .m4a synchronized soundtrack (<= 16 MiB)."
+            },
+            "offsetSeconds": {
+              "type": "number",
+              "minimum": -60,
+              "maximum": 60
+            }
+          }
+        },
+        "cues": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "atSeconds",
+              "kind",
+              "form"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "atSeconds": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1800
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "shell",
+                  "volley",
+                  "starmine",
+                  "soloSequence"
+                ]
+              },
+              "form": {
+                "type": "string",
+                "enum": [
+                  "peony",
+                  "chrysanthemum",
+                  "kamuro",
+                  "willow",
+                  "ring",
+                  "palm",
+                  "crossette",
+                  "strobe",
+                  "doubleRing",
+                  "senrin",
+                  "brocade",
+                  "cometWall",
+                  "mineWall"
+                ]
+              },
+              "caliber": {
+                "type": "string",
+                "enum": [
+                  "small",
+                  "medium",
+                  "large",
+                  "giant"
+                ]
+              },
+              "color": {
+                "type": "string",
+                "enum": [
+                  "gold",
+                  "crimson",
+                  "sapphire",
+                  "emerald",
+                  "silver",
+                  "violet",
+                  "peach",
+                  "mint",
+                  "amber"
+                ]
+              },
+              "colorShift": {
+                "type": "string",
+                "enum": [
+                  "gold",
+                  "crimson",
+                  "sapphire",
+                  "emerald",
+                  "silver",
+                  "violet",
+                  "peach",
+                  "mint",
+                  "amber"
+                ]
+              },
+              "pistil": {
+                "type": "string",
+                "enum": [
+                  "gold",
+                  "crimson",
+                  "sapphire",
+                  "emerald",
+                  "silver",
+                  "violet",
+                  "peach",
+                  "mint",
+                  "amber"
+                ]
+              },
+              "azimuthOffsetDegrees": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "elevationOffsetDegrees": {
+                "type": "number",
+                "minimum": -45,
+                "maximum": 45
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 120
+              },
+              "spacingSeconds": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "spreadDegrees": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 180
+              }
+            }
+          }
         }
       }
     }
