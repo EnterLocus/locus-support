@@ -30,10 +30,10 @@
     <header class="page-header">
       <p class="kicker">Creator workbench · macOS</p>
       <h1>Preview and iterate with Locus Studio.</h1>
-      <p>Locus Studio is the native macOS RealityKit companion for building Rooms, Views, and Scenes. Preview AI-generated builds at full fidelity, author and export portable Scene packages, circle issues into structured agent feedback, and stream live Temporary previews to Apple Vision Pro without manual re-imports.</p>
+      <p>Build a Room, View, or Scene with your agent. Walk through it on Mac, leave notes on the exact frame, and try the revision on Apple Vision Pro.</p>
       <div class="studio-download-row">
-        <a class="studio-download-btn" href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.1-b14/LocusStudio-1.1-b14.dmg">Download Locus Studio (.dmg) <span aria-hidden="true">↓</span></a>
-        <span class="studio-download-meta">Apple Silicon · macOS 27+ · Signed &amp; notarized DMG</span>
+        <a class="studio-download-btn" href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.2-b15/LocusStudio-1.2-b15.dmg">Download Locus Studio (.dmg) <span aria-hidden="true">↓</span></a>
+        <span class="studio-download-meta">Version 1.2 · Apple Silicon · macOS 27+ · Signed &amp; notarized DMG</span>
       </div>
       <p class="studio-download-meta">New exports require Locus 2.0 or later on Apple Vision Pro.</p>
     </header>
@@ -41,6 +41,7 @@
     <nav class="tutorial-toc" aria-label="On this page">
       <strong>On this page</strong>
       <a href="#quick-start">Quick Start</a>
+      <a href="#agents">Connect &amp; follow your agent</a>
       <a href="#navigation">Navigation &amp; buttons</a>
       <a href="#feedback">Annotate &amp; AI feedback</a>
       <a href="#scenes">Author &amp; export Scenes</a>
@@ -50,46 +51,38 @@
     </nav>
 
     <section class="doc-section" id="quick-start">
-      <h2>Quick Start: the 6-step creator loop</h2>
-      <p>Use this loop whenever you build a Room, View, or Scene with an AI coding agent. Start on Mac for fast visual markup, then verify scale and comfort on Apple Vision Pro.</p>
-
+      <h2>Quick Start</h2>
+      <p><strong>Upgrading from 1.1?</strong> Quit Studio, open the signed disk image and replace the app in Applications. Connect your agent once. Studio 1.2 gives each agent a separate preview, saves feedback one note at a time and checks new files before offering them to a paired device. For future DMG updates, choose <strong>Check for Updates…</strong> in the app menu.</p>
+      <p><a href="../make-a-room/#amber-vale-video">Watch the 8-minute Room tutorial</a> to see a single image become an apartment with two seats.</p>
       <ol class="step-list">
-        <li>
-          <strong>Open Locus Studio and copy your drop folder path.</strong>
-          Locus Studio (macOS on Apple Silicon) opens with five built-in starter Places ready to explore—plus a built-in Free Views gallery—and automatically creates its zero-prompt sandbox drop folder:
-          <code>~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/</code>.
-          Under <strong>Preview Drop Folder</strong> in the left sidebar, click the copy button to copy that path (or the folder button to reveal it in Finder).
-        </li>
-        <li>
-          <strong>Start your AI coding agent with Locus skills.</strong>
-          Clone <a href="https://github.com/EnterLocus/locus-support"><code>locus-support</code></a> and open a session in Codex, Claude Code, or Antigravity using the <a href="../make-a-room/"><code>build-original-locus-room</code></a>, <a href="../build-a-view/"><code>build-a-view</code></a>, or <a href="../make-a-scene/"><code>build-a-locus-scene</code></a> skill. Include the drop folder path you copied so your agent drops every validated <code>.locusplace</code> straight into Locus Studio:
+        <li><strong>Open Studio.</strong> Click the question mark in the toolbar, then <strong>Agent Setup…</strong> Follow the <a href="#agents">connection steps</a> below.</li>
+        <li><strong>Choose a project.</strong> Open a local copy of <a href="https://github.com/EnterLocus/locus-support">locus-support</a> with your agent. Choose the <a href="../make-a-room/">Room</a>, <a href="../build-a-view/">View</a> or <a href="../make-a-scene/">Scene</a> skill. Attach a reference image if you have one.
           <div class="callout agent-prompt">
             <strong class="prompt-label">Prompt for your agent</strong>
-            <q>Build a cozy lakeside timber study Room using the build-original-locus-room skill. After check_room.py passes, APFS-clone (cp -c) the .locusplace file atomically into ~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/ so I can inspect it live in Locus Studio.</q>
+            <q>Build this apartment with the build-original-locus-room skill. Give me a sofa seat and a chair by the window. Check both views in Studio and show me what you see.</q>
           </div>
         </li>
-        <li>
-          <strong>Inspect and navigate on Mac.</strong>
-          Your new Room or View appears automatically in the left sidebar—click it to load at full RealityKit fidelity. Switch seats with <kbd class="studio-kbd">[</kbd> / <kbd class="studio-kbd">]</kbd> or <kbd class="studio-kbd">1</kbd>–<kbd class="studio-kbd">9</kbd>, drag or scroll with your trackpad (or <kbd class="studio-kbd">W</kbd><kbd class="studio-kbd">A</kbd><kbd class="studio-kbd">S</kbd><kbd class="studio-kbd">D</kbd>) to move around, hover and click any 3D lamp or interactive object to toggle it, and press <kbd class="studio-kbd">⌥⌘I</kbd> to open the right-hand Quick Settings Inspector.
-        </li>
-        <li>
-          <strong>Drop annotated feedback for your agent.</strong>
-          Move to the angle showing an issue and press <kbd class="studio-kbd">F</kbd> (or click the Annotate pencil button <svg class="studio-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> in the bottom-right strip or top toolbar). Draw a <strong>Circle</strong>, <strong>Box</strong>, <strong>Arrow</strong>, or <strong>Pin</strong>, type a short fix note, and click <strong>Drop Feedback Now</strong>. Locus Studio records exact 3D mesh hits and panorama UV coordinates into <code>_feedback/</code> and copies a ready-to-paste summary to your clipboard.
-        </li>
-        <li>
-          <strong>Pair Apple Vision Pro and try the Temporary preview.</strong>
-          Click <strong>Share</strong> in the top-right toolbar and switch <strong>Live Preview Server</strong> on to display a 6-digit PIN. On Apple Vision Pro, open <strong>Places → + Import → Preview from Mac</strong>, enter the PIN once, and tap <strong>Try</strong> on the dashed <strong>Temporary</strong> card at the front of Places to check real-world scale, desk alignment, and presence.
-        </li>
-        <li>
-          <strong>Iterate and reload live.</strong>
-          Paste the feedback summary into your agent (or tell it to read <code>_feedback/&lt;id&gt;/latest.json</code>). As soon as the agent drops the next <code>.locusplace</code> revision into the drop folder, <strong>Locus Studio reloads automatically</strong> (press <kbd class="studio-kbd">⌘R</kbd> any time for a manual refresh) and <strong>Apple Vision Pro receives a live update</strong>—tap <strong>Reload Now</strong> on the banner or switch <strong>Auto-Reload</strong> on in Local Preview settings.
-        </li>
+        <li><strong>Explore the result.</strong> Select the new item in the sidebar. Try the seats, turn on the lamps and change the sun angle in the Inspector.</li>
+        <li><strong>Leave a note.</strong> Click <strong>Annotate</strong> or press <kbd class="studio-kbd">F</kbd>, circle a detail and choose <strong>Add Feedback</strong>. Add as many notes as you need.</li>
+        <li><strong>Try it at full scale.</strong> To see the changes on Apple Vision Pro, <a href="#pair-vision-pro">pair your Mac</a> and enable Auto-Reload.</li>
+        <li><strong>Return to the same chat.</strong> Say “Continue”. Your agent checks open notes, revises the source and verifies the replacement. Look for the updates in Feedback History.</li>
       </ol>
 
       <figure class="guide-figure">
         <img src="../assets/tutorials/locus-studio/workbench.jpg" width="1600" height="989" loading="lazy" decoding="async" alt="Locus Studio workbench showing Local and Remote sidebar tabs, Preview Drop Folder with copy and reveal icons, Horizon Atelier paired with Autumn Hill View, bottom-right navigation and shortcut help bar, and collapsible Room and Picture &amp; Sunlight Inspector">
         <figcaption>Locus Studio with the left Place list, zero-prompt Preview Drop Folder, 3D RealityKit viewport, bottom navigation bar, and collapsible AVP-parity Quick Settings Inspector (<kbd class="studio-kbd">⌥⌘I</kbd>).</figcaption>
       </figure>
+    </section>
+
+    <section class="doc-section" id="agents">
+      <h2>Connect and follow your agent</h2>
+      <p>In <strong>Agent Setup…</strong> choose your client. For Codex, Claude Code or Antigravity, install its command-line tool and run the displayed command in Terminal on the Mac running your agent. For Paseo, enable trusted plugins, review permissions and run the displayed command in Terminal. For another MCP client choose <strong>Other</strong> and merge the JSON into its configuration. Restart the client and ask your agent to check its Studio connection.</p>
+      <p>Studio’s local tools let your agent find the Preview Drop Folder, validate its files, try different seats, take screenshots and record a short clip. If the connection fails, check that the app is still in the same location and that <code>/usr/bin/python3</code> is available. You can also copy the folder path from the sidebar for a manual preview.</p>
+      <h3>Watch a check in progress</h3>
+      <p>Your camera stays yours. Once an agent starts rendering on this Mac, open <strong>Viewport → Follow Agent</strong> and choose a preview. Switch between active sessions or choose <strong>My Workspace</strong> to return. Pressing Esc, moving the pointer in the viewport or using WASD also ends following. Your agent keeps working.</p>
+      <p>During a reload, Studio may hold the last frame while the same session reconnects. If the session ends, that frame stays still. An idle preview wakes on the next command. Keep the Mac signed in for rendering.</p>
+      <h3>Share one project folder</h3>
+      <p>Several agents can use the same folder. Give each a different Room, View or Scene with a unique ID and filename, and a separate MCP connection. An agent can inspect another work as a dependency. Agree on one writer per file. See the <a href="https://github.com/EnterLocus/locus-support/blob/main/docs/studio-agent-preview.md">MCP and CLI workflow</a> for revision checks and examples.</p>
     </section>
 
     <section class="doc-section" id="navigation">
@@ -144,7 +137,7 @@
         </div>
         <div class="bar-icon-card">
           <svg class="bar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M12 4v10M8.5 10.5 12 14l3.5-3.5"/></svg>
-          <span><strong>Feedback Rounds</strong>Inspect past feedback rounds, copy any round’s Markdown summary, or mark a Place Approved.</span>
+          <span><strong>Feedback History</strong>Read individual notes, check progress and reopen a change that needs another look.</span>
         </div>
         <div class="bar-icon-card">
           <svg class="bar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2 2 0 0 1 6 6.5h2.2l1.3-2h5l1.3 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.2"/></svg>
@@ -183,48 +176,16 @@
     </section>
 
     <section class="doc-section" id="feedback">
-      <h2>Annotate &amp; AI agent feedback loop</h2>
-      <p>Instead of describing visual bugs from memory, annotate directly on the rendered frame. Locus Studio captures the RealityKit viewport natively—no Screen Recording permission required—and grounds every mark to real 3D coordinates.</p>
-
-      <figure class="guide-figure">
-        <img src="../assets/tutorials/locus-studio/annotation-feedback.jpg" width="1600" height="989" decoding="async" alt="Locus Studio annotation overlay on Lighthouse Lantern Room showing Circle, Box, Arrow, and Pin markup tools, numbered red circle #1 directly on Desk_Lamp_Shade with automatic 3D grounding, feedback note input, Add to Round, and Drop Feedback Now buttons">
-        <figcaption>Press <kbd class="studio-kbd">F</kbd> or click the Annotate button to freeze a clean frame, mark regions with numbered shapes, review the auto-grounded 3D mesh or panorama UV tag, and click <strong>Drop Feedback Now</strong>.</figcaption>
-      </figure>
-
-      <ol class="step-list">
-        <li><strong>Capture and mark.</strong> Press <kbd class="studio-kbd">F</kbd> (or click the pencil button). Choose <strong>Circle</strong>, <strong>Box</strong>, <strong>Arrow</strong>, or <strong>Pin</strong> at the top, drag on the frame, and write a concise fix note in the bottom field.</li>
-        <li><strong>Single-frame or multi-angle round.</strong> Click <strong>Add to Round</strong> if you want to walk to another seat and include more shots in the same round, or click <strong>Drop Feedback Now</strong> to write the round immediately and copy the Markdown summary to your clipboard.</li>
-        <li><strong>Hand off to your agent.</strong> Paste the copied summary directly into your agent chat—or point your agent at the drop folder’s <code>_feedback/</code> file:
-          <div class="callout agent-prompt">
-            <strong class="prompt-label">Prompt for your agent</strong>
-            <q>Read the latest feedback round under ~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/_feedback/ and inspect 01-annotated.png alongside feedback.json. Fix the issues in the editable source, re-run validation, and APFS-clone the updated .locusplace back into the drop folder.</q>
-          </div>
-        </li>
-        <li><strong>Drop new revisions atomically.</strong> Always clone to a temp filename and rename so Locus Studio and Apple Vision Pro never read a half-written ZIP:
-          <pre><code>DROP="$HOME/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview"
-cp -c /path/to/my-room.locusplace "$DROP/.my-room.tmp" \
-  &amp;&amp; mv -f "$DROP/.my-room.tmp" "$DROP/space.my-room.locusplace"</code></pre>
-        </li>
-      </ol>
-
-      <pre><code>~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/
-  space.lighthouse-lantern-room.locusplace
-  destination.basalt-cliff-coast.locusplace
-  _feedback/
-    space.lighthouse-lantern-room/
-      latest.json                # Atomic pointer to the newest round
-      rounds/
-        2026-12-02T17-45-12Z_a1b2c3/
-          feedback.json          # Machine-readable locus.preview.feedback.v1
-          feedback.md            # Ready-to-paste summary with 3D hits &amp; UVs
-          01-annotated.png       # Frame with numbered red markups
-          01-clean.png           # Clean frame without overlays
-          agent-status.json      # Optional: written by agent when addressed</code></pre>
+      <h2>Leave feedback and review the changes</h2>
+      <p><a href="https://www.youtube.com/watch?v=Ha16qQ53IRc&amp;t=235s">Watch the annotation walkthrough at 3:55</a>. To ask for a coffee table, frame the rug, click <strong>Annotate</strong> or press <kbd class="studio-kbd">F</kbd> and mark the spot. Describe the change and attach a screenshot or clip when it helps.</p>
+      <p><strong>Add Feedback</strong> saves each note immediately. A selected Scene receives the note first. Otherwise it goes to the visible Room or, with the Room hidden, to the View. Check the selection before saving.</p>
+      <p>When you finish reviewing, go back to the original conversation and say “I left feedback in Studio. Please continue.” Saving a note alone does not start a new chat turn by default. Your agent can replay the marked view, check every open item and report progress as it works.</p>
+      <p>Compare the new version from the same seat. Open <strong>Feedback History</strong> to review the response. Editing or reopening a note returns it to Pending.</p>
     </section>
 
     <section class="doc-section" id="scenes">
-      <h2>Author, preview &amp; export Scenes (Studio 1.1)</h2>
-      <p>Studio 1.1 exports require Locus 2.0 or later. Try rain, snow and lightning in Weather. Open Celestial Cloud Sea to preview fireworks and drone shows.</p>
+      <h2>Author, preview &amp; export Scenes (Studio 1.2)</h2>
+      <p>Studio 1.2 exports require Locus 2.0 or later. Try rain, snow and lightning in Weather. Open Celestial Cloud Sea to preview fireworks and drone shows.</p>
       <p>Check the ready count in Share before streaming. Studio validates each package against the built-in Locus 2.0 catalog. Include any other Rooms and Views your Scene needs in the same package.</p>
       <p>Locus Studio supports portable <a href="../scenes/">Scenes</a> end to end. Drop any Scene <code>.locusplace</code> into your Preview Drop Folder to inspect its Room + View pairing, lighting and sky overrides, custom seats, and custom Room Music directly in RealityKit—or compose a new Scene right inside Studio:</p>
       <ul class="setting-list">
@@ -240,8 +201,8 @@ cp -c /path/to/my-room.locusplace "$DROP/.my-room.tmp" \
       <ol class="step-list">
         <li><strong>Turn on Share in Locus Studio.</strong> Click <strong>Share</strong> in the top-right toolbar (or press <kbd class="studio-kbd">⇧⌘L</kbd>) and switch <strong>Live Preview Server</strong> on. Locus Studio advertises via Bonjour (<code>_locus-preview._tcp</code>) and displays a 6-digit <strong>Pairing PIN</strong>, local address, and every published package in your watched folder.</li>
         <li><strong>Pair once from Apple Vision Pro.</strong> In Locus on Apple Vision Pro, open <strong>Places → + Import → Preview from Mac</strong>, choose your Mac, and enter the 6-digit PIN.</li>
-        <li><strong>Enter the Temporary preview card.</strong> Each package in your drop folder appears pinned at the front of <strong>Places</strong> with a dashed <strong>Temporary</strong> frame, thumbnail, and <strong>Try</strong> button. Tap <strong>Try</strong> to enter immediately without cluttering your permanent library.</li>
-        <li><strong>Reload live as you iterate.</strong> Every time your agent drops a new <code>.locusplace</code> into the drop folder, Locus Studio broadcasts a live SSE update to Apple Vision Pro. Tap <strong>Reload Now</strong> on the update banner (or toggle <strong>Auto-Reload</strong> on in Local Preview settings to reload automatically)—no manual re-import needed.</li>
+        <li><strong>Choose a ready preview.</strong> Check the ready count in Share. Studio checks access, package structure, schema, compatibility and viewer loading. A failed revision stays off the headset. Ask your agent to fix the reported problem and check the replacement.</li>
+        <li><strong>Enable Auto-Reload and choose Try.</strong> Keep the same filename as you revise the work. A ready item can be offered while Share is on. Confirm the actual change in the headset.</li>
       </ol>
 
       <figure class="guide-figure">
@@ -263,11 +224,11 @@ cp -c /path/to/my-room.locusplace "$DROP/.my-room.tmp" \
       <ol class="step-list">
         <li><strong>Start streaming on the Agent Mac.</strong> Open Locus Studio on your Agent Mac, click <strong>Share</strong> in the top-right toolbar (or press <kbd class="studio-kbd">⇧⌘L</kbd>), and toggle <strong>Live Preview Server</strong> on.</li>
         <li><strong>Open the Remote tab on your Reviewer Mac.</strong> Nearby Macs appear automatically via Bonjour. Across networks, enter the Agent Mac’s Tailscale address (for example <code>mac-studio.ts.net:8420</code>) or an SSH tunnel (<code>ssh -L 8420:127.0.0.1:8420 user@mac-studio</code> → <code>127.0.0.1:8420</code>).</li>
-        <li><strong>Pair with the 6-digit PIN.</strong> Click any remote Room or View to cache it by revision and render locally. When you press <kbd class="studio-kbd">F</kbd> and click <strong>Drop Feedback Now</strong> on your MacBook, Locus Studio uploads the entire round via <code>POST /v1/feedback</code> straight back into the Agent Mac’s <code>_feedback/</code> folder.</li>
+        <li><strong>Pair with the 6-digit PIN.</strong> Click any remote Room or View to cache it by revision and render locally. Press <kbd class="studio-kbd">F</kbd> and click <strong>Add Feedback</strong> to send the note back to the Mac sharing the preview.</li>
       </ol>
       <figure class="guide-figure">
         <img src="../assets/tutorials/locus-studio/mac-remote-tab.jpg" width="1600" height="989" loading="lazy" decoding="async" alt="Locus Studio showing the Remote tab in the left sidebar with host:port input for LAN, Tailscale, or SSH and a 6-digit PIN pairing field">
-        <figcaption>Use the <strong>Remote</strong> tab to discover nearby Macs on LAN or connect over Tailscale / SSH. Manifest updates and feedback rounds sync live in both directions.</figcaption>
+        <figcaption>Use the <strong>Remote</strong> tab to discover nearby Macs on LAN or connect over Tailscale / SSH. Manifest updates and feedback notes sync live in both directions.</figcaption>
       </figure>
     </section>
 
@@ -283,10 +244,6 @@ cp -c /path/to/my-room.locusplace "$DROP/.my-room.tmp" \
         <li><strong>Dynamic View effects</strong> — Automatically shows <strong>Day Cycle</strong> (<code>sunPath</code>), <strong>Night Sky</strong>, <strong>Water / Shore</strong>, <strong>Clouds</strong>, <strong>Fireflies</strong>, <strong>Black Hole</strong>, <strong>Near Orbit</strong>, <strong>Celestial</strong>, and <strong>View Interactive Controls</strong> whenever authored by the active View.</li>
         <li><strong>Camera</strong> — Adjust vertical field of view and fly movement speed.</li>
       </ul>
-      <figure class="guide-figure">
-        <img src="../assets/tutorials/locus-studio/welcome.jpg" width="1600" height="989" loading="lazy" decoding="async" alt="Locus Studio Welcome sheet summarizing built-in Places, Vision Pro and Mac-to-Mac streaming, AI feedback annotations, quick links to official tutorials, and Copy Drop Folder Path and Reveal Folder buttons">
-        <figcaption>Reopen the Getting Started guide any time from the <strong>?</strong> button in the toolbar or <strong>Help → Getting Started Guide…</strong> to copy or reveal your drop folder and jump to authoring tutorials.</figcaption>
-      </figure>
       <div class="callout"><strong>Final sign-off belongs on Apple Vision Pro.</strong> macOS RealityKit catches geometry, seam, UV, lighting, and material issues in seconds, while real-world scale, Room Tracking, desk alignment, and stereo comfort should always be verified on Apple Vision Pro via <strong>Share</strong>.</div>
     </section>
 
