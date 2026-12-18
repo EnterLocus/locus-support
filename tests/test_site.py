@@ -1237,6 +1237,7 @@ class PublicSiteTests(unittest.TestCase):
             "Sky Events",
             "Sky Direction",
             "Nearby SharePlay",
+            "Available now",
             'data-youtube-id="o-LwGYoLQ0M"',
             'data-youtube-id="-nDS-3cwGiU"',
             "https://www.youtube.com/watch?v=o-LwGYoLQ0M",
@@ -1333,7 +1334,7 @@ class PublicSiteTests(unittest.TestCase):
             'id="shareplay-rooms"',
             "Start SharePlay",
             "<strong>Join</strong>",
-            "Nearby SharePlay is not supported",
+            "Nearby SharePlay requires Locus 2.0.1 or later",
             "Share for Session",
             "up to 24 hours",
             "private Locus Browser windows",
@@ -1346,7 +1347,7 @@ class PublicSiteTests(unittest.TestCase):
         privacy = (ROOT / "privacy/index.html").read_text()
         for phrase in [
             'id="shareplay"',
-            "FaceTime GroupActivities",
+            "GroupActivities over FaceTime or Nearby SharePlay",
             "does not operate a relay server",
             "active page URL",
             "private Locus Browser windows",

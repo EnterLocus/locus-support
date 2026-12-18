@@ -245,13 +245,26 @@ class GallerySiteTests(unittest.TestCase):
         snowfall = by_id["official.christmas-snowy-valley-snowfall"]
         self.assertEqual(snowfall["access"], "free")
         self.assertEqual(snowfall["download"]["minimumAppVersion"], "2.0.0")
-        self.assertEqual(len(series_by_id["seasonal-christmas"]["members"]), 6)
+        self.assertEqual(len(series_by_id["seasonal-christmas"]["members"]), 7)
         self.assertIn("official.christmas-snowy-valley-snowfall", series_by_id["seasonal-christmas"]["members"])
+        self.assertIn("official.christmas-snowy-valley-fireworks", series_by_id["seasonal-christmas"]["members"])
 
-        # 2.0.0 Free Scene refresh: Christmas Aurora window study desk view
+        # 2.0.0 / 2.0.1 Free Scene refreshes
         aurora = by_id["official.christmas-snowy-valley-aurora"]
         self.assertEqual(aurora["seatID"], "seat.window-desk")
         self.assertEqual(aurora["download"]["contentVersion"], "1.0.1")
+        sunrise = by_id["official.christmas-snowy-valley-sunrise"]
+        self.assertEqual(sunrise["download"]["contentVersion"], "1.0.1")
+
+        # 2.0.1 Eclipses series and 6 Eclipse Scenes + Christmas Fireworks
+        self.assertIn("eclipses", series_by_id)
+        self.assertEqual(len(series_by_id["eclipses"]["members"]), 6)
+        for eclipse_id in series_by_id["eclipses"]["members"]:
+            sc = by_id[eclipse_id]
+            self.assertEqual(sc["download"]["minimumAppVersion"], "2.0.1")
+        fireworks = by_id["official.christmas-snowy-valley-fireworks"]
+        self.assertEqual(fireworks["access"], "free")
+        self.assertEqual(fireworks["download"]["minimumAppVersion"], "2.0.1")
 
         # Every Scene thumbnail is registered in external-assets.json with matching SHA-256
         assets = external_assets.load_manifest()
@@ -276,11 +289,14 @@ class GallerySiteTests(unittest.TestCase):
         self.assertFalse(any(sid.startswith("official.holiday-lights-") for sid in by_id))
         self.assertFalse(any(s.get("browseVisibility") == "blindBoxOnly" for s in scenes_manifest["scenes"]))
 
-        # Rendered snowfall detail page advertises 2.0.0 accurately
+        # Rendered snowfall & eclipse detail pages advertise 2.0.1 accurately
         places_by_id = {place["id"]: place for place in self.manifest["places"]}
         snowfall_html = render_gallery.scene_page(snowfall, places_by_id, scenes_manifest, "en", self.manifest["appVersion"])
-        self.assertIn("Available in Locus 2.0.0.", snowfall_html)
+        self.assertIn("Available in Locus 2.0.1.", snowfall_html)
         self.assertIn("Locus\u00a02.0.0 or later", snowfall_html)
+        eclipse_html = render_gallery.scene_page(by_id["official.eclipse-at-sea"], places_by_id, scenes_manifest, "en", self.manifest["appVersion"])
+        self.assertIn("Available in Locus 2.0.1.", eclipse_html)
+        self.assertIn("Locus\u00a02.0.1 or later", eclipse_html)
 
         # Gallery index marks Scene Series members so they fold into their Series cards by default
         index_html = render_gallery.gallery_page(self.manifest, "en", scenes_manifest=scenes_manifest)
