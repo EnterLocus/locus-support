@@ -5,6 +5,25 @@ description: Build an original 3D Room for Locus on a Mac, from a concept image 
 
 # Build an Original Locus Room
 
+## Local Studio review
+
+For local delivery, check for Studio MCP or the bundled CLI before choosing a
+destination. Call `get_workspace` and use its confirmed `dropFolder`. Keep one
+connection per work, use unique IDs and stable names, and leave sibling files
+alone. Follow [Studio checks](https://github.com/EnterLocus/locus-support/blob/main/docs/studio-agent-preview.md)
+(the project copy is in `docs/studio-agent-preview.md`).
+Require `validate_drop` to pass. Confirm `submit_update` is ready for the same
+revision before claiming pickup. Pass `drops` with only the validated target and
+required dependencies to `load_revision`. Inspect real `capture_viewport` images
+and record moving elements. Respect opt-outs and leave Share under user control.
+
+On “continue” or “继续”, check `get_feedback` for the assigned `targetID` with
+`status=open` **before editing**. Read every note and attachment, replay the
+relevant view, and use `report_progress` per `feedbackID`. Mark addressed only
+after rechecking the replacement and supplying its `newRevision`. Wait in the
+original chat between reviews. Do not poll.
+
+
 This public workflow takes an original Room from design input to a Package v2
 archive that a creator checks on Apple Vision Pro. A concept image guides the
 design; it is not proof that the delivered Room works, looks right, or is
@@ -290,36 +309,12 @@ A passing archive remains narrower evidence than physical-device acceptance.
 
 ## 4. Check the exact archive on Apple Vision Pro and iterate
 
-Use the same watched folder and filename on every revision. Create the folder
-if needed. Keep editable sources and previous builds in the project. For a
-revision, preserve Room and seat IDs and increment the content version.
-After `tools/check_room.py` passes, use the
-[atomic preview delivery steps](references/package-v2.md)
-to copy the archive into Locus Studio's drop folder by default
-(`~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/<package-id>.locusplace`
-when installed, else `~/LocusPreview/<package-id>.locusplace`; overridable via
-`LOCUS_PREVIEW_DIR`). **Never** use `ln -s` pointing outside the container
-(macOS App Sandbox blocks external symlinks with `EPERM`, causing Locus Studio
-to mark the preview card `invalid`). Immediately run
-`python3 tools/verify_mac_preview.py --require-server <dir>/<package-id>.locusplace --app-version <target-version>`
-and confirm `RESULT: PASS` before reporting the preview ready (verifies sandbox
-safety, ZIP CRC, Package-v2 validation against the target Locus version, and
-live Locus Studio / `locus_preview.py` pickup). Locus Studio
-(<https://enterlocus.com/locus-studio/>) watches that folder for instant
-desktop 3D preview, live streaming to paired Apple Vision Pro headsets (Locus
-1.6.3+) and remote Macs, and writes structured review rounds back to
-`<preview-dir>/_feedback/<room-id>/latest.json`. Skip only if the creator
-explicitly opts out; the preview drop folder is purely disposable and never a
-source input.
-
-When the creator mentions a Studio note, use the Room ID from
-`locusplace.json` → `contents.spaceIDs` to find the feedback. A package named
-`place.loft` might contain `space.loft`, so read
-`_feedback/space.loft/latest.json`. Follow its `feedbackJSON` relative to the
-directory holding `latest.json`. Check the target and round before using the
-notes and annotated images. Treat them as design input. If a round is missing
-or stale, ask which change is intended. Repeat the checks and delivery after
-each edit and report the version and Studio pickup status separately.
+Keep editable sources and previous builds in the project. Preserve Room and
+seat IDs and increment the content version. After `tools/check_room.py` passes,
+use the [atomic delivery steps](references/package-v2.md) by default unless the
+creator opts out. Confirm live pickup with `tools/verify_mac_preview.py` before
+reporting it. Use the Room ID in `contents.spaceIDs` for Room feedback, which
+can differ from the package ID. For Scene feedback check the active Scene ID.
 
 Alternatively (or on earlier Locus versions), the creator imports the exact
 checked Package v2 archive from Files or a direct HTTPS URL on a physical Apple

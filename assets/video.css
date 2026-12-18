@@ -14,6 +14,7 @@
 .tutorial-film { margin: 0; min-width: 0; }
 .tutorial-films, .tutorial-page > .tutorial-film { margin-bottom: clamp(3rem, 6vw, 5rem); }
 .tutorial-film .youtube-video { border-radius: 4px; }
+.tutorial-film .youtube-video-cover img { object-fit: contain; }
 .tutorial-film .youtube-video-play { height: 3.5rem; width: 3.5rem; font-size: 1.2rem; padding-left: .2rem; }
 .film-duration { position: absolute; right: .75rem; bottom: .75rem; padding: .25rem .5rem; background: #111d; border-radius: .25rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
 .tutorial-film h2 { margin: 1.25rem 0 .5rem; font-size: clamp(1.25rem, 1.8vw, 1.65rem); font-weight: 400; letter-spacing: -.03em; }

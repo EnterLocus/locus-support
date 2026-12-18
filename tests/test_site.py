@@ -1649,6 +1649,17 @@ class PublicSiteTests(unittest.TestCase):
         self.assertIn("0.5", guide)
         self.assertIn("2.0", guide)
 
+    def test_studio_skills_and_room_tutorial_use_current_workflow(self):
+        for name in ("build-original-locus-room", "build-a-view", "build-a-locus-scene"):
+            skill = (ROOT / ".agents" / "skills" / name / "SKILL.md").read_text()
+            for term in ("get_workspace", "validate_drop", "submit_update", "drops",
+                         "get_feedback", "status=open", "report_progress", "newRevision"):
+                self.assertIn(term, skill, name)
+        for page in ("tutorials", "make-a-room"):
+            lesson = (ROOT / page / "index.html").read_text()
+            for seconds in (45, 235, 277):
+                self.assertIn(f"Ha16qQ53IRc&amp;t={seconds}s", lesson)
+
     def test_sample_skill_is_public_safe_and_includes_its_tools(self):
         root = ROOT / ".agents" / "skills" / "build-original-locus-room"
         skill = (root / "SKILL.md").read_text()

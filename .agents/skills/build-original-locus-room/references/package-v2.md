@@ -159,21 +159,18 @@ lamp actually changes a wall, floor, tabletop, or ceiling in the app. The
 resulting renders help find geometry, material, and camera problems but cannot
 establish lighting aesthetics, physical comfort, or real-world alignment.
 
-## Default Mac Live Preview output (Locus Studio / `~/LocusPreview/`)
+## Default Mac Live Preview
 
-Once `tools/check_room.py` passes, **by default always** drop an atomic
-real-file copy via APFS zero-copy clone (never `ln -s` pointing outside the App
-Sandbox, which Locus Studio rejects as `invalid`) into the Locus Studio drop
-folder when installed, else `~/LocusPreview/` (overridable via
-`LOCUS_PREVIEW_DIR`):
+After `tools/check_room.py` passes, set `PREVIEW_DIR` from `get_workspace`.
+Without tools, confirm the sidebar path or a configured `LOCUS_PREVIEW_DIR`.
+Keep sources outside the drop folder. Use a unique stable name for this work.
+Copy a complete file, never an external symlink. For live pickup run:
 
 ```sh
-STUDIO_DIR="$HOME/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview"
-PREVIEW_DIR="${LOCUS_PREVIEW_DIR:-$([ -d "$STUDIO_DIR" ] && echo "$STUDIO_DIR" || echo "$HOME/LocusPreview")}"
 # The agent supplies ARCHIVE, PACKAGE_ID and APP_VERSION from the checked build.
 (
   set -eu
-  : "${APP_VERSION:?}" "${ARCHIVE:?}" "${PACKAGE_ID:?}"
+  : "${PREVIEW_DIR:?}" "${APP_VERSION:?}" "${ARCHIVE:?}" "${PACKAGE_ID:?}"
   mkdir -p "$PREVIEW_DIR"
   dest="$PREVIEW_DIR/$PACKAGE_ID.locusplace"
   tmp=$(mktemp "$PREVIEW_DIR/.room.XXXXXXXX")
@@ -184,11 +181,6 @@ PREVIEW_DIR="${LOCUS_PREVIEW_DIR:-$([ -d "$STUDIO_DIR" ] && echo "$STUDIO_DIR" |
 )
 ```
 
-Confirm `verify_mac_preview.py` prints `RESULT: PASS` before reporting ready. On APFS (macOS), `cp -c` is an instant zero-copy clone (0 extra disk space)
-that stays 100% readable inside Locus Studio's App Sandbox (falling back to
-`cp` on non-APFS volumes), and renaming the temporary file into place prevents half-written
-`invalid` cards. Keep editable Blender files and canonical archives in the
-creator's own project directory; the preview drop folder is purely disposable
-staging, and Locus Studio writes creator markup rounds back to
-`"$PREVIEW_DIR/_feedback/<room-id>/latest.json"`. Use the ID in
-`contents.spaceIDs` and follow `feedbackJSON` from that directory.
+Confirm `RESULT: PASS` and follow the Studio checks in [the skill](../SKILL.md).
+When offline use `--no-check-server` instead of `--require-server` and report
+live pickup as unverified. The preview copy is never a source input.

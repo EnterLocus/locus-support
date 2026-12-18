@@ -118,6 +118,13 @@ and the skill's
 and [Room interactive states](.agents/skills/build-original-locus-room/references/room-interactive-states.md)
 references.
 
+## Preview with Locus Studio
+
+In [Studio for Mac](https://enterlocus.com/locus-studio/) 1.2 or later, open **? → Agent Setup**.
+Your agent can check files and render its own preview while you work. Use **Viewport → Follow Agent**
+to watch, then **Add Feedback** to leave a note. Say “Continue” in the original chat when ready.
+See the [MCP and CLI guide](docs/studio-agent-preview.md) and [Room walkthrough](https://youtu.be/Ha16qQ53IRc).
+
 ## Community
 
 [Community](https://www.reddit.com/r/EnterLocus/) — Share creations, ask

@@ -8,23 +8,9 @@ Simulator.
 
 ## Preview on device
 
-1. **Default Mac Live Preview (Locus Studio, Locus 1.6.3+):** After passing
-   `tools/check_room.py`, have the agent create the folder as needed and
-   [atomically deliver the checked archive](package-v2.md).
-   Keep a real file inside the sandbox at
-   `~/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview/<package-id>.locusplace`
-   when Locus Studio is installed, else `~/LocusPreview/<package-id>.locusplace`
-   (overridable via `LOCUS_PREVIEW_DIR`), then verify it with
-   `python3 tools/verify_mac_preview.py --require-server <dir>/<package-id>.locusplace --app-version <target-version>`
-   and confirm `RESULT: PASS` before handing off. Locus Studio
-   (<https://enterlocus.com/locus-studio/>) previews it live on Mac, streams it
-   to paired Apple Vision Pro headsets (**Imports → Preview from Mac** with the
-   6-digit PIN), and drops creator markup rounds by Room ID from
-   `contents.spaceIDs` into
-   `<preview-dir>/_feedback/<room-id>/latest.json` (the preview drop folder
-   is disposable and never a build input). On earlier Locus versions or without
-   local Wi-Fi preview, import the exact `.locusplace` archive from Files or a
-   direct HTTPS URL.
+1. After local checks, follow [atomic delivery](package-v2.md) and the Studio
+   review in [the skill](../SKILL.md). Verify the exact archive and report
+   local rendering, live pickup and actual headset inspection separately.
 2. Open the Room card's **Preview in 3D** and inspect the full model, its
    materials, bounds, and thumbnail relationship.
 3. Pair it with a View and enter Virtual Space.

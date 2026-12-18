@@ -181,31 +181,26 @@ python3 tools/validate_locusplace.py --current-app-version <target-version> \
   and `tools/validate_locus_asset.py`) assign a new UUID on each import and
   cannot carry Package-v2-only blocks such as `midground`, `water`, `shore`,
   `clouds`, `sunPath`, `celestial`, `nearOrbit`, `blackHole`, or `gpuTextures`.
-- **Default Mac Live Preview delivery (Locus Studio / `~/LocusPreview/`, Locus 1.6.3+)**:
-  after `tools/validate_locusplace.py` passes, **by default always** drop an
-  atomic real-file copy via APFS zero-copy clone (never `ln -s` pointing
-  outside the App Sandbox, which Locus Studio rejects as `invalid`) into the
-  Locus Studio drop folder when installed, else `~/LocusPreview/` (overridable
-  via `LOCUS_PREVIEW_DIR`):
+- **Default Mac Live Preview**. Use the Studio review in [the skill](../SKILL.md).
+  Set `PREVIEW_DIR` from `get_workspace` or the confirmed sidebar folder. Use
+  a unique stable View name, outside your source tree. Copy the complete
+  archive atomically. An external symlink can fail in the app sandbox.
+  For live checks supply the checked file, View ID and target Locus version.
+
   ```sh
-  STUDIO_DIR="$HOME/Library/Containers/com.enterlocus.studio/Data/Documents/LocusPreview"
-  PREVIEW_DIR="${LOCUS_PREVIEW_DIR:-$([ -d "$STUDIO_DIR" ] && echo "$STUDIO_DIR" || echo "$HOME/LocusPreview")}"
-  mkdir -p "$PREVIEW_DIR"
-  cp -c /path/to/MyView.locusplace "$PREVIEW_DIR/.<view-id>.tmp" \
-    || cp /path/to/MyView.locusplace "$PREVIEW_DIR/.<view-id>.tmp"
-  mv -f "$PREVIEW_DIR/.<view-id>.tmp" "$PREVIEW_DIR/<view-id>.locusplace"
-  python3 tools/verify_mac_preview.py --require-server "$PREVIEW_DIR/<view-id>.locusplace" \
-    --app-version <target-version>
+  (
+    set -eu
+    : "${PREVIEW_DIR:?}" "${ARCHIVE:?}" "${VIEW_ID:?}" "${APP_VERSION:?}"
+    dest="$PREVIEW_DIR/$VIEW_ID.locusplace"
+    tmp=$(mktemp "$PREVIEW_DIR/.view.XXXXXXXX")
+    trap 'rm -f "$tmp"' EXIT
+    cp -c "$ARCHIVE" "$tmp" || cp "$ARCHIVE" "$tmp"
+    mv -f "$tmp" "$dest"
+    python3 tools/verify_mac_preview.py --require-server "$dest" --app-version "$APP_VERSION"
+  )
   ```
-  Confirm `verify_mac_preview.py` prints `RESULT: PASS` before reporting the
-  preview ready (it checks sandbox symlink safety, ZIP CRC, Package-v2 validation
-  against `<target-version>`, and live Locus Studio / `locus_preview.py`
-  `published-status.json` pickup). Locus Studio (<https://enterlocus.com/locus-studio/>) watches that folder
-  automatically for instant desktop preview, live streaming to paired Apple
-  Vision Pro headsets and remote Macs, and writes annotated feedback rounds
-  back to `"$PREVIEW_DIR/_feedback/<view-id>/latest.json"`. Skip only if the
-  creator explicitly opts out; the preview drop folder is strictly disposable
-  and never a build input.
+  Require `RESULT: PASS` for live pickup. Offline, use `--no-check-server`
+  and report live pickup as unverified.
 - Alternatively (or on earlier Locus versions), transfer the validated
   `.locusplace` archive to Apple Vision Pro (AirDrop or iCloud Drive) and open
   **Places → Import → Import a View → Files**. On device, pair with several
