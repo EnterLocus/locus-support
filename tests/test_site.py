@@ -1660,6 +1660,19 @@ class PublicSiteTests(unittest.TestCase):
             for seconds in (45, 235, 277):
                 self.assertIn(f"Ha16qQ53IRc&amp;t={seconds}s", lesson)
 
+    def test_studio_guide_has_current_controls_and_translations(self):
+        guide = (ROOT / "locus-studio/index.html").read_text()
+        for label in ("Agent Setup", "Follow Agent", "Add Feedback", "My Workspace"):
+            self.assertIn(label, guide)
+        for obsolete in ("Drop Feedback Now", "Add to Round", "latest.json"):
+            self.assertNotIn(obsolete, guide)
+        for locale in localization.TRANSLATED_LOCALES:
+            catalog = localization.load_catalog(ROOT, locale)
+            for page in ("index.html", "locus-studio/index.html"):
+                with self.subTest(page=page, locale=locale):
+                    sources = localization._sources_in_html((ROOT / page).read_text())
+                    self.assertEqual([s for s in sources if not localization.has_translation(s, catalog)], [])
+
     def test_sample_skill_is_public_safe_and_includes_its_tools(self):
         root = ROOT / ".agents" / "skills" / "build-original-locus-room"
         skill = (root / "SKILL.md").read_text()
