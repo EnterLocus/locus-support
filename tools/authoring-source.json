@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "a8f7d2a10ebfec27e56e0881d62c27c1c4df6659",
+  "sourceCommit": "c566dca96afe62c3f8ac8a8114270356787e80d4",
   "files": [
     {
       "source": "scripts/pack_locusplace.py",
@@ -10,8 +10,8 @@
     {
       "source": "scripts/validate_locusplace.py",
       "target": "tools/validate_locusplace.py",
-      "sourceSHA256": "9dea3d908fe00c9c0b903261ce898cea49502c61681da76bf30336b7a68ff154",
-      "publicSHA256": "b77e8567c7b56995601883270f4f5a6c57784e3f2ca28b06da6638ac04ed6fae",
+      "sourceSHA256": "5040c834149a5d67856baf9bab87715e22056d76723258e4c72f6d0d64dd95dc",
+      "publicSHA256": "47bb8aae09dee941018e6eba1de5b190a7446913c900e362c531b0f56988b50b",
       "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check"
     },
     {
@@ -162,7 +162,7 @@
     {
       "source": "docs/schemas/locusplace-scene-v1.schema.json",
       "target": "schemas/locusplace-scene-v1.schema.json",
-      "sourceSHA256": "6b5fae0e6b313f6735932686dcd34f6d2fa41dba48c1fcb1678d81560fb39680"
+      "sourceSHA256": "f1207838f4cf77f2fc4e199c65fffa130f0ed75fbb5f255e6d35e178d73253c2"
     },
     {
       "source": "docs/schemas/locusplace-provenance-v1.schema.json",
@@ -197,13 +197,13 @@
     {
       "source": "docs/schemas/room-interactive-states-v1.schema.json",
       "target": "schemas/room-interactive-states-v1.schema.json",
-      "sourceSHA256": "d2a822dc40fd879367c0885ef73ac2272bfc312e8218e55aa148d075da567fa3"
+      "sourceSHA256": "4ab3c5acd1c7c2e77808f3a9c61fc4c2f8dfb803e50415a3bd39363edc53e00e"
     },
     {
       "source": "scripts/validate_locus_asset.py",
       "target": "tools/validate_locus_asset.py",
-      "sourceSHA256": "b1fe9f7dbd1d41c0c87372987af891dfc789d20d75314741964f61ee86378fc3",
-      "publicSHA256": "9c7d4fc5d963934a96e1531b41a23a484dd0ab4894bb142a068cddc0e907ab43",
+      "sourceSHA256": "3e8a39b18f3df6c1ecc3615c8e7e37ecaf2b0240a1eb18efb67931a6e24ccc3b",
+      "publicSHA256": "ffb26f791f22a3309cd1e2b2563051750d4b4de26bc12fa486e65c2325514a21",
       "adaptation": "Standalone public Swift USD binding inspection"
     }
   ]

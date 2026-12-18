@@ -12,7 +12,9 @@ interface and bundled scripts (`../scripts/bake_irradiance.py` and
 Plan how a visitor will switch the lights before placing emitters. In Locus,
 each entry in `lighting.luminaireGroups` is one logical switch with its own EV,
 temperature, and optional color controls—and pinching any member toggles its
-group.
+group. Set optional `"showsHoverHighlight": false` on a luminaire group (Locus
+2.0.1+) to keep fixtures such as neon signs pinchable without brightening on
+gaze.
 
 - **Group by mood layer, not room quadrant.** Separate primary overheads
   (`overheads`, `chandelier`) from small mood layers (`accent`, `task`, `cove`)

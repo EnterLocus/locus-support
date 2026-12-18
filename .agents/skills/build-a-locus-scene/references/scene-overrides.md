@@ -91,17 +91,19 @@ and schema reject simultaneous active rain and snow):
 }
 ```
 
-### Drone Show (`viewAdjustments.droneShow`, Locus 2.0.0+)
+### Drone Show (`viewAdjustments.droneShow`, Locus 2.0.0+ / top-level `droneShow`, Locus 2.0.1+)
 
-> **Opt-in vs. official-only choreography:** Public `.locusplace` Scenes can opt
-> into Locus's built-in picker shows (`"living-earth"` or `"drone-fireworks"`)
-> and tune placement, brightness, and repeat policy. Custom `.ldsh` drone tracks
-> and custom synchronized soundtracks (`showID: "scene"`) are **official-only**
-> catalog Scene features and cannot be bundled in `.locusplace`.
+> **Built-in vs. bundled portable shows:** Scenes targeting Locus `2.0.0+` can
+> opt into built-in picker shows (`"living-earth"` or `"drone-fireworks"`).
+> Starting in **Locus 2.0.1** (`minimumAppVersion >= "2.0.1"`), a portable
+> `.locusplace` Scene can also bundle a top-level `droneShow` (`.ldsh` binary
+> track `<= 12 MiB` and optional synchronized `.m4a` soundtrack `<= 16 MiB`) and
+> select it with `viewAdjustments.droneShow.showID: "scene"`. Bundled shows also
+> transfer ephemerally to SharePlay guests for the duration of the session.
 
 - `enabled`: boolean (default `false`).
-- `showID`: `"living-earth"` (default) or `"drone-fireworks"` (`"scene"` only
-  resolves on official catalog Scenes that supply custom choreography).
+- `showID`: `"living-earth"` (default), `"drone-fireworks"`, or `"scene"`
+  (requires a bundled top-level `droneShow` and `minimumAppVersion >= 2.0.1`).
 - `placement`: object:
   - `azimuthDegrees`: `-180..180` (default `0`; `0` faces `-Z`, positive turns
     toward `+X`).
@@ -175,12 +177,31 @@ a star, and show how it leads into the next act.
 
 Each group holds optional `numbers`, `flags`, `colors`, and `choices` maps:
 
+- **`eclipse`** (Locus 2.0.1+ Sky Events › Solar & Lunar Eclipses; solar eclipses
+  require a 24-hour `sunPath` View, lunar eclipses work on compatible 24-hour
+  and terrestrial procedural night-sky Views):
+  - `choices`: `kind` (`"solar"` or `"lunar"`, required to enable),
+    `playbackMode` (`"cinematic"` default or `"realTime"`).
+  - `flags`: `isPlaying` (default `true`; runtime-saved `isFinished`,
+    `weatherOverridden`).
+  - `numbers`: `timelineVersion` (`1` legacy fixed contact timeline or `2`
+    default 24-hour Eclipse Day), `progress` (`0..1`, default `0`),
+    `durationSeconds` (`30..600`, default `180`, presets `90`/`180`/`300`),
+    `anchorHour` (`0..24`, scheduled maximum-eclipse hour such as `12` solar /
+    `0` lunar), `trajectoryTiltDegrees` (`-45..45`, defaults `18` solar / `-12`
+    lunar), `solarRadiusRatio` (`1.03..1.05`, default `1.04`, solar only),
+    `danjon` (`0..4`, default `2.4`, lunar Blood Moon brightness scale).
+    (Runtime-saved alignment/clock fields `eventDayOffset`, `savedWorldHour`,
+    `resolvedSolarHour`, `resolvedSolarElevationDegrees`,
+    `resolvedMoonAzimuthDegrees`, `resolvedMoonElevationDegrees`, and
+    `visualSkyBiasHours` are also validated by schema but normally omitted in
+    hand-authored Scenes.)
 - **`cloudSea`**:
-  - `flags`: `visible`, `enabled`, `baseDeck` (`true` = continuous stratus
-    floor, `false` = discrete cumulus).
+  - `flags`: `visible`, `enabled` (`baseDeck` is deprecated in Locus 2.0.1 and
+    ignored by the viewer; omit it in new Scenes).
   - `numbers`: `altitude` (`-250..250` m), `coverage` (`0..1`), `opacity`
-    (`0.2..1.0`), `horizonReach` (`1.5..15.0` km, distant taper for discrete
-    below-viewer clouds), `detail` (`0.4..1.5`), `wind` (`0..40` m/s),
+    (`0.2..1.0`), `horizonReach` (`1.5..15.0` km, distant taper for below-viewer
+    clouds), `detail` (`0.4..1.5`), `wind` (`0..40` m/s),
     `direction` (`-360..360` deg).
 - **`mist`** (View `midground.atmosphericMist`):
   - `flags`: `enabled`.
@@ -195,10 +216,12 @@ Each group holds optional `numbers`, `flags`, `colors`, and `choices` maps:
     (`0..2`), `roll` (`-180..180`), `driftSpeed` (`0..0.25` deg/s),
     `rotationSpeed` (`0..4`), `sunAzimuth` (`-180..180`), `sunElevation`
     (`-60..60`).
-- **`fireworks`** (Locus 2.0.0+ Sky Shows › Fireworks; built-in opt-in only —
-  custom event scripts under `program: "scene"` are **official-only**):
+- **`fireworks`** (Locus 2.0.0+ Sky Shows › Fireworks; Locus 2.0.1+ also
+  supports bundled top-level inline `fireworks` scripts with `program: "scene"`
+  and optional `.m4a` soundtrack `<= 16 MiB` when `minimumAppVersion >= 2.0.1`):
   - `flags`: `enabled` (default `false`), `musicEnabled` (default `true`).
-  - `choices`: `program` (`"golden-cascade"` default or `"quiet-evening"`),
+  - `choices`: `program` (`"golden-cascade"` default, `"quiet-evening"`, or
+    `"scene"` with a bundled top-level `fireworks` script),
     `repeatMode` (`"once"` default, `"loop"`, or `"interval"`).
   - `numbers`: `sound` (`0..1`, default `0.75`), `distance` (`12..1200` m,
     default `450`), `repeatIntervalMinutes` (`1..60`, default `5`),
@@ -212,13 +235,22 @@ Each group holds optional `numbers`, `flags`, `colors`, and `choices` maps:
 - **`sunCycle`**:
   - `flags`: `automatic` (run or pause the 24-hour clock), `disc` (show or hide
     the solar disc).
+  - `choices`: `horizon` (`"terrainRidge"` default, aligns sunrise/sunset
+    landmarks to the `skyMask` skyline ridge; `"seaLevel"`, aligns to 0° sea
+    level — Locus 2.0.1+).
   - `numbers`:
     - `duration` (`60..86400` s): full 24-hour cycle length.
     - `hour` (`0..24`): solar clock hour; drives the sun's horizontal azimuth
-      (`-90°` at `06:00` → `+90°` at `18:00`) and, unless overridden by
-      `sunElevation`, its sinusoidal altitude.
-    - `elevation` (`10..85` deg): peak noon altitude (`maxElevationDegrees`) of
-      the normal sine arc; the sun still rises and sets as `hour` changes.
+      and altitude.
+    - `latitude` (`-90..90` deg, Locus 2.0.1+): observer latitude driving the
+      seasonal solar orbit (default `25°`).
+    - `season` (`0..360` deg, Locus 2.0.1+): Sun's ecliptic longitude (`0°` =
+      March equinox, `90°` = June solstice, `180°` = September equinox, `270°` =
+      December solstice; default `60°`). Used together with `latitude` on 24-hour
+      Views unless legacy `elevation` is set alone.
+    - `elevation` (`10..85` deg): legacy peak noon altitude
+      (`maxElevationDegrees`) of the sine arc; kept for compatibility when
+      `latitude` and `season` are both omitted.
     - `direction` (`-180..180` deg): horizontal azimuth offset
       (`azimuthOffsetDegrees`) rotating the entire solar arc independently of
       the panorama so sunrise or sunset frames cleanly in a window or valley.

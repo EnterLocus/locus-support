@@ -894,6 +894,10 @@ class PublicSiteTests(unittest.TestCase):
                 "a6d88594a0e3ea513f5db5daa2a4174b4803bd7a51b0f92661c8906af49fc2a9",
             "locus-2.0-rain-poster.jpg":
                 "adbca59dff43337809456dda91dae61e51472989057f4dede2e41d026ab7c282",
+            "locus-2.0.1-eclipses-poster.jpg":
+                "7b4237444f7fac03f69316bb4a28c2e72005cdd9b60ce142e5f903ab39ff2749",
+            "locus-2.0.1-blood-moon-poster.jpg":
+                "1943c90bd50d95e1436edf29086c000adade3a5773d5a5e9d20369748448a3dd",
         }
         promo_root = ROOT / "assets" / "promo"
         self.assertEqual({path.name for path in promo_root.iterdir()
@@ -1190,11 +1194,14 @@ class PublicSiteTests(unittest.TestCase):
         previous = (ROOT / "whats-new/1-7-0/index.html").read_text()
         self.assertIn("../2-0-0/", previous)
         archive = (ROOT / "whats-new/index.html").read_text()
-        self.assertIn("Locus 2.0.0 · Latest", archive)
+        self.assertIn("Locus 2.0.1 · Latest", archive)
+        self.assertNotIn("Locus 2.0.0 · Latest", archive)
         self.assertNotIn("Locus 1.7.0 · Latest", archive)
+        self.assertLess(archive.index('href="./2-0-1/"'), archive.index('href="./2-0-0/"'))
         self.assertLess(archive.index('href="./2-0-0/"'), archive.index('href="./1-7-0/"'))
         self.assertEqual(archive.count("· Latest"), 1)
         self.assertIn("https://enterlocus.com/whats-new/2-0-0/", (ROOT / "sitemap.xml").read_text())
+        self.assertIn("https://enterlocus.com/whats-new/2-0-1/", (ROOT / "sitemap.xml").read_text())
         release_sources = localization._sources_in_html(article)
         for locale in localization.TRANSLATED_LOCALES:
             catalog = localization.load_catalog(ROOT, locale)
@@ -1220,14 +1227,55 @@ class PublicSiteTests(unittest.TestCase):
         self.assertNotIn("Walk mode", article)
         self.assertIn("Stop at Walls &amp; Floors", article)
 
+    def test_released_2_0_1_is_latest_and_connected(self):
+        article = (ROOT / "whats-new/2-0-1/index.html").read_text()
+        for phrase in [
+            "Total Solar &amp; Lunar Eclipses",
+            "Horizon-aware skies &amp; 24-hour controls",
+            "Also in Locus 2.0.1",
+            "For authors",
+            "Sky Events",
+            "Sky Direction",
+            "Nearby SharePlay",
+            'data-youtube-id="o-LwGYoLQ0M"',
+            'data-youtube-id="-nDS-3cwGiU"',
+            "https://www.youtube.com/watch?v=o-LwGYoLQ0M",
+            "https://www.youtube.com/watch?v=-nDS-3cwGiU",
+            "../2-0-0/",
+        ]:
+            self.assertIn(phrase, article)
+        previous = (ROOT / "whats-new/2-0-0/index.html").read_text()
+        self.assertIn("../2-0-1/", previous)
+        release_sources = localization._sources_in_html(article)
+        for locale in localization.TRANSLATED_LOCALES:
+            catalog = localization.load_catalog(ROOT, locale)
+            for source in release_sources:
+                with self.subTest(locale=locale, source=source):
+                    self.assertTrue(localization.has_translation(source, catalog))
+
+        complete_ref = (ROOT / "reference/locusplace-format.md").read_text()
+        asset_ref = (ROOT / "reference/locus-asset-format.md").read_text()
+        for token in ["showsHoverHighlight", "eclipse", "terrainRidge", "seaLevel", "latitude", "season"]:
+            self.assertIn(token, complete_ref)
+        for token in ["showsHoverHighlight", "eclipse", "terrainRidge"]:
+            self.assertIn(token, asset_ref)
+        scene_schema = json.loads((ROOT / "schemas/locusplace-scene-v1.schema.json").read_text())
+        self.assertIn("droneShow", scene_schema["properties"])
+        self.assertIn("fireworks", scene_schema["properties"])
+        self.assertIn("eclipseOverrideGroup", scene_schema["$defs"])
+        room_is_schema = json.loads((ROOT / "schemas/room-interactive-states-v1.schema.json").read_text())
+        self.assertIn("showsHoverHighlight", room_is_schema["$defs"]["control"]["properties"])
+
     def test_locus_2_0_visitor_guidance_is_accurate_and_connected(self):
         homepage = (ROOT / "index.html").read_text()
         for phrase in [
             'id="locus-2"',
-            "New in Locus 2.0.0",
-            "Available now on the App Store for Apple Vision Pro.",
-            "What’s new in 2.0.0",
-            "./assets/promo/locus-2.0-rain-poster.jpg",
+            "New in Locus 2.0.1",
+            "What’s new in 2.0.1",
+            "./assets/promo/locus-2.0.1-eclipses-poster.jpg",
+            "https://www.youtube.com/watch?v=o-LwGYoLQ0M",
+            "https://www.youtube.com/watch?v=-nDS-3cwGiU",
+            "https://www.youtube.com/watch?v=Da2crDtlR-c",
             "./tune-your-place/#weather",
             "./scenes/#surprise-me",
             "./faq/#shareplay-rooms",
@@ -1397,10 +1445,10 @@ class PublicSiteTests(unittest.TestCase):
 
     def test_released_1_4_4_has_compact_entry_and_connected_article(self):
         homepage = (ROOT / "index.html").read_text()
-        self.assertIn('href="./whats-new/2-0-0/"', homepage)
-        self.assertIn("New in Locus 2.0.0", homepage)
+        self.assertIn('href="./whats-new/2-0-1/"', homepage)
+        self.assertIn("New in Locus 2.0.1", homepage)
         archive = (ROOT / "whats-new/index.html").read_text()
-        self.assertIn("Locus 2.0.0 · Latest", archive)
+        self.assertIn("Locus 2.0.1 · Latest", archive)
         self.assertLess(archive.index('href="./1-4-4/"'), archive.index('href="./1-4-3/"'))
         self.assertEqual(archive.count("· Latest"), 1)
         article = (ROOT / "whats-new/1-4-4/index.html").read_text()
@@ -1480,7 +1528,7 @@ class PublicSiteTests(unittest.TestCase):
         # Release stories remain in the archive; the homepage leads with Places.
         self.assertIn('id="whats-new"', homepage)
         self.assertIn('href="./whats-new/"', homepage)
-        self.assertIn('href="./whats-new/2-0-0/"', homepage)
+        self.assertIn('href="./whats-new/2-0-1/"', homepage)
         self.assertIn('id="places"', homepage)
         self.assertEqual(parser.videos, [])
 

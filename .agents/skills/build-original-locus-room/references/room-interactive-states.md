@@ -73,6 +73,9 @@ Keep each pivoting or sliding part's origin at its mechanical pivot:
   authored `PhysicallyBasedMaterial` emission in USDZ (`Emission Color > 0` and
   `Emission Strength > 0`), and set `"scale": 0.0` in `"off"` states inside
   `space.json`.
+- **Optional gaze highlight opt-out (Locus 2.0.1+):** Add `"showsHoverHighlight": false`
+  directly on a control object to keep pinch and panel cycling active without a
+  visible hover highlight. Explicit `null` is rejected.
 - **Keep clear glass OUT of `targetEntities`:** Never add transparent glass panes
   to `targetEntities`, or looking at the outdoor View through a closed door/window
   will highlight the whole pane and intercept pinches meant for Views/UI. Instead:

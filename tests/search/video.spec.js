@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const releases = [
+  ['/whats-new/2-0-1/', 'o-LwGYoLQ0M'],
   ['/whats-new/2-0-0/', 'L8g8J1L1qoc'],
   ['/whats-new/1-7-0/', 'hVtAMKOGhj0'],
   ['/whats-new/1-4-0/', 'ZSZR2hGGOCk'],
@@ -26,7 +27,7 @@ test('mobile release films autoplay muted when scrolled into view and fit the vi
   await page.route('https://www.youtube-nocookie.com/**', route => route.abort());
   for (const [url, id] of releases) {
     await page.goto(url);
-    const video = page.locator('.youtube-video');
+    const video = page.locator('.youtube-video').first();
     await video.scrollIntoViewIfNeeded();
     await expect(video.locator('iframe')).toHaveAttribute('src', `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${id}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();

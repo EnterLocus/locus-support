@@ -255,6 +255,10 @@
             "mechanism"
           ]
         },
+        "showsHoverHighlight": {
+          "type": "boolean",
+          "description": "Optional gaze highlight toggle. Omit or set true for default hover feedback; set false to suppress gaze highlighting while keeping pinch interaction."
+        },
         "targetEntities": {
           "type": "array",
           "minItems": 1,

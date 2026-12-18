@@ -669,7 +669,7 @@ def validate_lighting(
     for index, group in enumerate(groups):
         context = f"lighting.luminaireGroups[{index}]"
         require(isinstance(group, dict), f"{context} must be an object")
-        group_optional = {"nearTeleportIDs", "authoredColor", "proxy"}
+        group_optional = {"nearTeleportIDs", "authoredColor", "proxy", "showsHoverHighlight"}
         if room_format_version >= 3:
             group_optional.add("proxies")
         if room_format_version >= 8:
@@ -681,6 +681,9 @@ def validate_lighting(
             context=context,
         )
         require(valid_identifier(group["id"]), f"{context}.id is invalid")
+        if "showsHoverHighlight" in group:
+            require(type(group["showsHoverHighlight"]) is bool,
+                    f"{context}.showsHoverHighlight must be boolean")
         require(group["id"] not in identifiers, f"duplicate light id {group['id']}")
         identifiers.add(group["id"])
         require_text(group["displayName"], f"{context}.displayName", 200)
