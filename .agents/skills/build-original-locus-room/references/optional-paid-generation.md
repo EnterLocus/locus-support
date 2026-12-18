@@ -11,10 +11,8 @@ mentions it.
 
 ## Image-to-3D furniture
 
-Treat creator-authorized image-to-3D (e.g., Tripo, Rodin, Meshy, or local
-open-weight models; never required) strictly as a **bounded single-prop
-generator orchestrated by the Python build**, never as a whole-Room or
-architectural-shell generator.
+Use creator-authorized image-to-3D for one standalone prop at a time.
+Keep the architectural shell and Room assembly in the Blender build.
 
 Use one isolated, unobstructed product shot per prop at a time rather than
 mixing separately generated views whose proportions disagree. Inspect the
@@ -31,13 +29,8 @@ inspect all visible sides (especially chair backs visible from seats), normalize
 axes and scale in Blender, and export a self-contained USDZ. Record material AI
 contributions truthfully in `provenance.json` (`aiGenerated`, `aiProvider`).
 
-Tripo is one optional image-to-3D route for furniture or local props. It is not
-required, is not called by this skill, and needs no special runtime integration.
-If the creator elects to use it, apply the same authorization, rights, and
-provenance rules above; then bring only the selected output into Blender for
-axis and scale normalization, UV/PBR preparation, dependency resolution, and
-export review. Do not assume a generated model is already compatible with the
-Locus mesh-USDZ delivery contract.
+Review the final mesh and resolve all dependencies before export. The
+delivered Room must work without access to the generation service.
 
 ## Material relief and audio
 

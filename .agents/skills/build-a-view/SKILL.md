@@ -123,10 +123,43 @@ under `tools/` are CLIs versus importable Python helpers.
   perspective audits are distinct from Locus import and physical Apple Vision
   Pro stereo depth, glare, frame pacing, and comfort review.
 
+## Choosing how to make complex 3D objects
+
+Ask only when a standalone midground object such as a tree or a rock formation
+could benefit from generation. Skip this for panorama-only Views, simple geometry
+and objects already supplied by the creator. Keep terrain, placement and scale
+under author control. See [3D midground](references/midground-3d.md).
+
+Honor an existing choice for this project across the Room and View. If the
+choice is still open, check for a configured 3D generation API without exposing
+secrets or starting a job. Do not recommend a model or provider.
+
+- If an API is available, confirm only whether to use it and the spending limit.
+- If none is configured, ask once in the creator's language, with two options:
+
+  **How would you like to make the 3D models?**
+  - Use free assets and model in Blender.
+  - I have a 3D generation API. Use it for complex objects.
+
+  Simplified Chinese wording
+
+  **你想如何制作 3D 模型？**
+  - 使用免费资源和 Blender 建模。
+  - 我有可用的 3D 生成 API，复杂物体可以使用 API 生成。
+
+Use free assets licensed for the intended use and Blender for the first option.
+For the second, ask only for missing access instructions (a tool name, environment
+variable name or credential file location) and budget. Never ask for a key in chat.
+Limit generation to the agreed objects. Quote paid work, including retries, and
+wait for explicit approval unless the agreed plan and cap already cover it.
+Record rights, costs and provenance. If the creator declines or the API is
+unavailable, use free assets and Blender.
+
 ## Paid-API and static-skybox checkpoints
 
-Whenever a View requires paid image/3D/audio generation — especially Track 1
-(static 360° skybox restoration and 6-face enhancement) — enforce two strict
+Quote paid image and audio work separately and get explicit approval before
+spending. Permission for one medium does not authorize another. For Track 1
+(static 360° skybox restoration and 6-face enhancement), enforce two
 creator checkpoints (full step-by-step workflow in
 [Skybox workflow](references/skybox-workflow.md), pricing formulas in
 [models and costs](references/models-and-cost.md), and native sizing in

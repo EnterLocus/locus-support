@@ -1719,6 +1719,28 @@ class PublicSiteTests(unittest.TestCase):
         ]:
             self.assertIn(required, room_guide)
 
+    def test_3d_choices_match_the_standalone_room_and_view_skills(self):
+        chinese = localization.load_catalog(ROOT, "zh-Hans")
+        for page, section, skill in [
+            ("make-a-room", "build", "build-original-locus-room"),
+            ("make-a-view", "advanced", "build-a-view"),
+        ]:
+            with self.subTest(page=page):
+                article = (ROOT / page / "index.html").read_text()
+                before, content = article.split(f'id="{section}"', 1)
+                content = content.split("</section>", 1)[0]
+                self.assertNotIn("3D generation API", before)
+                question = "How would you like to make the 3D models?"
+                choices = content.split(question, 1)[1].split("</ul>", 1)[0]
+                options = re.findall(r"<li>(.*?)</li>", choices)
+                self.assertEqual(len(options), 2)
+                self.assertIn("Blender", options[0])
+                self.assertIn("3D generation API", options[1])
+                instructions = (ROOT / ".agents" / "skills" / skill / "SKILL.md").read_text()
+                for line in [question, *options]:
+                    self.assertIn(line, instructions)
+                    self.assertIn(chinese[line], instructions)
+
     def test_room_workflow_uses_six_reader_steps(self):
         page = (ROOT / "make-a-room" / "index.html").read_text()
         stages = ["concept", "layout", "build", "save", "device", "iterate"]
