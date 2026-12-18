@@ -1,0 +1,443 @@
+{
+  "destination.alpine-ridge/destination.alpine-ridge-1.5.0.locusplace": {
+    "byteCount": 143693156,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "e15ce497201f8778d242120ba28bc974562bf54e325eed06ef644d5f56d95a27"
+  },
+  "destination.ancient-forest/destination.ancient-forest-1.1.9.locusplace": {
+    "byteCount": 48073100,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "ea09c70983a6f5d2b6f6ae63da2946d351fd577ec962d55ec438e406255ec9bc"
+  },
+  "destination.ancient-forest/destination.ancient-forest-source-1.1.9-r2.zip": {
+    "byteCount": 2624457,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "c33d73c1ea5c97939d884863f83ca8fb23f830f90761d69460875135402041cd"
+  },
+  "destination.aurora-black-ice-shore/destination.aurora-black-ice-shore-1.1.4.locusplace": {
+    "byteCount": 41997512,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "df43ea1d1680896471e29c88d2a1b407286cffdbf9998b8f68514615d18e366e"
+  },
+  "destination.bioluminescent-mangrove-lagoon/destination.bioluminescent-mangrove-lagoon-1.2.10.locusplace": {
+    "byteCount": 63724903,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "ed73a7770744d41478b5c827cc7bcfc9c94bf6fe15d20f1dc7ee9e3e26f0cf73"
+  },
+  "destination.black-hole-ring/destination.black-hole-ring-1.0.6.locusplace": {
+    "byteCount": 27374947,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "0dfbb680c8339161deec2898f9758f0bd366a9adfaf3ebf68939c4948efadb54"
+  },
+  "destination.celestial-cloud-sea/destination.celestial-cloud-sea-1.0.4.locusplace": {
+    "byteCount": 195680,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "d5fbe5af694fb0958d6818c59e9f5743dcef473cc0fb4e355b6fba953958acb8"
+  },
+  "destination.chalk-dune-dawn/destination.chalk-dune-dawn-1.4.0.locusplace": {
+    "byteCount": 123901511,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "8a8fa5e92366f01bca2cc5cd4ca5edc63793aa246538b83c9f66e538605c915d"
+  },
+  "destination.chalk-dune-dawn/destination.chalk-dune-dawn-source-1.4.0.zip": {
+    "byteCount": 20333533,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "70fe9af47fac1cdaa61b18687636aefa54d7ec422a3f1cdf6f79f14fd4868662"
+  },
+  "destination.cloud-garden-isles/destination.cloud-garden-isles-1.1.6.locusplace": {
+    "byteCount": 37768532,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "9c476f6968361c496876f9df910741f199c087dec443c0aa505a54c9e1e29d00"
+  },
+  "destination.cloud-garden-isles/destination.cloud-garden-isles-source-1.1.6-r2.zip": {
+    "byteCount": 622037,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "b3108f2ce947b41062fde7416567cbf6f2aef15ce06d8a842e4db359aac9205f"
+  },
+  "destination.desert-canyon-oasis/destination.desert-canyon-oasis-1.10.3.locusplace": {
+    "byteCount": 85681341,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "148901689be214b4c8be59428a236147ca94dab050914fbb6c1eaa10a21dd9df"
+  },
+  "destination.earth-from-space/destination.earth-from-space-1.1.7.locusplace": {
+    "byteCount": 70295757,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "5fa14a0c54b7bcc0be8465ea42e742ffafbee3efa3fdecb176102e038ea6bf5e"
+  },
+  "destination.emerald-grotto/destination.emerald-grotto-1.8.1.locusplace": {
+    "byteCount": 45393120,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "72cd05d20718e1cecac272a0e926c75388b7f49899b82f2e89b508dbe5dc2056"
+  },
+  "destination.galactic-ledge/destination.galactic-ledge-1.0.4.locusplace": {
+    "byteCount": 45016227,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "78376e01500b90d98c807b461a9ae546e4a336b56e00ea5c35eaa2be53d3c716"
+  },
+  "destination.graniteperch/destination.graniteperch-1.0.13.locusplace": {
+    "byteCount": 34291070,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "1b5a6d1c53a91f56233f1b18768b4942334e4c91b4e4875eadc4de0004f72191"
+  },
+  "destination.jungle-terraces/destination.jungle-terraces-1.0.9.locusplace": {
+    "byteCount": 45175170,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "f22ba1b5b4ecef399f734cb96419762c3b652d493849cbf493d12857fe6f9e5d"
+  },
+  "destination.jungle-terraces/destination.jungle-terraces-source-1.0.9-r2.zip": {
+    "byteCount": 1141246,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "55a61eb045df7aa89016a2e0a50a18ecd041f99884836a0f4f3312cb5d377fc7"
+  },
+  "destination.low-orbit-earth/destination.low-orbit-earth-2.1.2.locusplace": {
+    "byteCount": 282177375,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "c33abd6e09a3aa11c669f499b329d53ecbdd67e82b0b9aa4234b106517a041e1"
+  },
+  "destination.moonlit-silvergrass-ridge/destination.moonlit-silvergrass-ridge-1.0.3.locusplace": {
+    "byteCount": 35410298,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "2d297d725aa56047f7061cbe28338998831db8282f483a788a9ffa5ee5817a89"
+  },
+  "destination.moonlit-silvergrass-ridge/destination.moonlit-silvergrass-ridge-source-1.0.3.zip": {
+    "byteCount": 17125624,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "7989bff31314ff1ab00fee06bda892917ffa40ea275b59564b90d556a45ea37a"
+  },
+  "destination.sunlit-cloud-walkway/destination.sunlit-cloud-walkway-1.4.4.locusplace": {
+    "byteCount": 64206155,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "3b36c7424df3c54d7967197b3379019d4e8ed8aa326505be879ba99485883c2a"
+  },
+  "destination.tropical-shallow-bay/destination.tropical-shallow-bay-1.1.1.locusplace": {
+    "byteCount": 215252932,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "2ebc9f05aac06c01bd41b7b3a7aea4e63409f695de821da17950bce7e78f3228"
+  },
+  "space.alpine-scriptorium/space.alpine-scriptorium-1.1.9.locusplace": {
+    "byteCount": 19746164,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "14b6fa879302951abdcdbcd7ed11c382f82aa93fcdac1e9301153f3c84c4d1f9"
+  },
+  "space.alpine-scriptorium/space.alpine-scriptorium-source-1.1.9.zip": {
+    "byteCount": 16948895,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "86473da7449897c115e91c999fdd53542f5b9a1210a2e4034466f500327785d4"
+  },
+  "space.atrium-loft/space.atrium-loft-example-1.2.3.locusplace": {
+    "byteCount": 19636345,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "CC-BY-4.0",
+    "role": "package",
+    "sha256": "1fce91a8746c17137360745fef80d9e187245f5f375d7961adb0446ef1e3ef66"
+  },
+  "space.atrium-loft/space.atrium-loft-source-1.2.3.zip": {
+    "byteCount": 19817458,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "CC-BY-4.0",
+    "role": "source",
+    "sha256": "8d99aab0a45673804f95cb37127808a0b2e272c5c2b60fd5a651c234441535e4"
+  },
+  "space.christmas-cabin-living-room/space.christmas-cabin-living-room-1.4.3.locusplace": {
+    "byteCount": 58066242,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "f2e4deda87b98ecbff196b62def66594488f3b45c3e8d2708c14bd1f19ebb2c1"
+  },
+  "space.christmas-cabin-living-room/space.christmas-cabin-living-room-source-1.4.3.zip": {
+    "byteCount": 34927321,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "e6b84e837adab5c49815caacfe7d661a496abbf656e62c504ae6b326012d49ec"
+  },
+  "space.cloud-fan-pavilion/space.cloud-fan-pavilion-1.0.20.locusplace": {
+    "byteCount": 35630393,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "c7bc0a638c9109896064bce533527d496d10ea7153b301a44c826ce681b4d98d"
+  },
+  "space.cloud-fan-pavilion/space.cloud-fan-pavilion-source-1.0.20.zip": {
+    "byteCount": 29124457,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "8f11a297335fed9447d3f360315d06fe3216f9e9d94315085205daf93d9c472f"
+  },
+  "space.cloud-garden-cabin/space.cloud-garden-cabin-1.0.13.locusplace": {
+    "byteCount": 11411066,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "dd4139554abf2864fbf6d84106604930697bcd825a23bf5b8d43be24af361488"
+  },
+  "space.cloud-garden-cabin/space.cloud-garden-cabin-source-1.0.13.zip": {
+    "byteCount": 10411623,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "dfbe9b96aa904d4312a1efae605cb2865d6abc305871857c51e409a7bd01a2b9"
+  },
+  "space.cloud-promenade-terrace/space.cloud-promenade-terrace-2.0.10.locusplace": {
+    "byteCount": 58761685,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "b91788707fa4f04713911238238be5410b30f42f051ae88b064d8e6b07d350ad"
+  },
+  "space.cloud-promenade-terrace/space.cloud-promenade-terrace-source-2.0.10.zip": {
+    "byteCount": 60738884,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "4f846e1a73f707130090e4a71faca3d0927028f33284c4ccc4df2ab96800494b"
+  },
+  "space.cloudvault-retreat/space.cloudvault-retreat-1.0.9.locusplace": {
+    "byteCount": 20007692,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "d4a4b4e73ed088dac9bd70fc5bed4267707c1e7dd0918b14798d0e2bae6e71c5"
+  },
+  "space.cloudvault-retreat/space.cloudvault-retreat-source-1.0.9.zip": {
+    "byteCount": 28547781,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "12ff193681526007f492a4544722769f8c34e44d5bfbe2a656b0bbf435e3543f"
+  },
+  "space.coastal-pergola-patio/space.coastal-pergola-patio-2.0.1.locusplace": {
+    "byteCount": 37161526,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "cdfcfea3cc33432f481ee5fc85d418d6af5a9c2030f7607ca9960c78a2239621"
+  },
+  "space.coastal-pergola-patio/space.coastal-pergola-patio-source-2.0.1.zip": {
+    "byteCount": 36361085,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "88e79b1787e84eb194b61f9f89f9c086a924be9c736ccfee3628d9f8001fb418"
+  },
+  "space.courtyard-gallery/space.courtyard-gallery-example-1.2.2.locusplace": {
+    "byteCount": 12295057,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "CC-BY-4.0",
+    "role": "package",
+    "sha256": "5ee5343fa58c8dd3cfcc3578b7b92fd2ad6daf8dbcb15efc97700ba432de9e74"
+  },
+  "space.courtyard-gallery/space.courtyard-gallery-source-1.2.2.zip": {
+    "byteCount": 19011364,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "CC-BY-4.0",
+    "role": "source",
+    "sha256": "e2aae1f36660fd6b4681f69538e4d204291261d362314442c95d93f5127dc1ae"
+  },
+  "space.crossbeam-house/space.crossbeam-house-1.1.12.locusplace": {
+    "byteCount": 46726219,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "407a2b62a47ff0d0414e2ca1196d09ae30ea60dd0b2bc6f1ea1d9c03dd8adb12"
+  },
+  "space.crossbeam-house/space.crossbeam-house-source-1.1.12.zip": {
+    "byteCount": 41141743,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "3823a0d2a2f993fd0e033f05976e2cdb797bddda924f96e3e13ebe57ac5ce532"
+  },
+  "space.free-capsule/space.free-capsule-1.0.10.locusplace": {
+    "byteCount": 5100844,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "42305c5bdb17df91a16893297e073038cb5b8da5368d09b064b43aa0062a4380"
+  },
+  "space.free-capsule/space.free-capsule-source-1.0.10.zip": {
+    "byteCount": 26093942,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "d65358b9224d1eb39f7cf3c1df33e3c8814f0f45edc43150fe3c62b5d7f55084"
+  },
+  "space.hilltop-villa/space.hilltop-villa-1.1.2.locusplace": {
+    "byteCount": 109700609,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "29e79b415fe98a864c01260033aa84ad99d1bfe39cf3e10131a986cc8cd9cc7b"
+  },
+  "space.hilltop-villa/space.hilltop-villa-source-1.1.2.zip": {
+    "byteCount": 99195129,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "30c896d101b6a01e45fac4495b9cab139ae7917953b04b3d068275ed54e0c43e"
+  },
+  "space.horizon-atelier/space.horizon-atelier-example-1.2.4.locusplace": {
+    "byteCount": 12019195,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "CC-BY-4.0",
+    "role": "package",
+    "sha256": "2c5612a0d9552ab77ec7bc2eb25ab9ab66e0b1a6a0d93729169d9ca3d8120a46"
+  },
+  "space.horizon-atelier/space.horizon-atelier-source-1.2.4.zip": {
+    "byteCount": 11903863,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "CC-BY-4.0",
+    "role": "source",
+    "sha256": "7dfa4bd5f9a2af53be041a5cb1e642d96d46759bf2d08d4bb901b01b8879cc5c"
+  },
+  "space.lakeside-cabin/space.lakeside-cabin-1.0.22.locusplace": {
+    "byteCount": 28347393,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "0ec657a3e7c4e80e30d9614a1f27bdffe7a8f83e0b24681df7755471c213a3a2"
+  },
+  "space.lakeside-cabin/space.lakeside-cabin-source-1.0.22.zip": {
+    "byteCount": 13188260,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "9d8d2dace337de657e2a860cd1b034db69dd282314a246a66fa9bae02d70a549"
+  },
+  "space.lighthouse-lantern-room/space.lighthouse-lantern-room-1.0.8.locusplace": {
+    "byteCount": 32644089,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "bcc0a35e50f55eaafbc41acec4ecd0e5ece9c75c63482d109eec2e1439f44942"
+  },
+  "space.lighthouse-lantern-room/space.lighthouse-lantern-room-source-1.0.8.zip": {
+    "byteCount": 30124629,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "2e5e9adbb62820466c23441aedd91078a8c7e753d8f6728159bae3d843c6a6d1"
+  },
+  "space.mediterranean-loggia/space.mediterranean-loggia-1.0.17.locusplace": {
+    "byteCount": 53179377,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "663fb4d7ca326c47421c0c1b0a52ee189778f7b9fed8e4e77889b4d0bc35d67e"
+  },
+  "space.mediterranean-loggia/space.mediterranean-loggia-source-1.0.17.zip": {
+    "byteCount": 44668335,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "a9bd427ea83f49336697ba092ffb802ca58c71efb335a157cd49feab55b4194a"
+  },
+  "space.moon-viewing-tea-deck/space.moon-viewing-tea-deck-1.0.2.locusplace": {
+    "byteCount": 23917149,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "2134a88bc7ee8476555a0da3edf10962fc4fa06218103e5dd53531df282f9478"
+  },
+  "space.moon-viewing-tea-deck/space.moon-viewing-tea-deck-source-1.0.2.zip": {
+    "byteCount": 24271752,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "897c9c1f983abc50c38288e5354618fc13061c3b6245699119c640e89f23bc01"
+  },
+  "space.sunlit-cafe/space.sunlit-cafe-1.0.16.locusplace": {
+    "byteCount": 72356464,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "52cf4393a330688b0237c7c2c996148734be6c7d0140e5ec4404c0967bd93e48"
+  },
+  "space.sunlit-cafe/space.sunlit-cafe-source-1.0.16.zip": {
+    "byteCount": 16524892,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "90c6a4a0db1ce1b05aacdcd59b20906797ab271ee96a50994e3bb844958c7f94"
+  },
+  "space.tidal-veranda/space.tidal-veranda-1.0.15.locusplace": {
+    "byteCount": 41202887,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "f68498a94aae7c158c63963d97f52e3c90014eb408105fbfc57e346be9e5aa12"
+  },
+  "space.tidal-veranda/space.tidal-veranda-source-1.0.15.zip": {
+    "byteCount": 89694670,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "aaf72ae836acef1fe2ebd6f1238021f40a28914e5ffc360dd9259e3e151a62a6"
+  },
+  "space.winter-garden-breeze/space.winter-garden-breeze-1.0.18.locusplace": {
+    "byteCount": 50567762,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "e24ca661f996340b249fde1fa7fbbe9c1fa06e9dd3a58802e1ab19be412b9adf"
+  },
+  "space.winter-garden-breeze/space.winter-garden-breeze-source-1.0.18.zip": {
+    "byteCount": 33812642,
+    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "source",
+    "sha256": "24429564b0836320bc96698b10044e655b4ed7ca9a9d2444a069bceee317315a"
+  }
+}

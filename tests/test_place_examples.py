@@ -42,6 +42,30 @@ class PublishedManifestTests(unittest.TestCase):
         self.assertNotIn('data', build_site.EXCLUDED)
         self.assertEqual(place_examples.PUBLIC_URL, 'https://enterlocus.com/data/place-examples.json')
 
+    def test_downloads_need_exact_redistribution_review(self):
+        place_examples.load()
+        for role in ('package', 'source'):
+            for field, value in [('sha256', 'a' * 64), ('byteCount', 1)]:
+                with self.subTest(role=role, field=field), tempfile.TemporaryDirectory() as temp:
+                    manifest = copy.deepcopy(self.manifest)
+                    manifest['examples'][0][role][field] = value
+                    path = Path(temp) / 'place-examples.json'
+                    path.write_text(json.dumps(manifest))
+                    with self.assertRaisesRegex(ValueError, 'redistribution review'):
+                        place_examples.load(path)
+
+    def test_no_implicit_clearance_for_upcoming_or_relicensed_files(self):
+        reviews = json.loads((ROOT / '.github/place-redistribution.json').read_text())
+        entry = self.manifest['examples'][0]
+        entry['upcoming'] = copy.deepcopy(entry)
+        entry['upcoming']['source']['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'review for source'):
+            place_examples.check_redistribution(self.manifest, reviews)
+        del entry['upcoming']
+        entry['license'] = 'LicenseRef-EnterLocus-Example'
+        with self.assertRaisesRegex(ValueError, 'review for package'):
+            place_examples.check_redistribution(self.manifest, reviews)
+
     def test_every_record_meets_the_data_contract(self):
         self.assertEqual(self.manifest['formatVersion'], 1)
         for license_id, url in self.manifest['licenses'].items():
@@ -296,7 +320,7 @@ class RenderingTests(unittest.TestCase):
             shutil.copyfile(ROOT / 'sitemap.xml', output / 'sitemap.xml')
             render_gallery.build(root, output)
             self.assertNotIn('gallery-example', (output / 'gallery/place/hilltop-villa/index.html').read_text())
-            shutil.copyfile(FIXTURE, root / 'data' / 'place-examples.json')
+            shutil.copyfile(place_examples.MANIFEST_PATH, root / 'data' / 'place-examples.json')
             render_gallery.build(root, output)
             detail = (output / 'ja/gallery/place/hilltop-villa/index.html').read_text()
             self.assertIn(render_gallery.EXAMPLE_COPY['ja']['source'], detail)
