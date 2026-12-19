@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
-  "appVersion": "2.0.0",
-  "catalogGeneration": "e9182ae6-6581-4f8e-a69a-7d3a34d7917b",
+  "appVersion": "2.0.1",
+  "catalogGeneration": "38866084-8185-4f6f-8012-e66f929e3974",
   "places": [
     {
       "id": "destination.misty-redwood-grove",
@@ -2183,21 +2183,22 @@
       "title": "Celestial Cloud Sea",
       "description": "An endless, sunlit 3D sea of billowing clouds stretching to every horizon beneath a 24-hour sky.",
       "image": {
-        "url": "https://media.enterlocus.net/gallery/library-617fc346bcb83589a1e00240e98b42f46b722b676cd6b41ccdfc446324ebee4b.jpg",
+        "url": "https://media.enterlocus.net/gallery/library-b5f3633adcb9dea1cb5f4d0a4c5169c26ed687970780b062dc6bf2215def3a71.jpg",
         "width": 1024,
         "height": 512,
-        "sha256": "617fc346bcb83589a1e00240e98b42f46b722b676cd6b41ccdfc446324ebee4b"
+        "sha256": "b5f3633adcb9dea1cb5f4d0a4c5169c26ed687970780b062dc6bf2215def3a71"
       },
       "access": "free",
       "animated": true,
       "hasSound": false,
       "builtIn": false,
       "credits": {
-        "aiGenerated": false,
+        "aiGenerated": true,
+        "aiProvider": "Google Nano Banana 3",
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.0.5",
+      "contentVersion": "1.0.8",
       "addedAt": "2026-12-04T15:15:00Z",
       "updatedAt": "2026-12-04T15:15:00Z",
       "searchTerms": [
