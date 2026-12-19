@@ -217,8 +217,11 @@ class GallerySiteTests(unittest.TestCase):
             shutil.copyfile(ROOT / "sitemap.xml", output / "sitemap.xml")
             catalogs = {locale: build_site.load_catalog(ROOT, locale) for locale in build_site.LOCALES}
             render_gallery.build(ROOT, output, catalogs, build_site._translate_document)
-            first_scene = scenes_manifest["scenes"][0]
-            first_series = scenes_manifest["series"][0]
+            first_scene = next(s for s in scenes_manifest["scenes"] if s.get("download"))
+            first_series = next(sr for sr in scenes_manifest["series"] if first_scene["id"] in sr["members"])
+            lead_series = scenes_manifest["series"][0]
+            lead_scene_by_id = {s["id"]: s for s in scenes_manifest["scenes"]}
+            lead_member = lead_scene_by_id[lead_series["members"][0]]
             for locale in build_site.LOCALES:
                 prefix = output if locale == "en" else output / locale
                 gallery = (prefix / "gallery" / "index.html").read_text()
@@ -229,11 +232,17 @@ class GallerySiteTests(unittest.TestCase):
                 self.assertIn(first_scene["download"]["url"], scene_html)
                 self.assertIn(render_gallery.SCENE_COPY[locale]["download_label"], scene_html)
                 series_html = (prefix / "gallery" / "scene-series" / first_series["id"] / "index.html").read_text()
-                self.assertIn(first_scene["slug"], series_html if first_scene["id"] in first_series["members"] else "")
+                self.assertIn(first_scene["slug"], series_html)
+                lead_series_html = (prefix / "gallery" / "scene-series" / lead_series["id"] / "index.html").read_text()
+                self.assertIn(lead_member["slug"], lead_series_html)
+                lead_scene_html = (prefix / "gallery" / "scene" / lead_member["slug"] / "index.html").read_text()
+                expected_lead_title = lead_member["title"] if locale == "en" else lead_member["localizations"][locale]["title"]
+                self.assertIn(expected_lead_title, lead_scene_html)
             sitemap = (output / "sitemap.xml").read_text()
             self.assertIn(f'https://enterlocus.com/gallery/scene/{first_scene["slug"]}/', sitemap)
             self.assertIn(f'https://enterlocus.com/zh-Hans/gallery/scene/{first_scene["slug"]}/', sitemap)
             self.assertIn(f'https://enterlocus.com/gallery/scene-series/{first_series["id"]}/', sitemap)
+            self.assertIn(f'https://enterlocus.com/gallery/scene-series/{lead_series["id"]}/', sitemap)
 
     def test_gallery_scenes_include_200_free_christmas_updates_and_exclude_blind_box_surprises(self):
         from tools import external_assets, render_gallery
@@ -241,12 +250,17 @@ class GallerySiteTests(unittest.TestCase):
         by_id = {s["id"]: s for s in scenes_manifest["scenes"]}
         series_by_id = {sr["id"]: sr for sr in scenes_manifest["series"]}
 
-        # 2.0.0 Free Scene addition: Christmas Snowfall
+        # 2.0.0 Free Scene addition: Christmas Snowfall + Holiday & New Year series
         snowfall = by_id["official.christmas-snowy-valley-snowfall"]
         self.assertEqual(snowfall["access"], "free")
         self.assertEqual(snowfall["download"]["minimumAppVersion"], "2.0.0")
-        self.assertEqual(len(series_by_id["seasonal-christmas"]["members"]), 6)
+        self.assertEqual(len(series_by_id["seasonal-christmas"]["members"]), 8)
         self.assertIn("official.christmas-snowy-valley-snowfall", series_by_id["seasonal-christmas"]["members"])
+        self.assertIn("official.holiday-lights-christmas-cabin", series_by_id["seasonal-christmas"]["members"])
+        self.assertEqual(scenes_manifest["series"][0]["id"], "seasonal-holiday")
+        self.assertEqual(len(series_by_id["seasonal-holiday"]["members"]), 12)
+        self.assertEqual(series_by_id["seasonal-holiday"]["members"][0], "official.holiday-lights-cascade-house")
+        self.assertIn("official.cloud-palace-whale-dragon", series_by_id["seasonal-holiday"]["members"])
 
         # 2.0.0 Free Scene refresh: Christmas Aurora window study desk view
         aurora = by_id["official.christmas-snowy-valley-aurora"]
@@ -265,15 +279,15 @@ class GallerySiteTests(unittest.TestCase):
         blind_box_only_ids = {
             "official.rainy-crescent-bay", "official.snowfall-onsen", "official.event-horizon-shore",
             "official.jupiter-night-lake", "official.tea-deck-fireworks", "official.lakeside-camp-finale",
-            "official.cloud-palace-whale-dragon", "official.jade-ring-grand-show", "official.hanabi-night-lake",
+            "official.jade-ring-grand-show", "official.hanabi-night-lake",
             "official.event-horizon-bay", "official.jupiter-bay", "official.neptune-bay",
             "official.campsite-canyon-grand-finale", "official.villa-bay-starmine",
             "official.alpine-ridge-closeup-fireworks", "official.red-rock-clouds-below-fireworks",
             "official.metropolis-clouds-below-fireworks", "official.atrium-secret-roof-garden",
-            "official.cascade-secret-roof-garden",
+            "official.cascade-secret-roof-garden", "official.holiday-lights-lakeside-cabin",
+            "official.holiday-lights-starlight-campsite", "official.holiday-lights-tidal-veranda",
         }
         self.assertEqual(set(by_id) & blind_box_only_ids, set())
-        self.assertFalse(any(sid.startswith("official.holiday-lights-") for sid in by_id))
         self.assertFalse(any(s.get("browseVisibility") == "blindBoxOnly" for s in scenes_manifest["scenes"]))
 
         # Rendered snowfall detail page advertises 2.0.0 accurately

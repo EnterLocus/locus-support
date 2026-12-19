@@ -546,7 +546,8 @@ def scene_card(scene: dict, locale: str, series_titles: list[str] | None = None,
     if scene.get("dayCycleMode") == "fixed" and scene.get("fixedHour") is not None:
         badges_html += f'<span class="gallery-badge">{esc(sc["fixed_time"].format(hour=format_hour(scene["fixedHour"])))}</span>'
     membership = ' data-series-member="true"' if series_titles else ''
-    return f'''<article class="gallery-card" data-gallery-scene-card{membership} data-access="{esc(scene["access"])}" data-example="true" data-search="{esc(search)}"><a href="{path}">{img}<div class="gallery-card-copy"><span class="gallery-preview-note">{esc(sc["scene"])}</span><h3>{esc(scene["title"])}</h3><p>{esc(scene.get("description", ""))}</p><div class="gallery-badges">{badges_html}</div></div></a></article>'''
+    has_dl = bool(scene.get("download"))
+    return f'''<article class="gallery-card" data-gallery-scene-card{membership} data-access="{esc(scene["access"])}" data-example="{str(has_dl).lower()}" data-search="{esc(search)}"><a href="{path}">{img}<div class="gallery-card-copy"><span class="gallery-preview-note">{esc(sc["scene"])}</span><h3>{esc(scene["title"])}</h3><p>{esc(scene.get("description", ""))}</p><div class="gallery-badges">{badges_html}</div></div></a></article>'''
 
 
 def scene_series_card(item: dict, members: list[dict], locale: str) -> str:
@@ -591,24 +592,27 @@ def scene_page(scene: dict, places_by_id: dict, scenes_manifest: dict, locale: s
     ]
     if scene.get("dayCycleMode") == "fixed" and scene.get("fixedHour") is not None:
         badge_items.append(f'<span class="gallery-badge">{esc(sc["fixed_time"].format(hour=format_hour(scene["fixedHour"])))}</span>')
-    dl = scene["download"]
-    dl_min = scene_min_app_display(dl)
-    dl_meta = " · ".join([
-        dl["contentVersion"],
-        format_size_short(dl["byteCount"], locale),
-        ec["minimum"].format(version=dl_min).replace("Locus ", "Locus\u00a0"),
-    ])
-    license_link = (f'<a class="gallery-example-license" href="{locale_url("/asset-rights/#example-license", locale)}">'
-                    f'{esc(ec["license"])}</a>')
-    download_section = (
-        f'<section class="gallery-example" data-gallery-example="{esc(scene["exampleID"])}" aria-labelledby="example-files">'
-        f'<h2 class="gallery-example-heading" id="example-files">{esc(sc["download_heading"])}</h2>'
-        f'<ul class="gallery-example-files"><li><a class="gallery-example-file" href="{esc(dl["url"])}" download="{esc(dl["fileName"])}">'
-        f'<span class="gallery-example-name">{esc(sc["download_label"])}</span>'
-        f'<span class="gallery-example-meta">{esc(dl_meta)}</span>{DOWNLOAD_ICON}</a></li></ul>'
-        f'<p class="gallery-example-note">{esc(sc["download_note"])}</p>'
-        f'{license_link}</section>'
-    )
+    dl = scene.get("download")
+    if dl:
+        dl_min = scene_min_app_display(dl)
+        dl_meta = " · ".join([
+            dl["contentVersion"],
+            format_size_short(dl["byteCount"], locale),
+            ec["minimum"].format(version=dl_min).replace("Locus ", "Locus\u00a0"),
+        ])
+        license_link = (f'<a class="gallery-example-license" href="{locale_url("/asset-rights/#example-license", locale)}">'
+                        f'{esc(ec["license"])}</a>')
+        download_section = (
+            f'<section class="gallery-example" data-gallery-example="{esc(scene["exampleID"])}" aria-labelledby="example-files">'
+            f'<h2 class="gallery-example-heading" id="example-files">{esc(sc["download_heading"])}</h2>'
+            f'<ul class="gallery-example-files"><li><a class="gallery-example-file" href="{esc(dl["url"])}" download="{esc(dl["fileName"])}">'
+            f'<span class="gallery-example-name">{esc(sc["download_label"])}</span>'
+            f'<span class="gallery-example-meta">{esc(dl_meta)}</span>{DOWNLOAD_ICON}</a></li></ul>'
+            f'<p class="gallery-example-note">{esc(sc["download_note"])}</p>'
+            f'{license_link}</section>'
+        )
+    else:
+        download_section = ""
     hero = f'<figure class="gallery-detail-media">{image_markup(scene["image"], scene["title"], "eager", "gallery-detail-image")}</figure>' if scene.get("image") else ''
     return_options = [{"id": item["id"],
                        "url": locale_url("/gallery/scene-series/" + quote(item["id"]) + "/", locale),
