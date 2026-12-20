@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import stat
@@ -24,6 +25,8 @@ import validate_locusplace
 
 FORMAT = "locus.external.v1"
 INDEX = "catalog.json"
+SCENES_HEADER = "X-Locus-Catalog-Scenes"
+SCENES = "scenes.json"
 LOCALIZATIONS_HEADER = "X-Locus-Catalog-Localizations"
 MAX_ITEMS = 4096
 MAX_INDEX = 4 * 1024 * 1024
@@ -49,6 +52,11 @@ def scan(folder):
              if p.suffix.lower() == ".locusplace" and not p.name.startswith(".")}
     if len(files) > MAX_ITEMS:
         raise ValueError("Too many packages")
+    if (folder / SCENES).exists() or (folder / SCENES).is_symlink():
+        files[folder / SCENES] = fingerprint(folder / SCENES)
+        for name in scene_files(read_scenes(folder / SCENES)):
+            source = local_media(folder, name)
+            files[source] = fingerprint(source)
     return files
 
 
@@ -68,13 +76,104 @@ def add_preview_localizations(item, metadata):
         item["localizations"] = translations
 
 
+def inline_index(index):
+    """Previous clients can display only Scenes without auxiliary resources."""
+    result = localized_index(index)
+    if "scenes" in index:
+        result["scenes"] = [
+            {key: value for key, value in scene.items() if key != "thumbnail"}
+            for scene in index["scenes"]
+            if "decorLights" not in scene and "droneShow" not in scene
+            and "soundtrack" not in scene.get("fireworks", {})
+            and "roomMusicOverride" not in scene.get("overrides", {})
+        ]
+    if "boxes" in index:
+        result["boxes"] = [box for box in index["boxes"] if "pool" not in box]
+    return result
+
+
+MAX_MEDIA = 128 * 1024 * 1024
+
+
+def scene_files(index):
+    refs = {}
+
+    def add(ref, path_field="path", sha_field="sha256", size_field="byteCount"):
+        if ref is None:
+            return
+        if not isinstance(ref, dict):
+            raise ValueError("Invalid Scene file")
+        path, sha, size = ref.get(path_field), ref.get(sha_field), ref.get(size_field)
+        if (not isinstance(path, str) or not isinstance(sha, str)
+                or not validate_locusplace.canonical_sha256(sha)
+                or type(size) is not int or not 0 < size <= 16 * 1024 * 1024
+                or not re.fullmatch(r"(?:extensions/locus[.]places[.](?:scenes[.]v[12]|series[.]v1)/[A-Za-z0-9._-]+-"
+                                    + sha + r"[.](?:jpg|ldec|wav|m4a|aac|mp3|caf)|drone-shows/v1/"
+                                    + sha + r"[.]ldsh|scene-audio/v1/" + sha + r"[.]m4a)", path)
+                or refs.setdefault(path, (sha, size)) != (sha, size)):
+            raise ValueError("Invalid Scene file reference")
+
+    for scene in index.get("scenes", []):
+        add(scene.get("thumbnail"))
+        for key in ("decorLights", "fireworks", "droneShow", "overrides"):
+            if key in scene and not isinstance(scene[key], dict):
+                raise ValueError("Invalid " + key)
+        add(scene.get("decorLights", {}).get("track"))
+        music = scene.get("overrides", {}).get("roomMusicOverride", {})
+        if not isinstance(music, dict):
+            raise ValueError("Invalid Room music")
+        add(music.get("audio"))
+        drone = scene.get("droneShow", {})
+        if "trackSHA256" in drone:
+            add(drone, "trackObjectPath", "trackSHA256", "trackByteCount")
+        for show in (drone, scene.get("fireworks", {})):
+            add(show.get("soundtrack"), "objectPath")
+    for series in index.get("sceneSeries", []) + index.get("series", []):
+        add(series.get("banner"))
+    if len(refs) > 1024 or sum(size for _, size in refs.values()) > MAX_MEDIA:
+        raise ValueError("Scene media limit exceeded")
+    return refs
+
+
+def bundle_scenes(index, objects, read):
+    refs = scene_files(index)
+    if not refs:
+        return
+    # Fixed timestamps, ordering and storage make the same files produce
+    # the same object even across hosts and after metadata-only edits.
+    tmp = objects / "scenes.zip"
+    with zipfile.ZipFile(tmp, "x") as archive:
+        for path, (digest, size) in sorted(refs.items()):
+            data = read(path, digest, size)
+            if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError("Scene asset digest or size mismatch: " + path)
+            archive.writestr(zipfile.ZipInfo(path), data)
+    digest = hashlib.sha256(tmp.read_bytes()).hexdigest()
+    target = tmp.with_name(digest + ".zip")
+    tmp.rename(target)
+    index["sceneAssets"] = object_info(target, digest)
+
+
+def local_media(folder, path):
+    source = folder / path
+    if source.resolve(strict=True) != folder.resolve() / path:
+        raise ValueError("Scene media cannot use links")
+    return source
+
+
+def localized_index(index):
+    return {key: index[key] for key in ("format", "name", "items")}
+
+
 def legacy_index(index):
-    return {**index, "items": [{k: v for k, v in item.items() if k != "localizations"}
+    return {**localized_index(index), "items": [{k: v for k, v in item.items() if k != "localizations"}
                                for item in index["items"]]}
 
 
 def prepare_legacy_index(path):
     index = json.loads(path.read_bytes())
+    path.with_name("inline.json").write_text(json.dumps(inline_index(index), ensure_ascii=False), encoding="utf-8")
+    path.with_name("localized.json").write_text(json.dumps(localized_index(index), ensure_ascii=False), encoding="utf-8")
     path.with_name("legacy.json").write_text(json.dumps(legacy_index(index), ensure_ascii=False), encoding="utf-8")
 
 
@@ -122,11 +221,58 @@ def archive_item(source, objects, app_version=preview.DEFAULT_APP_VERSION):
     return item
 
 
+def read_scenes(path):
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+        raw = stream.read(MAX_INDEX + 1)
+    if len(raw) > MAX_INDEX:
+        raise ValueError("Scene definitions too large")
+    document = json.loads(raw.decode("utf-8"))
+    if not isinstance(document, dict) or document.keys() - {"scenes", "boxes", "sceneSeries", "series"}:
+        raise ValueError("Unexpected scenes.json format")
+    valid = validate_locusplace.valid_identifier
+    for field, limit in (("scenes", 128), ("boxes", 64), ("sceneSeries", 32), ("series", 64)):
+        records = document.get(field, [])
+        if (not isinstance(records, list) or len(records) > limit
+                or not all(isinstance(row, dict) and valid(row.get("id"))
+                           and "access" not in row for row in records)
+                or len({row["id"] for row in records}) != len(records)):
+            raise ValueError("Invalid " + field)
+    for scene in document.get("scenes", []):
+        if (not valid(scene.get("viewID")) or ("roomID" in scene and not valid(scene["roomID"]))
+                or scene.get("browseVisibility", "listed") not in ("listed", "blindBoxOnly")):
+            raise ValueError("Invalid scene")
+    for box in document.get("boxes", []):
+        pool = box.get("pool", {})
+        if not isinstance(pool, dict):
+            raise ValueError("Invalid pool")
+        for key in ("roomIDs", "viewIDs"):
+            if key in pool and (not isinstance(pool[key], list) or not 1 <= len(pool[key]) <= 64
+                                or not all(valid(value) for value in pool[key])):
+                raise ValueError("Invalid pool IDs")
+        arrivals = box.get("arrivals", [])
+        if (type(box.get("allowPreview", False)) is not bool
+                or not isinstance(box.get("title"), str) or not box["title"].strip()
+                or not isinstance(arrivals, list) or len(arrivals) > 64 or not arrivals and "pool" not in box):
+            raise ValueError("Invalid box")
+        for arrival in arrivals:
+            if (not isinstance(arrival, dict)
+                    or not valid(arrival.get("officialSceneID", arrival.get("viewID")))
+                    or ("roomID" in arrival and not valid(arrival["roomID"]))):
+                raise ValueError("Invalid arrival")
+    return document
+
+
 def build(folder, files, dest, name, previous=None, app_version=preview.DEFAULT_APP_VERSION):
     objects = dest / "objects"
     objects.mkdir()
     items, seen, cache = [], {}, {}
+    index = dict(format=FORMAT, name=name, items=items)
     for source, key in files.items():
+        if source.parent != folder:
+            continue
+        if source.name == SCENES:
+            index.update(read_scenes(source))
+            continue
         try:
             if previous and previous[1].get(source, (None,))[0] == key:
                 item = previous[1][source][1]
@@ -146,9 +292,16 @@ def build(folder, files, dest, name, previous=None, app_version=preview.DEFAULT_
             seen[identity] = source.name
         items.append(item)
         cache[source] = key, item
+    def read_media(path, digest, size):
+        source = local_media(folder, path)
+        if source not in files or files[source][1] != size:
+            raise ValueError("Missing or changed Scene asset")
+        with os.fdopen(os.open(source, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+            return stream.read(size + 1)
+    bundle_scenes(index, objects, read_media)
     if scan(folder) != files:
         raise ValueError("Source changed during scan")
-    data = json.dumps(dict(format=FORMAT, name=name, items=items), ensure_ascii=False).encode()
+    data = json.dumps(index, ensure_ascii=False, allow_nan=False).encode()
     if len(data) > MAX_INDEX:
         raise ValueError("Catalog index too large")
     (dest / INDEX).write_bytes(data)
@@ -225,8 +378,10 @@ class Handler(BaseHTTPRequestHandler):
             path = self.server.routes.get(self.path)
             if path is None:
                 return self.reply(404)
-            if self.path == "/" + INDEX and self.headers.get(LOCALIZATIONS_HEADER) != "1":
-                path = path.with_name("legacy.json")
+            if self.path == "/" + INDEX and self.headers.get(SCENES_HEADER) != "2":
+                localized = self.headers.get(LOCALIZATIONS_HEADER) == "1"
+                variant = "localized.json" if localized else "legacy.json"
+                path = path.with_name("inline.json" if self.headers.get(SCENES_HEADER) == "1" else variant)
             stream = path.open("rb")
         with stream:
             mime = {".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg"}
@@ -318,7 +473,7 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("--name")
     parser.add_argument("--legacy-index", action="store_true",
-                        help="Omit preview translations for static hosting with older clients")
+                        help="Omit Scenes, boxes and preview translations for older clients")
     parser.add_argument("--app-version", default=preview.DEFAULT_APP_VERSION,
                         help="Check compatibility with this Locus version (default %(default)s)")
     parser.add_argument("--bind", default="0.0.0.0")
@@ -344,8 +499,10 @@ def main():
                 build(folder, scan(folder), Path(tmp), name, app_version=args.app_version)
                 if args.legacy_index:
                     path = Path(tmp) / INDEX
-                    prepare_legacy_index(path)
-                    path.with_name("legacy.json").replace(path)
+                    index = json.loads(path.read_bytes())
+                    if "sceneAssets" in index:
+                        (Path(tmp) / index["sceneAssets"]["path"]).unlink()
+                    path.write_text(json.dumps(legacy_index(index), ensure_ascii=False), encoding="utf-8")
                 os.rename(tmp, dest)
             print("Static catalog (no authentication):", dest / INDEX)
         else:

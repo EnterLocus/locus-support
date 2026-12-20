@@ -1,4 +1,4 @@
-# Personal Room and View catalogs
+# Personal catalogs
 
 This is the **locus.external.v1** server contract. The companion tool can serve a
 directory today. Adding it to Places requires a client with External Catalog
@@ -32,7 +32,7 @@ the internet. To accept only local connections, add `--bind 127.0.0.1`.
 
 The server checks for changes every two seconds. While a file is incomplete
 or IDs conflict, the previous valid snapshot stays available. Hidden files,
-subfolders and unrelated files are ignored. Links are rejected. Allow disk
+unreferenced subfolders and unrelated files are ignored. Links are rejected. Allow disk
 space for a private snapshot of the library. Stop with Control-C.
 
 Restarting with the same folder retains access. State is kept under
@@ -52,10 +52,108 @@ Use a new output directory. Publish the generated `catalog.json` and
 authentication**. To limit access, protect both the index and every object
 on the server. Adding a fragment alone does not protect anything.
 
+## Scenes, series and blind boxes
+
+Place an optional `scenes.json` beside the Room and View archives. The server
+watches this file and the media it references. The same input works for static
+exports. Start with [this example](../examples/personal-catalog/scenes.json).
+
+```sh
+work=$(mktemp -d)
+python3 examples/locusplace/build_examples.py "$work/examples"
+mkdir "$work/Places"
+cp "$work/examples/room-only.locusplace" "$work/examples/view-only.locusplace" "$work/Places/"
+cp examples/personal-catalog/scenes.json "$work/Places/"
+python3 tools/locus_catalog.py "$work/Places" --name "Golden hour" --bind 127.0.0.1
+```
+
+Loopback is for testing on the host. To connect a Vision Pro, remove
+`--bind 127.0.0.1` on a trusted LAN. Select Golden hour in Places. Try the
+four-square button on the first box, then draw from the second box, which
+keeps its contents hidden. A minimal definition looks like this.
+
+```json
+{
+  "scenes": [
+    {"id": "sunrise", "title": "First light", "viewID": "destination.example-view",
+     "dayCycleMode": "fixed", "fixedHour": 6.5},
+    {"id": "sunset", "title": "Last light", "viewID": "destination.example-view",
+     "dayCycleMode": "fixed", "fixedHour": 18, "browseVisibility": "blindBoxOnly"}
+  ],
+  "boxes": [
+    {"id": "golden", "title": "Golden hour", "allowPreview": true,
+     "arrivals": [{"officialSceneID": "sunrise"}, {"officialSceneID": "sunset"}]}
+  ]
+}
+```
+
+- Use up to 128 Scenes. `viewID` and optional `roomID` identify content in
+  this source or built into Locus. Omit the Room for Room Portal. Set
+  `seatID` for a starting seat. A missing pairing stays out of the grid
+  and draw. Use `blindBoxOnly` to omit a Scene from normal browsing.
+- Use up to 64 boxes with up to 64 explicit arrivals each. The recipe field
+  `officialSceneID` refers to a Scene **in this catalog**. A direct arrival
+  can use `viewID` and optional `roomID`. Set `tier` to `surprise` for a rare
+  arrival. Use positive `weight` values to adjust relative frequency.
+- Set `allowPreview` to `true` on each box that should show the four-square
+  Browse Box button. False or omitted hides it even in developer mode.
+  The setting doesn't affect draws or protect the contents of the index.
+- A box may also use a `pool` of Room and View combinations from this source.
+  For example, `"pool": {"roomIDs": ["space.example-room"], "viewIDs": ["destination.example-view"]}`.
+  Omit either list to consider all eligible items of that kind in this source.
+  Each explicit list accepts 1–64 IDs. Only explicit arrivals can be previewed.
+- In `sceneSeries`, group Scenes by their IDs. In `series`, group Room or
+  View **package IDs** of the same kind. Each group has an `id`, `title` and
+  ordered `members` array. The first matching group claims a member. Use up to
+  32 Scene series and 64 Room or View series.
+- Favorites stay local to the user and are scoped to the catalog. Personal
+  Scenes don't have public likes or rankings. Omit `access` and purchase fields.
+
+### Scene media
+
+Put files under the library folder using the relative paths below. Replace
+`<hash>` with the lowercase SHA-256 of the file bytes. For a thumbnail, banner,
+light track or custom music file, supply a JSON object with `path`, `sha256`
+and integer `byteCount`. For example, run `shasum -a 256 cover.jpg` and
+`wc -c < cover.jpg` before naming and copying a cover.
+
+| Field | Path relative to the library folder |
+| --- | --- |
+| Scene `thumbnail` | `extensions/locus.places.scenes.v1/<sceneID>-<hash>.jpg` |
+| Scene series `banner` | `extensions/locus.places.scenes.v1/series-<seriesID>-<hash>.jpg` |
+| Room or View series `banner` | `extensions/locus.places.series.v1/<seriesID>-<hash>.jpg` |
+| `decorLights.track` | `extensions/locus.places.scenes.v1/<sceneID>-lights-<hash>.ldec` |
+| `overrides.roomMusicOverride.audio` with `mode` set to `custom` | `extensions/locus.places.scenes.v1/<sceneID>-music-<hash>.m4a` |
+| `droneShow.trackObjectPath` | `drone-shows/v1/<hash>.ldsh` |
+| `fireworks.soundtrack.objectPath` or `droneShow.soundtrack.objectPath` | `scene-audio/v1/<hash>.m4a` |
+
+Use the original Room ID in the light track header. A bundled light track
+uses `builtInTrackID` instead of `track`. Drone shows use `trackSHA256` and
+`trackByteCount` alongside `trackObjectPath`. Soundtracks use `sha256` and
+`byteCount` alongside `objectPath`. Never supply a local URL or a remote URL.
+Scene media also accepts the `locus.places.scenes.v2` directory. Room music
+can also use AAC, MP3, WAV or CAF. JPEG covers are limited to 2 MiB.
+
+The tool verifies sizes and hashes, then writes a single `sceneAssets` ZIP
+object containing the referenced files. The limits are 1,024 files, 16 MiB
+per file and 128 MiB total before packaging. The client downloads the ZIP
+when adding or refreshing the catalog and reuses unchanged media. Keep the
+last valid snapshot available until the new files are ready.
+
+### Client compatibility
+
+Clients request the full index with `X-Locus-Catalog-Scenes: 2`. Version
+`1` receives inline Scenes and boxes without pools, series or Scene media.
+Clients without this header receive the translated or legacy Room and View
+index. Static hosting serves the full export to everyone. Use a separate
+`--legacy-index` export for older clients.
+
 ## Wire format
 
-GET the index as UTF-8 JSON. Its only keys are `format` (the exact string
+GET the index as UTF-8 JSON. Its required keys are `format` (the exact string
 `locus.external.v1`), `name` (1–256 UTF-8 bytes), and `items` (up to 4,096).
+Optional arrays `scenes`, `boxes`, `sceneSeries` and `series` follow the format
+above. Optional `sceneAssets` is a file reference to `objects/<sha256>.zip`.
 The whole document must fit in 4 MiB. Use the export command to generate a
 working example with real digests.
 
@@ -106,8 +204,8 @@ static directory compatible with older clients. Both use identical archives.
 
 A file reference contains exactly `path`, `sha256` (64 lowercase hex digits)
 and `byteCount` (positive integer). Paths relative to the index directory
-must be `objects/<sha256>.locusplace`, `objects/<sha256>.png` or
-`objects/<sha256>.jpg`. Serve bytes without redirects or content encoding.
+must be `objects/<sha256>.locusplace`, `objects/<sha256>.png`,
+`objects/<sha256>.jpg` or `objects/<sha256>.zip` for Scene media. Serve bytes without redirects or content encoding.
 An index is a complete snapshot. All listed objects must be downloadable
 with the same access. Do not include purchase fields or custom endpoints.
 
