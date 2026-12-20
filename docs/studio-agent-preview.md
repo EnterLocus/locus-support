@@ -1,6 +1,6 @@
 # Checking a local preview with Locus Studio
 
-Use the Studio tools for local Room, View and Scene delivery when available. In Guide → Agent Setup choose the agent client. The bundled CLI exposes the same operations. These tools require Studio 1.2 or later. Check the installed tool list first. Older builds without these tools can still use the repository verifier and manual Studio review.
+Use the Studio tools for local Room, View and Scene delivery when available. In Guide → Agent Setup choose the agent client. The bundled CLI exposes the same operations. Basic preview tools require Studio 1.2 or later. Timeline sampling and camera replay require Studio 1.3 or later. Check the installed tool list first. Older builds without these tools can still use the repository verifier and manual Studio review.
 
 At the start of a local preview task, before choosing a destination, and again on “continue”, call `get_workspace` proactively. Check `studioRunning`, `dropFolder`, `watchedRoots` and sharing. Respect an explicit workspace or opt-out. Resolve a mismatch before writing. Never guess a second directory. For an existing review, read all open feedback for your assignment **before editing**. If the assignment is ambiguous, clarify it first.
 
@@ -12,6 +12,13 @@ On builds whose `load_revision` schema includes `drops`, pass a map of top-level
 
 ```json
 {"sceneID":"scene.dusk","drops":{"dusk.locusplace":"<scene revision>","loft.locusplace":"<room revision>","bay.locusplace":"<view revision>"}}
+```
+
+In Studio 1.3, clients that misquote filename keys can pass `dropList` instead
+of `drops`. Use one format per call. For a single Room, pass its ID and the validated file as shown below.
+
+```json
+{"roomID":"space.loft","dropList":[{"path":"loft.locusplace","revision":"<room revision>"}]}
 ```
 
 For a Room use `roomID`. For a View use `viewID` with `isRoomVisible: false`. Check the active IDs and `feedbackTargetID` against the assignment. Scoped sessions reject `report_progress` and `replay_feedback` for other targets. Repeat the map on every reload. Revalidate changed inputs before retrying. Omitting `drops` preserves full-folder discovery. A fresh `get_scene` starts that discovery too, so call the scoped `load_revision` first.
@@ -36,12 +43,100 @@ Use one MCP session across loads, captures and recording. With the CLI run `/usr
 
 ## Inspect the actual rendering
 
-- In the same session, call `load_revision` with explicit IDs and the verified inputs. Match each active entry in the returned `revisions` to the validated fingerprint. If your tools lack `drops`, use a private preview folder. Discover IDs with `get_scene`, then pass the exact Studio IDs and their `revisions` map to `load_revision`. Stop on ambiguity or a mismatch. An already open scene can be stale.
-- Use `select_seat`, `set_camera` and `set_environment` to inspect the intended framing, lighting and relevant alternate states. Use `capture_viewport` and actually inspect the PNG. Compare horizons, scale, occlusion, seams, exposure, material response and contact with the floor against the brief. For a correction, use `capture_comparison` before changing the source and after loading its verified replacement.
-- For moving elements use `start_recording`, exercise the relevant state, then `stop_recording` in the same session. Review the silent MP4 or sample frames over time for jumps, flicker, clipping and motion timing. Fix the source, rebuild and recheck as needed. A successful capture alone tells you nothing about visual quality.
-- Report the revision, checks performed, observations and remaining risks. Studio uses the shared rendering code. Stereo scale, tracking, device performance, comfort and audio still need appropriate separate checks.
+- In the same session, call `load_revision` with explicit IDs and the verified inputs. Use the returned active IDs to look up each local package in `revisions` and match its validated fingerprint. For example, a Scene archive can have a scoped `scene.sceneID` such as `preview.<slot>.scene.dusk`. Read `revisions[scene.sceneID]` and use the canonical `feedbackTargetID` (`scene.dusk`) for notes. If your tools lack `drops`, use a private preview folder. Discover IDs with `get_scene`, then pass the exact Studio IDs and their `revisions` map to `load_revision`. Stop on ambiguity or a mismatch. An already open scene can be stale.
+- Use `select_seat`, `set_camera` and `set_environment` to inspect the intended framing and alternate states. Open the actual `capture_viewport` PNGs and compare them with the brief.
 
-## Watching a preview in Studio 1.2
+## Review the work as it changes
+
+One agent can run the entire loop. Start with the brief, a reference when useful
+and a short list of things the creator should see from the intended position.
+For an edit, focus on the change, past failures and nearby states.
+
+1. **Check the first usable layout.** Look from the starting seat, a reverse or
+   offset angle and a close view of a join. Check proportions, sightlines, floor
+   contact, panorama seams and the horizon. Keep experiments in a private
+   workspace. A CLI batch can use `--root` with a Studio-readable directory
+   outside watched folders.
+2. **Check materials and light before an expensive bake.** Pair the intended
+   Room and View. Toggle the relevant lights or time of day. After loading,
+   repeat a suspicious frame once assets settle. Inspect each PNG at a useful
+   scale. Use `inspect_point` to locate a suspect surface when helpful.
+3. **Save a baseline.** Record the validated revision, seat, camera position,
+   yaw, pitch, vertical field of view, aspect, environment and any held time.
+   Select the seat before setting the camera. To restore a returned camera
+   with `set_camera`, copy only `worldPosition`, `yawDegrees`, `pitchDegrees`
+   and `fovDegrees`. Omit the output field `mode`. Call `capture_comparison` with
+   `{"phase":"before"}` in the session you will keep for the next export.
+4. **Critique the images.** Rank reproducible defects by impact. Then look for
+   what still feels artificial, such as repeated textures, uniformly sharp
+   edges or inconsistent shadows. Separate preferences from defects. Connect
+   each proposed change to an image, location and visible improvement.
+5. **Fix and compare.** Keep the last good source and package. Edit the source,
+   rebuild, validate and reload the new revision. Reapply the controls you want
+   to hold fixed. `capture_comparison` with `{"phase":"after"}` restores the
+   seat, camera and, in 1.3, a held baseline time. It keeps the new lighting.
+   Inspect both images and an adjacent angle. Repeat the same motion inputs.
+   Keep changes that improve the brief without introducing regressions.
+
+Stop when the brief is met, another pass brings no useful gain or the agreed
+budget is reached. Report the revision, comparisons, fixes, remaining issues
+and any checks you could not perform. Keep Studio review separate from headset
+checks for stereo scale, tracking, device performance, comfort and audio.
+
+### Optional second opinion
+
+The author can start a **fresh subagent** with the same model or use another
+image-capable reviewer when available and permitted. No second model, provider
+account or external upload is required. For a solo review, revisit the frames
+against the brief before deciding what to change.
+
+Give a reviewer the brief, intended changes, permitted references and matching
+frames without the author's verdict. Ask for the highest-impact visible issue,
+its location and a way to verify a fix. A reviewer with Studio access can use
+a separate MCP connection or CLI batch, load the same validated drops and
+capture an extra angle. Keep it read-only apart from its own camera, environment
+and captures. The author reproduces findings and verifies fixes. Keep model
+comments separate from creator feedback. Respect sharing and cost limits.
+
+## Repeatable motion in Studio 1.3
+
+Check the installed tools first. In the same CLI batch, after loading the
+revision and choosing a seat and lighting, send the lines below. With MCP,
+call each named tool with the remaining fields as its arguments. Adapt the
+24-second example to the actual loop period and use safe positions for the seat.
+
+```jsonl
+{"tool":"set_simulation_time","seconds":0}
+{"tool":"step_frames","frames":72,"fps":24}
+{"tool":"capture_viewport"}
+{"tool":"capture_sequence","times":[0,3,24,0]}
+{"tool":"replay_camera_path","fps":24,"stride":12,"keyframes":[{"frame":0,"worldPosition":[-0.7,1.4,0],"yawDegrees":12,"pitchDegrees":6,"fovDegrees":49},{"frame":72,"worldPosition":[0.7,1.4,0],"yawDegrees":-12,"pitchDegrees":6,"fovDegrees":49}]}
+{"tool":"set_simulation_time","resume":true}
+```
+
+- Seek before stepping. A signed step advances or rewinds the held clock by
+  `frames / fps`. The example lands at three seconds. Solar hour is separate.
+- `capture_sequence` samples absolute times at one pose. Open the local
+  `samples[].pngPath` images. Look for a real change at three seconds and a
+  match at the loop boundary and on returning to zero. For small lights,
+  inspect a crop. Check the intended surface for motion, ruling out loading,
+  exposure changes or camera drift.
+- `replay_camera_path` uses increasing absolute frame numbers and complete
+  poses. The example captures seven frames including the end. Compare returned
+  cameras, `simulationSeconds` and images across revisions. Both sampling tools
+  return up to 64 frames per request and leave the last sample held.
+  Reloading starts live. Reapply any required pose and time.
+- The clock controls Decor Lights, texture flow and effects using shared elapsed
+  time. Allow cloud refinement and GPU feedback to settle. Video, particles,
+  audio and show playback may run on other clocks.
+- Resume live time and restore the starting pose before `start_recording`.
+  Exercise the change, call `stop_recording` in the same session and watch
+  the silent MP4 at normal speed for cadence, flicker and clipping. Stop
+  recording before sampling. If replay tools are absent, repeat poses manually.
+  If recording fails, use available stills or sequences for visual checks
+  and flag real-time playback as unverified.
+
+## Watching a preview in Studio
 
 Keep the same connection alive through inspection and reload. On a logged-in Mac the creator can choose **Viewport → Follow Agent** after the renderer starts, switch sessions or return to **My Workspace**. The main camera stays independent. Following is optional and read-only. Do not bring Studio to the front or take over user input. A last frame is not evidence of a current render. A closed main window still requires a graphical desktop for rendering.
 

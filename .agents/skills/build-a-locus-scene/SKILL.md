@@ -7,15 +7,25 @@ description: Plan, compose, validate, preview, and package Locus Scenes (in `.lo
 
 ## Local Studio review
 
-For local delivery, check for Studio MCP or the bundled CLI before choosing a
-destination. Call `get_workspace` and use its confirmed `dropFolder`. Keep one
-connection per work, use unique IDs and stable names, and leave sibling files
-alone. Follow [Studio checks](https://github.com/EnterLocus/locus-support/blob/main/docs/studio-agent-preview.md)
-(the project copy is in `docs/studio-agent-preview.md`).
-Require `validate_drop` to pass. Confirm `submit_update` is ready for the same
-revision before claiming pickup. Pass `drops` with only the validated target and
-required dependencies to `load_revision`. Inspect real `capture_viewport` images
-and record moving elements. Respect opt-outs and leave Share under user control.
+For local previews, check Studio MCP or its bundled CLI and call `get_workspace`
+before choosing a destination. Respect opt-outs. Use one connection per task,
+unique IDs and stable filenames in the confirmed `dropFolder`. Leave other
+drops and Share settings alone. See [Studio checks and runnable examples](https://github.com/EnterLocus/locus-support/blob/main/docs/studio-agent-preview.md).
+
+- Review the first usable export and each meaningful revision against the brief.
+  Require `validate_drop` to return `valid`. Call `load_revision` with explicit
+  IDs and only the validated target and dependencies in `drops` or `dropList`.
+  Verify revisions and `feedbackTargetID`. Open the `capture_viewport` images.
+  Compare the starting seat with the base Room and View. Check overrides, transitions and the return to defaults on exit.
+- For motion in Studio 1.3+, use `set_simulation_time` then `step_frames`,
+  `capture_sequence` or `replay_camera_path`. Compare changed and repeated
+  phases. Resume live time and inspect a real recording for cadence. If a tool
+  is missing, repeat poses manually and report what remains unverified.
+- One agent can complete the review. Optionally ask a fresh read-only subagent
+  or another visual reviewer to assess the brief and frames independently.
+  Reproduce findings, fix the editable source, revalidate and reload. Use
+  `capture_comparison` before and after with matching settings. Recheck nearby
+  states. For live delivery confirm `submit_update` is ready for the same revision.
 
 On “continue” or “继续”, check `get_feedback` for the assigned `targetID` with
 `status=open` **before editing**. Read every note and attachment, replay the
