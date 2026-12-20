@@ -55,7 +55,7 @@ def object_info(path, digest):
     return dict(path="objects/" + path.name, sha256=digest, byteCount=path.stat().st_size)
 
 
-def archive_item(source, objects):
+def archive_item(source, objects, app_version=preview.DEFAULT_APP_VERSION):
     # Serve only validated, immutable copies. A file may change during a large copy.
     candidate = objects / "copy.locusplace"
     with os.fdopen(os.open(source, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as src:
@@ -71,7 +71,7 @@ def archive_item(source, objects):
                 if remaining < 0:
                     raise ValueError("Archive grew beyond the size limit")
                 dst.write(chunk)
-    validate_locusplace.validate(candidate, preview.DEFAULT_APP_VERSION)
+    validate_locusplace.validate(candidate, app_version)
     with zipfile.ZipFile(candidate) as archive:
         manifest = json.loads(archive.read("locusplace.json"))
     contents = manifest["contents"]
@@ -95,7 +95,7 @@ def archive_item(source, objects):
     return item
 
 
-def build(folder, files, dest, name, previous=None):
+def build(folder, files, dest, name, previous=None, app_version=preview.DEFAULT_APP_VERSION):
     objects = dest / "objects"
     objects.mkdir()
     items, seen, cache = [], {}, {}
@@ -109,7 +109,7 @@ def build(folder, files, dest, name, previous=None):
                         if not (dest / relative).exists():
                             os.link(previous[0] / relative, dest / relative)
             else:
-                item = archive_item(source, objects)
+                item = archive_item(source, objects, app_version)
         except (ValueError, KeyError, OSError, TypeError, RuntimeError, zipfile.BadZipFile) as exc:
             raise ValueError(f"{source.name}: {exc}") from exc
         for field in ("packageID", "contentID"):
@@ -212,14 +212,14 @@ class Server(ThreadingHTTPServer):
         conn.settimeout(30)
         return conn, address
 
-    def refresh(self, folder, name):
+    def refresh(self, folder, name, app_version):
         files = scan(folder)
         if self.previous and files == self.files:
             return
         new = tempfile.TemporaryDirectory(dir=self.cache)
         try:
             root = Path(new.name)
-            records = build(folder, files, root, name, self.previous)
+            records = build(folder, files, root, name, self.previous, app_version)
             routes = {"/" + INDEX: root / INDEX}
             for path in (root / "objects").iterdir():
                 routes["/objects/" + path.name] = path
@@ -242,7 +242,7 @@ def serve(args, folder, name):
     with tempfile.TemporaryDirectory() as cache, Server((args.bind, args.port), Handler) as server:
         server.auth, server.lock, server.cache = auth, threading.Lock(), cache
         server.previous = server.snapshot = None
-        server.refresh(folder, name)
+        server.refresh(folder, name, args.app_version)
         port = server.server_port
         host = preview.default_local_hostname() if args.bind == "0.0.0.0" else args.bind
         link = f"http://{host}:{port}/{INDEX}"
@@ -270,7 +270,7 @@ def serve(args, folder, name):
                 if not thread.is_alive():
                     raise RuntimeError("Server stopped")
                 try:
-                    server.refresh(folder, name)
+                    server.refresh(folder, name, args.app_version)
                     last_error = None
                 except (ValueError, OSError) as exc:
                     if str(exc) != last_error:
@@ -287,6 +287,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--name")
+    parser.add_argument("--app-version", default=preview.DEFAULT_APP_VERSION,
+                        help="Check compatibility with this Locus version (default %(default)s)")
     parser.add_argument("--bind", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8080)
     modes = parser.add_mutually_exclusive_group()
@@ -299,12 +301,13 @@ def main():
     if not folder.is_dir() or not valid_label(name, 256):
         parser.error("Expected a directory and a name of at most 256 UTF-8 bytes")
     try:
+        validate_locusplace.parse_version(args.app_version, "app version")
         if args.export:
             dest = args.export.absolute()
             if dest.exists() or dest.is_symlink():
                 parser.error("Choose a new export directory")
             with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
-                build(folder, scan(folder), Path(tmp), name)
+                build(folder, scan(folder), Path(tmp), name, app_version=args.app_version)
                 os.rename(tmp, dest)
             print("Static catalog (no authentication):", dest / INDEX)
         else:

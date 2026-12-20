@@ -108,6 +108,18 @@ class PersonalCatalogTests(unittest.TestCase):
             time.sleep(0.2)
         self.fail("No refresh")
 
+    def test_target_app_version_for_export_and_serve(self):
+        dest = self.home / "export"
+        for version in ("invalid", "0.9.0"):
+            result = subprocess.run(self.command + ["--app-version", version, "--export", dest],
+                                    capture_output=True, text=True, env=self.env)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(dest.exists())
+        token = self.launch("--app-version", "2.0.2")
+        index = json.loads(self.request(token=token))
+        self.assertEqual(len(index["items"]), 2)
+        self.assertTrue(all(item["minimumAppVersion"] != "2.0.2" for item in index["items"]))
+
     def test_static_export_and_invalid_sources(self):
         dest = self.home / "export"
         command = self.command + ["--export", dest]
