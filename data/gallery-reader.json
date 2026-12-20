@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
-  "appVersion": "2.0.0",
+  "appVersion": "2.0.1",
   "minimumOSVersion": "27.0.0",
-  "readerSource": "visionos-v2.0.0-build-3",
+  "readerSource": "visionos-v2.0.1-build-5",
   "capabilities": [
     "locus.view.media.v1",
     "locus.view.media.day-night.v1",

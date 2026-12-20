@@ -628,48 +628,48 @@
       "fixedHour": 6.5,
       "access": "free",
       "image": {
-        "url": "https://media.enterlocus.net/gallery/scene-39fdde59f954b02b290f6a15f8730a05a2c0387667f1a331c7aca6537b5441fb.jpg",
+        "url": "https://media.enterlocus.net/gallery/scene-5fc1e2fa5b0bf613d7f66ef8614cfedf885c5a8ded8f8c45d43b2c14c8eb1e16.jpg",
         "width": 1280,
         "height": 720,
-        "sha256": "39fdde59f954b02b290f6a15f8730a05a2c0387667f1a331c7aca6537b5441fb"
+        "sha256": "5fc1e2fa5b0bf613d7f66ef8614cfedf885c5a8ded8f8c45d43b2c14c8eb1e16"
       },
       "localizations": {
-        "zh-Hans": {
-          "title": "圣诞日出",
-          "description": "金色冬日朝阳从开阔的阿尔卑斯雪岭升起，暖色晨光洒进圣诞木屋客厅。"
-        },
-        "zh-Hant": {
-          "title": "聖誕日出",
-          "description": "金色冬日朝陽從開闊的阿爾卑斯雪嶺升起，暖色晨光灑進聖誕木屋客廳。"
-        },
-        "ja": {
-          "title": "クリスマス・日の出",
-          "description": "広大な雪のアルプス尾根から昇る金色の朝日が、クリスマスの山小屋を暖かく包みます。"
-        },
-        "ko": {
-          "title": "크리스마스 일출",
-          "description": "탁 트인 설봉 능선 너머로 떠오르는 황금빛 아침 해가 오두막을 따뜻하게 물들입니다."
-        },
         "de": {
-          "title": "Weihnachten · Morgenrot",
-          "description": "Goldene Wintersonne steigt über dem weiten verschneiten Alpenkamm auf und flutet die Hütte mit Morgenlicht."
-        },
-        "fr": {
-          "title": "Noël · Lever du soleil",
-          "description": "Un soleil d’hiver doré se lève sur la vaste crête alpine enneigée et réchauffe le chalet."
+          "description": "Goldene Wintersonne steigt über dem weiten verschneiten Alpenkamm auf und flutet die Hütte mit Morgenlicht.",
+          "title": "Weihnachten · Morgenrot"
         },
         "es": {
-          "title": "Navidad · Amanecer",
-          "description": "Un sol invernal dorado asoma sobre la amplia cresta alpina nevada e inunda la cabaña de luz cálida."
+          "description": "Un sol invernal dorado asoma sobre la amplia cresta alpina nevada e inunda la cabaña de luz cálida.",
+          "title": "Navidad · Amanecer"
+        },
+        "fr": {
+          "description": "Un soleil d’hiver doré se lève sur la vaste crête alpine enneigée et réchauffe le chalet.",
+          "title": "Noël · Lever du soleil"
+        },
+        "ja": {
+          "description": "広大な雪のアルプス尾根から昇る金色の朝日が、クリスマスの山小屋を暖かく包みます。",
+          "title": "クリスマス・日の出"
+        },
+        "ko": {
+          "description": "탁 트인 설봉 능선 너머로 떠오르는 황금빛 아침 해가 오두막을 따뜻하게 물들입니다.",
+          "title": "크리스마스 일출"
+        },
+        "zh-Hans": {
+          "description": "金色冬日朝阳从开阔的阿尔卑斯雪岭升起，暖色晨光洒进圣诞木屋客厅。",
+          "title": "圣诞日出"
+        },
+        "zh-Hant": {
+          "description": "金色冬日朝陽從開闊的阿爾卑斯雪嶺升起，暖色晨光灑進聖誕木屋客廳。",
+          "title": "聖誕日出"
         }
       },
       "download": {
-        "fileName": "scene.example-christmas-snowy-valley-sunrise-1.0.0.locusplace",
-        "url": "https://media.enterlocus.net/examples/scene.example-christmas-snowy-valley-sunrise/scene.example-christmas-snowy-valley-sunrise-1.0.0.locusplace",
-        "byteCount": 324862,
-        "sha256": "f02b8a84d79dffb393e5d7b7c4a65a8bbb1452fd1c0e1ab9eb20d8775e7d2cc6",
+        "fileName": "scene.example-christmas-snowy-valley-sunrise-1.0.1.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-christmas-snowy-valley-sunrise/scene.example-christmas-snowy-valley-sunrise-1.0.1.locusplace",
+        "byteCount": 324363,
+        "sha256": "746fb94234d29d7510ecca9f241e9df417fc2ec31fd6cddef53c9c24bfa30bd1",
         "minimumAppVersion": "1.6.3",
-        "contentVersion": "1.0.0"
+        "contentVersion": "1.0.1"
       }
     },
     {
@@ -1067,6 +1067,368 @@
           "description": "立於聖誕木屋全景窗邊、亮燈的聖誕樹旁，欣賞絢爛的節日焰火從深邃的阿爾卑斯雪谷下升空，在星空雪峰之上層層綻放。",
           "title": "聖誕焰火"
         }
+      },
+      "download": {
+        "fileName": "scene.example-christmas-snowy-valley-fireworks-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-christmas-snowy-valley-fireworks/scene.example-christmas-snowy-valley-fireworks-1.0.0.locusplace",
+        "byteCount": 210025,
+        "sha256": "cc94bb444e498a9017f648047032671c4d4882b69bf79ea07f896d8e02f5cdc3",
+        "minimumAppVersion": "2.0.1",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.eclipse-at-sea",
+      "slug": "eclipse-at-sea",
+      "exampleID": "scene.example-eclipse-at-sea",
+      "title": "Eclipse at Sea",
+      "description": "Settle into the balcony lounger as the Sun slips behind the Moon and a band of pink light lingers on the horizon.",
+      "roomID": "space.coastal-pergola-patio",
+      "viewID": "destination.sunlit-bay",
+      "roomTitle": "Limestone Pergola",
+      "viewTitle": "Crescent Shore",
+      "seatID": "seat.lower-balcony-lounger",
+      "dayCycleMode": "fixed",
+      "fixedHour": 12,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-cf074664824a798e2d7bb2a374b1b98bfb626c65614a497319bbcb4433d9e139.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "cf074664824a798e2d7bb2a374b1b98bfb626c65614a497319bbcb4433d9e139"
+      },
+      "localizations": {
+        "de": {
+          "description": "Von der Balkonliege aus siehst du die Sonne hinter dem Mond verschwinden. Am Horizont bleibt ein rosa Lichtstreifen.",
+          "title": "Finsternis am Meer"
+        },
+        "es": {
+          "description": "Desde la tumbona del balcón, observa cómo la Luna cubre el Sol. En el horizonte queda una franja de luz rosa.",
+          "title": "Eclipse en el mar"
+        },
+        "fr": {
+          "description": "Sur la chaise longue du balcon, regardez la Lune masquer le Soleil. Un ruban rose persiste à l’horizon.",
+          "title": "Éclipse en bord de mer"
+        },
+        "ja": {
+          "description": "バルコニーの寝椅子から眺める日食。太陽が月に隠れても、水平線には淡い桃色の光が残ります。",
+          "title": "海辺の日食"
+        },
+        "ko": {
+          "description": "발코니 긴 의자에 기대어 달이 해를 가린 뒤에도 수평선에 남은 분홍빛을 바라보세요.",
+          "title": "바다 위의 일식"
+        },
+        "zh-Hans": {
+          "description": "倚在露台躺椅上，月亮渐渐遮住太阳，海平线还留着一抹粉霞。",
+          "title": "海上日蚀"
+        },
+        "zh-Hant": {
+          "description": "倚在露臺躺椅上，月亮漸漸遮住太陽，海平線還留著一抹粉霞。",
+          "title": "海上日蝕"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-eclipse-at-sea-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-eclipse-at-sea/scene.example-eclipse-at-sea-1.0.0.locusplace",
+        "byteCount": 154103,
+        "sha256": "23d2a195af5e5f57ab882de45bab12dd87e8d4a7a094dce49c39c96f86d753bd",
+        "minimumAppVersion": "2.0.1",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.crimson-campfire",
+      "slug": "crimson-campfire",
+      "exampleID": "scene.example-crimson-campfire",
+      "title": "Crimson Campfire",
+      "description": "Beside the tent, the glow of the campfire finds an echo in the red Moon above the pines.",
+      "roomID": "space.starlight-campsite",
+      "viewID": "destination.starlight-pine-canyon",
+      "roomTitle": "Starlight Camp",
+      "viewTitle": "Starlight Pine Canyon",
+      "seatID": "seat.camp-desk",
+      "dayCycleMode": "fixed",
+      "fixedHour": 0,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-5d0eee6ddee5001bc953e21083a0def222aa7e5278e7567b7e140cd0d8ee54bf.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "5d0eee6ddee5001bc953e21083a0def222aa7e5278e7567b7e140cd0d8ee54bf"
+      },
+      "localizations": {
+        "de": {
+          "description": "Neben dem Zelt flackert das Lagerfeuer. Über den Kiefern nimmt der Mond sein warmes Rot an.",
+          "title": "Lagerfeuer und roter Mond"
+        },
+        "es": {
+          "description": "Junto a la tienda, el resplandor de la hoguera hace juego con la Luna roja sobre los pinos.",
+          "title": "Hoguera y luna roja"
+        },
+        "fr": {
+          "description": "Près de la tente, les flammes du feu de camp font écho aux tons rouges de la Lune au-dessus des pins.",
+          "title": "Feu de camp et lune rouge"
+        },
+        "ja": {
+          "description": "テントのそばで揺れる炎に呼応するように、松林の上の月が赤く染まります。",
+          "title": "焚き火と赤い月"
+        },
+        "ko": {
+          "description": "텐트 옆 모닥불이 데크를 밝히고 솔숲 위로 달이 붉게 물듭니다.",
+          "title": "모닥불과 붉은 달"
+        },
+        "zh-Hans": {
+          "description": "帐篷边的篝火映亮木台，松林上方的月亮也泛起红光。",
+          "title": "赤月营火"
+        },
+        "zh-Hant": {
+          "description": "帳篷邊的營火映亮木臺，松林上方的月亮也泛起紅光。",
+          "title": "赤月營火"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-crimson-campfire-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-crimson-campfire/scene.example-crimson-campfire-1.0.0.locusplace",
+        "byteCount": 245811,
+        "sha256": "fe8a34bd9c84f244b71ca2671aaf3d4ab76e3bc1076d3b38d53796a4e3eb9f97",
+        "minimumAppVersion": "2.0.1",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.totality-above-the-clouds",
+      "slug": "totality-above-the-clouds",
+      "exampleID": "scene.example-totality-above-the-clouds",
+      "title": "Totality Above the Clouds",
+      "description": "From the Jade Court Lounge, watch a silver corona emerge above the sea of clouds.",
+      "roomID": "space.cloud-promenade-terrace",
+      "viewID": "destination.celestial-cloud-sea",
+      "roomTitle": "Cloud Promenade Terrace",
+      "viewTitle": "Celestial Cloud Sea",
+      "seatID": "seat.jade-court-lounge",
+      "dayCycleMode": "fixed",
+      "fixedHour": 12,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-81630532b75443b9aee89ca24c93c3d3396cc9b8bf5bcc103b2906d921682c6c.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "81630532b75443b9aee89ca24c93c3d3396cc9b8bf5bcc103b2906d921682c6c"
+      },
+      "localizations": {
+        "de": {
+          "description": "Von der Lounge am Jadehof aus siehst du die silberne Korona über dem Wolkenmeer aufleuchten.",
+          "title": "Totalität über den Wolken"
+        },
+        "es": {
+          "description": "Desde el patio de jade, observa cómo aparece la corona plateada sobre el mar de nubes.",
+          "title": "Eclipse sobre las nubes"
+        },
+        "fr": {
+          "description": "Depuis le salon de la cour de jade, admirez la couronne argentée qui se dessine au-dessus de la mer de nuages.",
+          "title": "Éclipse au-dessus des nuages"
+        },
+        "ja": {
+          "description": "白玉枯山水ラウンジから、雲海の上に銀色のコロナが浮かび上がるのを眺めます。",
+          "title": "雲上の皆既日食"
+        },
+        "ko": {
+          "description": "백옥 정원 라운지에서 구름 바다 위로 떠오르는 은빛 코로나를 감상하세요.",
+          "title": "구름 위의 개기일식"
+        },
+        "zh-Hans": {
+          "description": "坐在玉庭雅座上，看银白的日冕在云海上方浮现。",
+          "title": "云巅日蚀"
+        },
+        "zh-Hant": {
+          "description": "坐在玉庭雅座上，看銀白的日冕在雲海上方浮現。",
+          "title": "雲巔日蝕"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-totality-above-the-clouds-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-totality-above-the-clouds/scene.example-totality-above-the-clouds-1.0.0.locusplace",
+        "byteCount": 91062,
+        "sha256": "11c1c57a4f8bcbc4972617c250d1818d6450976d43beac2f7828a5401c85c90b",
+        "minimumAppVersion": "2.0.1",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.alpine-totality",
+      "slug": "alpine-totality",
+      "exampleID": "scene.example-alpine-totality",
+      "title": "Alpine Totality",
+      "description": "Soak in the open-air hot spring as the last sliver of sunlight fades above the snowy peaks.",
+      "roomID": "space.open-air-onsen",
+      "viewID": "destination.snowy-alpine-ridge",
+      "roomTitle": "Hinoki Onsen",
+      "viewTitle": "Snowy Alpine Ridge",
+      "seatID": "seat.thermal-soak",
+      "dayCycleMode": "fixed",
+      "fixedHour": 12,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-991b3351324b72166698960e0cb4ad0e675e426709ddd71357a455e7574f464c.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "991b3351324b72166698960e0cb4ad0e675e426709ddd71357a455e7574f464c"
+      },
+      "localizations": {
+        "de": {
+          "description": "In der heißen Quelle unter freiem Himmel siehst du die letzte schmale Sonnensichel über den verschneiten Gipfeln verschwinden.",
+          "title": "Totalität im Gebirge"
+        },
+        "es": {
+          "description": "Sumérgete en las aguas termales al aire libre mientras desaparece el último arco de Sol sobre las cumbres nevadas.",
+          "title": "Eclipse total en la montaña"
+        },
+        "fr": {
+          "description": "Plongez dans la source chaude en plein air tandis que le dernier croissant de Soleil s’efface au-dessus des sommets enneigés.",
+          "title": "Éclipse totale en montagne"
+        },
+        "ja": {
+          "description": "露天風呂につかりながら、雪の峰の上で細い太陽が消えていくのを眺めます。",
+          "title": "雪山の皆既日食"
+        },
+        "ko": {
+          "description": "노천탕에 몸을 담그고 눈 덮인 봉우리 위로 마지막 한 줄기 햇빛이 사라지는 모습을 바라보세요.",
+          "title": "설산의 개기일식"
+        },
+        "zh-Hans": {
+          "description": "浸在露天温泉里，看雪峰上的最后一弯日光渐渐隐去。",
+          "title": "雪山日蚀"
+        },
+        "zh-Hant": {
+          "description": "浸在露天溫泉裡，看雪峰上的最後一彎日光漸漸隱去。",
+          "title": "雪山日蝕"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-alpine-totality-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-alpine-totality/scene.example-alpine-totality-1.0.0.locusplace",
+        "byteCount": 215073,
+        "sha256": "36621318c341b529b4a4af6cde5fec290f1037bf3ddf94e30064c734e21964cf",
+        "minimumAppVersion": "2.0.1",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.blood-moon-tea",
+      "slug": "blood-moon-tea",
+      "exampleID": "scene.example-blood-moon-tea",
+      "title": "Blood Moon Tea",
+      "description": "Take a seat at the tea table as the Moon turns copper above the still lake.",
+      "roomID": "space.moon-viewing-tea-deck",
+      "viewID": "destination.silverpine-night-lake",
+      "roomTitle": "Moonlit Tea Deck",
+      "viewTitle": "Silverpine Night Lake",
+      "seatID": "seat.moon-tea-table",
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-39507e29dca91debd39e604e303e2f0b99fc7b388f846897d67c52b8e5250cc4.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "39507e29dca91debd39e604e303e2f0b99fc7b388f846897d67c52b8e5250cc4"
+      },
+      "localizations": {
+        "de": {
+          "description": "Nimm am Teetisch Platz und sieh zu, wie der Mond über dem stillen See kupferrot wird.",
+          "title": "Tee unterm Blutmond"
+        },
+        "es": {
+          "description": "Toma asiento a la mesa de té y observa cómo la Luna se tiñe de cobre sobre las aguas tranquilas del lago.",
+          "title": "Té bajo la luna de sangre"
+        },
+        "fr": {
+          "description": "À la table de thé, contemplez la Lune qui prend une teinte cuivrée au-dessus du lac paisible.",
+          "title": "Thé sous la lune de sang"
+        },
+        "ja": {
+          "description": "湖畔の茶席で、赤銅色に染まる月と静かな湖面に映る月影を眺めます。",
+          "title": "血月の茶席"
+        },
+        "ko": {
+          "description": "호숫가 찻상 앞에 앉아 잔잔한 수면 위로 달이 구릿빛으로 물드는 모습을 감상하세요.",
+          "title": "붉은 달 아래의 차 한 잔"
+        },
+        "zh-Hans": {
+          "description": "在湖畔茶桌前落座，看月亮渐渐染上铜红，倒映在静静的湖面上。",
+          "title": "血月茶席"
+        },
+        "zh-Hant": {
+          "description": "在湖畔茶桌前落座，看月亮漸漸染上銅紅，倒映在平靜的湖面上。",
+          "title": "血月茶席"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-blood-moon-tea-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-blood-moon-tea/scene.example-blood-moon-tea-1.0.0.locusplace",
+        "byteCount": 222405,
+        "sha256": "a16b869021801b05a6f6d6e5a765e402730b66b3e1a6b99a942b86bc31b038b3",
+        "minimumAppVersion": "2.0.1",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.ruby-moon-bay",
+      "slug": "ruby-moon-bay",
+      "exampleID": "scene.example-ruby-moon-bay",
+      "title": "Ruby Moon Bay",
+      "description": "Watch Earth’s shadow cross the Moon from a fireside seat overlooking the bay.",
+      "roomID": "space.sunken-firepit-lounge",
+      "viewID": "destination.moonlit-bay",
+      "roomTitle": "Sunken Firepit",
+      "viewTitle": "Moonlit Bay",
+      "seatID": "seat.firepit-south-west",
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-5cfedca8a30eb2a4d4b8870f6f13cbce89ee558de6c3c5a674728f93ca3316d5.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "5cfedca8a30eb2a4d4b8870f6f13cbce89ee558de6c3c5a674728f93ca3316d5"
+      },
+      "localizations": {
+        "de": {
+          "description": "Vom Platz am Feuer aus siehst du, wie der Erdschatten über den Mond über der Bucht wandert.",
+          "title": "Bucht des roten Mondes"
+        },
+        "es": {
+          "description": "Desde un asiento junto al fuego con vistas a la bahía, observa cómo la sombra de la Tierra cruza la Luna.",
+          "title": "Bahía de la luna rubí"
+        },
+        "fr": {
+          "description": "Au coin du feu, face à la baie, regardez l’ombre de la Terre glisser sur la Lune.",
+          "title": "Baie de la lune rubis"
+        },
+        "ja": {
+          "description": "火を囲むソファに腰掛けて、入り江の空で地球の影が月を横切る様子を眺めます。",
+          "title": "紅月の入り江"
+        },
+        "ko": {
+          "description": "만이 내려다보이는 화롯가에 앉아 지구의 그림자가 달을 가로지르는 모습을 지켜보세요.",
+          "title": "붉은 달이 뜬 만"
+        },
+        "zh-Hans": {
+          "description": "坐在下沉式火塘边，望向海湾上空，看地影缓缓掠过月面。",
+          "title": "红月海湾"
+        },
+        "zh-Hant": {
+          "description": "坐在下沉式火塘邊，望向海灣上空，看地影緩緩掠過月面。",
+          "title": "紅月海灣"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-ruby-moon-bay-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-ruby-moon-bay/scene.example-ruby-moon-bay-1.0.0.locusplace",
+        "byteCount": 151738,
+        "sha256": "ea19e3fc7d3be8b07a991be642b3366fc4ac6d87e8e4c582883fafb6dfdfcf40",
+        "minimumAppVersion": "2.0.1",
+        "contentVersion": "1.0.0"
       }
     },
     {
@@ -2996,6 +3358,54 @@
         "official.christmas-snowy-valley-sunrise",
         "official.christmas-snowy-valley"
       ]
+    },
+    {
+      "id": "eclipses",
+      "title": "Eclipses",
+      "description": "Watch the Sun disappear from a cloud terrace, a seaside balcony or a hot spring. After dark, follow a copper Moon from the lake to the bay.",
+      "cover": [
+        "official.eclipse-at-sea",
+        "official.crimson-campfire",
+        "official.totality-above-the-clouds"
+      ],
+      "members": [
+        "official.eclipse-at-sea",
+        "official.crimson-campfire",
+        "official.totality-above-the-clouds",
+        "official.alpine-totality",
+        "official.blood-moon-tea",
+        "official.ruby-moon-bay"
+      ],
+      "localizations": {
+        "de": {
+          "description": "Auf der Wolkenterrasse, am Meer oder in der heißen Quelle verschwindet die Sonne. Nachts färbt sich der Mond über See und Bucht kupferrot.",
+          "title": "Sonnen- und Mondfinsternisse"
+        },
+        "es": {
+          "description": "Contempla cómo se oculta el Sol desde las nubes, la costa o una fuente termal. De noche, del lago a la bahía, la Luna se tiñe de cobre.",
+          "title": "Eclipses"
+        },
+        "fr": {
+          "description": "Regardez le Soleil disparaître depuis les nuages, le bord de mer ou une source chaude. La nuit, du lac à la baie, la Lune se teinte de cuivre.",
+          "title": "Éclipses"
+        },
+        "ja": {
+          "description": "雲上のテラス、海辺のバルコニー、露天風呂で日食を。夜は湖畔や入り江で、赤銅色に染まる月を眺めましょう。",
+          "title": "日食と月食"
+        },
+        "ko": {
+          "description": "구름 위 테라스와 바닷가 발코니, 노천탕에서 해가 가려지는 순간을 만나세요. 밤에는 호숫가와 만에서 구릿빛으로 물드는 달을 감상하세요.",
+          "title": "일식과 월식"
+        },
+        "zh-Hans": {
+          "description": "在云台、海岸和温泉看白昼渐暗。入夜，从湖畔茶席到海湾火塘，看满月染上铜红。",
+          "title": "日月之蚀"
+        },
+        "zh-Hant": {
+          "description": "在雲臺、海岸和溫泉看白晝漸暗。入夜，從湖畔茶席到海灣火塘，看滿月染上銅紅。",
+          "title": "日月之蝕"
+        }
+      }
     },
     {
       "id": "cloud-palaces",
