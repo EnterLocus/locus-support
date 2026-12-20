@@ -47,8 +47,9 @@ Room fields. Use the [Studio workflow](.agents/skills/build-a-locus-scene/refere
 to copy the package to the watched Preview Drop Folder. For live pickup run
 `python3 tools/verify_mac_preview.py <watched-file> --app-version <target-version> --require-server`
 while sharing. For offline package discovery use `python3 tools/locus_preview.py --check <path>`.
-To serve a folder of complete Room and View archives, see the
-[personal catalog server guide](reference/personal-catalog.md).
+To host Rooms, Views, Scenes, series and your own blind boxes, follow the
+[personal catalog server guide](reference/personal-catalog.md) and try the
+[example with optional box previews](examples/personal-catalog/scenes.json).
 The older flat packer, validator, scaffolder, and downloadable Room examples
 remain intentionally available for simple compatibility archives; they cannot
 carry complete-package-only fields. The flat validator supports Room contracts

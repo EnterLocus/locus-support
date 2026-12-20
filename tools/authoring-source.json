@@ -24,7 +24,8 @@
     {
       "source": "scripts/locus_catalog.py",
       "target": "tools/locus_catalog.py",
-      "sourceSHA256": "cdd687155c5fd9bada1857bf913518d40167a65845b929ce4fe636c645241563"
+      "sourceSHA256": "bd14676effe86dc373f356ac48e20a3e97d443e82d28a7d6463d294bf16520fe",
+      "sourceCommit": "bd1ffe9527881913a7146838d1fd08141ac08ba9"
     },
     {
       "source": "scripts/verify_mac_preview.py",

@@ -1,5 +1,7 @@
 """Exercise the personal catalog as a user would, including the public CLI."""
 import hashlib
+import io
+import zipfile
 import runpy
 import http.client
 import json
@@ -54,10 +56,12 @@ class PersonalCatalogTests(unittest.TestCase):
             return url.fragment.split("=")[1]
         return None
 
-    def request(self, path="catalog.json", token=None, status=200, pin=None, localized=False):
+    def request(self, path="catalog.json", token=None, status=200, pin=None, localized=False, scenes=False):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
         try:
             headers = {"Authorization": "Bearer " + token} if token else {}
+            if scenes:
+                headers["X-Locus-Catalog-Scenes"] = str(int(scenes))
             if localized:
                 headers["X-Locus-Catalog-Localizations"] = "1"
             conn.request("POST" if pin else "GET", "/" + path,
@@ -67,6 +71,64 @@ class PersonalCatalogTests(unittest.TestCase):
             return response.read()
         finally:
             conn.close()
+
+    def test_scene_sidecar_and_capability_negotiation(self):
+        sidecar = self.folder / "scenes.json"
+        data = {"scenes": [{"id": "morning", "title": "Morning", "viewID": "destination.example-view"}],
+                "boxes": [{"id": "day", "title": "Day", "allowPreview": True,
+                           "arrivals": [{"officialSceneID": "morning"}]}]}
+        sidecar.write_text(json.dumps(data))
+        token = self.launch()
+        for localized in (True, False):
+            old = json.loads(self.request(token=token, localized=localized))
+            self.assertEqual(set(old), {"format", "name", "items"})
+        current = json.loads(self.request(token=token, scenes=True))
+        self.assertEqual(current["scenes"], data["scenes"])
+        self.assertEqual(current["boxes"], data["boxes"])
+        data["boxes"][0]["allowPreview"] = False
+        sidecar.write_text(json.dumps(data))
+        for _ in range(25):
+            if json.loads(self.request(token=token, scenes=True))["boxes"] == data["boxes"]:
+                break
+            time.sleep(0.2)
+        else:
+            self.fail("Sidecar-only change did not refresh")
+
+    def test_media_negotiation_and_integrity(self):
+        image = b"test wire bytes"
+        sha = hashlib.sha256(image).hexdigest()
+        path = "extensions/locus.places.scenes.v1/garden-" + sha + ".jpg"
+        source = self.folder / path
+        source.parent.mkdir(parents=True)
+        source.write_bytes(image)
+        data = dict(scenes=[dict(id="garden", viewID="destination.example-view",
+                                 thumbnail=dict(path=path, byteCount=len(image), sha256=sha))],
+                    sceneSeries=[dict(id="set", title="Set", members=["garden"])],
+                    boxes=[dict(id="mix", title="Mix", pool={"viewIDs": ["destination.example-view"]})])
+        (self.folder / "scenes.json").write_text(json.dumps(data))
+        token = self.launch()
+        old = json.loads(self.request(token=token, scenes=1))
+        self.assertNotIn("sceneAssets", old)
+        self.assertNotIn("thumbnail", old["scenes"][0])
+        self.assertEqual(old["boxes"], [])
+        rich = json.loads(self.request(token=token, scenes=2))
+        self.assertEqual(rich["sceneSeries"], data["sceneSeries"])
+        self.assertEqual(rich["boxes"], data["boxes"])
+        media = rich["sceneAssets"]
+        self.request(media["path"], status=401)
+        archive = self.request(media["path"], token)
+        self.assertEqual(hashlib.sha256(archive).hexdigest(), media["sha256"])
+        with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+            self.assertEqual(bundle.read(path), image)
+        legacy = self.home / "legacy"
+        subprocess.run(self.command + ["--export", legacy, "--legacy-index"], env=self.env,
+                       check=True, capture_output=True)
+        self.assertFalse(list((legacy / "objects").glob("*.zip")))
+        source.write_bytes(b"wrong")
+        failure = subprocess.run(self.command + ["--export", self.home / "bad"],
+                                 env=self.env, capture_output=True)
+        self.assertNotEqual(failure.returncode, 0)
+        self.assertFalse((self.home / "bad").exists())
 
     def test_access_pair_restart_rotate(self):
         token = self.launch()

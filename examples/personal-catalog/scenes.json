@@ -1,0 +1,65 @@
+{
+  "scenes": [
+    {
+      "id": "sunrise",
+      "title": "First light",
+      "viewID": "destination.example-view",
+      "dayCycleMode": "fixed",
+      "fixedHour": 6.5,
+      "roomID": "space.example-room"
+    },
+    {
+      "id": "afternoon",
+      "title": "Afternoon",
+      "viewID": "destination.example-view",
+      "dayCycleMode": "fixed",
+      "fixedHour": 16
+    },
+    {
+      "id": "sunset",
+      "title": "Last light",
+      "viewID": "destination.example-view",
+      "dayCycleMode": "fixed",
+      "fixedHour": 18,
+      "browseVisibility": "blindBoxOnly"
+    }
+  ],
+  "boxes": [
+    {
+      "id": "golden",
+      "title": "Golden hour",
+      "allowPreview": true,
+      "arrivals": [
+        {
+          "officialSceneID": "sunrise"
+        },
+        {
+          "officialSceneID": "sunset"
+        }
+      ]
+    },
+    {
+      "id": "secret",
+      "title": "Mystery hour",
+      "allowPreview": false,
+      "arrivals": [
+        {
+          "officialSceneID": "afternoon"
+        },
+        {
+          "officialSceneID": "sunset"
+        }
+      ]
+    }
+  ],
+  "sceneSeries": [
+    {
+      "id": "daylight",
+      "title": "Daylight",
+      "members": [
+        "sunrise",
+        "afternoon"
+      ]
+    }
+  ]
+}
