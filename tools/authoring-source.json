@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "c566dca96afe62c3f8ac8a8114270356787e80d4",
+  "sourceCommit": "832ed8ec448997c6829a9f1fa2cb657dc1fa279e",
   "files": [
     {
       "source": "scripts/pack_locusplace.py",
@@ -17,7 +17,14 @@
     {
       "source": "scripts/locus_preview.py",
       "target": "tools/locus_preview.py",
-      "sourceSHA256": "953942cb96e4173c64cd47583ff61158e0753ae42ad76fcb3dc487af63e70ede"
+      "sourceSHA256": "7dee95b955591320384104abb05194242d55b10d0b4529d707c49a1f7caf54c1",
+      "publicSHA256": "b42a94eecd95a95c3e95179dc66a93aec0f7d9238a3e25a3d10489cc2bae1ed2",
+      "adaptation": "Preserve public Preview behavior, add configurable Bonjour service type only"
+    },
+    {
+      "source": "scripts/locus_catalog.py",
+      "target": "tools/locus_catalog.py",
+      "sourceSHA256": "7d75948fe8a05d319563398fadd9ea4b4d6552748ee6311d75ef1ec850e8f713"
     },
     {
       "source": "scripts/verify_mac_preview.py",

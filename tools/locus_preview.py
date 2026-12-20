@@ -1162,6 +1162,7 @@ def default_local_hostname() -> str:
 
 class BonjourAdvertiser:
     """Publishes _locus-preview._tcp via macOS's built-in dns-sd."""
+    service_type = BONJOUR_SERVICE_TYPE
 
     def __init__(self, *, server_id: str, server_name: str, port: int) -> None:
         self._server_id = server_id
@@ -1178,7 +1179,7 @@ class BonjourAdvertiser:
             str(dns_sd),
             "-R",
             self._server_name,
-            BONJOUR_SERVICE_TYPE,
+            self.service_type,
             "local",
             str(self._port),
             f"v={PROTOCOL_VERSION}",
