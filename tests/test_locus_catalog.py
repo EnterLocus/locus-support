@@ -1,5 +1,6 @@
 """Exercise the personal catalog as a user would, including the public CLI."""
 import hashlib
+import runpy
 import http.client
 import json
 import os
@@ -53,10 +54,12 @@ class PersonalCatalogTests(unittest.TestCase):
             return url.fragment.split("=")[1]
         return None
 
-    def request(self, path="catalog.json", token=None, status=200, pin=None):
+    def request(self, path="catalog.json", token=None, status=200, pin=None, localized=False):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
         try:
             headers = {"Authorization": "Bearer " + token} if token else {}
+            if localized:
+                headers["X-Locus-Catalog-Localizations"] = "1"
             conn.request("POST" if pin else "GET", "/" + path,
                          body=json.dumps({"pin": pin}) if pin else None, headers=headers)
             response = conn.getresponse()
@@ -92,6 +95,34 @@ class PersonalCatalogTests(unittest.TestCase):
         self.request(token=token, status=401)
         self.request(token=paired, status=401)
         self.request(token=current)
+
+    def test_localized_archive_projection_and_legacy_clients(self):
+        examples = runpy.run_path(str(ROOT / "examples/locusplace/build_examples.py"))
+        payload = examples["destination_payload"]()
+        path = "catalog/destinations/destination.example-view/destination.json"
+        metadata = json.loads(payload[path])
+        translations = {"zh-Hans": {"title": "秋日", "caption": "山丘", "searchTerms": ["树林"]}}
+        metadata["localizations"] = translations
+        payload[path] = examples["json_bytes"](metadata)
+        source = self.folder / "view.locusplace"
+        source.unlink()
+        examples["build_archive"](source, package_id="place.example-view-only",
+                                  destination_ids=["destination.example-view"], space_ids=[],
+                                  experience_ids=[], payload=payload)
+        token = self.launch()
+        self.request(status=401, localized=True)
+        legacy = json.loads(self.request(token=token))
+        translated = json.loads(self.request(token=token, localized=True))
+        view = next(v for v in translated["items"] if v["kind"] == "view")
+        self.assertEqual(view["localizations"], translations)
+        self.assertEqual(self.request(view["archive"]["path"], token), source.read_bytes())
+        for flag, expected in [([], translated), (["--legacy-index"], legacy)]:
+            dest = self.home / ("legacy" if flag else "localized")
+            subprocess.run(self.command + flag + ["--export", dest], env=self.env,
+                           check=True, stdout=subprocess.DEVNULL)
+            self.assertEqual(json.loads((dest / "catalog.json").read_bytes()), expected)
+        del view["localizations"]
+        self.assertEqual(translated, legacy)
 
     def test_public_live_refresh(self):
         self.assertIsNone(self.launch("--public"))

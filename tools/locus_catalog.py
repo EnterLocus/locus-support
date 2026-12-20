@@ -24,6 +24,7 @@ import validate_locusplace
 
 FORMAT = "locus.external.v1"
 INDEX = "catalog.json"
+LOCALIZATIONS_HEADER = "X-Locus-Catalog-Localizations"
 MAX_ITEMS = 4096
 MAX_INDEX = 4 * 1024 * 1024
 MAX_THUMB = 8 * 1024 * 1024
@@ -53,6 +54,28 @@ def scan(folder):
 
 def object_info(path, digest):
     return dict(path="objects/" + path.name, sha256=digest, byteCount=path.stat().st_size)
+
+
+def add_preview_localizations(item, metadata):
+    # Project only display/search fields. Resource labels belong to the installed package.
+    translations = {}
+    for tag, fields in (metadata.get("localizations") or {}).items():
+        projected = {key: fields[key] for key in ("title", "caption", "libraryCaption", "searchTerms")
+                     if key in fields}
+        if projected:
+            translations[tag] = projected
+    if translations:
+        item["localizations"] = translations
+
+
+def legacy_index(index):
+    return {**index, "items": [{k: v for k, v in item.items() if k != "localizations"}
+                               for item in index["items"]]}
+
+
+def prepare_legacy_index(path):
+    index = json.loads(path.read_bytes())
+    path.with_name("legacy.json").write_text(json.dumps(legacy_index(index), ensure_ascii=False), encoding="utf-8")
 
 
 def archive_item(source, objects, app_version=preview.DEFAULT_APP_VERSION):
@@ -86,6 +109,10 @@ def archive_item(source, objects, app_version=preview.DEFAULT_APP_VERSION):
     candidate.replace(path)
     item = {k: manifest[k] for k in ("packageID", "contentVersion", "minimumAppVersion")}
     item.update(kind=kind, contentID=ids[0], title=title, archive=object_info(path, digest))
+    member = ("catalog/spaces/{}/space.json" if kind == "room"
+              else "catalog/destinations/{}/destination.json")
+    with zipfile.ZipFile(path) as archive:
+        add_preview_localizations(item, json.loads(archive.read(member.format(ids[0]))))
     if thumb and len(thumb) <= MAX_THUMB and thumb.startswith((b"\xff\xd8", b"\x89PNG")):
         digest = preview.sha256_bytes(thumb)
         path = objects / (digest + (".jpg" if thumb.startswith(b"\xff") else ".png"))
@@ -198,6 +225,8 @@ class Handler(BaseHTTPRequestHandler):
             path = self.server.routes.get(self.path)
             if path is None:
                 return self.reply(404)
+            if self.path == "/" + INDEX and self.headers.get(LOCALIZATIONS_HEADER) != "1":
+                path = path.with_name("legacy.json")
             stream = path.open("rb")
         with stream:
             mime = {".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg"}
@@ -220,6 +249,7 @@ class Server(ThreadingHTTPServer):
         try:
             root = Path(new.name)
             records = build(folder, files, root, name, self.previous, app_version)
+            prepare_legacy_index(root / INDEX)
             routes = {"/" + INDEX: root / INDEX}
             for path in (root / "objects").iterdir():
                 routes["/objects/" + path.name] = path
@@ -287,6 +317,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--name")
+    parser.add_argument("--legacy-index", action="store_true",
+                        help="Omit preview translations for static hosting with older clients")
     parser.add_argument("--app-version", default=preview.DEFAULT_APP_VERSION,
                         help="Check compatibility with this Locus version (default %(default)s)")
     parser.add_argument("--bind", default="0.0.0.0")
@@ -296,6 +328,8 @@ def main():
     modes.add_argument("--public", action="store_true", help="Disable authentication")
     modes.add_argument("--rotate-token", action="store_true", help="Revoke link and paired devices")
     args = parser.parse_args()
+    if args.legacy_index and not args.export:
+        parser.error("--legacy-index applies to --export only")
     folder = args.folder.resolve()
     name = (args.name or folder.name).strip()
     if not folder.is_dir() or not valid_label(name, 256):
@@ -308,6 +342,10 @@ def main():
                 parser.error("Choose a new export directory")
             with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
                 build(folder, scan(folder), Path(tmp), name, app_version=args.app_version)
+                if args.legacy_index:
+                    path = Path(tmp) / INDEX
+                    prepare_legacy_index(path)
+                    path.with_name("legacy.json").replace(path)
                 os.rename(tmp, dest)
             print("Static catalog (no authentication):", dest / INDEX)
         else:

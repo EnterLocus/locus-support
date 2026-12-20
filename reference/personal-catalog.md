@@ -59,17 +59,50 @@ GET the index as UTF-8 JSON. Its only keys are `format` (the exact string
 The whole document must fit in 4 MiB. Use the export command to generate a
 working example with real digests.
 
-Each item has the following fields. Only the thumbnail may be omitted.
+Each item has the following fields. The thumbnail and localizations are optional.
 
 | Key | Value |
 | --- | --- |
 | packageID | Original package identifier from locusplace.json |
 | contentID | Single space or destination ID, unique in this source |
 | kind | room or view |
-| title | Display title, up to 1,024 UTF-8 bytes |
+| title | Original display title, up to 1,024 UTF-8 bytes |
+| localizations | Language tags mapped to translated preview fields, as shown below |
 | contentVersion, minimumAppVersion | Three-part versions from locusplace.json |
 | archive | File reference for the unchanged .locusplace, up to 1 GiB |
 | thumbnail | File reference for a PNG or JPEG, up to 8 MiB |
+
+### Translated previews
+
+Author translations in the Room’s `space.json` or View’s `destination.json`.
+The tool copies the optional `title`, `caption`, `libraryCaption` and `searchTerms`
+fields from each language into the index. Seat, light and other resource
+labels stay inside the package. The catalog name stays as supplied.
+
+```json
+{
+  "title": "Autumn Hill View",
+  "localizations": {
+    "zh-Hans": { "title": "秋日山丘景观", "searchTerms": ["秋色"] },
+    "ja": { "title": "秋の丘の眺め" }
+  }
+}
+```
+
+Use up to 32 language tags. Keep Simplified and Traditional Chinese separate.
+Locus follows the app language and falls back to the original text.
+After download, inline package translations take precedence, including an
+explicitly empty dictionary. For an older package without a translations
+dictionary, Locus saves the preview translations from that download for
+offline use. Updating the index alone does not change installed content.
+
+The server includes translations when a client sends
+`X-Locus-Catalog-Localizations: 1`. Older clients reject unknown item keys,
+so the server omits translations for them. Static exports include translations
+by default. Use `--export ~/LegacyCatalog --legacy-index` for a separate
+static directory compatible with older clients. Both use identical archives.
+
+### File references and access
 
 A file reference contains exactly `path`, `sha256` (64 lowercase hex digits)
 and `byteCount` (positive integer). Paths relative to the index directory
