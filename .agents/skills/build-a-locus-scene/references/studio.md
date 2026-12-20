@@ -1,4 +1,4 @@
-# Locus Studio 1.2 and Locus 2.0
+# Locus Studio and Locus 2.0
 
 Use [Locus Studio on Apple silicon](https://enterlocus.com/locus-studio/) for
 Mac authoring and inspection. Choose the route that matches the request.
@@ -23,7 +23,7 @@ are separate results.
   .locusplace…** for a portable archive. Inspect the exported provenance,
   especially when a default original-work credit needs to reflect licensed
   assets or AI generation.
-- Studio 1.2 exports target Locus 2.0+.
+- Studio 1.2 and 1.3 exports target Locus 2.0+.
   Validate the exported archive directly. For a scripted edit, unpack a trusted
   export into a fresh source directory, preserve IDs, resources and credits,
   and change only the intended fields. The packer refuses to overwrite an

@@ -1654,7 +1654,10 @@ class PublicSiteTests(unittest.TestCase):
         for name in ("build-original-locus-room", "build-a-view", "build-a-locus-scene"):
             skill = (ROOT / ".agents" / "skills" / name / "SKILL.md").read_text()
             for term in ("get_workspace", "validate_drop", "submit_update", "drops",
-                         "get_feedback", "status=open", "report_progress", "newRevision"):
+                         "get_feedback", "status=open", "report_progress", "newRevision",
+                         "dropList", "capture_comparison", "set_simulation_time",
+                         "step_frames", "capture_sequence", "replay_camera_path",
+                         "One agent can complete the review", "subagent"):
                 self.assertIn(term, skill, name)
         for page in ("tutorials", "make-a-room"):
             lesson = (ROOT / page / "index.html").read_text()
