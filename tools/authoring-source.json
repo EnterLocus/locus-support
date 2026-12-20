@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "832ed8ec448997c6829a9f1fa2cb657dc1fa279e",
+  "sourceCommit": "2db8c23e764337c6a4e41ff07812bce0dc5fb4c9",
   "files": [
     {
       "source": "scripts/pack_locusplace.py",
@@ -24,7 +24,7 @@
     {
       "source": "scripts/locus_catalog.py",
       "target": "tools/locus_catalog.py",
-      "sourceSHA256": "7d75948fe8a05d319563398fadd9ea4b4d6552748ee6311d75ef1ec850e8f713"
+      "sourceSHA256": "ea75536b0202713aa6ba9688f6b1b6d4a8dfb11936967bb9611f9c03417d4ad1"
     },
     {
       "source": "scripts/verify_mac_preview.py",
