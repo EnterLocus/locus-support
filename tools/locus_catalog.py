@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""Serve a private personal catalog on a trusted LAN or export a static directory."""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import hashlib
+import hmac
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import secrets
+import shutil
+import stat
+import sys
+import tempfile
+import threading
+import unicodedata
+import zipfile
+
+import locus_preview as preview
+import validate_locusplace
+
+FORMAT = "locus.external.v1"
+INDEX = "catalog.json"
+MAX_ITEMS = 4096
+MAX_INDEX = 4 * 1024 * 1024
+MAX_THUMB = 8 * 1024 * 1024
+
+
+def valid_label(value, limit):
+    return (value.strip() and len(value.encode()) <= limit and
+            all(unicodedata.category(c) not in ("Cc", "Cf") for c in value))
+
+
+def fingerprint(path):
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ValueError(f"{path.name}: expected an ordinary, unlinked archive")
+    if info.st_size > validate_locusplace.ARCHIVE_BYTES:
+        raise ValueError(f"{path.name}: archive too large")
+    return info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
+def scan(folder):
+    files = {p: fingerprint(p) for p in sorted(folder.iterdir())
+             if p.suffix.lower() == ".locusplace" and not p.name.startswith(".")}
+    if len(files) > MAX_ITEMS:
+        raise ValueError("Too many packages")
+    return files
+
+
+def object_info(path, digest):
+    return dict(path="objects/" + path.name, sha256=digest, byteCount=path.stat().st_size)
+
+
+def archive_item(source, objects):
+    # Serve only validated, immutable copies. A file may change during a large copy.
+    candidate = objects / "copy.locusplace"
+    with os.fdopen(os.open(source, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as src:
+        if not stat.S_ISREG(os.fstat(src.fileno()).st_mode):
+            raise ValueError("Expected a regular file")
+        with candidate.open("xb") as dst:
+            remaining = validate_locusplace.ARCHIVE_BYTES
+            while True:
+                chunk = src.read(min(remaining + 1, 1024 * 1024))
+                if not chunk:
+                    break
+                remaining -= len(chunk)
+                if remaining < 0:
+                    raise ValueError("Archive grew beyond the size limit")
+                dst.write(chunk)
+    validate_locusplace.validate(candidate, preview.DEFAULT_APP_VERSION)
+    with zipfile.ZipFile(candidate) as archive:
+        manifest = json.loads(archive.read("locusplace.json"))
+    contents = manifest["contents"]
+    ids = contents["destinationIDs"] + contents["spaceIDs"]
+    if len(ids) != 1 or contents.get("sceneIDs") or contents.get("experienceIDs"):
+        raise ValueError("Expected a single Room or View")
+    kind, title, thumb, _ = preview._extract_archive_metadata(candidate)
+    if not valid_label(title, 1024):
+        raise ValueError("Invalid display title")
+    digest = preview.sha256_file(candidate)
+    path = objects / (digest + ".locusplace")
+    candidate.replace(path)
+    item = {k: manifest[k] for k in ("packageID", "contentVersion", "minimumAppVersion")}
+    item.update(kind=kind, contentID=ids[0], title=title, archive=object_info(path, digest))
+    if thumb and len(thumb) <= MAX_THUMB and thumb.startswith((b"\xff\xd8", b"\x89PNG")):
+        digest = preview.sha256_bytes(thumb)
+        path = objects / (digest + (".jpg" if thumb.startswith(b"\xff") else ".png"))
+        if not path.exists():
+            path.write_bytes(thumb)
+        item["thumbnail"] = object_info(path, digest)
+    return item
+
+
+def build(folder, files, dest, name, previous=None):
+    objects = dest / "objects"
+    objects.mkdir()
+    items, seen, cache = [], {}, {}
+    for source, key in files.items():
+        try:
+            if previous and previous[1].get(source, (None,))[0] == key:
+                item = previous[1][source][1]
+                for field in ("archive", "thumbnail"):
+                    if field in item:
+                        relative = item[field]["path"]
+                        if not (dest / relative).exists():
+                            os.link(previous[0] / relative, dest / relative)
+            else:
+                item = archive_item(source, objects)
+        except (ValueError, KeyError, OSError, TypeError, RuntimeError, zipfile.BadZipFile) as exc:
+            raise ValueError(f"{source.name}: {exc}") from exc
+        for field in ("packageID", "contentID"):
+            identity = field, item[field]
+            if identity in seen:
+                raise ValueError(f"{source.name}: duplicate {field} with {seen[identity]}")
+            seen[identity] = source.name
+        items.append(item)
+        cache[source] = key, item
+    if scan(folder) != files:
+        raise ValueError("Source changed during scan")
+    data = json.dumps(dict(format=FORMAT, name=name, items=items), ensure_ascii=False).encode()
+    if len(data) > MAX_INDEX:
+        raise ValueError("Catalog index too large")
+    (dest / INDEX).write_bytes(data)
+    return cache
+
+
+class Credentials:
+    def __init__(self, state, rotate):
+        state.mkdir(parents=True, mode=0o700, exist_ok=True)
+        self.lockfile = (state / "lock").open("a")
+        fcntl.flock(self.lockfile, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        secret = state / "link"
+        if rotate:
+            secret.unlink(missing_ok=True)
+            (state / "paired.json").unlink(missing_ok=True)
+        if not secret.exists():
+            with os.fdopen(os.open(secret, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "w") as f:
+                f.write(secrets.token_hex(32))
+        self.token = secret.read_text()
+        if len(self.token) != 64 or not self.token.isalnum() or not self.token.isascii():
+            raise ValueError("Invalid link credential. Restart with --rotate-token.")
+        self.pairing = preview.PairingState(state)
+        self.lock = threading.Lock()
+
+    def permits(self, header):
+        return hmac.compare_digest(header.encode(), ("Bearer " + self.token).encode()) or (
+            self.pairing.is_authorized(header))
+
+    def pair(self, pin):
+        if not isinstance(pin, str) or not pin.isascii() or not pin.isdigit() or len(pin) != 6:
+            return None
+        with self.lock:
+            token = self.pairing.pair(pin, "Locus")
+            if token:
+                while self.pairing.current_pin == pin:
+                    self.pairing.rotate_pin()
+            return token
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass  # Never echo untrusted request URLs, credentials or PINs.
+
+    def reply(self, code, length=0, mime="application/json"):
+        self.send_response(code)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(length))
+        self.end_headers()
+
+    def do_POST(self):
+        auth = self.server.auth
+        if self.path != "/pair" or not auth:
+            return self.reply(404)
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 512:
+                return self.reply(400)
+            pin = json.loads(self.rfile.read(size))["pin"]
+        except (ValueError, TypeError, KeyError):
+            return self.reply(400)
+        token = auth.pair(pin)
+        if not token:
+            return self.reply(403)
+        data = json.dumps({"token": token}).encode()
+        self.reply(200, len(data))
+        self.wfile.write(data)
+
+    def do_GET(self):
+        auth = self.server.auth
+        if auth and not auth.permits(self.headers.get("Authorization", "")):
+            return self.reply(401)
+        with self.server.lock:
+            path = self.server.routes.get(self.path)
+            if path is None:
+                return self.reply(404)
+            stream = path.open("rb")
+        with stream:
+            mime = {".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg"}
+            self.reply(200, os.fstat(stream.fileno()).st_size,
+                       mime.get(path.suffix, "application/octet-stream"))
+            shutil.copyfileobj(stream, self.wfile)
+
+
+class Server(ThreadingHTTPServer):
+    def get_request(self):
+        conn, address = super().get_request()
+        conn.settimeout(30)
+        return conn, address
+
+    def refresh(self, folder, name):
+        files = scan(folder)
+        if self.previous and files == self.files:
+            return
+        new = tempfile.TemporaryDirectory(dir=self.cache)
+        try:
+            root = Path(new.name)
+            records = build(folder, files, root, name, self.previous)
+            routes = {"/" + INDEX: root / INDEX}
+            for path in (root / "objects").iterdir():
+                routes["/objects/" + path.name] = path
+        except Exception:
+            new.cleanup()
+            raise
+        with self.lock:
+            self.routes = routes
+        old = self.snapshot
+        self.files, self.previous, self.snapshot = files, (root, records), new
+        if old:
+            old.cleanup()
+        rooms = sum(item["kind"] == "room" for _, item in records.values())
+        print(f"{name} · {rooms} Rooms · {len(records)-rooms} Views", flush=True)
+
+
+def serve(args, folder, name):
+    state = Path.home() / ".locus-catalog" / hashlib.sha256(os.fsencode(folder)).hexdigest()
+    auth = None if args.public else Credentials(state, args.rotate_token)
+    with tempfile.TemporaryDirectory() as cache, Server((args.bind, args.port), Handler) as server:
+        server.auth, server.lock, server.cache = auth, threading.Lock(), cache
+        server.previous = server.snapshot = None
+        server.refresh(folder, name)
+        port = server.server_port
+        host = preview.default_local_hostname() if args.bind == "0.0.0.0" else args.bind
+        link = f"http://{host}:{port}/{INDEX}"
+        if auth:
+            link += "#token=" + auth.token
+        print("Trusted LAN only. HTTP is unencrypted. Keep private links secret.")
+        print(link, flush=True)
+        advertiser = None
+        if args.bind == "0.0.0.0" and auth:
+            advertiser = preview.BonjourAdvertiser(
+                server_id=auth.pairing.server_id, server_name=name, port=port)
+            advertiser.service_type = "_locus-catalog._tcp"
+            advertiser.start()
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        last_pin = last_error = None
+        try:
+            while True:
+                if auth:
+                    pin = auth.pairing.current_pin
+                    if pin != last_pin:
+                        print("Nearby PIN:", pin, flush=True)
+                        last_pin = pin
+                thread.join(timeout=2)
+                if not thread.is_alive():
+                    raise RuntimeError("Server stopped")
+                try:
+                    server.refresh(folder, name)
+                    last_error = None
+                except (ValueError, OSError) as exc:
+                    if str(exc) != last_error:
+                        print("Keeping previous catalog:", exc, file=sys.stderr, flush=True)
+                        last_error = str(exc)
+        finally:
+            server.shutdown()
+            if advertiser:
+                advertiser.stop()
+            server.snapshot.cleanup()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--name")
+    parser.add_argument("--bind", default="0.0.0.0")
+    parser.add_argument("--port", type=int, default=8080)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--export", type=Path, help="Write a new public static directory")
+    modes.add_argument("--public", action="store_true", help="Disable authentication")
+    modes.add_argument("--rotate-token", action="store_true", help="Revoke link and paired devices")
+    args = parser.parse_args()
+    folder = args.folder.resolve()
+    name = (args.name or folder.name).strip()
+    if not folder.is_dir() or not valid_label(name, 256):
+        parser.error("Expected a directory and a name of at most 256 UTF-8 bytes")
+    try:
+        if args.export:
+            dest = args.export.absolute()
+            if dest.exists() or dest.is_symlink():
+                parser.error("Choose a new export directory")
+            with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+                build(folder, scan(folder), Path(tmp), name)
+                os.rename(tmp, dest)
+            print("Static catalog (no authentication):", dest / INDEX)
+        else:
+            serve(args, folder, name)
+    except KeyboardInterrupt:
+        pass
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

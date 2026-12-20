@@ -1,0 +1,128 @@
+"""Exercise the personal catalog as a user would, including the public CLI."""
+import hashlib
+import http.client
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import urllib.parse
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOL = Path(os.getenv("LOCUS_CATALOG_TEST_TOOL", ROOT / "tools/locus_catalog.py"))
+
+
+class PersonalCatalogTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home = Path(tmp.name)
+        self.folder = self.home / "Places"
+        self.folder.mkdir()
+        examples = self.home / "examples"
+        subprocess.run([sys.executable, ROOT / "examples/locusplace/build_examples.py",
+                        examples], check=True, stdout=subprocess.DEVNULL)
+        for kind in ("room", "view"):
+            shutil.copyfile(examples / f"{kind}-only.locusplace", self.folder / f"{kind}.locusplace")
+        self.command = [sys.executable, TOOL, self.folder]
+        self.env = dict(os.environ, HOME=str(self.home))
+
+    def launch(self, *args):
+        proc = subprocess.Popen(self.command + ["--bind", "127.0.0.1", "--port", "0", *args],
+                                env=self.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                text=True)
+        def stop():
+            if proc.poll() is None:
+                proc.send_signal(signal.SIGINT)
+            proc.communicate(timeout=8)
+        self.addCleanup(stop)
+        self.stop = stop
+        for _ in range(3):
+            line = proc.stdout.readline()
+            if not line:
+                self.fail(proc.stderr.read())
+        url = urllib.parse.urlsplit(line.strip())
+        self.port = url.port
+        if url.fragment:
+            self.pin = proc.stdout.readline().strip().split()[-1]
+            return url.fragment.split("=")[1]
+        return None
+
+    def request(self, path="catalog.json", token=None, status=200, pin=None):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        try:
+            headers = {"Authorization": "Bearer " + token} if token else {}
+            conn.request("POST" if pin else "GET", "/" + path,
+                         body=json.dumps({"pin": pin}) if pin else None, headers=headers)
+            response = conn.getresponse()
+            self.assertEqual(response.status, status)
+            return response.read()
+        finally:
+            conn.close()
+
+    def test_access_pair_restart_rotate(self):
+        token = self.launch()
+        self.request(status=401)
+        self.request(token="wrong", status=401)
+        index = json.loads(self.request(token=token))
+        self.assertEqual(index["format"], "locus.external.v1")
+        self.assertEqual([i["kind"] for i in index["items"]], ["room", "view"])
+        for item in index["items"]:
+            for field in ("archive", "thumbnail"):
+                if field not in item:
+                    continue
+                ref = item[field]
+                self.request(ref["path"], status=401)
+                data = self.request(ref["path"], token)
+                self.assertEqual(hashlib.sha256(data).hexdigest(), ref["sha256"])
+                self.assertEqual(len(data), ref["byteCount"])
+        self.request("../server.json", token, 404)
+        paired = json.loads(self.request("pair", pin=self.pin))["token"]
+        self.request("pair", pin=self.pin, status=403)
+        self.stop()
+        self.assertEqual(self.launch(), token)
+        self.request(token=paired)
+        self.stop()
+        current = self.launch("--rotate-token")
+        self.request(token=token, status=401)
+        self.request(token=paired, status=401)
+        self.request(token=current)
+
+    def test_public_live_refresh(self):
+        self.assertIsNone(self.launch("--public"))
+        before = json.loads(self.request())
+        view = self.folder / "view.locusplace"
+        view.write_bytes(b"incomplete")
+        time.sleep(2.5)
+        self.assertEqual(json.loads(self.request()), before)
+        self.request(before["items"][1]["archive"]["path"])
+        view.unlink()
+        for _ in range(30):
+            if len(json.loads(self.request())["items"]) == 1:
+                return
+            time.sleep(0.2)
+        self.fail("No refresh")
+
+    def test_static_export_and_invalid_sources(self):
+        dest = self.home / "export"
+        command = self.command + ["--export", dest]
+        duplicate = self.folder / "duplicate.locusplace"
+        shutil.copyfile(self.folder / "room.locusplace", duplicate)
+        for message in ("duplicate packageID", "ordinary"):
+            result = subprocess.run(command, env=self.env, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(message, result.stderr)
+            self.assertFalse(dest.exists())
+            duplicate.unlink()
+            duplicate.symlink_to(self.home / "examples/room-only.locusplace")
+        duplicate.unlink()
+        subprocess.run(command, env=self.env, check=True, stdout=subprocess.DEVNULL)
+        index = json.loads((dest / "catalog.json").read_bytes())
+        self.assertEqual(len(index["items"]), 2)
+        self.assertEqual({p.name for p in dest.iterdir()}, {"objects", "catalog.json"})
+        self.assertFalse((self.home / ".locus-catalog").exists())
