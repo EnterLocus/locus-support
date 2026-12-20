@@ -15,9 +15,16 @@ Python 3.9 or later.
 python3 tools/locus_catalog.py ~/MyPlaces --name "My Places"
 ```
 
-Keep the process running. On a trusted home network, paste the printed link
-into a compatible client, or select the nearby server and enter the current
-six-digit PIN. The link grants access to the whole library. Anyone who gets a
+To check compatibility with a particular Locus release, add
+`--app-version 2.0.2` with the version you intend to use. This option works
+for both serving and exporting. Archives keep their original version
+requirements. Run with `--help` to see the default validation version.
+
+Keep the process running. In a compatible Locus build, open Settings →
+Catalogs → Add Catalog. On a trusted home network, paste the printed link
+or select the nearby server and enter the current six-digit PIN. Review
+the host and Room and View counts before adding. To browse this catalog
+on its own, choose it in the Places source menu. The link grants access to the whole library. Anyone who gets a
 copy can use it. Do not publish it, log terminal output, or include it in a
 screenshot. Local HTTP sends both credentials and files in clear text. Use
 HTTPS for remote hosting and never expose this development server directly to
