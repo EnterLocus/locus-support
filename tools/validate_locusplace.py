@@ -165,6 +165,7 @@ SCENE_CAPABILITY_BOGUS_FIELDS = {
     },
 }
 SCENE_CAPABILITY_RANGES = {
+    "underwater": {"visibility": (8.0, 25.0)},
     "aurora": {"north": (-180, 180), "period": (120, 3600), "onset": (0, 3600),
                "strength": (0, 1.5), "speedup": (0, 2)},
     "stars": {"twinkle": (0, 1.5), "density": (4.5, 7), "size": (0, 2), "color": (0, 1.5)},
@@ -1708,6 +1709,25 @@ def validate_video_surfaces(
             require(surface["luminaireGroupID"] in luminaire_group_ids,
                     f"{surface_context}.luminaireGroupID is unknown")
     return videos
+
+
+def validate_underwater_interior(value: Any, context: str) -> None:
+    require(isinstance(value, dict) and type(value.get("dry")) is bool,
+            f"{context}.dry must be a boolean")
+    if "boxes" not in value:
+        return
+    boxes = value["boxes"]
+    require(isinstance(boxes, list) and 1 <= len(boxes) <= 2,
+            f"{context}.boxes needs one or two volumes")
+    for box in boxes:
+        require(isinstance(box, dict), f"{context} needs box objects")
+        for key in ("minMeters", "maxMeters"):
+            xyz = box.get(key)
+            require(isinstance(xyz, list) and len(xyz) == 3 and
+                    all(is_finite_number(n) and abs(n) <= 4096 for n in xyz),
+                    f"{context}.{key} needs three bounded metres")
+        require(all(b - a >= 0.1 for a, b in zip(box["minMeters"], box["maxMeters"])),
+                f"{context} needs at least 10 cm along each axis")
 
 
 def validate_room_tvs(
@@ -3432,6 +3452,20 @@ def validate_payload(
         referenced_files.add(path)
         return path
 
+    def motion_field(base, package, is_room):
+        if "flexibleMotion" not in package:
+            return
+        from flexible_motion_contract import MINIMUM_APP, validate_field, validate_motion
+        require(parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= MINIMUM_APP,
+                "flexibleMotion requires minimumAppVersion >= 2.0.1")
+        require(not any(k in package for k in ("celestial", "nearOrbit", "blackHole")),
+                "flexibleMotion is incompatible with orbital Views")
+        value = package["flexibleMotion"]
+        validate_motion(value, is_room, require)
+        path = referenced_asset(base, value["path"], "flexibleMotion.path")
+        with archive.open(infos[path]) as stream:
+            validate_field(stream, infos[path].file_size, "spanMeters" in value, require)
+
     def title_ids(items: Any) -> set[str]:
         if not isinstance(items, list):
             return set()
@@ -3838,6 +3872,7 @@ def validate_payload(
                 black_hole_view.validate_image(field, dimensions[0], dimensions[1], png_format, require)
                 total_pixels = add_pixels(total_pixels, dimensions, asset,
                     maximum_dimension=black_hole_view.SKY_MAX_WIDTH, maximum_total=TOTAL_IMAGE_PIXELS)
+        motion_field(base, destination, False)
         if "fireflies" in destination:
             from fireflies_contract import MINIMUM_APP, validate_definition as validate_fireflies
             require(parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= MINIMUM_APP,
@@ -4827,6 +4862,7 @@ def validate_payload(
                     and opening["id"] not in opening_ids,
                     f"{base}.destinationOpenings[{index}].id is invalid or duplicated")
             opening_ids.add(opening["id"])
+        motion_field(base, space, True)
         require("fireflies" not in space, "fireflies belongs to a View")
         require("clouds" not in space, "clouds belongs to a View")
         require("nearOrbit" not in space, "nearOrbit belongs to a View")
@@ -5146,6 +5182,10 @@ def validate_payload(
                 and 0 <= ground <= VIEW_GROUND_MAXIMUM_FLOOR_OFFSET_METERS,
                 f"{base}.viewGroundFloorOffsetMeters must be a finite number in [0, 100]",
             )
+        if "underwaterInterior" in space:
+            require(parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= (2, 0, 2),
+                    "underwaterInterior requires minimumAppVersion >= 2.0.2")
+            validate_underwater_interior(space["underwaterInterior"], f"{base}.underwaterInterior")
         if "viewGroundKeepOut" in space:
             require(
                 parse_version(manifest["minimumAppVersion"], "minimumAppVersion")
@@ -5752,6 +5792,9 @@ def validate_payload(
         if overrides is not None:
             require(isinstance(overrides, dict), f"{base}.overrides must be an object")
             validate_scene_adjustments(overrides, f"{base}.overrides")
+            if "underwaterInterior" in overrides.get("roomCapabilityOverrides", {}).get("groups", {}):
+                require(parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= (2, 0, 2),
+                        "underwaterInterior requires minimumAppVersion >= 2.0.2")
             misplaced = {"droneShow", "rain", "capabilityOverrides"} & overrides.keys()
             require(not misplaced, f"{base}.overrides.viewAdjustments must contain {sorted(misplaced)}")
             view_settings = overrides.get("viewAdjustments", {})
@@ -6081,6 +6124,13 @@ def validate_scene_capability_overrides(capability_overrides: Any, context: str)
             )
         gctx = f"{context}.groups.{scope}"
         require(isinstance(group, dict), f"{gctx} must be an object")
+        if scope == "underwater":
+            require(not context.endswith(".roomCapabilityOverrides"), f"{gctx} requires View capabilityOverrides")
+        if scope == "underwaterInterior":
+            require(context.endswith(".roomCapabilityOverrides") and
+                    isinstance(group.get("flags"), dict) and set(group["flags"]) == {"dry"} and
+                    not any(group.get(k) for k in ("numbers", "colors", "choices")),
+                    f"{gctx} requires Room flags.dry")
         bogus = SCENE_CAPABILITY_BOGUS_FIELDS.get(scope, {})
         for key in group:
             if key in bogus:

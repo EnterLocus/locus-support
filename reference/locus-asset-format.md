@@ -1118,6 +1118,12 @@ Blends distant opaque geometry in both `scene.usdz` and `repeatableModules` into
 
 An entry in Room `ambientAnimations` may optionally set `luminaireGroupID` to one of the Room's `lighting.luminaireGroups[].id` values so its motion tracks that luminaire group's on/off state. Requires `minimumAppVersion >= "1.6.3"`.
 
+### Underwater Views and Room interiors
+
+[Complete package](locusplace-format/#underwater-views-and-room-interiors) ·
+[`destination.json → flexibleMotion`](../schemas/flexible-motion-v1.schema.json) ·
+[`space.json → underwaterInterior`](../schemas/room-underwater-interior-v1.schema.json)
+
 ### Locus 2.0.0 View, Room, and Scene capabilities (protocol 1.7.1)
 
 #### View standalone sky mask (`skyMask`, `locus.view.sky-mask.v1`)

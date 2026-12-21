@@ -141,7 +141,7 @@
           "$ref": "#/$defs/roomAmbientAnimations"
         },
         "roomCapabilityOverrides": {
-          "$ref": "#/$defs/viewCapabilityOverrides"
+          "$ref": "#/$defs/roomCapabilityOverrides"
         },
         "deskHidden": {
           "type": "boolean"
@@ -747,6 +747,69 @@
       }
     },
     "viewCapabilityOverrides": {
+      "$ref": "#/$defs/capabilityOverrides",
+      "properties": {
+        "groups": {
+          "properties": {
+            "underwaterInterior": false,
+            "underwater": {
+              "properties": {
+                "numbers": {
+                  "properties": {
+                    "visibility": {
+                      "type": "number",
+                      "minimum": 8,
+                      "maximum": 25,
+                      "default": 20,
+                      "description": "Underwater visibility in metres. Leaves the authored surface height unchanged."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "roomCapabilityOverrides": {
+      "$ref": "#/$defs/capabilityOverrides",
+      "properties": {
+        "groups": {
+          "properties": {
+            "underwater": false,
+            "underwaterInterior": {
+              "description": "Requires minimumAppVersion 2.0.2. Omit to inherit the Room choice.",
+              "required": [
+                "flags"
+              ],
+              "properties": {
+                "flags": {
+                  "required": [
+                    "dry"
+                  ],
+                  "properties": {
+                    "dry": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "numbers": {
+                  "maxProperties": 0
+                },
+                "colors": {
+                  "maxProperties": 0
+                },
+                "choices": {
+                  "maxProperties": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "capabilityOverrides": {
       "type": "object",
       "additionalProperties": true,
       "properties": {
