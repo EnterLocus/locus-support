@@ -140,12 +140,38 @@ per file and 128 MiB total before packaging. The client downloads the ZIP
 when adding or refreshing the catalog and reuses unchanged media. Keep the
 last valid snapshot available until the new files are ready.
 
+### Room and View ordering
+
+To set listing dates, put an optional `listings.json` beside the archives.
+Use package IDs as keys, with UTC dates or timestamps.
+
+```json
+{
+  "place.example-view-only": {"addedAt": "2026-10-10", "updatedAt": "2026-12-01T16:00:00Z"},
+  "place.example-room-only": {"addedAt": "2026-11-12"}
+}
+```
+
+Recently Added uses the later of `addedAt` and `updatedAt` within each priority
+group. Favorites First, New First and On Device First work across sources.
+Only `addedAt` starts the 14-day New window. Keep it unchanged on revisions.
+Set `updatedAt` for substantive content changes. Repacking a file or restarting
+the server leaves the order unchanged. Undated entries sort by title after
+dated entries of equal priority.
+
+Choosing a catalog keeps its series together in Recently Added. A series
+with at least two visible members follows its most recent grouped member.
+Inside the series, new members appear newest first, then the remaining
+members follow the authored order. Search, narrower filters and other sort
+modes show individual items. Refresh the catalog in Locus after editing.
+
 ### Client compatibility
 
-Clients request the full index with `X-Locus-Catalog-Scenes: 2`. Version
-`1` receives inline Scenes and boxes without pools, series or Scene media.
-Clients without this header receive the translated or legacy Room and View
-index. Static hosting serves the full export to everyone. Use a separate
+Clients request the full index with `X-Locus-Catalog-Scenes: 2` and
+`X-Locus-Catalog-Listing-Dates: 1`. The companion server omits dates for
+earlier clients. Clients sending `X-Locus-Catalog-Scenes: 1` receive inline
+Scenes and boxes without pools, series or Scene media. Clients without the
+Scenes header receive the translated or legacy Room and View index. Static hosting serves the full export to everyone. Use a separate
 `--legacy-index` export for older clients.
 
 ## Wire format
@@ -157,7 +183,7 @@ above. Optional `sceneAssets` is a file reference to `objects/<sha256>.zip`.
 The whole document must fit in 4 MiB. Use the export command to generate a
 working example with real digests.
 
-Each item has the following fields. The thumbnail and localizations are optional.
+Each item has the following fields. The dates, thumbnail and localizations are optional.
 
 | Key | Value |
 | --- | --- |
@@ -167,6 +193,7 @@ Each item has the following fields. The thumbnail and localizations are optional
 | title | Original display title, up to 1,024 UTF-8 bytes |
 | localizations | Language tags mapped to translated preview fields, as shown below |
 | contentVersion, minimumAppVersion | Three-part versions from locusplace.json |
+| addedAt, updatedAt | Original listing date and optional revision date, as above |
 | archive | File reference for the unchanged .locusplace, up to 1 GiB |
 | thumbnail | File reference for a PNG or JPEG, up to 8 MiB |
 
