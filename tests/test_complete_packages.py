@@ -45,6 +45,58 @@ def load_flat_validator():
     return module
 
 
+class ViewTravelExampleTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        doc = (ROOT / "reference/locusplace-format.md").read_text(encoding="utf-8")
+        section = doc.split("### Straight-line travel with a stationary Room\n", 1)[1].split("\n### ", 1)[0]
+        cls.fragment = json.loads(section.split("```json\n", 1)[1].split("```", 1)[0])
+        cls.usda = section.split("```usda\n", 1)[1].split("```", 1)[0]
+
+    def test_ambient_animation_field(self):
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("requires jsonschema")
+        schema = json.loads((ROOT / "schemas/view-ambient-animations-v1.schema.json").read_text())
+        jsonschema.Draft202012Validator.check_schema(schema)
+        validate = jsonschema.Draft202012Validator(schema)
+        array = self.fragment["ambientAnimations"]
+        self.assertIn(array, schema["examples"])
+        validate.validate(array)
+        entry = array[0]
+        minimal = {key: entry[key] for key in schema["items"]["required"]}
+        validate.validate([minimal])
+        for bad in ([], [entry, entry], [dict(entry, id=".invalid")],
+                    [dict(entry, luminaireGroupID="room-only")],
+                    [dict(entry, speedRange=[0, 1])], [dict(entry, defaultSpeed=2.1)],
+                    [dict(entry, intervalRangeSeconds=[0, 3601])],
+                    [dict(entry, entityName=" ")], [dict(entry, isEnabledByDefault=1)]):
+            with self.subTest(value=bad):
+                self.assertFalse(validate.is_valid(bad))
+
+    def test_usd_example_matches_manifest_and_wraps(self):
+        try:
+            from pxr import Usd, UsdGeom
+        except ImportError:
+            self.skipTest("requires usd-core")
+        stage = Usd.Stage.CreateInMemory()
+        self.assertTrue(stage.GetRootLayer().ImportFromString(self.usda))
+        animation, = self.fragment["ambientAnimations"]
+        travel = stage.GetDefaultPrim().GetChild(animation["entityName"])
+        self.assertTrue(travel)
+        duration = stage.GetEndTimeCode() / stage.GetTimeCodesPerSecond()
+        self.assertEqual(duration, 60)
+
+        def x(name, seconds):
+            cache = UsdGeom.XformCache(seconds * stage.GetTimeCodesPerSecond())
+            return cache.GetLocalToWorldTransform(travel.GetChild(name)).ExtractTranslation()[0]
+
+        self.assertEqual(x("Strip", 30), -360)
+        self.assertEqual(x("Strip", 0), x("After", duration))
+        self.assertEqual(x("Before", 0), x("Strip", duration))
+
+
 class CompletePackageCLITests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

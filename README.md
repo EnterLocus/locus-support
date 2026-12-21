@@ -125,6 +125,10 @@ For underwater Views and Rooms, see the [complete package reference](reference/l
 and the [flexibleMotion](schemas/flexible-motion-v1.schema.json) and
 [underwaterInterior](schemas/room-underwater-interior-v1.schema.json) schemas.
 
+For a moving coastline outside a stationary train, see the
+[straight-line travel example](reference/locusplace-format.md#straight-line-travel-with-a-stationary-room)
+and the [View ambient animations schema](schemas/view-ambient-animations-v1.schema.json).
+
 ## Preview with Locus Studio
 
 In [Studio for Mac](https://enterlocus.com/locus-studio/) 1.2 or later, open **? → Agent Setup**.
