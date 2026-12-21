@@ -56,10 +56,12 @@ class PersonalCatalogTests(unittest.TestCase):
             return url.fragment.split("=")[1]
         return None
 
-    def request(self, path="catalog.json", token=None, status=200, pin=None, localized=False, scenes=False):
+    def request(self, path="catalog.json", token=None, status=200, pin=None, localized=False, scenes=False, dates=False):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
         try:
             headers = {"Authorization": "Bearer " + token} if token else {}
+            if dates:
+                headers["X-Locus-Catalog-Listing-Dates"] = "1"
             if scenes:
                 headers["X-Locus-Catalog-Scenes"] = str(int(scenes))
             if localized:
@@ -93,6 +95,34 @@ class PersonalCatalogTests(unittest.TestCase):
             time.sleep(0.2)
         else:
             self.fail("Sidecar-only change did not refresh")
+
+    def test_listing_dates_negotiation_and_sidecar_removal(self):
+        sidecar = self.folder / "listings.json"
+        fields = dict(addedAt="2026-01-02", updatedAt="2026-06-01T12:00:00Z")
+        sidecar.write_text(json.dumps({"place.example-view-only": fields}))
+        token = self.launch()
+
+        def view(**headers):
+            data = json.loads(self.request(token=token, **headers))
+            return next(i for i in data["items"] if i["kind"] == "view")
+
+        for version in (0, 1, 2):
+            self.assertNotIn("addedAt", view(scenes=version))
+        self.assertEqual(view(scenes=2, dates=True), dict(view(scenes=2), **fields))
+        exported = self.home / "dated"
+        subprocess.run(self.command + ["--export", exported], env=self.env, capture_output=True, check=True)
+        items = json.loads((exported / "catalog.json").read_bytes())["items"]
+        self.assertEqual(next(i for i in items if i["kind"] == "view"), view(scenes=2, dates=True))
+        sidecar.write_text(json.dumps({"place.example-view-only": {"addedAt": "2026-02-30"}}))
+        bad = subprocess.run(self.command + ["--export", self.home / "bad"], env=self.env, capture_output=True)
+        self.assertNotEqual(bad.returncode, 0)
+        sidecar.unlink()
+        for _ in range(25):
+            if "updatedAt" not in view(scenes=2, dates=True):
+                break
+            time.sleep(0.2)
+        else:
+            self.fail("Stale listing dates after sidecar removal")
 
     def test_media_negotiation_and_integrity(self):
         image = b"test wire bytes"

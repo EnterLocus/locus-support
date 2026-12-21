@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import fcntl
 import hashlib
 import hmac
@@ -27,6 +28,8 @@ FORMAT = "locus.external.v1"
 INDEX = "catalog.json"
 SCENES_HEADER = "X-Locus-Catalog-Scenes"
 SCENES = "scenes.json"
+LISTINGS = "listings.json"
+DATES_HEADER = "X-Locus-Catalog-Listing-Dates"
 LOCALIZATIONS_HEADER = "X-Locus-Catalog-Localizations"
 MAX_ITEMS = 4096
 MAX_INDEX = 4 * 1024 * 1024
@@ -52,6 +55,8 @@ def scan(folder):
              if p.suffix.lower() == ".locusplace" and not p.name.startswith(".")}
     if len(files) > MAX_ITEMS:
         raise ValueError("Too many packages")
+    if (folder / LISTINGS).exists() or (folder / LISTINGS).is_symlink():
+        files[folder / LISTINGS] = fingerprint(folder / LISTINGS)
     if (folder / SCENES).exists() or (folder / SCENES).is_symlink():
         files[folder / SCENES] = fingerprint(folder / SCENES)
         for name in scene_files(read_scenes(folder / SCENES)):
@@ -161,17 +166,25 @@ def local_media(folder, path):
     return source
 
 
+def undated_index(index):
+    return {**index, "items": [{k: v for k, v in item.items() if k not in ("addedAt", "updatedAt")}
+                               for item in index["items"]]}
+
+
 def localized_index(index):
-    return {key: index[key] for key in ("format", "name", "items")}
+    undated = undated_index(index)
+    return {key: undated[key] for key in ("format", "name", "items")}
 
 
 def legacy_index(index):
-    return {**localized_index(index), "items": [{k: v for k, v in item.items() if k != "localizations"}
-                               for item in index["items"]]}
+    result = localized_index(index)
+    result["items"] = [{k: v for k, v in item.items() if k != "localizations"} for item in result["items"]]
+    return result
 
 
 def prepare_legacy_index(path):
     index = json.loads(path.read_bytes())
+    path.with_name("undated.json").write_text(json.dumps(undated_index(index), ensure_ascii=False), encoding="utf-8")
     path.with_name("inline.json").write_text(json.dumps(inline_index(index), ensure_ascii=False), encoding="utf-8")
     path.with_name("localized.json").write_text(json.dumps(localized_index(index), ensure_ascii=False), encoding="utf-8")
     path.with_name("legacy.json").write_text(json.dumps(legacy_index(index), ensure_ascii=False), encoding="utf-8")
@@ -262,13 +275,33 @@ def read_scenes(path):
     return document
 
 
+def read_listings(path):
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+        data = stream.read(MAX_INDEX + 1)
+    if len(data) > MAX_INDEX:
+        raise ValueError("Listing dates too large")
+    dates = json.loads(data.decode("utf-8"))
+    if not isinstance(dates, dict) or len(dates) > MAX_ITEMS:
+        raise ValueError("Invalid listings.json")
+    for package, fields in dates.items():
+        if (not validate_locusplace.valid_identifier(package) or not isinstance(fields, dict)
+                or "addedAt" not in fields or fields.keys() - {"addedAt", "updatedAt"}):
+            raise ValueError("Expected listing dates by package ID")
+        for value in fields.values():
+            if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)?", value):
+                raise ValueError("Expected a UTC date or timestamp in listings.json")
+            datetime.datetime.fromisoformat(value.rstrip("Z"))
+    return dates
+
+
 def build(folder, files, dest, name, previous=None, app_version=preview.DEFAULT_APP_VERSION):
     objects = dest / "objects"
     objects.mkdir()
     items, seen, cache = [], {}, {}
     index = dict(format=FORMAT, name=name, items=items)
+    dates = read_listings(folder / LISTINGS) if folder / LISTINGS in files else {}
     for source, key in files.items():
-        if source.parent != folder:
+        if source.parent != folder or source.name == LISTINGS:
             continue
         if source.name == SCENES:
             index.update(read_scenes(source))
@@ -290,7 +323,8 @@ def build(folder, files, dest, name, previous=None, app_version=preview.DEFAULT_
             if identity in seen:
                 raise ValueError(f"{source.name}: duplicate {field} with {seen[identity]}")
             seen[identity] = source.name
-        items.append(item)
+        # The archive cache outlives edits to listings.json.
+        items.append({**item, **dates.get(item["packageID"], {})})
         cache[source] = key, item
     def read_media(path, digest, size):
         source = local_media(folder, path)
@@ -382,6 +416,8 @@ class Handler(BaseHTTPRequestHandler):
                 localized = self.headers.get(LOCALIZATIONS_HEADER) == "1"
                 variant = "localized.json" if localized else "legacy.json"
                 path = path.with_name("inline.json" if self.headers.get(SCENES_HEADER) == "1" else variant)
+            elif self.path == "/" + INDEX and self.headers.get(DATES_HEADER) != "1":
+                path = path.with_name("undated.json")
             stream = path.open("rb")
         with stream:
             mime = {".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg"}
