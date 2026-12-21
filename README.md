@@ -121,6 +121,10 @@ and the skill's
 and [Room interactive states](.agents/skills/build-original-locus-room/references/room-interactive-states.md)
 references.
 
+For underwater Views and Rooms, see the [complete package reference](reference/locusplace-format.md#underwater-views-and-room-interiors)
+and the [flexibleMotion](schemas/flexible-motion-v1.schema.json) and
+[underwaterInterior](schemas/room-underwater-interior-v1.schema.json) schemas.
+
 ## Preview with Locus Studio
 
 In [Studio for Mac](https://enterlocus.com/locus-studio/) 1.2 or later, open **? → Agent Setup**.

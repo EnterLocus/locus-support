@@ -10,9 +10,10 @@
     {
       "source": "scripts/validate_locusplace.py",
       "target": "tools/validate_locusplace.py",
-      "sourceSHA256": "5040c834149a5d67856baf9bab87715e22056d76723258e4c72f6d0d64dd95dc",
-      "publicSHA256": "47bb8aae09dee941018e6eba1de5b190a7446913c900e362c531b0f56988b50b",
-      "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check"
+      "sourceSHA256": "e303340f674e2660b869a3ffbf8d080a0e9697f53e93a5be38213e1afa507c48",
+      "publicSHA256": "08ff17be6e0d457ca74f58d5c671f9c33e011aeb61effdd5a59f5a7535005b5e",
+      "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check",
+      "sourceCommit": "16f8cb818392ecd50dd7d07422837f823b5e9e5b"
     },
     {
       "source": "scripts/locus_preview.py",
@@ -76,6 +77,12 @@
       "source": "scripts/fireflies_contract.py",
       "target": "tools/fireflies_contract.py",
       "sourceSHA256": "e3e53ebf06dc4bfe63253f7e5be3d3e21b55c8f1070063b185f2b3795f6b69b1"
+    },
+    {
+      "source": "scripts/flexible_motion_contract.py",
+      "target": "tools/flexible_motion_contract.py",
+      "sourceSHA256": "ee1a5f34b275f556273a224a28098dc821fbae86da70f9a6ba4b5531482b4c34",
+      "sourceCommit": "16f8cb818392ecd50dd7d07422837f823b5e9e5b"
     },
     {
       "source": "scripts/gpu_texture_sidecar.py",
@@ -163,6 +170,18 @@
       "sourceSHA256": "6f4666ece770e6da9101950fc7583420f6aeabbba931ac184a33cee43cd4e3be"
     },
     {
+      "source": "docs/schemas/flexible-motion-v1.schema.json",
+      "target": "schemas/flexible-motion-v1.schema.json",
+      "sourceSHA256": "97921c4ccabe728a0ded56221c614382b958ace6993bfa9eb30eeafff2b9a64e",
+      "sourceCommit": "16f8cb818392ecd50dd7d07422837f823b5e9e5b"
+    },
+    {
+      "source": "docs/schemas/room-underwater-interior-v1.schema.json",
+      "target": "schemas/room-underwater-interior-v1.schema.json",
+      "sourceSHA256": "1c0496b1fac7e2e871b54130097e6a876833987651f693b5122e4dd5f59743de",
+      "sourceCommit": "16f8cb818392ecd50dd7d07422837f823b5e9e5b"
+    },
+    {
       "source": "docs/schemas/locusplace-v1.schema.json",
       "target": "schemas/locusplace-v1.schema.json",
       "sourceSHA256": "fc97f17115431bc40b39484993cc89bebf38d469e9882218b9227db93ce72f9c"
@@ -170,7 +189,8 @@
     {
       "source": "docs/schemas/locusplace-scene-v1.schema.json",
       "target": "schemas/locusplace-scene-v1.schema.json",
-      "sourceSHA256": "f1207838f4cf77f2fc4e199c65fffa130f0ed75fbb5f255e6d35e178d73253c2"
+      "sourceSHA256": "0ed4c1abbd7ec201fa3839914ba67c72822b6509026e071d6c0011aaabfe3a70",
+      "sourceCommit": "16f8cb818392ecd50dd7d07422837f823b5e9e5b"
     },
     {
       "source": "docs/schemas/locusplace-provenance-v1.schema.json",

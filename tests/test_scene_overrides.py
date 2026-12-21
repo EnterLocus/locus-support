@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import json, subprocess, sys, tempfile, unittest, zipfile
+import json, struct, subprocess, sys, tempfile, unittest, zipfile
 from pathlib import Path
 from typing import Any
 
@@ -41,11 +41,11 @@ def write_editable_scene(src: Path, scene: dict[str, Any]) -> None:
     }), encoding="utf-8")
 
 
-def write_raw_archive(out_zip: Path, scene: dict[str, Any]) -> None:
+def write_raw_archive(out_zip: Path, scene: dict[str, Any], minimum: str = "1.6.3") -> None:
     sid, base = scene["id"], f"catalog/scenes/{scene['id']}"
     build_examples.build_archive(
         out_zip, package_id=f"place.{sid}", destination_ids=[], space_ids=[], experience_ids=[],
-        scene_ids=[sid], minimum_app_version="1.6.3", payload={
+        scene_ids=[sid], minimum_app_version=minimum, payload={
             f"{base}/scene.json": build_examples.json_bytes(scene),
             f"{base}/provenance.json": build_examples.json_bytes(build_examples.PROVENANCE),
         },
@@ -54,6 +54,61 @@ def write_raw_archive(out_zip: Path, scene: dict[str, Any]) -> None:
 
 def run_cli(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, *args], capture_output=True, text=True, check=False)
+
+
+class UnderwaterPackageTests(unittest.TestCase):
+    motion = json.loads((ROOT / "schemas/flexible-motion-v1.schema.json").read_text())
+    interior = json.loads((ROOT / "schemas/room-underwater-interior-v1.schema.json").read_text())
+
+    @unittest.skipUnless(jsonschema, "requires jsonschema")
+    def test_field_schemas(self):
+        for schema in (self.motion, self.interior):
+            jsonschema.Draft202012Validator.check_schema(schema)
+            for example in schema["examples"]:
+                jsonschema.validate(example, schema)
+        room = jsonschema.Draft202012Validator(self.motion).evolve(schema=self.motion["$defs"]["room"])
+        example = dict(self.motion["examples"][0])
+        del example["spanMeters"]
+        self.assertFalse(room.is_valid(example))
+        example["underwater"] = dict(example["underwater"], roomInfluence=0)
+        room.validate(example)
+        self.assertFalse(room.is_valid(dict(example, spanMeters=[8, 8])))
+        for invalid in ({"dry": 1}, {"dry": True, "boxes": []}, {"boxes": []}):
+            self.assertFalse(jsonschema.Draft202012Validator(self.interior).is_valid(invalid))
+
+    def validate_pair(self, mesh, interior, minimum="2.0.2"):
+        payload = build_examples.destination_payload()
+        payload.update(build_examples.room_payload())
+        base = "catalog/destinations/destination.example-view/"
+        motion = self.motion["examples"][0]
+        if mesh is not None:
+            payload[base + motion["path"]] = mesh
+        for path, key, value in ((base + "destination.json", "flexibleMotion", motion),
+                                 ("catalog/spaces/space.example-room/space.json", "underwaterInterior", interior)):
+            doc = json.loads(payload[path])
+            doc[key] = value
+            payload[path] = build_examples.json_bytes(doc)
+        with tempfile.TemporaryDirectory() as tmp:
+            arc = Path(tmp) / "pair.locusplace"
+            build_examples.build_archive(arc, package_id="place.underwater-example",
+                destination_ids=["destination.example-view"], space_ids=["space.example-room"],
+                experience_ids=[], minimum_app_version=minimum, payload=payload)
+            return validate_locusplace.validate(arc, "2.0.2", check_bindings=False)
+
+    def test_lfm_and_room_volume(self):
+        mesh = struct.pack("<4s7I", b"LFM1", 1, 0, 0, 3, 3, 1, 0)
+        for x, z in ((0, 0), (0, 1), (1, 0)):
+            mesh += struct.pack("<24f", x, 14, z, 0, 0, 1, 0, 1, *([0] * 16))
+        mesh += struct.pack("<3I", 0, 1, 2)
+        air = self.interior["examples"][1]
+        self.assertEqual(self.validate_pair(mesh, air)["rooms"], 1)
+        for data in (None, mesh[:-1], mesh + b"x"):
+            with self.assertRaises(validate_locusplace.ValidationError):
+                self.validate_pair(data, air)
+        with self.assertRaisesRegex(validate_locusplace.ValidationError, "underwaterInterior"):
+            self.validate_pair(mesh, air, "2.0.1")
+        with self.assertRaisesRegex(validate_locusplace.ValidationError, "10 cm"):
+            self.validate_pair(mesh, {"dry": True, "boxes": [{"minMeters": [0, 0, 0], "maxMeters": [2, 0, 2]}]})
 
 
 class SceneOverridesTests(unittest.TestCase):
@@ -84,6 +139,44 @@ class SceneOverridesTests(unittest.TestCase):
             self._validate(scene)
         self.assertIn(needle, str(ctx.exception))
 
+    def test_underwater_overrides(self):
+        water = {"numbers": {"visibility": 8}}
+        air = {"flags": {"dry": False}}
+        scene = make_scene({
+            "roomCapabilityOverrides": {"groups": {"underwaterInterior": air}},
+            "viewAdjustments": {"capabilityOverrides": {"groups": {"underwater": water}}},
+        })
+        if self.validator is not None:
+            self.validator.validate(scene)
+        with tempfile.TemporaryDirectory() as tmp:
+            for minimum in ("2.0.1", "2.0.2"):
+                arc = Path(tmp) / (minimum + ".locusplace")
+                write_raw_archive(arc, scene, minimum)
+                if minimum == "2.0.1":
+                    with self.assertRaisesRegex(validate_locusplace.ValidationError, "underwaterInterior"):
+                        validate_locusplace.validate(arc, "2.0.2", check_bindings=False)
+                else:
+                    self.assertEqual(validate_locusplace.validate(arc, "2.0.2", check_bindings=False)["scenes"], 1)
+        self.check_reject(make_scene({"roomCapabilityOverrides": {"groups": {"underwater": water}}}), "requires View")
+        self.check_reject(make_scene({"viewAdjustments": {"capabilityOverrides": {
+            "groups": {"underwaterInterior": air}}}}), "requires Room")
+        for value in (7.9, 25.1, True):
+            water["numbers"]["visibility"] = value
+            self.check_reject(make_scene({"viewAdjustments": scene["overrides"]["viewAdjustments"]}), "visibility")
+
+    def test_scene_programs_require_a_bundled_show(self):
+        # The selector is legal JSON. The package validator checks the referenced show.
+        for override, needle in (
+            ({"viewAdjustments": {"droneShow": {"showID": "scene"}}}, "showID"),
+            ({"viewAdjustments": {"capabilityOverrides": {"groups": {
+                "fireworks": {"choices": {"program": "scene"}}}}}}, "fireworks"),
+        ):
+            scene = make_scene(override)
+            if self.validator is not None:
+                self.validator.validate(scene)
+            with self.assertRaisesRegex(validate_locusplace.ValidationError, needle + ".*requires a bundled"):
+                self._validate(scene)
+
     def test_scene_lighting_audio_and_animation_contract(self):
         self.check_accept(make_scene({
             "viewAdjustments": {"visibleSkyOffsetEV": -4, "sunPositionProgressOverride": 0.1,
@@ -104,9 +197,6 @@ class SceneOverridesTests(unittest.TestCase):
             ({"viewAdjustments": {"contrastOffset": True}}, "contrastOffset"),
             ({"viewAdjustments": {"realSkyEnabled": 1}}, "realSkyEnabled"),
             ({"viewAdjustments": {"milkyWayStyleOverride": "bright"}}, "milkyWayStyleOverride"),
-            ({"viewAdjustments": {"droneShow": {"showID": "scene"}}}, "showID"),
-            ({"viewAdjustments": {"capabilityOverrides": {"groups": {
-                "fireworks": {"choices": {"program": "scene"}}}}}}, "fireworks"),
             ({"viewSoundAdjustments": {"masterByRole": {"music": 0.5}}}, "masterByRole"),
             ({"roomSoundAdjustments": {"masterByRole": ["music"]}}, "masterByRole"),
             ({"roomSoundAdjustments": {"volumeByID": {"rain": 2}}}, "volumeByID"),

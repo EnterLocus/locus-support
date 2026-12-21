@@ -766,6 +766,52 @@ python3 tools/validate_locusplace.py --current-app-version 1.7.0 MyPlace.locuspl
 
 See [3D Cloud Sea, repeatable modules, and atmospheric mist](locus-asset-format/#3d-cloud-sea-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163) in the field reference for every field, range, and coexistence rule.
 
+### Underwater Views and Room interiors
+
+**View** · [`destination.json → flexibleMotion`](../schemas/flexible-motion-v1.schema.json) · `minimumAppVersion ≥ 2.0.1`
+
+The schema includes an underwater example. Bundle the referenced LFM1 mesh beside the manifest.
+Set the height of all three vertices of each surface triangle to
+`underwater.surfaceMeters` (1–100 m). Update the mesh whenever this height changes.
+
+**Room** · [`space.json → underwaterInterior`](../schemas/room-underwater-interior-v1.schema.json) · `minimumAppVersion ≥ 2.0.2`
+
+A visible Room keeps air inside by default. Use the first example for an open deck.
+The second limits air to an enclosed space so the terrace stays underwater.
+Water outside still reduces visibility.
+
+```json
+{ "underwaterInterior": { "dry": false } }
+```
+
+```json
+{ "underwaterInterior": { "dry": true, "boxes": [
+  { "minMeters": [-4, -0.1, -3], "maxMeters": [4, 3.5, 3] }
+] } }
+```
+
+**Scene** · [`scene.json → overrides`](../schemas/locusplace-scene-v1.schema.json)
+
+- `viewAdjustments.capabilityOverrides.groups.underwater.numbers.visibility` — Nominal visibility in metres (8–25, default 20). Water depth stays fixed.
+- `roomCapabilityOverrides.groups.underwaterInterior.flags.dry` — Omit to inherit the Room setting. An explicit value requires Locus 2.0.2 or later.
+
+#### LFM1 mesh layout
+
+Use little-endian words and zero-based indices within each patch. Use placement 0 for fixed geometry and 1 for the surface shell. The surface class for water is 1.
+
+```text
+header      char[4] "LFM1", uint32[3] (patchCount=1..96, 0, 0)
+patch       uint32[4] (vertexCount, 3*triangleCount, placement, 0)
+            vertex[vertexCount], uint32[3*triangleCount]
+vertex      float32[24]
+  00..03    position.xyz (m), orbitSpeed (rad/s)
+  04..07    normal.xyz, surfaceClass (0..11)
+  08..11    linearRGB, wavePhase (rad)
+  12..15    displacement.xyz (m), waveFrequency (rad/s)
+  16..19    uv, verticalTravel (m), heavePhase (rad)
+  20..23    pivot.xz (m), pulseAmplitude (s), pulseFrequency (rad/s)
+```
+
 ### Locus 2.0.0 View, Room, and Scene additions (protocol 1.7.1)
 
 Locus 2.0.0 (protocol floor `1.7.1`) expands Package v2 Views, Rooms, and Scenes across weather, high-altitude water, real-time midground shadows and mist, terrestrial sky bodies, and Scene-attached Decor Lights:

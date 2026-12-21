@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enterlocus.com/schemas/flexible-motion-v1.schema.json",
+  "title": "Locus flexibleMotion v1",
+  "description": "Complete Package v2, minimumAppVersion 2.0.1. Validate destination.json flexibleMotion here (locus.view.flexible-motion.v1), or space.json flexibleMotion against #/$defs/room (locus.room.flexible-motion.v1). Exclude celestial, nearOrbit and blackHole on the owner. The complete validator also checks asset paths, binary geometry and vector length.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "path",
+    "speed"
+  ],
+  "properties": {
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}/)(?!.*//)[^\\\\\\r\\n]+\\.lfm$",
+      "description": "Package-relative LFM1 triangle field. Include the file alongside the owner manifest or in a subdirectory."
+    },
+    "speed": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "spanMeters": {
+      "description": "View only. Minimum opening and edge repeat spacing along X and Z.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 6,
+        "maximum": 40
+      }
+    },
+    "underwater": {
+      "type": "object",
+      "description": "Omit for ordinary motion. Author the surface triangles at surfaceMeters in the LFM1 field.",
+      "additionalProperties": false,
+      "required": [
+        "surfaceMeters",
+        "extinction",
+        "sunDirection",
+        "caustics",
+        "shafts",
+        "roomInfluence"
+      ],
+      "properties": {
+        "surfaceMeters": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Height above the View ground in metres."
+        },
+        "extinction": {
+          "description": "RGB extinction coefficients per metre.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4
+          }
+        },
+        "sunDirection": {
+          "description": "Fallback XYZ direction towards the sun. Positive Y, length 0.99 to 1.01.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/component"
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1.01
+            },
+            {
+              "$ref": "#/$defs/component"
+            }
+          ]
+        },
+        "caustics": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "shafts": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "roomInfluence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Effect on compatible Room materials. Use zero for Room-owned motion."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "number",
+      "minimum": -1.01,
+      "maximum": 1.01
+    },
+    "room": {
+      "$ref": "#",
+      "properties": {
+        "spanMeters": false,
+        "underwater": {
+          "properties": {
+            "roomInfluence": {
+              "const": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "path": "current.lfm",
+      "speed": 1,
+      "spanMeters": [
+        8,
+        8
+      ],
+      "underwater": {
+        "surfaceMeters": 14,
+        "extinction": [
+          0.225,
+          0.127,
+          0.093
+        ],
+        "sunDirection": [
+          0,
+          1,
+          0
+        ],
+        "caustics": 2.38,
+        "shafts": 1.52,
+        "roomInfluence": 0.68
+      }
+    }
+  ]
+}
