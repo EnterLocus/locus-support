@@ -1211,7 +1211,7 @@
     "Build and validate Package v2 archives, including current advanced fields.": "현재 고급 필드를 포함한 Package v2 아카이브를 만들고 검증합니다.",
     "Build and validate a complete Package v2 Room.": "완전한 Package v2 룸을 만들고 검증합니다.",
     "Build it in headless Blender from the plan. Use free CC0 textures first and generate only what is missing. Generate each chair as a product image, then turn it into a 3D model. Review every seat in renders before export, and stay under 150,000 triangles.": "이 평면 계획대로 헤드리스 Blender에서 만들어 줘. 텍스처는 무료 CC0 자료를 먼저 쓰고, 없는 것만 생성해. 의자는 각각 제품 이미지를 먼저 생성한 뒤 3D 모델로 바꿔. 내보내기 전에 모든 좌석을 렌더로 확인하고, 삼각형은 150,000개 이하로 유지해.",
-    "Build one 720 m section under Strip. Match terrain, textures and sleeper spacing at both ends. The following USD skeleton references that section on either side. Add your geometry before exporting the stage as coast.usdz.": "Strip 아래에 720 m 구간을 만듭니다. 양 끝의 지형, 텍스처, 침목 간격을 맞춥니다. 아래 USD 골격은 이 구간을 앞뒤로 한 번씩 참조합니다. 지오메트리를 추가한 뒤 스테이지를 coast.usdz로 내보냅니다.",
+    "Build one 720 m section under Strip. Match terrain, textures and sleeper spacing at both ends. The following USD skeleton references that section on either side. Add your geometry before exporting the stage as coast.usdz.": "Strip 아래에 720 m 구간을 만듭니다. 양 끝의 지형, 텍스처, 침목 간격을 맞춥니다. 아래 USD 골격은 이 구간을 앞뒤로 한 번씩 참조합니다. 지오메트리를 추가한 뒤 스테이지를 ‘coast.usdz’로 내보냅니다.",
     "Build the architecture around your new scenery.": "새 풍경을 둘러싼 건축을 만들어 보세요.",
     "Build the smallest working Room": "가장 작은 작동하는 방을 만드세요",
     "Build the smallest working Room, then add seats, surfaces, lights, and rendering roles.": "작은 작업실을 만들고, 그 다음에 좌석, 표면, 조명 및 렌더링 역할을 추가합니다.",
