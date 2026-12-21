@@ -14,7 +14,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><a class="brand" href="../../" aria-label="Locus home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Locus</span></a><nav aria-label="Primary navigation"><a href="../../whats-new/">What’s New</a><a href="../../gallery/">Gallery</a><a aria-current="page" href="../../tutorials/">Tutorials</a><a href="../../faq/">FAQ</a><a href="../../support/">Support</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><button class="search-trigger" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button></nav></header>
-  <main data-pagefind-body id="main" class="page-main reference-page"><article class="reference-content"><p class="kicker">Technical reference</p><h1 id="complete-locus-package-v2-authoring" tabindex="-1">Complete Locus Package v2 authoring</h1><div class="reference-tools"><a class="reference-download" href="../locusplace-format.md" download>Download Markdown</a></div><details class="reference-toc" open><summary>On this page</summary><ol><li class="reference-toc-level-2"><a href="#start-with-a-working-complete-package">Start with a working complete package</a></li><li class="reference-toc-level-2"><a href="#archive-layout">Archive layout</a></li><li class="reference-toc-level-2"><a href="#locusplacejson">locusplace.json</a></li><li class="reference-toc-level-3"><a href="#envelope-field-reference">Envelope field reference</a></li><li class="reference-toc-level-2"><a href="#remove-an-imported-package">Remove an imported package</a></li><li class="reference-toc-level-2"><a href="#package-v2-metadata-inside-the-zip">Package-v2 metadata inside the ZIP</a></li><li class="reference-toc-level-3"><a href="#view-destinationjson">View: destination.json</a></li><li class="reference-toc-level-3"><a href="#room-spacejson">Room: space.json</a></li><li class="reference-toc-level-3"><a href="#experience-experiencejson">Experience: experience.json</a></li><li class="reference-toc-level-2"><a href="#optional-capabilities-and-translated-labels">Optional capabilities and translated labels</a></li><li class="reference-toc-level-3"><a href="#room-tvs">Room TVs</a></li><li class="reference-toc-level-3"><a href="#room-interactive-states">Room interactive states</a></li><li class="reference-toc-level-3"><a href="#view-midground-animations-and-interactive-states">View midground animations and interactive states</a></li><li class="reference-toc-level-3"><a href="#3d-cloud-sea-room-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163">3D Cloud Sea, Room repeatable modules, and atmospheric mist (Locus 1.7.0+, protocol 1.6.3)</a></li><li class="reference-toc-level-3"><a href="#underwater-views-and-room-interiors">Underwater Views and Room interiors</a></li><li class="reference-toc-level-3"><a href="#locus-200-view-room-and-scene-additions-protocol-171">Locus 2.0.0 View, Room, and Scene additions (protocol 1.7.1)</a></li><li class="reference-toc-level-3"><a href="#locus-201-view-room-and-scene-additions">Locus 2.0.1 View, Room, and Scene additions</a></li><li class="reference-toc-level-2"><a href="#required-provenance">Required provenance</a></li><li class="reference-toc-level-2"><a href="#security-and-resource-budgets">Security and resource budgets</a></li><li class="reference-toc-level-2"><a href="#scenes-catalogscenesscene-idscenejson-app-163">Scenes (catalog/scenes/&lt;scene-id&gt;/scene.json, App 1.6.3+)</a></li><li class="reference-toc-level-3"><a href="#decor-lights-decorlights-app-171">Decor Lights (decorLights, App 1.7.1+)</a></li><li class="reference-toc-level-2"><a href="#files-and-url-acquisition">Files and URL acquisition</a></li><li class="reference-toc-level-2"><a href="#package-validation-and-examples">Package validation and examples</a></li><li class="reference-toc-level-3"><a href="#worked-examples-from-the-gallery">Worked examples from the Gallery</a></li></ol></details>
+  <main data-pagefind-body id="main" class="page-main reference-page"><article class="reference-content"><p class="kicker">Technical reference</p><h1 id="complete-locus-package-v2-authoring" tabindex="-1">Complete Locus Package v2 authoring</h1><div class="reference-tools"><a class="reference-download" href="../locusplace-format.md" download>Download Markdown</a></div><details class="reference-toc" open><summary>On this page</summary><ol><li class="reference-toc-level-2"><a href="#start-with-a-working-complete-package">Start with a working complete package</a></li><li class="reference-toc-level-2"><a href="#archive-layout">Archive layout</a></li><li class="reference-toc-level-2"><a href="#locusplacejson">locusplace.json</a></li><li class="reference-toc-level-3"><a href="#envelope-field-reference">Envelope field reference</a></li><li class="reference-toc-level-2"><a href="#remove-an-imported-package">Remove an imported package</a></li><li class="reference-toc-level-2"><a href="#package-v2-metadata-inside-the-zip">Package-v2 metadata inside the ZIP</a></li><li class="reference-toc-level-3"><a href="#view-destinationjson">View: destination.json</a></li><li class="reference-toc-level-3"><a href="#room-spacejson">Room: space.json</a></li><li class="reference-toc-level-3"><a href="#experience-experiencejson">Experience: experience.json</a></li><li class="reference-toc-level-2"><a href="#optional-capabilities-and-translated-labels">Optional capabilities and translated labels</a></li><li class="reference-toc-level-3"><a href="#room-tvs">Room TVs</a></li><li class="reference-toc-level-3"><a href="#room-interactive-states">Room interactive states</a></li><li class="reference-toc-level-3"><a href="#view-midground-animations-and-interactive-states">View midground animations and interactive states</a></li><li class="reference-toc-level-3"><a href="#straight-line-travel-with-a-stationary-room">Straight-line travel with a stationary Room</a></li><li class="reference-toc-level-3"><a href="#3d-cloud-sea-room-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163">3D Cloud Sea, Room repeatable modules, and atmospheric mist (Locus 1.7.0+, protocol 1.6.3)</a></li><li class="reference-toc-level-3"><a href="#underwater-views-and-room-interiors">Underwater Views and Room interiors</a></li><li class="reference-toc-level-3"><a href="#locus-200-view-room-and-scene-additions-protocol-171">Locus 2.0.0 View, Room, and Scene additions (protocol 1.7.1)</a></li><li class="reference-toc-level-3"><a href="#locus-201-view-room-and-scene-additions">Locus 2.0.1 View, Room, and Scene additions</a></li><li class="reference-toc-level-2"><a href="#required-provenance">Required provenance</a></li><li class="reference-toc-level-2"><a href="#security-and-resource-budgets">Security and resource budgets</a></li><li class="reference-toc-level-2"><a href="#scenes-catalogscenesscene-idscenejson-app-163">Scenes (catalog/scenes/&lt;scene-id&gt;/scene.json, App 1.6.3+)</a></li><li class="reference-toc-level-3"><a href="#decor-lights-decorlights-app-171">Decor Lights (decorLights, App 1.7.1+)</a></li><li class="reference-toc-level-2"><a href="#files-and-url-acquisition">Files and URL acquisition</a></li><li class="reference-toc-level-2"><a href="#package-validation-and-examples">Package validation and examples</a></li><li class="reference-toc-level-3"><a href="#worked-examples-from-the-gallery">Worked examples from the Gallery</a></li></ol></details>
 <p>Status: canonical publication, storage, composition and feature-complete import
 contract. Locus 1.2.1 and later accept this archive from Files or a public HTTPS
 URL for both View and Room imports. The older flat format in
@@ -1105,6 +1105,62 @@ python3 tools/validate_locusplace.py --current-app-version 1.6.0 MyView.locuspla
 </code></pre>
 <p>See <a href="../locus-asset-format#view-sky-radius-midground-animations-and-interactive-states-locus-160-protocol-151152">View sky radius, midground animations, and interactive states</a>
 for complete constraints.</p>
+<h3 id="straight-line-travel-with-a-stationary-room" tabindex="-1">Straight-line travel with a stationary Room</h3>
+<p>Keep the carriage, seats and windows in the Room. Keep the distant skyline in the View panorama. Move the tracks, trees and coast together in the View USDZ. At the same speed, nearby trees cross the window faster than distant islands.</p>
+<p><a href="../../schemas/view-ambient-animations-v1.schema.json">View ambient animations v1 schema</a></p>
+<p>Apply the schema to the animation array. Merge this fragment into an existing View manifest. The animation name must match the resource exposed by your USDZ importer. The lowercase travel ID names this animation. No new manifest field is needed.</p>
+<pre><code class="language-json">{
+  &quot;midground&quot;: { &quot;path&quot;: &quot;coast.usdz&quot; },
+  &quot;ambientAnimations&quot;: [
+    {
+      &quot;id&quot;: &quot;travel&quot;,
+      &quot;displayName&quot;: &quot;Journey&quot;,
+      &quot;entityName&quot;: &quot;Travel&quot;,
+      &quot;animationName&quot;: &quot;default subtree animation&quot;,
+      &quot;isEnabledByDefault&quot;: true,
+      &quot;defaultSpeed&quot;: 1,
+      &quot;speedRange&quot;: [0.5, 1.5],
+      &quot;defaultIntervalRangeSeconds&quot;: [0, 0],
+      &quot;intervalRangeSeconds&quot;: [0, 0]
+    }
+  ]
+}
+</code></pre>
+<p>Build one 720 m section under Strip. Match terrain, textures and sleeper spacing at both ends. The following USD skeleton references that section on either side. Add your geometry before exporting the stage as coast.usdz.</p>
+<pre><code class="language-usda">#usda 1.0
+(
+    defaultPrim = &quot;World&quot;
+    metersPerUnit = 1
+    upAxis = &quot;Y&quot;
+    startTimeCode = 0
+    endTimeCode = 1440
+    timeCodesPerSecond = 24
+    framesPerSecond = 24
+)
+def Xform &quot;World&quot; {
+    def Xform &quot;Travel&quot; {
+        double3 xformOp:translate = (0, 0, 0)
+        double3 xformOp:translate.timeSamples = {
+            0: (0, 0, 0),
+            1440: (-720, 0, 0)
+        }
+        uniform token[] xformOpOrder = [&quot;xformOp:translate&quot;]
+        def Xform &quot;Strip&quot; {}
+        def Xform &quot;Before&quot; (prepend references = &lt;/World/Travel/Strip&gt;) {
+            double3 xformOp:translate = (-720, 0, 0)
+            uniform token[] xformOpOrder = [&quot;xformOp:translate&quot;]
+        }
+        def Xform &quot;After&quot; (prepend references = &lt;/World/Travel/Strip&gt;) {
+            double3 xformOp:translate = (720, 0, 0)
+            uniform token[] xformOpOrder = [&quot;xformOp:translate&quot;]
+        }
+    }
+}
+</code></pre>
+<p>At 24 time codes per second the loop takes 60 seconds. Linear motion along −X gives 12 m/s at normal speed. The two zero delay ranges keep the train moving. At half speed the trip takes 120 seconds.</p>
+<p>Validate the full package for unique IDs, name bindings, ordered ranges and defaults within those ranges. Preview the loop boundary from both sides of the carriage. Check motion settings and comfort on the headset.</p>
+<pre><code class="language-sh">python3 tools/validate_locusplace.py --current-app-version 2.0.2 Journey.locusplace
+</code></pre>
 <h3 id="3d-cloud-sea-room-repeatable-modules-and-atmospheric-mist-locus-170-protocol-163" tabindex="-1">3D Cloud Sea, Room repeatable modules, and atmospheric mist (Locus 1.7.0+, protocol 1.6.3)</h3>
 <p>Locus 1.7.0 (protocol floor <code>1.6.3</code>) adds four complete-package capabilities for large-scale Views and monumental Rooms:</p>
 <ul>

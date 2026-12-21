@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enterlocus.com/schemas/view-ambient-animations-v1.schema.json",
+  "title": "Locus View ambientAnimations v1",
+  "description": "The ambientAnimations array in destination.json (locus.view.ambient-animations.v1). Omit the field for a static View. Requires midground.path and minimumAppVersion >= 1.5.2. Validate the complete package for unique IDs, UTF-8 byte counts, range ordering and containment, and USDZ entity bindings.",
+  "type": "array",
+  "minItems": 1,
+  "uniqueItems": true,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id", "displayName", "entityName", "animationName",
+      "isEnabledByDefault", "defaultSpeed", "speedRange"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9]",
+        "not": { "pattern": "[^A-Za-z0-9._-]" },
+        "description": "Unique within this View."
+      },
+      "displayName": { "$ref": "#/$defs/text" },
+      "entityName": {
+        "$ref": "#/$defs/text",
+        "description": "Animated entity in the midground USDZ. Exclude terrain and interactive pose targets."
+      },
+      "animationName": {
+        "$ref": "#/$defs/text",
+        "description": "Name of the animation resource available on that entity after import."
+      },
+      "isEnabledByDefault": { "type": "boolean" },
+      "defaultSpeed": {
+        "$ref": "#/$defs/speed",
+        "description": "Playback multiplier within speedRange. At 1 the clip plays at its authored speed."
+      },
+      "speedRange": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": { "$ref": "#/$defs/speed" },
+        "description": "Minimum and maximum playback multipliers in ascending order."
+      },
+      "defaultIntervalRangeSeconds": {
+        "$ref": "#/$defs/interval",
+        "default": [0, 0],
+        "description": "Default delay range between plays, contained in intervalRangeSeconds."
+      },
+      "intervalRangeSeconds": {
+        "$ref": "#/$defs/interval",
+        "default": [0, 60],
+        "description": "Allowed delay range. Use [0, 0] for continuous travel."
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 200,
+      "description": "Nonblank text, at most 200 UTF-8 bytes."
+    },
+    "speed": { "type": "number", "minimum": 0.25, "maximum": 2 },
+    "interval": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number", "minimum": 0, "maximum": 3600 },
+      "description": "Minimum and maximum delay in seconds, in ascending order."
+    }
+  },
+  "examples": [
+    [
+      {
+        "id": "travel",
+        "displayName": "Journey",
+        "entityName": "Travel",
+        "animationName": "default subtree animation",
+        "isEnabledByDefault": true,
+        "defaultSpeed": 1,
+        "speedRange": [0.5, 1.5],
+        "defaultIntervalRangeSeconds": [0, 0],
+        "intervalRangeSeconds": [0, 0]
+      }
+    ]
+  ]
+}

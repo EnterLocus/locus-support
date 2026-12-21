@@ -747,6 +747,75 @@ python3 tools/validate_locusplace.py --current-app-version 1.6.0 MyView.locuspla
 See [View sky radius, midground animations, and interactive states](locus-asset-format/#view-sky-radius-midground-animations-and-interactive-states-locus-160-protocol-151152)
 for complete constraints.
 
+### Straight-line travel with a stationary Room
+
+Keep the carriage, seats and windows in the Room. Keep the distant skyline in the View panorama. Move the tracks, trees and coast together in the View USDZ. At the same speed, nearby trees cross the window faster than distant islands.
+
+[View ambient animations v1 schema](../schemas/view-ambient-animations-v1.schema.json)
+
+Apply the schema to the animation array. Merge this fragment into an existing View manifest. The animation name must match the resource exposed by your USDZ importer. The lowercase travel ID names this animation. No new manifest field is needed.
+
+```json
+{
+  "midground": { "path": "coast.usdz" },
+  "ambientAnimations": [
+    {
+      "id": "travel",
+      "displayName": "Journey",
+      "entityName": "Travel",
+      "animationName": "default subtree animation",
+      "isEnabledByDefault": true,
+      "defaultSpeed": 1,
+      "speedRange": [0.5, 1.5],
+      "defaultIntervalRangeSeconds": [0, 0],
+      "intervalRangeSeconds": [0, 0]
+    }
+  ]
+}
+```
+
+Build one 720 m section under Strip. Match terrain, textures and sleeper spacing at both ends. The following USD skeleton references that section on either side. Add your geometry before exporting the stage as coast.usdz.
+
+```usda
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Y"
+    startTimeCode = 0
+    endTimeCode = 1440
+    timeCodesPerSecond = 24
+    framesPerSecond = 24
+)
+def Xform "World" {
+    def Xform "Travel" {
+        double3 xformOp:translate = (0, 0, 0)
+        double3 xformOp:translate.timeSamples = {
+            0: (0, 0, 0),
+            1440: (-720, 0, 0)
+        }
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def Xform "Strip" {}
+        def Xform "Before" (prepend references = </World/Travel/Strip>) {
+            double3 xformOp:translate = (-720, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "After" (prepend references = </World/Travel/Strip>) {
+            double3 xformOp:translate = (720, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+```
+
+At 24 time codes per second the loop takes 60 seconds. Linear motion along −X gives 12 m/s at normal speed. The two zero delay ranges keep the train moving. At half speed the trip takes 120 seconds.
+
+Validate the full package for unique IDs, name bindings, ordered ranges and defaults within those ranges. Preview the loop boundary from both sides of the carriage. Check motion settings and comfort on the headset.
+
+```sh
+python3 tools/validate_locusplace.py --current-app-version 2.0.2 Journey.locusplace
+```
+
 ### 3D Cloud Sea, Room repeatable modules, and atmospheric mist (Locus 1.7.0+, protocol 1.6.3)
 
 Locus 1.7.0 (protocol floor `1.6.3`) adds four complete-package capabilities for large-scale Views and monumental Rooms:
