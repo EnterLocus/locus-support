@@ -1121,8 +1121,26 @@ An entry in Room `ambientAnimations` may optionally set `luminaireGroupID` to on
 ### Underwater Views and Room interiors
 
 [Complete package](locusplace-format/#underwater-views-and-room-interiors) ·
+[Underwater tutorial](../underwater/) ·
 [`destination.json → flexibleMotion`](../schemas/flexible-motion-v1.schema.json) ·
 [`space.json → underwaterInterior`](../schemas/room-underwater-interior-v1.schema.json)
+
+### Locus 2.0.2 View additions
+
+#### View `waterShimmer` motion fields (`locus.view.water.shimmer.motion.v1`)
+
+Setting `destination.waterShimmer.version` to `2` opts a photographic panorama into panorama-space water motion (`minimumAppVersion >= "2.0.2"`, declares both `locus.view.water.shimmer.v1` and `locus.view.water.shimmer.motion.v1`). Validated by `tools/water_shimmer_contract.py`.
+
+- **`mask`** (required): 2:1 equirectangular RGB8 PNG (up to 2048 px on either axis, raw data without color profiles). `R` is coverage, `G` controls fine surface detail, and `B` weights crest light.
+- **`flowMap`** (required, distinct from `mask`): vertically stacked 3-band RGB8 PNG of three equal 2:1 fields (`M` mean velocity, `S` sine coefficient, `C` cosine coefficient; `R`/`G` decode as `0.006 * (byte - 128) / 255`; top-band `B` stores blend phase `byte / 255`).
+- **Optional**: `flowSpeed` (`0..5`, default `1`), `flowStrength` (`0..3`, default `1`), and `glitterStrength` (`0..3`, default `1.85`). Version 1 wind, altitude, swell, chop, lagoon, and surf keys are omitted.
+
+#### Room clearance and submerged geometry in `bed.deepening`
+
+Inside `water.bed.deepening` (when using a disc, positive bed depth, tiled bed, and `blend.roomKeepOut: true`, without shoreline/contact/reflection/glow), Locus 2.0.2 adds two optional metre fields:
+
+- **`roomClearanceMeters`** (`1..100`): limits radial deepening outside the visible Room's yawed keep-out bounds so the submerged shelf stays raised near the Room.
+- **`geometryRadiusMeters`** (`1..100`, at most `startMeters` and half the disc diameter, requires `midground.path`): transmits real submerged midground terrain near the region origin and fades back to the refracted textured bed between 70% and 100% of the radius.
 
 ### Locus 2.0.0 View, Room, and Scene capabilities (protocol 1.7.1)
 

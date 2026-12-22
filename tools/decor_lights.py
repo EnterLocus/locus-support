@@ -322,6 +322,62 @@ def _figure_strokes(kind: str, depth: float) -> List[Tuple[List[Vec3], str, floa
                     strokes.append(([(r * ca, 0.5 + r * sa, 0.0),
                                      (r * ca + 0.11 * math.cos(b), 0.5 + r * sa + 0.11 * math.sin(b), 0.0)],
                                     "ice", 1.0))
+    elif kind == "bell":
+        # 3D flared Christmas bell standing in y = 0..1.0, centred on x = z = 0.
+        profile = [
+            (0.00, 0.86), (0.14, 0.84), (0.21, 0.72), (0.25, 0.52),
+            (0.32, 0.32), (0.43, 0.17), (0.46, 0.14),
+        ]
+        # Two crossed vertical silhouettes (XY and ZY) so it reads in 3D from any seat.
+        for side in (-1.0, 1.0):
+            strokes.append(([(side * r, y, 0.0) for r, y in profile], "gold", 1.0))
+            strokes.append(([(0.0, y, side * r) for r, y in profile], "gold", 1.0))
+        # Horizontal rings at lip, waist and crown shoulder.
+        for ry, rr, col, n in ((0.14, 0.46, "gold", 32), (0.18, 0.41, "white", 28),
+                               (0.48, 0.26, "gold", 22), (0.78, 0.18, "gold", 16)):
+            ring = _circle(0.0, 0.0, rr, n)
+            strokes.append(([(x, ry, z) for x, z in ring], col, 1.0))
+        # Crown suspension loop.
+        loop = _circle(0.0, 0.93, 0.07, 14)
+        strokes.append(([(x, y, 0.0) for x, y in loop], "gold", 0.8))
+        # Hanging clapper stem + glowing ball.
+        strokes.append(([(0.0, 0.45, 0.0), (0.0, 0.11, 0.0)], "warm", 1.0))
+        clapper = _circle(0.0, 0.07, 0.07, 12)
+        strokes.append(([(x, y, 0.0) for x, y in clapper], "warm", 0.75))
+        strokes.append(([(0.0, y, x) for x, y in clapper], "warm", 0.75))
+    elif kind == "bow":
+        # Sculpted 3D holiday ribbon bow with two plump loops, centre knot and V-notched tails.
+        half = depth if depth > 0 else 0.09
+        for side in (-1.0, 1.0):
+            for z in (-half, half):
+                loop_pts = []
+                for i in range(25):
+                    a = 2.0 * math.pi * i / 24.0
+                    # Plump teardrop loop extending outward from the centre knot (0, 0.62).
+                    s = 0.5 * (1.0 - math.cos(a))
+                    lx = side * (0.06 + 0.56 * s)
+                    ly = 0.62 + 0.28 * math.sin(a) * (0.35 + 0.65 * s) + 0.07 * s
+                    loop_pts.append((lx, ly, z))
+                strokes.append((loop_pts, "red", 1.0))
+            # Outer crest tie giving the loop 3D thickness.
+            strokes.append(([(side * 0.62, 0.69, -half), (side * 0.62, 0.69, half)], "red", 0.9))
+            # Sweeping curved ribbon tail with a festive swallowtail notch at the bottom.
+            outer_tail = [
+                (side * 0.06, 0.55, 0.0), (side * 0.18, 0.40, 0.02),
+                (side * 0.30, 0.22, 0.03), (side * 0.42, 0.02, 0.02),
+            ]
+            inner_tail = [
+                (side * 0.02, 0.52, 0.0), (side * 0.11, 0.36, 0.02),
+                (side * 0.21, 0.19, 0.03), (side * 0.28, 0.02, 0.02),
+            ]
+            notch = [(side * 0.42, 0.02, 0.02), (side * 0.34, 0.10, 0.025), (side * 0.28, 0.02, 0.02)]
+            strokes.append((outer_tail, "red", 1.0))
+            strokes.append((inner_tail, "red", 1.0))
+            strokes.append((notch, "red", 0.85))
+        # Central ribbon knot ring (front + back).
+        knot = _circle(0.0, 0.62, 0.095, 16)
+        strokes.append(([(x, y, half) for x, y in knot], "gold", 0.8))
+        strokes.append(([(x, y, -half) for x, y in knot], "gold", 0.8))
     else:
         raise ValueError("unknown figure: %r" % kind)
     return strokes
@@ -545,9 +601,11 @@ def build_element(element: Dict[str, object], index: int) -> List[Bulb]:
         offset = 0
         for stroke_index, (stroke, colour, spacing_scale) in enumerate(
                 _figure_strokes(figure, float(element.get("depth", 0.0)))):
-            colour = str(recolour.get(colour, colour))  # type: ignore[union-attr]
+            colour_spec = recolour.get(colour, colour)  # type: ignore[union-attr]
+            if isinstance(colour_spec, list) and len(colour_spec) == 3 and all(isinstance(v, int) for v in colour_spec):
+                colour_spec = [colour_spec]
             placed = [_place(p, position, yaw, scale) for p in stroke]
-            piece = {"palette": colour, "spacing": spacing * spacing_scale, "intensity": intensity,
+            piece = {"palette": colour_spec, "spacing": spacing * spacing_scale, "intensity": intensity,
                      "anim": anim, "colorRun": int(element.get("colorRun", 3))}
             made = _strand(placed, piece, "%s/%d" % (element_id, stroke_index), "warm", spacing, offset)
             offset += len(made)
@@ -642,16 +700,28 @@ def light_keys(bulb: Bulb, duration_ticks: int, tps: int) -> List[Tuple[int, RGB
                        float(anim.get("period", 6.0)), 6)
 
     if kind == "chase":
-        # A soft bright band runs along the strand.
+        # A soft bright band runs along the strand, optionally shifting toward peakColor at its crest.
         waves = float(anim.get("waves", 3.0))
         low = float(anim.get("low", 0.30))
+        offset = float(anim.get("phase", 0.0))
         direction = -1.0 if anim.get("reverse") else 1.0
-
-        def band(ph: float) -> float:
-            u = (bulb.along * waves - direction * ph) % 1.0
-            return base * (low + (1.0 - low) * max(0.0, 1.0 - abs(u - 0.5) * 4.0))
-
-        return sampled(band, float(anim.get("period", 4.0)), 8)
+        peak_spec = anim.get("peakColor")
+        peak_rgb = _palette([peak_spec])[0] if peak_spec is not None else None
+        period = float(anim.get("period", 4.0))
+        cycles = max(1, int(round(seconds / period)))
+        total = min(cycles * 8, MAX_LIGHT_KEYS_PER_BULB - 1)
+        keys = []
+        for i in range(total + 1):
+            ph = cycles * i / float(total)
+            u = (bulb.along * waves - direction * (ph + offset)) % 1.0
+            crest = max(0.0, 1.0 - abs(u - 0.5) * 4.0)
+            level = base * (low + (1.0 - low) * crest)
+            if peak_rgb is not None:
+                rgb = tuple(round(a + (b - a) * crest) for a, b in zip(bulb.rgb, peak_rgb))
+            else:
+                rgb = bulb.rgb
+            keys.append((int(round(duration_ticks * i / float(total))), rgb, LIGHT_LINEAR, level))
+        return keys
 
     raise ValueError("unknown animation: %r" % kind)
 

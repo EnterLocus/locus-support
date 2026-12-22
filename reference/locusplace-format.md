@@ -905,11 +905,19 @@ Locus 2.0.1 expands portable `.locusplace` Scenes and adds gaze-highlight opt-ou
 - **Cloud Sea `baseDeck` deprecated**: `cloudSea.baseDeck` (both on `destination.json` and in Scene `cloudSea.flags`) is accepted for compatibility and ignored; use `coverage` to control cloud density.
 - **Room still pools and sun shadow reception**: short `waveLengthMeters` in Room water skips empty ocean FFT cascades and shades rain ripples cleanly; Rooms automatically receive real-time directional sun shadows from View `midground.shadowCasterEntities`.
 
-Validate archives using any Locus 2.0.0 / `1.7.1` capability against `2.0.0` (or the `1.7.1` protocol floor):
+### Locus 2.0.2 View, Room, and Scene additions
+
+Locus 2.0.2 completes underwater Room interiors and adds optical seabed clearance plus panorama-space water motion fields:
+
+- **Underwater Room air volumes and Scene overrides**: see [Underwater Views and Room interiors](#underwater-views-and-room-interiors) above and the [Underwater Views & Rooms tutorial](../underwater/).
+- **Panorama water motion fields**: `destination.waterShimmer.version = 2` (`locus.view.water.shimmer.motion.v1`, `minimumAppVersion >= 2.0.2`) animates water on photographic panoramas using a 2:1 RGB8 `mask` and a stacked 3-band `flowMap` (up to 2048 px per axis), with optional `flowSpeed`, `flowStrength`, and `glitterStrength`.
+- **Submerged seabed Room clearance**: inside `water.bed.deepening`, optional `roomClearanceMeters` (`1–100`) keeps the shallow shelf raised around the visible Room’s keep-out bounds, and optional `geometryRadiusMeters` (`1–100`, requires `midground.path`) blends real submerged terrain near the origin into the refracted textured bed.
+
+Validate archives using any Locus 2.0.2 capability against `2.0.2`:
 
 ```sh
-python3 tools/pack_locusplace.py --current-app-version 2.0.0 MyEditablePlace MyPlace.locusplace
-python3 tools/validate_locusplace.py --current-app-version 2.0.0 MyPlace.locusplace
+python3 tools/pack_locusplace.py --current-app-version 2.0.2 MyEditablePlace MyPlace.locusplace
+python3 tools/validate_locusplace.py --current-app-version 2.0.2 MyPlace.locusplace
 ```
 
 See [Locus 2.0.0 View, Room, and Scene capabilities](locus-asset-format/#locus-200-view-room-and-scene-capabilities-protocol-171) in the field reference for every field, default, and range.

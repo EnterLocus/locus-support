@@ -10,8 +10,9 @@ from __future__ import annotations
 import copy
 import json
 import re
+import zipfile
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Callable, Mapping, Sequence
 
 
 class LocalizationError(ValueError):
@@ -215,12 +216,16 @@ def merge_localizations(
     *,
     references: Mapping[str, set[str]] | None = None,
     context: str = "localizations",
+    fill_missing_only: bool = False,
 ) -> dict[str, Any]:
     """Return a copy with registry values merged into optional manifest text.
 
-    Registry translations intentionally replace equal-language source entries:
-    it is the reviewed official source of truth.  No registry entry means the
-    input manifest is preserved after strict validation.
+    When ``fill_missing_only`` is False (default), registry translations
+    override matching fields and label IDs while preserving existing valid
+    package-authored fields omitted from the registry. When
+    ``fill_missing_only`` is True (maintenance gap-fill repacks), existing
+    package-authored fields and label IDs are never overwritten; only absent
+    fields and absent label IDs are filled in.
     """
     result = copy.deepcopy(dict(manifest))
     existing = result.get("localizations", {})
@@ -228,10 +233,178 @@ def merge_localizations(
                                                context=context) if existing else {}
     registry_checked = validate_localizations(
         registry_localizations or {}, references=references, context=context)
-    merged = dict(existing_checked)
-    merged.update(registry_checked)
+    merged: dict[str, dict[str, Any]] = copy.deepcopy(existing_checked)
+    for language, reg_fields in registry_checked.items():
+        base = copy.deepcopy(merged.get(language, {}))
+        for field in TEXT_FIELDS:
+            if field in reg_fields and (not fill_missing_only or field not in base):
+                base[field] = reg_fields[field]
+        if "searchTerms" in reg_fields and (not fill_missing_only or "searchTerms" not in base):
+            base["searchTerms"] = list(reg_fields["searchTerms"])
+        for field in LABEL_FIELDS:
+            if field in reg_fields:
+                combined = dict(base.get(field, {}))
+                if fill_missing_only:
+                    for item_id, label in reg_fields[field].items():
+                        combined.setdefault(item_id, label)
+                else:
+                    combined.update(reg_fields[field])
+                base[field] = combined
+        ordered: dict[str, Any] = {}
+        for field in TEXT_FIELDS + ("searchTerms",) + LABEL_FIELDS:
+            if field in base:
+                ordered[field] = base[field]
+        merged[language] = ordered
     if merged:
         result["localizations"] = merged
     elif "localizations" in result:
         del result["localizations"]
     return result
+
+
+def _item_titles(items: Any, *title_keys: str) -> dict[str, str]:
+    if not isinstance(items, list):
+        return {}
+    result: dict[str, str] = {}
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        item_id = item.get("id")
+        if not isinstance(item_id, str) or not item_id:
+            continue
+        title = ""
+        for key in title_keys:
+            value = item.get(key)
+            if isinstance(value, str) and value.strip():
+                title = value.strip()
+                break
+        result[item_id] = title
+    return result
+
+
+def extract_manifest_label_titles(
+    manifest: Mapping[str, Any],
+    *,
+    read_relative: Callable[[str], bytes | None] | None = None,
+) -> dict[str, dict[str, str]]:
+    """Return ``{labelField: {id: englishTitle}}`` declared by a Room/View manifest."""
+    labels: dict[str, dict[str, str]] = {}
+
+    sound = manifest.get("sound")
+    if isinstance(sound, dict):
+        titles = _item_titles(sound.get("sources"), "title", "displayName")
+        if titles:
+            labels["soundTitles"] = titles
+
+    lighting = manifest.get("lighting")
+    if isinstance(lighting, dict):
+        titles = _item_titles(lighting.get("luminaireGroups"), "displayName", "title")
+        if titles:
+            labels["lightTitles"] = titles
+
+    for manifest_key, field in (
+        ("ambientAnimations", "animationTitles"),
+        ("particleEffects", "particleTitles"),
+        ("videoSurfaces", "videoTitles"),
+        ("tvs", "tvTitles"),
+        ("seatGroups", "seatGroupTitles"),
+    ):
+        titles = _item_titles(manifest.get(manifest_key), "displayName", "title")
+        if titles:
+            labels[field] = titles
+
+    interactive = manifest.get("interactiveStates")
+    if isinstance(interactive, list):
+        interactive_titles: dict[str, str] = {}
+        for control in interactive:
+            if not isinstance(control, dict) or not isinstance(control.get("id"), str) or not control["id"]:
+                continue
+            cid = control["id"]
+            ctitle = control.get("displayName") or control.get("title") or ""
+            interactive_titles[cid] = ctitle.strip() if isinstance(ctitle, str) else ""
+            for state in control.get("states") or []:
+                if isinstance(state, dict) and isinstance(state.get("id"), str) and state["id"]:
+                    sid = "%s.%s" % (cid, state["id"])
+                    stitle = state.get("displayName") or state.get("title") or ""
+                    interactive_titles[sid] = stitle.strip() if isinstance(stitle, str) else ""
+        if interactive_titles:
+            labels["interactiveTitles"] = interactive_titles
+
+    media = manifest.get("media")
+    if isinstance(media, dict):
+        media_titles = _item_titles(media.get("sources"), "title", "displayName")
+        if media_titles:
+            labels["mediaTitles"] = media_titles
+
+    teleport = manifest.get("teleportCatalog")
+    if isinstance(teleport, dict) and read_relative is not None:
+        rel_path = teleport.get("path")
+        house_id = teleport.get("houseID")
+        if isinstance(rel_path, str) and isinstance(house_id, str):
+            raw = read_relative(rel_path)
+            if raw is not None:
+                try:
+                    tp_doc = json.loads(raw.decode("utf-8"))
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    tp_doc = {}
+                houses = tp_doc.get("houses") if isinstance(tp_doc, dict) else None
+                seats = houses.get(house_id) if isinstance(houses, dict) else None
+                seat_titles = _item_titles(seats, "title", "displayName")
+                if seat_titles:
+                    labels["seatTitles"] = seat_titles
+
+    return labels
+
+
+def audit_archive_localizations(
+    archive_path: Path,
+    languages: Sequence[str],
+) -> list[str]:
+    """Audit a ``.locusplace`` archive for missing localized metadata or label IDs."""
+    errors: list[str] = []
+    try:
+        with zipfile.ZipFile(archive_path) as archive:
+            names = set(archive.namelist())
+            manifests = [n for n in sorted(names) if n.endswith(("/destination.json", "/space.json"))]
+            if not manifests:
+                return ["no Room or View manifest in %s" % archive_path]
+            for name in manifests:
+                manifest = json.loads(archive.read(name))
+                if not isinstance(manifest, dict) or not manifest.get("id"):
+                    errors.append("invalid manifest %s in %s" % (name, archive_path))
+                    continue
+                parent = str(Path(name).parent)
+
+                def read_relative(rel: str) -> bytes:
+                    return archive.read(parent + "/" + rel.lstrip("/"))
+
+                declared = extract_manifest_label_titles(manifest, read_relative=read_relative)
+                errors.extend(_audit_manifest(manifest, declared, languages))
+    except (OSError, KeyError, zipfile.BadZipFile, UnicodeDecodeError, json.JSONDecodeError) as error:
+        errors.append("cannot read package archive %s: %s" % (archive_path, error))
+    return errors
+
+
+def _audit_manifest(manifest, declared_labels, languages):
+    errors = []
+    package_id = manifest["id"]
+    references = {field: set(titles) for field, titles in declared_labels.items()}
+    localizations = manifest.get("localizations") or {}
+    try:
+        validated = validate_localizations(
+            localizations, references=references, context=str(package_id) + ".localizations")
+    except LocalizationError as error:
+        return [str(error)]
+
+    for language in languages:
+        localized = validated.get(language, {})
+        for field in ("title", "caption", "searchTerms"):
+            if not localized.get(field):
+                errors.append("%s lacks %s %s" % (package_id, language, field))
+        for field, titles in sorted(declared_labels.items()):
+            translated = localized.get(field, {})
+            for item_id in sorted(titles):
+                if item_id not in translated:
+                    errors.append(
+                        "%s lacks %s %s.%s" % (package_id, language, field, item_id))
+    return errors

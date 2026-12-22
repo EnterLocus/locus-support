@@ -15,6 +15,7 @@ Compatible with macOS system Python 3.9+ with zero third-party dependencies.
 from __future__ import annotations
 
 import argparse
+import base64
 from datetime import datetime, timezone
 import hashlib
 import hmac
@@ -58,16 +59,20 @@ IGNORED_DIR_NAMES = {
     ".hg",
     ".svn",
     ".scratch",
+    "_feedback",
     "__pycache__",
     "node_modules",
     ".DS_Store",
 }
 DEFAULT_PREVIEW_DIR_ENV = "LOCUS_PREVIEW_DIR"
 DEFAULT_PREVIEW_DIR = Path.home() / "LocusPreview"
-DEFAULT_APP_VERSION = "2.0.0"
+DEFAULT_APP_VERSION = "2.0.1"
 DEFAULT_PIN_TTL_SECONDS = 600
 MAX_PIN_ATTEMPTS = 5
 MAX_PAIR_BODY_BYTES = 8_192
+MAX_FEEDBACK_BODY_BYTES = 64 * 1024 * 1024
+FEEDBACK_SCHEMA = "locus.preview.feedback.v1"
+FEEDBACK_LATEST_SCHEMA = "locus.preview.feedback.latest.v1"
 SSE_HEARTBEAT_SECONDS = 15.0
 STREAM_CHUNK_BYTES = 256 * 1024
 MAX_RETAINED_REVISIONS_PER_ITEM = 2
@@ -796,9 +801,12 @@ class PreviewCatalogBuilder:
                 contents["sceneIDs"] = [content_id]
             envelope = {
                 "formatVersion": 1,
-                "packageID": sanitize_item_id(f"place.preview-{content_id}"),
+                # New motion assets also go through the single-content catalog
+                # capability check, which resolves thumbnails by package ID.
+                "packageID": content_id if "flexibleMotion" in manifest_data else
+                             sanitize_item_id(f"place.preview-{content_id}"),
                 "contentVersion": "1.0.0",
-                "minimumAppVersion": "1.6.3" if is_scene else "1.0.0",
+                "minimumAppVersion": "2.0.1" if "flexibleMotion" in manifest_data else ("1.6.3" if is_scene else "1.0.0"),
                 "contents": contents,
             }
             (wrapper_root / "locusplace.json").write_text(
@@ -1075,7 +1083,12 @@ class PreviewCatalogBuilder:
 
     def manifest_payload(self, *, server_id: str, server_name: str) -> Dict[str, Any]:
         with self._lock:
-            items = [self._records[k].manifest_entry() for k in sorted(self._records.keys())]
+            # Keep failed candidates in local diagnostics only. HTTP and SSE
+            # must agree when a formerly valid revision becomes invalid.
+            items = [
+                record.manifest_entry() for _, record in sorted(self._records.items())
+                if record.status == "ready" and record.archive_file is not None
+            ]
         return {
             "protocolVersion": PROTOCOL_VERSION,
             "serverID": server_id,
@@ -1213,6 +1226,262 @@ class BonjourAdvertiser:
                 pass
 
 
+class PreviewFeedbackStore:
+    """Stores remote Locus Studio feedback rounds under `<watch_root>/_feedback/`."""
+
+    def __init__(self, watch_paths: Sequence[Path], *, log: Callable[[str], None]) -> None:
+        self._root = self._resolve_feedback_root(watch_paths)
+        self._log = log
+        self._lock = threading.Lock()
+
+    @property
+    def root(self) -> Path:
+        return self._root
+
+    @staticmethod
+    def _resolve_feedback_root(watch_paths: Sequence[Path]) -> Path:
+        for path in watch_paths:
+            resolved = path.expanduser()
+            if resolved.is_dir():
+                return resolved / "_feedback"
+            if resolved.parent.is_dir():
+                return resolved.parent / "_feedback"
+        return DEFAULT_PREVIEW_DIR / "_feedback"
+
+    @staticmethod
+    def sanitize_slug(raw: str) -> str:
+        cleaned = re.sub(r"[^A-Za-z0-9._-]+", "-", str(raw or "")).strip("-.")
+        if not cleaned or cleaned in (".", "..") or ".." in cleaned:
+            return "unnamed-target"
+        return cleaned
+
+    @staticmethod
+    def _format_markdown(doc: Dict[str, Any], round_dir: Path) -> str:
+        target = doc.get("target") or {}
+        lines = [
+            f"# Locus Studio Feedback — {target.get('name', target.get('id', 'Target'))} (`{target.get('id', '')}`)",
+            "",
+            f"- **Disposition:** `{doc.get('disposition', 'changes_requested')}`",
+            f"- **Round:** `{doc.get('roundID', '')}` ({doc.get('createdAt', '')})",
+            f"- **Target Kind:** `{target.get('kind', 'room')}`",
+        ]
+        if target.get("sourcePath"):
+            lines.append(f"- **Source:** `{target['sourcePath']}`")
+        if target.get("revision"):
+            lines.append(f"- **Revision:** `{target['revision']}`")
+        lines.append(f"- **Feedback Folder:** `{round_dir}`")
+        overall = str(doc.get("overallComment") or "").strip()
+        if overall:
+            lines.extend(["", "## Overall Comment", overall])
+        for name in doc.get("attachments", []):
+            lines.append(f"- **Attachment:** `{round_dir / name}`")
+        for item in doc.get("items") or []:
+            lines.extend(["", f"## Item {item.get('index', 0)}"])
+            comment = str(item.get("comment") or "").strip()
+            if comment:
+                lines.append(comment)
+            lines.append(f"- **Annotated PNG:** `{round_dir / str(item.get('annotatedImage', ''))}`")
+            lines.append(f"- **Clean PNG:** `{round_dir / str(item.get('cleanImage', ''))}`")
+            for name in item.get("attachments", []):
+                lines.append(f"- **Attachment:** `{round_dir / name}`")
+            scene = item.get("scene") or {}
+            seat_title = scene.get("activeSeatTitle")
+            seat_id = scene.get("activeSeatID") or ""
+            seat_desc = f"{seat_title} (`{seat_id}`)" if seat_title else "none"
+            lights_str = "on" if scene.get("isRoomLightsOn", True) else "off"
+            ev = float(scene.get("roomBrightnessOffsetEV", 0.0))
+            lines.append(
+                f"- **Scene:** Room `{scene.get('roomID') or 'none'}` (visible={scene.get('isRoomVisible', True)}) "
+                f"× View `{scene.get('viewID') or 'none'}`, Seat: {seat_desc}, Lights: {lights_str} ({ev:+.1f} EV)"
+            )
+            cam = item.get("camera") or {}
+            pos = cam.get("worldPosition") or [0.0, 0.0, 0.0]
+            lines.append(
+                f"- **Camera ({cam.get('mode', 'look')}):** pos `[{pos[0]:.2f}, {pos[1]:.2f}, {pos[2]:.2f}]`, "
+                f"yaw `{float(cam.get('yawDegrees', 0.0)):.1f}°`, "
+                f"pitch `{float(cam.get('pitchDegrees', 0.0)):.1f}°`, "
+                f"FOV `{float(cam.get('fovDegrees', 68.0)):.0f}°`"
+            )
+            markups = item.get("markups") or []
+            if markups:
+                lines.append("- **Markups:**")
+                for m in markups:
+                    vd = m.get("viewDirection") or {}
+                    uv = vd.get("panoramaUV") or [0.5, 0.5]
+                    detail = (
+                        f"  - **#{m.get('number', 0)} ({m.get('kind', 'circle')})** — "
+                        f"View ray yaw `{vd.get('yawDegrees', 0)}°`, pitch `{vd.get('pitchDegrees', 0)}°`, "
+                        f"panorama UV `[{uv[0]}, {uv[1]}]`"
+                    )
+                    hit = m.get("roomHit")
+                    if isinstance(hit, dict):
+                        detail += (
+                            f" | Room hit `{hit.get('entityName', 'unnamed')}` "
+                            f"@ local `{hit.get('roomLocalPosition', [])}` ({hit.get('distanceMeters', 0)}m)"
+                        )
+                    note = str(m.get("note") or "").strip()
+                    if note:
+                        detail += f" — {note}"
+                    lines.append(detail)
+        lines.append("")
+        return "\n".join(lines)
+
+    def write_round(self, payload: Dict[str, Any]) -> Dict[str, Any]:
+        target = payload.get("target")
+        if not isinstance(target, dict) or not str(target.get("id") or "").strip():
+            raise ValueError("missing target.id")
+
+        disposition = str(payload.get("disposition") or "changes_requested")
+        if disposition not in ("changes_requested", "approved", "notes"):
+            raise ValueError("invalid disposition")
+
+        target_id = str(target["id"]).strip()
+        slug = self.sanitize_slug(target_id)
+        created_at = utc_now_iso()
+        stamp = created_at.replace(":", "-")
+        round_id = f"{stamp}_{secrets.token_hex(3)}"
+
+        files: Dict[str, bytes] = {}
+
+        def attachments(source: Dict[str, Any], prefix: str) -> Dict[str, List[str]]:
+            media = source.get("media", [])
+            if not isinstance(media, list):
+                raise ValueError("media must be a list")
+            names = []
+            for number, entry in enumerate(media, start=1):
+                if not isinstance(entry, dict) or entry.get("kind") not in ("png", "mp4", "mov"):
+                    raise ValueError("invalid attachment type")
+                if not isinstance(entry.get("data"), str) or not entry["data"]:
+                    raise ValueError("missing attachment data")
+                name = f"{prefix}-attachment-{number}.{entry['kind']}"
+                files[name] = base64.b64decode(entry["data"], validate=True)
+                names.append(name)
+            return {"attachments": names} if names else {}
+
+        with self._lock:
+            target_dir = self._root / slug
+            round_dir = target_dir / "rounds" / round_id
+            item_records: List[Dict[str, Any]] = []
+            raw_items = payload.get("items") or []
+            if not isinstance(raw_items, list):
+                raise ValueError("items must be a list")
+
+            for idx, raw_item in enumerate(raw_items, start=1):
+                if not isinstance(raw_item, dict):
+                    continue
+                prefix = f"{idx:02d}"
+                clean_name = f"{prefix}-clean.png"
+                ann_name = f"{prefix}-annotated.png"
+
+                clean_b64 = raw_item.get("cleanImageBase64")
+                if isinstance(clean_b64, str) and clean_b64:
+                    files[clean_name] = base64.b64decode(clean_b64)
+                ann_b64 = raw_item.get("annotatedImageBase64")
+                if isinstance(ann_b64, str) and ann_b64:
+                    files[ann_name] = base64.b64decode(ann_b64)
+
+                item_records.append(
+                    {
+                        "index": idx,
+                        "comment": str(raw_item.get("comment") or "").strip(),
+                        "annotatedImage": ann_name,
+                        "cleanImage": clean_name,
+                        "capturedAt": str(raw_item.get("capturedAt") or created_at),
+                        "scene": raw_item.get("scene") or {},
+                        "camera": raw_item.get("camera") or {},
+                        "markups": raw_item.get("markups") or [],
+                        **attachments(raw_item, prefix),
+                    }
+                )
+
+            doc: Dict[str, Any] = {
+                "schema": FEEDBACK_SCHEMA,
+                "roundID": round_id,
+                "createdAt": created_at,
+                "disposition": disposition,
+                "overallComment": str(payload.get("overallComment") or "").strip(),
+                "target": {
+                    "id": target_id,
+                    "name": str(target.get("name") or target_id),
+                    "kind": str(target.get("kind") or "room"),
+                    "sourcePath": target.get("sourcePath"),
+                    "revision": target.get("revision"),
+                    "pairedRoomID": target.get("pairedRoomID"),
+                    "pairedViewID": target.get("pairedViewID"),
+                },
+                "items": item_records,
+                **attachments(payload, "round"),
+            }
+
+            round_dir.mkdir(parents=True, exist_ok=True)
+            for name, data in files.items():
+                (round_dir / name).write_bytes(data)
+
+            json_path = round_dir / "feedback.json"
+            md_path = round_dir / "feedback.md"
+            markdown = self._format_markdown(doc, round_dir)
+            json_path.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            md_path.write_text(markdown, encoding="utf-8")
+
+            latest = {
+                "schema": FEEDBACK_LATEST_SCHEMA,
+                "targetID": target_id,
+                "targetKind": doc["target"]["kind"],
+                "roundID": round_id,
+                "roundPath": f"rounds/{round_id}",
+                "feedbackJSON": f"rounds/{round_id}/feedback.json",
+                "feedbackMarkdown": f"rounds/{round_id}/feedback.md",
+                "disposition": disposition,
+                "itemCount": len(item_records),
+                "targetRevision": doc["target"].get("revision"),
+                "createdAt": created_at,
+            }
+            latest_tmp = target_dir / "latest.json.tmp"
+            latest_tmp.write_text(json.dumps(latest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            latest_tmp.replace(target_dir / "latest.json")
+
+        self._log(f"[feedback] {slug} {disposition} ({len(item_records)} shots) -> {round_dir}")
+        return {
+            "roundID": round_id,
+            "targetID": target_id,
+            "roundPath": str(round_dir),
+            "feedbackJSON": str(json_path),
+            "feedbackMarkdown": str(md_path),
+            "markdown": markdown,
+        }
+
+    def list_rounds(self, target_slug: str) -> Dict[str, Any]:
+        slug = self.sanitize_slug(target_slug)
+        rounds_dir = self._root / slug / "rounds"
+        rounds: List[Dict[str, Any]] = []
+        if rounds_dir.is_dir():
+            for child in sorted(rounds_dir.iterdir(), key=lambda p: p.name, reverse=True):
+                if not child.is_dir():
+                    continue
+                json_path = child / "feedback.json"
+                if not json_path.is_file():
+                    continue
+                try:
+                    doc = json.loads(json_path.read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                agent_status = None
+                status_path = child / "agent-status.json"
+                if status_path.is_file():
+                    try:
+                        agent_status = json.loads(status_path.read_text(encoding="utf-8"))
+                    except (OSError, ValueError):
+                        agent_status = None
+                rounds.append(
+                    {
+                        "roundPath": str(child),
+                        "document": doc,
+                        "agentStatus": agent_status,
+                    }
+                )
+        return {"targetID": slug, "rounds": rounds}
+
+
 class LocusPreviewHTTPServer(ThreadingHTTPServer):
     allow_reuse_address = True
     daemon_threads = True
@@ -1224,10 +1493,12 @@ class LocusPreviewHTTPServer(ThreadingHTTPServer):
         pairing: PairingState,
         catalog: PreviewCatalogBuilder,
         events: EventBroker,
+        feedback: PreviewFeedbackStore,
     ) -> None:
         self.pairing = pairing
         self.catalog = catalog
         self.events = events
+        self.feedback = feedback
         super().__init__(server_address, _LocusPreviewRequestHandler)
 
 
@@ -1266,6 +1537,7 @@ class _LocusPreviewRequestHandler(BaseHTTPRequestHandler):
                     "serverID": self.server.pairing.server_id,
                     "serverName": self.server.pairing.server_name,
                     "requiresPairing": True,
+                    "supportsFeedback": True,
                 },
             )
             return
@@ -1310,11 +1582,20 @@ class _LocusPreviewRequestHandler(BaseHTTPRequestHandler):
             self.wfile.write(thumb)
             return
 
+        feedback_match = re.fullmatch(r"/v1/feedback/([^/]+)", route)
+        if feedback_match:
+            slug = feedback_match.group(1)
+            self._send_json(HTTPStatus.OK, self.server.feedback.list_rounds(slug))
+            return
+
         self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
         route = unquote(parsed.path)
+        if route in ("/v1/feedback", "/v1/feedback-media"):
+            self._handle_post_feedback()
+            return
         if route != "/v1/pair":
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
             return
@@ -1355,6 +1636,41 @@ class _LocusPreviewRequestHandler(BaseHTTPRequestHandler):
                 "token": token,
             },
         )
+
+    def _handle_post_feedback(self) -> None:
+        if not self._require_auth():
+            return
+        try:
+            length = int(self.headers.get("Content-Length") or "0")
+        except ValueError:
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_content_length"})
+            return
+        if length <= 0 or length > MAX_FEEDBACK_BODY_BYTES:
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_body_size"})
+            return
+        try:
+            raw = self.rfile.read(length)
+            body = json.loads(raw.decode("utf-8"))
+        except (OSError, ValueError):
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_json"})
+            return
+        if not isinstance(body, dict):
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_json"})
+            return
+        try:
+            result = self.server.feedback.write_round(body)
+        except (ValueError, OSError) as exc:
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+            return
+        self.server.events.publish(
+            "feedback",
+            {
+                "targetID": result["targetID"],
+                "roundID": result["roundID"],
+                "roundPath": result["roundPath"],
+            },
+        )
+        self._send_json(HTTPStatus.OK, result)
 
     def _stream_file(self, path: Path, content_type: str) -> None:
         try:
@@ -1446,11 +1762,13 @@ class PreviewServerRuntime:
             on_change=self._publish_manifest_event,
             log=self._log,
         )
+        self.feedback = PreviewFeedbackStore(watch_paths, log=self._log)
         self.httpd = LocusPreviewHTTPServer(
             (host, port),
             pairing=self.pairing,
             catalog=self.catalog,
             events=self.events,
+            feedback=self.feedback,
         )
         self._bonjour = None  # type: Optional[BonjourAdvertiser]
         self._stop_event = threading.Event()
@@ -1556,10 +1874,23 @@ class PreviewServerRuntime:
             shutil.rmtree(self._cache_dir, ignore_errors=True)
 
 
+STUDIO_SANDBOX_PREVIEW_DIR = (
+    Path.home()
+    / "Library"
+    / "Containers"
+    / "com.enterlocus.studio"
+    / "Data"
+    / "Documents"
+    / "LocusPreview"
+)
+
+
 def default_preview_dir() -> Path:
     configured = os.environ.get(DEFAULT_PREVIEW_DIR_ENV, "").strip()
     if configured:
         return Path(configured).expanduser()
+    if STUDIO_SANDBOX_PREVIEW_DIR.exists():
+        return STUDIO_SANDBOX_PREVIEW_DIR
     return DEFAULT_PREVIEW_DIR
 
 
