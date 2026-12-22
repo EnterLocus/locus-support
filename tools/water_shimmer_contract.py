@@ -7,6 +7,9 @@ import math
 
 CAPABILITY = "locus.view.water.shimmer.v1"
 MINIMUM_APP = (1, 7, 1)
+MOTION_CAPABILITY = "locus.view.water.shimmer.motion.v1"
+MOTION_MINIMUM_APP = (2, 0, 2)
+MOTION_KEYS = {"version", "mask", "flowMap", "flowSpeed", "flowStrength", "glitterStrength"}
 
 ALLOWED_KEYS = {
     "version",
@@ -36,14 +39,17 @@ def _check_range(value, lo, hi, require, field):
 
 def validate_definition(value, require, field="waterShimmer"):
     require(isinstance(value, dict), f"{field} must be an object")
-    unknown = sorted(set(value.keys()) - ALLOWED_KEYS)
+    motion = value.get("version") == 2
+    unknown = sorted(set(value.keys()) - (MOTION_KEYS if motion else ALLOWED_KEYS))
     require(not unknown, f"{field} has unknown fields: {', '.join(unknown)}")
-    require(value.get("version") == 1, f"{field}.version must be 1")
+    require(type(value.get("version")) is int and value["version"] in (1, 2), f"{field}.version must be 1 or 2")
 
     mask = value.get("mask")
     require(isinstance(mask, str) and bool(mask), f"{field}.mask must be a non-empty relative path")
     require(mask.lower().endswith(".png"), f"{field}.mask must be a .png file")
 
+    if motion:
+        require("flowMap" in value and value["flowMap"] != mask, f"{field} needs a separate motion flowMap")
     if "flowMap" in value:
         flow_map = value["flowMap"]
         require(isinstance(flow_map, str) and bool(flow_map), f"{field}.flowMap must be a non-empty relative path")

@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "8b81b511be2b348fdae31126750a980f557213dd",
+  "sourceCommit": "99a53938585507b6071a3af1fd6a8b965ee4eb3c",
   "files": [
     {
       "source": "scripts/pack_locusplace.py",
@@ -12,21 +12,17 @@
       "target": "tools/validate_locusplace.py",
       "sourceSHA256": "48a866d131663dbeb3239c639e0eb5480a7c9d6b13512dc1d884bed448b6399f",
       "publicSHA256": "dbe085791ce1206aebc073cab662157da558ee35fac04ac002091a2a97303614",
-      "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check",
-      "sourceCommit": "caeca60407005aed9643844291f17f9d0b4a159d"
+      "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check"
     },
     {
       "source": "scripts/locus_preview.py",
       "target": "tools/locus_preview.py",
-      "sourceSHA256": "7dee95b955591320384104abb05194242d55b10d0b4529d707c49a1f7caf54c1",
-      "publicSHA256": "b42a94eecd95a95c3e95179dc66a93aec0f7d9238a3e25a3d10489cc2bae1ed2",
-      "adaptation": "Preserve public Preview behavior, add configurable Bonjour service type only"
+      "sourceSHA256": "2eb099325942168c3e7d911ef8de32fe5af587785e978c658950c4840ce655fb"
     },
     {
       "source": "scripts/locus_catalog.py",
       "target": "tools/locus_catalog.py",
-      "sourceSHA256": "9f97005b1c9570dd48f6720b49253e24a887190f12de06ee41f702d61b2c90d3",
-      "sourceCommit": "e0b3ccf2782ca658253876d5820f8cad6eddf8b7"
+      "sourceSHA256": "9f97005b1c9570dd48f6720b49253e24a887190f12de06ee41f702d61b2c90d3"
     },
     {
       "source": "scripts/verify_mac_preview.py",
@@ -61,12 +57,12 @@
     {
       "source": "scripts/content_localization.py",
       "target": "tools/content_localization.py",
-      "sourceSHA256": "3378fa7cefc235a9239a76710b611734cadf70961f1c7800091e67acab6b138a"
+      "sourceSHA256": "333b3222ceb6843d6d426bb52f6318f4f9048e999f38cad09a9e6d47a1e38333"
     },
     {
       "source": "scripts/decor_lights.py",
       "target": "tools/decor_lights.py",
-      "sourceSHA256": "28e339dc9f5e5a9c97f4e1b164b34e5c1566e6539a05bdea85c45e2ef39e5326"
+      "sourceSHA256": "bf52538769d57adfcaacd4e75ae3185418e268be4c6eed7e359da3b2c70e93df"
     },
     {
       "source": "scripts/decor_lights_track.py",
@@ -81,8 +77,7 @@
     {
       "source": "scripts/flexible_motion_contract.py",
       "target": "tools/flexible_motion_contract.py",
-      "sourceSHA256": "ee1a5f34b275f556273a224a28098dc821fbae86da70f9a6ba4b5531482b4c34",
-      "sourceCommit": "16f8cb818392ecd50dd7d07422837f823b5e9e5b"
+      "sourceSHA256": "ee1a5f34b275f556273a224a28098dc821fbae86da70f9a6ba4b5531482b4c34"
     },
     {
       "source": "scripts/gpu_texture_sidecar.py",
@@ -147,7 +142,7 @@
     {
       "source": "scripts/water_contract.py",
       "target": "tools/water_contract.py",
-      "sourceSHA256": "3b6de84aceb4862c6a5e7b4d88adfc4c394f82f58a62eb4eaf3ecbe87f9992fb"
+      "sourceSHA256": "328e0f208d5a88c92cc8d9a549b55bb4a3a3841a2faa67ecffc847609515442e"
     },
     {
       "source": "scripts/water_layered_reflection_mask.py",
@@ -162,7 +157,7 @@
     {
       "source": "scripts/water_shimmer_contract.py",
       "target": "tools/water_shimmer_contract.py",
-      "sourceSHA256": "0da1f8000631dd09914963c9f6c00d47009671688fd84173eb6f87a246efd24d"
+      "sourceSHA256": "2f582b0ebb1b9fd7f3147f19a866e34a2f348dee87e72e2732a00ae0f1ec1084"
     },
     {
       "source": "scripts/view_ground_footprint.py",
@@ -172,20 +167,17 @@
     {
       "source": "docs/schemas/flexible-motion-v1.schema.json",
       "target": "schemas/flexible-motion-v1.schema.json",
-      "sourceSHA256": "97921c4ccabe728a0ded56221c614382b958ace6993bfa9eb30eeafff2b9a64e",
-      "sourceCommit": "16f8cb818392ecd50dd7d07422837f823b5e9e5b"
+      "sourceSHA256": "97921c4ccabe728a0ded56221c614382b958ace6993bfa9eb30eeafff2b9a64e"
     },
     {
       "source": "docs/schemas/room-splat-furniture-v1.schema.json",
       "target": "schemas/room-splat-furniture-v1.schema.json",
-      "sourceSHA256": "bbaeeebaafad20be5002e3772d318ca5c9bca066feb63555e1bbb6c4a252af16",
-      "sourceCommit": "caeca60407005aed9643844291f17f9d0b4a159d"
+      "sourceSHA256": "bbaeeebaafad20be5002e3772d318ca5c9bca066feb63555e1bbb6c4a252af16"
     },
     {
       "source": "docs/schemas/room-underwater-interior-v1.schema.json",
       "target": "schemas/room-underwater-interior-v1.schema.json",
-      "sourceSHA256": "1c0496b1fac7e2e871b54130097e6a876833987651f693b5122e4dd5f59743de",
-      "sourceCommit": "16f8cb818392ecd50dd7d07422837f823b5e9e5b"
+      "sourceSHA256": "1c0496b1fac7e2e871b54130097e6a876833987651f693b5122e4dd5f59743de"
     },
     {
       "source": "docs/schemas/locusplace-v1.schema.json",
@@ -195,8 +187,7 @@
     {
       "source": "docs/schemas/locusplace-scene-v1.schema.json",
       "target": "schemas/locusplace-scene-v1.schema.json",
-      "sourceSHA256": "0ed4c1abbd7ec201fa3839914ba67c72822b6509026e071d6c0011aaabfe3a70",
-      "sourceCommit": "16f8cb818392ecd50dd7d07422837f823b5e9e5b"
+      "sourceSHA256": "0ed4c1abbd7ec201fa3839914ba67c72822b6509026e071d6c0011aaabfe3a70"
     },
     {
       "source": "docs/schemas/locusplace-provenance-v1.schema.json",

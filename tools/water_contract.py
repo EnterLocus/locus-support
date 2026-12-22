@@ -12,6 +12,8 @@ VIEW_BED_DEEPENING_CAPABILITY = "locus.view.water.bed-deepening.v1"
 VIEW_CONTACT_CALIBRATION_CAPABILITY = "locus.view.water.contact-calibration.v1"
 VIEW_DEEPENING_MACRO_CAPABILITY = "locus.view.water.bed-deepening.macro.v1"
 VIEW_DEEPENING_OPEN_WATER_CAPABILITY = "locus.view.water.bed-deepening.open-water.v1"
+VIEW_LAGOON_CAPABILITY = "locus.view.water.lagoon.v1"
+LAGOON_MINIMUM_APP = (2, 0, 2)
 VIEW_DAY_NIGHT_CAPABILITY = "locus.view.water.day-night.v1"
 REFLECTION_REGISTRATION_MINIMUM_APP = (1, 3, 1)
 BED_DEEPENING_MINIMUM_APP = (1, 3, 1)
@@ -45,8 +47,15 @@ def has_contact_calibration(region):
     return "contactCalibration" in region
 
 
+def has_lagoon(region):
+    return deepens(region) and any(key in region["bed"]["deepening"]
+                                   for key in ("roomClearanceMeters", "geometryRadiusMeters"))
+
+
 def minimum_app(value):
     """Highest required app floor among the explicitly authored water features."""
+    if any(has_lagoon(region) for region in value["regions"]):
+        return LAGOON_MINIMUM_APP
     if any(has_deepening_macro(region) for region in value["regions"]):
         return DEEPENING_MACRO_MINIMUM_APP
     if any(has_deepening_open_water(region) for region in value["regions"]):
@@ -81,6 +90,8 @@ def capabilities(value, owner):
         result.append(VIEW_DEEPENING_MACRO_CAPABILITY)
     if owner == "view" and any(has_deepening_open_water(region) for region in value["regions"]):
         result.append(VIEW_DEEPENING_OPEN_WATER_CAPABILITY)
+    if owner == "view" and any(has_lagoon(region) for region in value["regions"]):
+        result.append(VIEW_LAGOON_CAPABILITY)
     if owner == "view" and any(has_contact_calibration(region) for region in value["regions"]):
         result.append(VIEW_CONTACT_CALIBRATION_CAPABILITY)
     return result
@@ -387,7 +398,7 @@ def validate_definition(
                 d = b["deepening"]
                 name = base + ".bed.deepening"
                 require(owner == "view", name + " is View-only")
-                _keys(d, {"startMeters", "endMeters", "depthMeters"}, {"color", "rmsSlope", "shoreSlope", "macro", "waveSlopeScale", "chopSlope"}, name, require)
+                _keys(d, {"startMeters", "endMeters", "depthMeters"}, {"color", "rmsSlope", "shoreSlope", "macro", "waveSlopeScale", "chopSlope", "roomClearanceMeters", "geometryRadiusMeters"}, name, require)
                 require("extentMeters" not in b, name + " requires a tiled bed")
                 require(
                     _finite(d["startMeters"], 0, 5000)
@@ -402,6 +413,17 @@ def validate_definition(
                     and _finite(d.get("chopSlope", 0), 0, 0.5),
                     name + " is invalid",
                 )
+                if has_lagoon(region):
+                    require(region.get("shape") == "disc" and b["depthMeters"] > 0
+                            and "shoreline" not in b and "glow" not in region
+                            and "reflectionRegistration" not in region and "contactCalibration" not in region
+                            and isinstance(region.get("blend"), dict) and region["blend"].get("roomKeepOut") is True,
+                            name + " lagoon requires a clear View disc with roomKeepOut")
+                    if "roomClearanceMeters" in d:
+                        require(_finite(d["roomClearanceMeters"], 1, 100), name + ".roomClearanceMeters is invalid")
+                    if "geometryRadiusMeters" in d:
+                        require(_finite(d["geometryRadiusMeters"], 1, min(100, d["startMeters"], region["sizeMeters"][0]/2)),
+                                name + ".geometryRadiusMeters is invalid")
                 if "macro" in d:
                     m = d["macro"]
                     mname = name + ".macro"
