@@ -488,6 +488,7 @@ class PublicSiteTests(unittest.TestCase):
             "make-a-room": ["1. Generate a concept image", "2. Plan the floor and seats", "3. Build and check the Room", "4. Save the Room", "5. Import the Room", "6. Refine and import again", "Apple Vision Pro"],
             "add-a-tv": ["How Room TVs work", "TV_Screen_Living", "1.4.9", "Play on TV", "Open in Window", "tools/check_room.py"],
             "sakura-coast": ["Sakura Express", "Sakura Coast", "Technical preview", "Agent tutorial"],
+            "underwater": ["Underwater Views", "Sunlit Reef Deck", "Technical preview", "Agent tutorial", "flexibleMotion", "underwaterInterior"],
             "make-a-day-night-view": ["environment.sunPath", "daySky", "panoramaGrade", "panoramaBlend", "gpuTextures", "astc-6x6-srgb", "sunFreeSky"],
             "tropical-shallow-bay": ["Tropical Shallow Bay", "sky.mask", "disc.skyMask", "locus.view.water.day-night.v1", "1.5.1", "sun-sky-mask.png", "Prompt for your agent"],
             "github-pages-skyboxes": ["GitHub Pages", "image itself", "Save as View…"],
@@ -1877,7 +1878,7 @@ class PublicSiteTests(unittest.TestCase):
                  "make-a-black-hole-view/index.html", "hilltop-villa/index.html",
                  "build-a-view/index.html", "add-a-tv/index.html",
                  "make-a-day-night-view/index.html", "tropical-shallow-bay/index.html",
-                 "sakura-coast/index.html"]
+                 "sakura-coast/index.html", "underwater/index.html"]
         extracted = localization.extract_sources(ROOT)["pages"]
         for locale in localization.TRANSLATED_LOCALES:
             catalog = localization.load_catalog(ROOT, locale)

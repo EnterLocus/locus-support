@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Underwater Views &amp; Rooms</title>
+  <meta name="description" content="Build a sunlit underwater reef with swaying kelp, orbiting fish and a water surface overhead. Keep a cabin dry while an open terrace sits submerged.">
+  <meta property="og:title" content="Underwater Views &amp; Rooms"><meta property="og:description" content="Build a sunlit underwater reef with swaying kelp, orbiting fish and a water surface overhead. Keep a cabin dry while an open terrace sits submerged."><meta property="og:type" content="website"><meta property="og:url" content="https://enterlocus.com/underwater/"><meta property="og:image" content="https://enterlocus.com/underwater/reef-deck.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/underwater/reef-deck.jpg">
+  <link rel="canonical" href="https://enterlocus.com/underwater/"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="/assets/search.css"><script type="module" src="/assets/search.js"></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><a class="brand" href="../" aria-label="Locus home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Locus</span></a><nav aria-label="Primary navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a aria-current="page" href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><button class="search-trigger" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button></nav></header>
+  <main data-pagefind-body id="main" class="page-main tutorial-page">
+    <header class="page-header">
+      <p class="kicker">Technical preview · Locus 2.0.1+ / 2.0.2+</p>
+      <h1>Underwater Views &amp; Rooms</h1>
+      <p>Build a sunlit underwater reef with swaying kelp, orbiting fish and a water surface overhead. Keep a cabin dry while an open terrace sits submerged.</p>
+      <div class="actions">
+        <a class="button primary" href="#agent">Agent tutorial</a>
+        <a class="button" href="../schemas/flexible-motion-v1.schema.json">View schema</a>
+        <a class="button" href="../schemas/room-underwater-interior-v1.schema.json">Room schema</a>
+      </div>
+      <figure class="guide-figure"><img src="reef-deck.jpg" width="1280" height="800" alt="An observation deck framed by dark pillars: warm dry stone inside the cabin, sunlit caustics across the submerged terrace, and swaying kelp, corals and fish rising toward the water surface."><figcaption>Sunlit Reef Deck · Locus Studio · Dry Cabin</figcaption></figure>
+    </header>
+    <section class="doc-section" id="agent">
+      <h2>Try it with your agent</h2>
+      <p>Underwater Views require Locus 2.0.1 or later. Room air volumes and Scene interior overrides require Locus 2.0.2 or later.</p>
+      <p><code>minimumAppVersion ≥ 2.0.1</code> · <code>locus.view.flexible-motion.v1</code><br><code>minimumAppVersion ≥ 2.0.2</code> · <code>locus.room.underwater-interior.v1</code></p>
+      <div class="callout agent-prompt">
+        <strong class="prompt-label">Prompt for your agent</strong>
+        <q>Read the skill at the URL below. Build and validate the underwater example on my Mac. Give me the editable source, the Place package and the mesh summary. Leave my existing Places unchanged.</q>
+        <div><a href="https://enterlocus.com/underwater/SKILL.md">https://enterlocus.com/underwater/SKILL.md</a></div>
+      </div>
+      <p><a href="https://github.com/EnterLocus/locus-support/tree/main/.agents/skills/build-underwater-place">Standalone skill</a> · <a href="../examples/locusplace/build_underwater_place.py">Python example</a></p>
+      <p>Run these commands from the public tools repository on a Mac with Python 3.9+ and Xcode.</p>
+      <pre><code>git clone https://github.com/EnterLocus/locus-support.git
+cd locus-support
+work=$(mktemp -d)
+python3 examples/locusplace/build_underwater_place.py "$work/source"
+python3 tools/pack_locusplace.py --current-app-version 2.0.2 \
+  "$work/source" "$work/underwater.locusplace"
+python3 tools/validate_locusplace.py --current-app-version 2.0.2 \
+  "$work/underwater.locusplace"
+open "$work"</code></pre>
+      <p>Import the package from Files, open Sunlit Reef Deck in Places, and switch between Dry Cabin and Submerged Terrace.</p>
+    </section>
+    <section class="doc-section" id="how-it-works">
+      <h2>How underwater works</h2>
+      <p>An underwater View pairs a 360° gradient panorama with a binary LFM1 triangle field. One shell patch holds the water surface disk at the authored surface height alongside the seabed, reef rocks, swaying kelp ribbons and orbiting fish.</p>
+      <pre><code>{
+  "flexibleMotion": {
+    "path": "current.lfm",
+    "speed": 1,
+    "spanMeters": [8, 8],
+    "underwater": {
+      "surfaceMeters": 11,
+      "extinction": [0.21, 0.115, 0.085],
+      "sunDirection": [0.28, 0.88, -0.38],
+      "caustics": 2.1,
+      "shafts": 1.45,
+      "roomInfluence": 0.72
+    }
+  }
+}</code></pre>
+      <p>Keep all three vertices of every water-surface triangle at the declared surface height in surface class 1. Leave the central span clearing open so Rooms do not intersect reef rocks.</p>
+      <p>A visible Room keeps air inside by default. Add an underwater interior declaration to submerge an open deck, or define one or two air boxes so an enclosed cabin stays dry while an outer terrace sits underwater.</p>
+      <pre><code>{
+  "underwaterInterior": {
+    "dry": true,
+    "boxes": [
+      { "minMeters": [-2.6, -0.1, -1.2], "maxMeters": [2.6, 2.9, 2.0] }
+    ]
+  }
+}</code></pre>
+      <p>A Scene can override nominal underwater visibility from 8 to 25 metres (default 20 m) and switch the Room interior between dry and submerged.</p>
+      <pre><code>viewAdjustments.capabilityOverrides.groups.underwater.numbers.visibility
+roomCapabilityOverrides.groups.underwaterInterior.flags.dry</code></pre>
+      <p><a href="../reference/locusplace-format/#underwater-views-and-room-interiors">Underwater Views and Room interiors reference</a></p>
+      <p><a href="../schemas/flexible-motion-v1.schema.json">flexibleMotion v1 schema</a> · <a href="../schemas/room-underwater-interior-v1.schema.json">underwaterInterior v1 schema</a> · <a href="../schemas/locusplace-scene-v1.schema.json">Scene v1 schema</a></p>
+    </section>
+    <section class="doc-section" id="check">
+      <h2>Check it on Apple Vision Pro</h2>
+      <ol class="step-list">
+        <li>Look up at the overhead water surface and light shafts. Check that kelp roots meet the seabed and no reef geometry cuts through the Room clearing.</li>
+        <li>Compare the dry cabin floor against the submerged terrace outside. Try switching water visibility (8–25 m) or dry and submerged interior states in Settings.</li>
+        <li>Test Animated View and Reduce Motion to confirm kelp and fish motion pause cleanly, and verify stereo comfort and frame rate on headset.</li>
+      </ol>
+    </section>
+  </main>
+  <footer><div><span class="brand-footer">Locus</span><span>Locus for Apple Vision Pro.</span></div><nav aria-label="Footer navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><a href="https://github.com/EnterLocus/locus-support/issues/new?template=bug.yml">Report a Bug</a></nav></footer>
+</body>
+</html>

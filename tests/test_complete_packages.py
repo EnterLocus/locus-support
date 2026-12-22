@@ -193,6 +193,37 @@ class CompletePackageCLITests(unittest.TestCase):
         )
         return output, result
 
+    def test_underwater_example_round_trip_and_schemas(self):
+        try:
+            import jsonschema
+        except ImportError:
+            jsonschema = None
+        tree = self.root / "underwater"
+        result = self.run_cli(BUILD_EXAMPLES.with_name("build_underwater_place.py"), tree)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        view = json.loads(next(tree.rglob("destination.json")).read_text())
+        room = json.loads(next(tree.rglob("space.json")).read_text())
+        scene = json.loads(next(tree.rglob("scene.json")).read_text())
+        if jsonschema is not None:
+            for instance, name in (
+                (view["flexibleMotion"], "flexible-motion-v1.schema.json"),
+                (room["underwaterInterior"], "room-underwater-interior-v1.schema.json"),
+                (scene, "locusplace-scene-v1.schema.json"),
+            ):
+                schema = json.loads((ROOT / "schemas" / name).read_text())
+                jsonschema.validate(instance, schema)
+        page = (ROOT / "underwater/index.html").read_text()
+        snippets = [json.loads("{" + block.split("</code>")[0]) for block in page.split("<pre><code>{")[1:]]
+        self.assertEqual(snippets[0]["flexibleMotion"], view["flexibleMotion"])
+        self.assertEqual(snippets[1]["underwaterInterior"], room["underwaterInterior"])
+        archive = self.root / "underwater.locusplace"
+        flags = ["--current-app-version", "2.0.2"]
+        result = self.run_cli(PACK, *flags, tree, archive)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = self.run_cli(VALIDATE, *flags, archive)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotEqual(self.run_cli(VALIDATE, "--current-app-version", "2.0.1", archive).returncode, 0)
+
     def test_splat_example_round_trip_and_schema(self):
         import jsonschema
         schema = json.loads((ROOT / "schemas/room-splat-furniture-v1.schema.json").read_text())
