@@ -1317,7 +1317,7 @@ class PublicSiteTests(unittest.TestCase):
             "./tune-your-place/#weather",
             "./scenes/#surprise-me",
             "./faq/#shareplay-rooms",
-            "LocusStudio-1.3.2-b19.dmg",
+            "LocusStudio-1.3.3-b20.dmg",
         ]:
             self.assertIn(phrase, homepage)
         self.assertNotIn("App Review", homepage)
