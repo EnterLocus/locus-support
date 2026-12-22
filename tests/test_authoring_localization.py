@@ -70,6 +70,7 @@ class AuthoringLocalizationTests(unittest.TestCase):
         pages = ['first-place', 'tune-your-place', 'make-a-view', 'github-pages-skyboxes',
                  'online-views', 'recline', 'experimental-mac-virtual-display',
                  'experimental-room-animations', 'experimental-real-objects',
+                 'experimental-gaussian-furniture',
                  'create-your-own-place', 'build-a-room', 'package-format',
                  'asset-rights', 'make-a-black-hole-view', 'build-a-view',
                  'add-a-tv', 'make-a-day-night-view', 'tropical-shallow-bay']

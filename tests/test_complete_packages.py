@@ -193,6 +193,77 @@ class CompletePackageCLITests(unittest.TestCase):
         )
         return output, result
 
+    def test_splat_example_round_trip_and_schema(self):
+        import jsonschema
+        schema = json.loads((ROOT / "schemas/room-splat-furniture-v1.schema.json").read_text())
+        jsonschema.Draft202012Validator.check_schema(schema)
+        tree = self.root / "vases"
+        result = self.run_cli(BUILD_EXAMPLES.with_name("build_splat_room.py"), tree)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        path = next(tree.rglob("space.json"))
+        manifest = json.loads(path.read_text())
+        assets = manifest["splatFurniture"]
+        jsonschema.validate(assets, schema)
+        self.assertEqual(sum(x["pointCount"] * len(x["poses"]) for x in assets), 49152)
+        example = (ROOT / "experimental-gaussian-furniture/index.html").read_text()
+        self.assertEqual(json.loads("{" + example.split("<pre><code>{")[1].split("</code>")[0])["splatFurniture"], assets)
+        archive = self.root / "vases.locusplace"
+        flags = ["--current-app-version", "2.0.2"]
+        result = self.run_cli(PACK, *flags, tree, archive)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = self.run_cli(VALIDATE, *flags, archive)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotEqual(self.run_cli(VALIDATE, "--current-app-version", "2.0.1", archive).returncode, 0)
+        for patch in ({"shDegree": 1}, {"contacts": [[0, 0, 0]] * 3},
+                      {"ply": "../other.ply"}, {"lightsOnGainRGB": [0, 1, 3]},
+                      {"poses": [{"position": [0, 0, 0], "scale": 0}]}):
+            with self.subTest(patch=patch), self.assertRaises(jsonschema.ValidationError):
+                jsonschema.validate([dict(assets[0], **patch)], schema)
+
+    def test_splat_archive_checks_binary_layout_and_room_totals(self):
+        import struct
+        tree = self.editable_room("chair")
+        path = next(tree.rglob("space.json"))
+        room = json.loads(path.read_text())
+        asset = dict(ply="seat.ply", pointCount=1, shDegree=3, orientationXYZW=[0, 0, 0, 1],
+                     shadowDiameterMeters=0.5, lightsOnGainRGB=[1.1, 1, 0.9],
+                     contacts=[[-1, 0, -1], [1, 0, -1], [-1, 0, 1], [1, 0, 1]],
+                     poses=[{"position": [0, 0, -1]}])
+        names = "x y z rot_0 rot_1 rot_2 rot_3 scale_0 scale_1 scale_2 opacity f_dc_0 f_dc_1 f_dc_2".split()
+        names += [f"f_rest_{i}" for i in range(45)]
+        header = ("ply\nformat binary_little_endian 1.0\nelement vertex 1\n" +
+                  "".join(f"property float {n}\n" for n in names) + "end_header\n").encode()
+        body = struct.pack("<59f", 0, 0, 0, 1, *([0] * 55))
+
+        def attempt(items, data=header + body, version="2.0.2"):
+            envelope = tree / "locusplace.json"
+            envelope.write_text(json.dumps(dict(json.loads(envelope.read_text()), minimumAppVersion=version)))
+            path.write_text(json.dumps(dict(room, splatFurniture=items)))
+            (path.parent / "seat.ply").write_bytes(data)
+            out = self.root / "chair.locusplace"
+            result = self.run_cli(PACK, "--current-app-version", "2.0.2", tree, out)
+            if result.returncode:
+                self.assertFalse(out.exists())
+            else:
+                out.unlink()
+            return result
+
+        good = attempt([asset])
+        self.assertEqual(good.returncode, 0, good.stderr)
+        cases = [
+            (attempt([asset], version="2.0.1"), "minimumAppVersion"),
+            (attempt([asset], header + body[:-1]), "size"),
+            (attempt([asset], header.replace(b"rot_0", b"rot_1") + body), "header"),
+            (attempt([asset], header + bytes(len(body))), "point"),
+            (attempt([asset], header + body[:-4] + struct.pack("<f", float("nan"))), "point"),
+            (attempt([asset, dict(asset, ply="SEAT.ply")]), "duplicate"),
+            (attempt([dict(asset, orientationXYZW=[0, 0, 0, 0])]), "orientation"),
+            (attempt([dict(asset, pointCount=100000, poses=asset["poses"] * 4)]), "budget"),
+        ]
+        for result, reason in cases:
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(reason, result.stderr)
+
     def test_generated_view_room_and_combined_packages_pack_and_validate(self):
         for name in ("view-only", "room-only", "combined"):
             with self.subTest(name=name):
