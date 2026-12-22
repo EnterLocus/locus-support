@@ -40,7 +40,7 @@ LICENSE_PATHS = {
 CC_BY_ROOMS = ('atrium-loft', 'courtyard-gallery', 'horizon-atelier')
 
 FEATURES = (
-    'video', 'room-animation', 'water', 'flowing-water', 'shore', 'midground',
+    'video', 'view-animation', 'background-sound', 'room-animation', 'water', 'flowing-water', 'shore', 'midground',
     'day-night', 'procedural-sky', 'celestial', 'sound', 'music', 'light-layers',
     'baked-irradiance', 'interactive-states', 'generated-furniture', 'clouds',
     'cloud-sea', 'repeatable-modules', 'atmospheric-mist',

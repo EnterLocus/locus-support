@@ -380,7 +380,9 @@ use it freely as a template for the creator's own Room.
   `mode: "irradiance"` lightmaps keeping full-res surface textures crisp, Locus
   1.6.0+), `interactive-states` (pinch-operable doors, louvers, or multi-stage
   hearths, Locus 1.6.0+), `generated-furniture` (image-to-3D furniture inside the
-  Room), `room-animation` (authored USDZ animation), `music`, `sound` (spatial
+  Room), `room-animation` (authored USDZ animation), `background-sound`
+  (for example, the train in the [Sakura Express tutorial](https://enterlocus.com/examples/sakura-coast/README.md)),
+  `music`, `sound` (spatial
   ambient sources), `particles` (fire or fireflies), `room-tv` (Room TVs, Locus
   1.5.0), `water`, and `flowing-water`. View ids are listed in the build-a-view
   skill.
