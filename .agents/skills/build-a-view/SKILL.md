@@ -201,7 +201,10 @@ Finished Locus Views are published as worked examples. The manifest is
 <https://enterlocus.com/gallery/?examples>. Records with `kind: "view"` give
 `packageID`, `title`, `license`, `features`, a `package` (`contentVersion`,
 `minimumAppVersion`, `url`, `byteCount`, `sha256`), and usually `source: null`.
-View feature ids are `video` (looping video regions), `water`, `flowing-water`,
+The [Sakura Coast agent tutorial](https://enterlocus.com/examples/sakura-coast/README.md)
+pairs a moving View with a stationary Room. Use it to inspect the USDZ loop
+and change its default speed. View feature ids are `view-animation` (animated
+midground), `video` (looping video regions), `water`, `flowing-water`,
 `shore`, `midground` (3D midground USDZ), `day-night`, `procedural-sky`,
 `celestial`, `clouds` (animated cloud sea), `particles`, `interactive-states`
 (pinch-operable midground props, Locus 1.6.0+), and `sound`. Those

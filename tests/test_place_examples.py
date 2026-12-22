@@ -42,6 +42,25 @@ class PublishedManifestTests(unittest.TestCase):
         self.assertNotIn('data', build_site.EXCLUDED)
         self.assertEqual(place_examples.PUBLIC_URL, 'https://enterlocus.com/data/place-examples.json')
 
+    def test_sakura_tutorial_matches_approved_downloads_and_gallery_filters(self):
+        page = (ROOT / 'sakura-coast/index.html').read_text()
+        guide = (ROOT / 'examples/sakura-coast/README.md').read_text()
+        self.assertIn('../examples/sakura-coast/README.md', page)
+        self.assertIn('../schemas/view-ambient-animations-v1.schema.json', page)
+        for package_id, animated, sound in [
+            ('destination.sakura-coast', 'true', 'false'),
+            ('space.sakura-express', 'false', 'true'),
+        ]:
+            item = example(self.manifest, package_id)
+            package = item['package']
+            with self.subTest(package=package_id):
+                self.assertIn(f'href="{package["url"]}" download="{package["fileName"]}"', page)
+                self.assertIn(package['fileName'], guide)
+                self.assertIn(package['sha256'], guide)
+                self.assertIn('Technical preview', item['notes'])
+                card = render_gallery.extra_example_card(item, 'en')
+                self.assertIn(f'data-animated="{animated}" data-sound="{sound}"', card)
+
     def test_downloads_need_exact_redistribution_review(self):
         place_examples.load()
         for role in ('package', 'source'):

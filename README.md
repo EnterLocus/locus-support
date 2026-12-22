@@ -338,6 +338,10 @@ to the rest of the website.
 
 ## Place example downloads
 
+Try the [Sakura Coast + Sakura Express technical preview](https://enterlocus.com/sakura-coast/).
+The [agent tutorial](examples/sakura-coast/README.md) verifies both packages and
+builds a slower View with the [ambient animation schema](schemas/view-ambient-animations-v1.schema.json).
+
 Free Rooms and selected free Views are offered as teaching examples: the final
 Place package and, where one exists, a sanitized Blender source bundle.
 `data/place-examples.json` lists them and is published unchanged at
@@ -351,7 +355,7 @@ served from `https://media.enterlocus.net/examples/<packageID>/<fileName>`;
 they are not registered in `data/external-assets.json`.
 
 `features` uses only these ids, which the Gallery translates: `video`,
-`room-animation`, `water`, `flowing-water`, `shore`, `midground`, `day-night`,
+`view-animation`, `background-sound`, `room-animation`, `water`, `flowing-water`, `shore`, `midground`, `day-night`,
 `procedural-sky`, `celestial`, `sound`, `music`, `light-layers`,
 `baked-irradiance`, `interactive-states`, `generated-furniture`, `clouds`,
 `particles`, `room-tv`. `license` is `LicenseRef-EnterLocus-Example`, or

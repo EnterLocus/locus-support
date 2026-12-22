@@ -959,6 +959,45 @@
       },
       "source": null,
       "notes": "Original pure 3D volumetric Cloud Sea View with 24-hour sunPath lighting and live Cloud Altitude/Coverage controls (Locus 1.7.0+)."
+    },
+    {
+      "packageID": "destination.sakura-coast",
+      "kind": "view",
+      "title": "Sakura Coast",
+      "license": "LicenseRef-EnterLocus-Example",
+      "features": [
+        "midground",
+        "view-animation"
+      ],
+      "package": {
+        "contentVersion": "1.0.4",
+        "minimumAppVersion": "2.0.0",
+        "fileName": "destination.sakura-coast-1.0.4.locusplace",
+        "url": "https://media.enterlocus.net/examples/destination.sakura-coast/destination.sakura-coast-1.0.4.locusplace",
+        "byteCount": 17061430,
+        "sha256": "33acf272c3a12cc378595292bd242aacbab2895fed82b98a6e5b075922af2393"
+      },
+      "source": null,
+      "notes": "Technical preview. Pair with Sakura Express in Virtual Space."
+    },
+    {
+      "packageID": "space.sakura-express",
+      "kind": "room",
+      "title": "Sakura Express",
+      "license": "LicenseRef-EnterLocus-Example",
+      "features": [
+        "background-sound"
+      ],
+      "package": {
+        "contentVersion": "1.0.6",
+        "minimumAppVersion": "2.0.0",
+        "fileName": "space.sakura-express-1.0.6.locusplace",
+        "url": "https://media.enterlocus.net/examples/space.sakura-express/space.sakura-express-1.0.6.locusplace",
+        "byteCount": 7307189,
+        "sha256": "3ea0a708082bff595cc7d23d6655ea1d9055ca37763985a2cae0f3f28ca682d4"
+      },
+      "source": null,
+      "notes": "Technical preview. Pair with Sakura Coast in Virtual Space."
     }
   ]
 }

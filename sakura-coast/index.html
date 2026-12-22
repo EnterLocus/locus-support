@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Sakura Coast + Sakura Express</title>
+  <meta name="description" content="Build a train ride with a stationary Room and a moving View. Download both samples and try a 60-second loop along the coast of Japan.">
+  <meta property="og:title" content="Sakura Coast + Sakura Express"><meta property="og:description" content="Build a train ride with a stationary Room and a moving View. Download both samples and try a 60-second loop along the coast of Japan."><meta property="og:type" content="website"><meta property="og:url" content="https://enterlocus.com/sakura-coast/"><meta property="og:image" content="https://media.enterlocus.net/tutorials/sakura-coast/sakura-express-1.0.6-coast-1.0.4.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://media.enterlocus.net/tutorials/sakura-coast/sakura-express-1.0.6-coast-1.0.4.jpg">
+  <link rel="canonical" href="https://enterlocus.com/sakura-coast/"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="/assets/search.css"><script type="module" src="/assets/search.js"></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><a class="brand" href="../" aria-label="Locus home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Locus</span></a><nav aria-label="Primary navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a aria-current="page" href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><button class="search-trigger" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button></nav></header>
+  <main data-pagefind-body id="main" class="page-main tutorial-page">
+    <header class="page-header">
+      <p class="kicker">Technical preview · Locus 2.0.0+</p>
+      <h1>Sakura Coast + Sakura Express</h1>
+      <p>Build a train ride with a stationary Room and a moving View. Download both samples and try a 60-second loop along the coast of Japan.</p>
+      <div class="actions">
+        <a class="button primary" href="https://media.enterlocus.net/examples/destination.sakura-coast/destination.sakura-coast-1.0.4.locusplace" download="destination.sakura-coast-1.0.4.locusplace">↓ Sakura Coast · View · 17.1 MB</a>
+        <a class="button primary" href="https://media.enterlocus.net/examples/space.sakura-express/space.sakura-express-1.0.6.locusplace" download="space.sakura-express-1.0.6.locusplace">↓ Sakura Express · Room · 7.3 MB</a>
+      </div>
+      <p><a href="#agent">Agent tutorial</a> · <a href="../asset-rights/#example-license">Locus Example License</a></p>
+      <figure class="guide-figure"><img src="https://media.enterlocus.net/tutorials/sakura-coast/sakura-express-1.0.6-coast-1.0.4.jpg" width="1280" height="800" alt="A cherry tree and the sea seen from a green bench in Sakura Express."><figcaption>Locus Studio · Sea Window</figcaption></figure>
+    </header>
+    <section class="doc-section" id="ride">
+      <h2>Try the ride</h2>
+      <ol class="step-list">
+        <li>Save both files. In Places → Import, use Import a View for Sakura Coast and Import a Room for Sakura Express. Select Files each time.</li>
+        <li>Pair them in Virtual Space. Choose Sea Window and look left. Watch the trees pass the window faster than the islands.</li>
+        <li>Start at 0.5× in Journey. Pause Animated View if you feel uncomfortable. The train sound belongs to the Room and has a separate control.</li>
+      </ol>
+      <p>Reduce Motion can keep the scene still. Comfort and performance on Apple Vision Pro remain unverified.</p>
+    </section>
+    <section class="doc-section" id="loop">
+      <h2>How the loop works</h2>
+      <p>The carriage, camera and distant sky stay still. The tracks, beach and trees share one moving parent. Perspective creates the difference in apparent speed.</p>
+      <pre><code>Room  car.usdz + Rail.m4a
+View  panorama.jpg
+      coast.usdz
+        World/Anchor/Travel
+          Before    −720 m
+          Strip        0 m
+          After     +720 m</code></pre>
+      <p>Build one 720 m section. Reference it on both sides so the next copy reaches the starting position as the clock resets. Match the terrain and textures at both ends.</p>
+      <p>At 12 m/s the loop takes 60 seconds. All three sections stay loaded. This preview uses a straight track and a fixed horizon.</p>
+      <p><a href="../reference/locusplace-format/#straight-line-travel-with-a-stationary-room">Straight-line travel with a stationary Room</a></p>
+      <p><a href="../schemas/view-ambient-animations-v1.schema.json">View ambient animations v1 schema</a></p>
+    </section>
+    <section class="doc-section" id="agent">
+      <h2>Agent tutorial</h2>
+      <p>Give your agent the Markdown guide. It verifies both downloads, checks the animation and builds a separate View with an 80-second loop. Keep the original Room.</p>
+      <pre><code>midground.path = coast.usdz
+ambientAnimations[0]
+  entityName = Travel
+  defaultSpeed = 1 → 0.75
+
+720 m ÷ (12 m/s × 0.75) = 80 s</code></pre>
+      <p><a href="../examples/sakura-coast/README.md">Agent tutorial</a> (Markdown) · <a href="../data/place-examples.json">Download manifest</a> (JSON)</p>
+    </section>
+  </main>
+  <footer><div><span class="brand-footer">Locus</span><span>Locus for Apple Vision Pro.</span></div><nav aria-label="Footer navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><a href="https://github.com/EnterLocus/locus-support/issues/new?template=bug.yml">Report a Bug</a></nav></footer>
+</body>
+</html>

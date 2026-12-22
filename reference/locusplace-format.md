@@ -751,7 +751,7 @@ for complete constraints.
 
 Keep the carriage, seats and windows in the Room. Keep the distant skyline in the View panorama. Move the tracks, trees and coast together in the View USDZ. At the same speed, nearby trees cross the window faster than distant islands.
 
-[View ambient animations v1 schema](../schemas/view-ambient-animations-v1.schema.json)
+[View ambient animations v1 schema](../schemas/view-ambient-animations-v1.schema.json) · [Sakura Coast + Sakura Express](../sakura-coast/) · [Agent tutorial](../examples/sakura-coast/README.md)
 
 Apply the schema to the animation array. Merge this fragment into an existing View manifest. The animation name must match the resource exposed by your USDZ importer. The lowercase travel ID names this animation. No new manifest field is needed.
 

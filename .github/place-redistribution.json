@@ -146,6 +146,13 @@
     "role": "source",
     "sha256": "7989bff31314ff1ab00fee06bda892917ffa40ea275b59564b90d556a45ea37a"
   },
+  "destination.sakura-coast/destination.sakura-coast-1.0.4.locusplace": {
+    "byteCount": 17061430,
+    "evidence": "2026-12-21 Sakura Coast review of original geometry, generated sky, terrain and foliage, nested USDZ textures and sanitized archive",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "33acf272c3a12cc378595292bd242aacbab2895fed82b98a6e5b075922af2393"
+  },
   "destination.sunlit-cloud-walkway/destination.sunlit-cloud-walkway-1.4.4.locusplace": {
     "byteCount": 64206155,
     "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
@@ -397,6 +404,13 @@
     "license": "LicenseRef-EnterLocus-Example",
     "role": "source",
     "sha256": "897c9c1f983abc50c38288e5354618fc13061c3b6245699119c640e89f23bc01"
+  },
+  "space.sakura-express/space.sakura-express-1.0.6.locusplace": {
+    "byteCount": 7307189,
+    "evidence": "2026-12-21 Sakura Express review of original railcar, baked lettering, CC0 Poly Haven plywood, synthesized audio and archive",
+    "license": "LicenseRef-EnterLocus-Example",
+    "role": "package",
+    "sha256": "3ea0a708082bff595cc7d23d6655ea1d9055ca37763985a2cae0f3f28ca682d4"
   },
   "space.sunlit-cafe/space.sunlit-cafe-1.0.16.locusplace": {
     "byteCount": 72356464,
