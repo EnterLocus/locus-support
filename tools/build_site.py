@@ -185,10 +185,16 @@ def build() -> None:
         shutil.rmtree(OUTPUT)
     shutil.copytree(ROOT, OUTPUT, ignore=lambda directory, names:
                     [name for name in names if name in EXCLUDED])
-    # Publish the opt-in preview instructions outside the hidden skills tree.
-    skill = ROOT / '.agents/skills/add-gaussian-furniture/SKILL.md'
-    if skill.is_file():
-        shutil.copyfile(skill, OUTPUT / 'experimental-gaussian-furniture/SKILL.md')
+    # Publish standalone opt-in preview skills outside the hidden skills tree.
+    for skill_rel, dest_rel in (
+        ('.agents/skills/add-gaussian-furniture/SKILL.md', 'experimental-gaussian-furniture/SKILL.md'),
+        ('.agents/skills/build-underwater-place/SKILL.md', 'underwater/SKILL.md'),
+    ):
+        skill = ROOT / skill_rel
+        if skill.is_file():
+            target = OUTPUT / dest_rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(skill, target)
     pages = public_html_files(ROOT)
     catalogs = {locale: load_catalog(ROOT, locale) for locale in LOCALES}
     for relative in pages:

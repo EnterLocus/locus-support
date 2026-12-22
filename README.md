@@ -121,7 +121,9 @@ and the skill's
 and [Room interactive states](.agents/skills/build-original-locus-room/references/room-interactive-states.md)
 references.
 
-For underwater Views and Rooms, see the [complete package reference](reference/locusplace-format.md#underwater-views-and-room-interiors)
+For underwater Views and Rooms, see the [Underwater Views & Rooms technical preview](https://enterlocus.com/underwater/),
+the [standalone skill](.agents/skills/build-underwater-place/SKILL.md), the
+[complete package reference](reference/locusplace-format.md#underwater-views-and-room-interiors),
 and the [flexibleMotion](schemas/flexible-motion-v1.schema.json) and
 [underwaterInterior](schemas/room-underwater-interior-v1.schema.json) schemas.
 

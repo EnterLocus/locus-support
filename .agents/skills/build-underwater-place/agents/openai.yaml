@@ -1,0 +1,4 @@
+interface:
+  display_name: "Underwater Views & Rooms for Locus"
+  short_description: "Build and validate LFM1 underwater Views and Room air volumes"
+  default_prompt: "Use $build-underwater-place to build and validate an underwater View and Room package for Locus."
