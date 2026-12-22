@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enterlocus.com/schemas/room-splat-furniture-v1.schema.json",
+  "title": "Locus Room Gaussian splat furniture v1",
+  "description": "The value of space.json.splatFurniture in a complete Package v2 Room. Omit when unused. Requires minimumAppVersion >= 2.0.2 and a reader supporting locus.room.splat-furniture.v1. The package validator checks paths, PLY records, unit rotation, and totals across all assets (32 poses and 300000 placed points).",
+  "type": "array",
+  "minItems": 1,
+  "maxItems": 16,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["ply", "pointCount", "shDegree", "orientationXYZW", "contacts", "shadowDiameterMeters", "poses"],
+    "properties": {
+      "ply": {
+        "type": "string",
+        "pattern": "^(?!/)(?!.*//)(?!.*(?:^|/)\\.{1,2}/)[^\\\\\\x00-\\x1f\\x7f]+\\.ply$",
+        "description": "Canonical binary little-endian Float32 PLY relative to space.json. Each path appears once, ignoring case."
+      },
+      "pointCount": {"type": "integer", "minimum": 1, "maximum": 100000},
+      "shDegree": {"type": "integer", "enum": [0, 3], "description": "Degree 0 has 14 floats per point. Degree 3 adds 45 channel-major coefficients."},
+      "orientationXYZW": {
+        "description": "Unit quaternion taking PLY axes into Room axes, before the pose yaw.",
+        "type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}
+      },
+      "contacts": {
+        "description": "PLY-space support points. One fixed anchor or four feet in grid order 00, 10, 01, 11. Their mean is the pivot.",
+        "type": "array",
+        "oneOf": [{"minItems": 1, "maxItems": 1}, {"minItems": 4, "maxItems": 4}],
+        "items": {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "items": {"type": "number", "minimum": -50, "maximum": 50}
+        }
+      },
+      "shadowDiameterMeters": {
+        "type": "number", "minimum": 0, "maximum": 10,
+        "description": "Contact shadow diameter before pose scale. Zero disables it."
+      },
+      "exposureEV": {"type": "number", "minimum": -3, "maximum": 3, "default": 0},
+      "lightsOnGainRGB": {
+        "description": "Additional RGB multipliers when the Room lights are on.",
+        "type": "array", "minItems": 3, "maxItems": 3, "default": [1, 1, 1],
+        "items": {"type": "number", "minimum": 0, "maximum": 2}
+      },
+      "poses": {
+        "type": "array", "minItems": 1, "maxItems": 32,
+        "items": {
+          "type": "object", "additionalProperties": false, "required": ["position"],
+          "properties": {
+            "position": {
+              "description": "Pivot in Room model metres, XYZ with Y up.",
+              "type": "array", "minItems": 3, "maxItems": 3,
+              "items": {"type": "number", "minimum": -2000, "maximum": 2000}
+            },
+            "yawDegrees": {"type": "number", "minimum": -360, "maximum": 360, "default": 0},
+            "scale": {"type": "number", "minimum": 0.01, "maximum": 10, "default": 1}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Experimental Gaussian Furniture for Locus"
+  short_description: "Place and validate Gaussian splats in a Locus Room"
+  default_prompt: "Use $add-gaussian-furniture to place my Gaussian PLY in a copy of my Locus Room and validate the finished package."

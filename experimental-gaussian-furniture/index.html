@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="robots" content="noindex">
+  <title>Gaussian furniture</title>
+  <meta name="description" content="Place a scanned chair, a plant or a vase in your Locus Room. Start with two ceramic vases made from one Gaussian point cloud.">
+  <meta property="og:title" content="Gaussian furniture"><meta property="og:description" content="Place a scanned chair, a plant or a vase in your Locus Room. Start with two ceramic vases made from one Gaussian point cloud."><meta property="og:type" content="website"><meta property="og:url" content="https://enterlocus.com/experimental-gaussian-furniture/"><meta property="og:image" content="https://enterlocus.com/experimental-gaussian-furniture/vases.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/experimental-gaussian-furniture/vases.jpg">
+  <link rel="canonical" href="https://enterlocus.com/experimental-gaussian-furniture/"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="/assets/search.css"><script type="module" src="/assets/search.js"></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body data-pagefind-ignore="all">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><a class="brand" href="../" aria-label="Locus home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Locus</span></a><nav aria-label="Primary navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a aria-current="page" href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><button class="search-trigger" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button></nav></header>
+  <main id="main" class="page-main tutorial-page">
+    <header class="page-header">
+      <p class="kicker">Technical preview</p>
+      <h1>Gaussian furniture</h1>
+      <p>Place a scanned chair, a plant or a vase in your Locus Room. Start with two ceramic vases made from one Gaussian point cloud.</p>
+      <div class="actions">
+        <a class="button primary" href="#agent">Agent tutorial</a>
+        <a class="button" href="../schemas/room-splat-furniture-v1.schema.json">JSON Schema</a>
+      </div>
+      <figure class="guide-figure"><img src="vases.jpg" width="1440" height="810" alt="Two turquoise vases with gold rims on a platform, the smaller one on the right."><figcaption>Glazed Vases · Locus Dev · visionOS Simulator</figcaption></figure>
+    </header>
+    <section class="doc-section" id="agent">
+      <h2>Try it with your agent</h2>
+      <p>This experiment needs a compatible Locus build. Some 2.0.2 builds lack the feature. Check support before editing your Room.</p>
+      <p><code>minimumAppVersion ≥ 2.0.2</code><br><code>locus.room.splat-furniture.v1</code></p>
+      <div class="callout agent-prompt">
+        <strong class="prompt-label">Prompt for your agent</strong>
+        <q>Read the skill at the URL below. Build and validate the vase example on my Mac. Give me the editable source, the Room package and the point budget. Leave my existing Rooms unchanged.</q>
+        <div><a href="https://enterlocus.com/experimental-gaussian-furniture/SKILL.md">https://enterlocus.com/experimental-gaussian-furniture/SKILL.md</a></div>
+      </div>
+      <p><a href="https://github.com/EnterLocus/locus-support/tree/main/.agents/skills/add-gaussian-furniture">Standalone skill</a> · <a href="../examples/locusplace/build_splat_room.py">Python example</a></p>
+      <p>Run these commands from the public tools repository on a Mac with Python 3.9+ and Xcode.</p>
+      <pre><code>git clone https://github.com/EnterLocus/locus-support.git
+cd locus-support
+work=$(mktemp -d)
+python3 examples/locusplace/build_splat_room.py "$work/source"
+python3 tools/pack_locusplace.py --current-app-version 2.0.2 \
+  "$work/source" "$work/vases.locusplace"
+python3 tools/validate_locusplace.py --current-app-version 2.0.2 \
+  "$work/vases.locusplace"
+open "$work"</code></pre>
+      <p>Import the Room from Files, pair it with a View in Virtual Space and look down. The right vase is 72% of the height of the left one.</p>
+    </section>
+    <section class="doc-section" id="placement">
+      <h2>Use your own scan</h2>
+      <p>Give your agent a Gaussian PLY you have permission to use and an editable copy of a complete Package v2 Room. The skill describes the exact binary layout. A regular RGB point cloud lacks the required rotations, scales and opacity.</p>
+      <div class="callout agent-prompt">
+        <strong class="prompt-label">Prompt for your agent</strong>
+        <q>Use the linked skill to place my scanned chair beside the window in a copy of my Room. Measure the feet, keep the walkway clear and preserve my seats. Check the point budget, validate the package and tell me what to check on my headset.</q>
+        <div><a href="https://enterlocus.com/experimental-gaussian-furniture/SKILL.md">https://enterlocus.com/experimental-gaussian-furniture/SKILL.md</a></div>
+      </div>
+      <p>Keep the architecture in USDZ. Add this field to the Room manifest, with the PLY beside it.</p>
+      <pre><code>catalog/spaces/space.example-splat-vases/
+  space.json
+  scene.usdz
+  vase.ply
+  teleport-points.json
+  provenance.json</code></pre>
+      <pre><code>{
+  "splatFurniture": [{
+    "ply": "vase.ply",
+    "pointCount": 24576,
+    "shDegree": 0,
+    "orientationXYZW": [0, 0, 0, 1],
+    "contacts": [[0, 0, 0]],
+    "shadowDiameterMeters": 0.42,
+    "poses": [
+      {"position": [-0.30, 0, -1.45]},
+      {"position": [0.30, 0, -1.45], "scale": 0.72, "yawDegrees": 25}
+    ]
+  }]
+}</code></pre>
+      <p>One contact fixes the base at the chosen position. For a chair, give four feet in grid order and keep them on the same floor surface. No matching mesh is required.</p>
+      <p>Count every placement. Each file can contain up to 100,000 points. A Room allows 16 files, 32 placements and 300,000 placed points.</p>
+      <pre><code>24,576 × 2 = 49,152 / 300,000</code></pre>
+    </section>
+    <section class="doc-section" id="check">
+      <h2>Check it on Apple Vision Pro</h2>
+      <ol class="step-list">
+        <li>Check the feet against the floor. If the whole group disappears, check for a foot crossing a rug edge.</li>
+        <li>Switch the lights on and off. The scan retains its original lighting. You can adjust its tint, but individual lamps cannot relight it.</li>
+        <li>Turn your head and lean sideways. Watch the rim against a window frame. Record any drift with the build and seat you used.</li>
+      </ol>
+      <p>These props are decorative. Add seats and collisions separately.</p>
+    </section>
+  </main>
+  <footer><div><span class="brand-footer">Locus</span><span>Locus for Apple Vision Pro.</span></div><nav aria-label="Footer navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><a href="https://github.com/EnterLocus/locus-support/issues/new?template=bug.yml">Report a Bug</a></nav></footer>
+</body>
+</html>

@@ -1579,6 +1579,68 @@ def require_number_list(value: Any, count: int, field: str, *, positive=False) -
     )
 
 
+def validate_splat_furniture(assets, base, archive, infos, referenced_asset):
+    """Keep the compact SH0/SH3 furniture layout in sync with RoomSplatPoints."""
+    require(isinstance(assets, list) and 1 <= len(assets) <= 16, "invalid splatFurniture")
+    points = instances = 0
+    seen = set()
+    for index, asset in enumerate(assets):
+        field = f"{base}.splatFurniture[{index}]"
+        require(isinstance(asset, dict), f"invalid {field}")
+        ply = asset.get("ply")
+        require(isinstance(ply, str) and ply.endswith(".ply") and ply.lower() not in seen,
+                f"invalid or duplicate {field}.ply")
+        seen.add(ply.lower())
+        name = referenced_asset(base, ply, field + ".ply")
+        count, degree = asset.get("pointCount"), asset.get("shDegree")
+        require(type(count) is int and 1 <= count <= 100000 and type(degree) is int
+                and degree in (0, 3), f"invalid {field} point count or SH degree")
+        q = asset.get("orientationXYZW")
+        require_number_list(q, 4, field + ".orientationXYZW")
+        require(abs(sum(x * x for x in q) - 1) < 0.001, f"invalid {field} orientation")
+        contacts = asset.get("contacts")
+        require(isinstance(contacts, list) and len(contacts) in (1, 4), f"invalid {field}.contacts")
+        for contact in contacts:
+            require_number_list(contact, 3, field + ".contacts")
+            require(all(abs(x) <= 50 for x in contact), f"invalid {field}.contacts")
+        diameter = asset.get("shadowDiameterMeters")
+        ev = asset.get("exposureEV", 0)
+        require(is_finite_number(diameter) and 0 <= diameter <= 10 and
+                is_finite_number(ev) and abs(ev) <= 3, f"invalid {field} shadow or exposure")
+        poses = asset.get("poses")
+        require(isinstance(poses, list) and 1 <= len(poses) <= 32, f"invalid {field}.poses")
+        points += count * len(poses)
+        instances += len(poses)
+        if "lightsOnGainRGB" in asset:
+            gain_rgb = asset["lightsOnGainRGB"]
+            require_number_list(gain_rgb, 3, field + ".lightsOnGainRGB")
+            require(all(0 <= x <= 2 for x in gain_rgb), f"invalid {field}.lightsOnGainRGB")
+        require(instances <= 32 and points <= 300000, "splatFurniture exceeds Room budget")
+        for pose in poses:
+            require(isinstance(pose, dict), f"invalid {field} pose")
+            require_number_list(pose.get("position"), 3, field + ".position")
+            yaw, scale = pose.get("yawDegrees", 0), pose.get("scale", 1)
+            require(all(abs(x) <= 2000 for x in pose["position"]) and
+                    is_finite_number(yaw) and abs(yaw) <= 360 and
+                    is_finite_number(scale) and 0.01 <= scale <= 10, f"invalid {field} pose")
+
+        fields = "x y z rot_0 rot_1 rot_2 rot_3 scale_0 scale_1 scale_2 opacity f_dc_0 f_dc_1 f_dc_2".split()
+        if degree == 3:
+            fields.extend(f"f_rest_{j}" for j in range(45))
+        header = (f"ply\nformat binary_little_endian 1.0\nelement vertex {count}\n"
+                  + "".join(f"property float {key}\n" for key in fields) + "end_header\n").encode("ascii")
+        require(infos[name].file_size == len(header) + count * len(fields) * 4, f"invalid {field} size")
+        data = archive.read(infos[name])
+        require(data.startswith(header), f"invalid {field} header")
+        gain = 2 ** (ev / 2.2)
+        for row in struct.iter_unpack(f"<{len(fields)}f", memoryview(data)[len(header):]):
+            require(all(map(math.isfinite, row)) and max(map(abs, row[:3])) <= 50
+                    and 1e-16 < sum(x*x for x in row[3:7]) <= 3.40282346e38
+                    and min(row[7:10]) >= -30 and max(row[7:10]) <= 4
+                    and all(abs(x * gain + ((gain - 1) * (0.5 / 0.28209479) if j < 3 else 0)) <= 1024
+                            for j, x in enumerate(row[11:])), f"invalid {field} point")
+
+
 def validate_teleport_catalog(
     value: dict[str, Any], house_id: Any, context: str
 ) -> set[str]:
@@ -5261,6 +5323,10 @@ def validate_payload(
                     manifest["minimumAppVersion"], "minimumAppVersion"),
                 texture_flow_names=texture_flow_names,
             )
+        if "splatFurniture" in space:
+            require(parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= (2, 0, 2),
+                    "splatFurniture requires minimumAppVersion >= 2.0.2")
+            validate_splat_furniture(space["splatFurniture"], base, archive, infos, referenced_asset)
         repeatable_module_assets: list[str] = []
         if "repeatableModules" in space:
             require(

@@ -10,6 +10,7 @@ components listed below receive the corresponding license grant.
 The following paths are licensed under the Apache License, Version 2.0:
 
 - `.agents/skills/build-original-locus-room/**`
+- `.agents/skills/add-gaussian-furniture/**`
 - `.agents/skills/build-a-view/**`
 - `.agents/skills/build-a-locus-scene/**`
 - `tools/**`

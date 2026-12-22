@@ -112,8 +112,7 @@ def grayscale_png(width: int = 16, height: int = 16) -> bytes:
     )
 
 
-def usdz_bytes() -> bytes:
-    usda = b"""#usda 1.0
+EXAMPLE_USDA = b"""#usda 1.0
 (
     defaultPrim = "Root"
     upAxis = "Y"
@@ -125,6 +124,9 @@ def Xform "Root" {
     }
 }
 """
+
+
+def usdz_bytes(usda: bytes = EXAMPLE_USDA) -> bytes:
     from io import BytesIO
 
     output = BytesIO()
@@ -167,8 +169,7 @@ def destination_payload() -> dict[str, bytes]:
     }
 
 
-def room_payload() -> dict[str, bytes]:
-    space_id = "space.example-room"
+def room_payload(space_id: str = "space.example-room") -> dict[str, bytes]:
     base = f"catalog/spaces/{space_id}"
     return {
         f"{base}/space.json": json_bytes(
