@@ -10,6 +10,17 @@
   <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/docs.css">
   <link rel="stylesheet" href="/assets/search.css"><script type="module" src="/assets/search.js"></script>
 <script src="/assets/site.js" defer></script>
+  <style>
+    .prompt-text::before { background: none; }
+    .prompt-text pre { font-family: inherit; font-size: .95rem; line-height: 1.65; }
+    .prompt-box:not(:has(details[open])) pre { max-height: 20rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+    .doc-section .prompt-box details { margin: 0; padding: 0; border: 0; }
+    .prompt-box summary { display: inline-block; padding: .6rem 0; color: var(--accent); cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: .25em; }
+    .prompt-box summary::-webkit-details-marker { display: none; }
+    .prompt-box details[open] span:first-child, .prompt-box details:not([open]) span:last-child { display: none; }
+    .making-of .example-device-grid .guide-figure img { aspect-ratio: 8 / 5; object-fit: cover; }
+    .making-of table { display: table; table-layout: fixed; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,7 +37,7 @@
     <section class="doc-section" id="message"><h2>What I wrote to the agent</h2><div class="callout agent-prompt"><strong class="prompt-label">Before the prompt</strong><q>I want to turn this scene into a proper Room and View. The current model is too rough, especially the houses, the coast and the mountains. I’d like fewer big things close to the rails, like the cherry trees there now. The train itself could be more refined too. I saw a piece online, and its prompt goes like this:</q></div>
       <div class="callout agent-prompt"><strong class="prompt-label">After the prompt</strong><q>But we’re limited by our app, so we may have to make some compromises. And we’re not at a fixed station, we’re moving. So maybe rails in the water won’t work? Use the same standard, that every carefully composed shot could be an HD desktop wallpaper, to make this View and Room. Give it everything you’ve got!</q></div>
       <p>In Locus, a Room is the place you sit in and a View is the world outside it. Here the Room is the train car and the View is the sea.</p></section>
-    <section class="doc-section" id="prompt"><h2>The full prompt</h2><p>This prompt is ZZ Dream’s, not mine. The original is in Chinese, and this is a full English translation. It asks for a web page, so I told the agent to keep the visual standard and build for Locus instead. <a href="https://www.youtube.com/@ZZDream67">Visit ZZ Dream on YouTube</a></p>
+    <section class="doc-section" id="prompt"><h2>The full prompt</h2><p>This prompt is ZZ Dream’s, not mine. He shared the Chinese original in the comments under his video, and this is a full English translation. It asks for a web page, so I told the agent to keep the visual standard and build for Locus instead. <a href="https://www.youtube.com/@ZZDream67">Visit ZZ Dream on YouTube</a></p>
       <div class="prompt-box"><div class="terminal prompt-text"><pre lang="en"><code># The Ocean Terminus
 
 ## 1. Goal and art style
