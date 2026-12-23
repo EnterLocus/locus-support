@@ -1010,12 +1010,12 @@
         "background-sound"
       ],
       "package": {
-        "contentVersion": "1.0.3",
+        "contentVersion": "1.0.4",
         "minimumAppVersion": "2.0.2",
-        "fileName": "destination.ocean-line-1.0.3.locusplace",
-        "url": "https://media.enterlocus.net/examples/destination.ocean-line/destination.ocean-line-1.0.3.locusplace",
-        "byteCount": 74057641,
-        "sha256": "2d347c5e3334f366cd73c36ba83287014791193c70a9a57034ded2217c79ac98"
+        "fileName": "destination.ocean-line-1.0.4.locusplace",
+        "url": "https://media.enterlocus.net/examples/destination.ocean-line/destination.ocean-line-1.0.4.locusplace",
+        "byteCount": 74057639,
+        "sha256": "b16c27dfdb4abbd11447478012ba8a04639b9c34d792b75f59521c8d93db651b"
       },
       "source": null,
       "notes": "Pair with Shiokaze for the train ride."
@@ -1032,12 +1032,12 @@
         "light-layers"
       ],
       "package": {
-        "contentVersion": "1.0.3",
+        "contentVersion": "1.0.4",
         "minimumAppVersion": "2.0.2",
-        "fileName": "space.ocean-line-car-1.0.3.locusplace",
-        "url": "https://media.enterlocus.net/examples/space.ocean-line-car/space.ocean-line-car-1.0.3.locusplace",
-        "byteCount": 104823611,
-        "sha256": "7a398b8a3e9345deab831977ad74f1bfc6a4acac876eed328a585c1692b19f1e"
+        "fileName": "space.ocean-line-car-1.0.4.locusplace",
+        "url": "https://media.enterlocus.net/examples/space.ocean-line-car/space.ocean-line-car-1.0.4.locusplace",
+        "byteCount": 104823615,
+        "sha256": "57ebe0f99a87786946118bda66d75e6b3177280f272aff67240873228be9c1ee"
       },
       "source": null,
       "notes": "Pair with Ocean Line for the train ride."

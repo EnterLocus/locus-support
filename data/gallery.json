@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "appVersion": "2.0.2",
-  "catalogGeneration": "0e86802f-656e-48c1-bbe2-cd31ff92baf9",
+  "catalogGeneration": "7436a510-4cea-4296-8806-6dcc68ab39c7",
   "places": [
     {
       "id": "destination.ocean-line",
@@ -22,11 +22,9 @@
       "credits": {
         "aiGenerated": false,
         "creator": "Locus",
-        "licenseName": "Locus private preview",
-        "licenseURL": "https://enterlocus.com/",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.0.3",
+      "contentVersion": "1.0.4",
       "addedAt": "2026-12-23T00:22:13Z",
       "searchTerms": [
         "Sea",
@@ -170,7 +168,7 @@
       "hasSound": true,
       "builtIn": false,
       "credits": {},
-      "contentVersion": "1.0.3",
+      "contentVersion": "1.0.4",
       "addedAt": "2026-12-23T00:22:13Z",
       "searchTerms": [
         "Train",
