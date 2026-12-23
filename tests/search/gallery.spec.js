@@ -218,7 +218,7 @@ test('Scenes tab opens via #scenes hash, folds Scene Series, filters scenes, and
   await expect(page.locator('[data-gallery-scenes-status]')).toHaveText('65 scenes');
   await page.locator('[data-gallery-filter="access"][data-value="free"]').click();
   await expect(page.locator('[data-gallery-scene-series-card]:visible')).toHaveCount(0);
-  await expect(page.locator('[data-gallery-scene-card]:visible')).toHaveCount(36);
+  await expect(page.locator('[data-gallery-scene-card]:visible')).toHaveCount(37);
   await expect(page.locator('[data-gallery-scene-card]:visible', { hasText: 'Christmas Snowfall' })).toHaveCount(1);
   await expect(page.locator('[data-gallery-scene-card]:visible', { hasText: 'Eclipse at Sea' })).toHaveCount(1);
   await page.locator('[data-gallery-filter="access"][data-value="all"]').click();

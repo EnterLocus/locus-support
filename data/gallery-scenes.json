@@ -1267,7 +1267,7 @@
       "seatID": "seat.ottoman-west",
       "dayCycleMode": "fixed",
       "fixedHour": 14,
-      "access": "supporter",
+      "access": "free",
       "image": {
         "url": "https://media.enterlocus.net/gallery/scene-e4c4fa1df471ae185f43f396d552a1e2df3158e8eb01416f0b3f7c141e066b94.jpg",
         "width": 1280,
