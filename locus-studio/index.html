@@ -43,8 +43,8 @@
 
     <nav class="tutorial-toc" aria-label="On this page">
       <strong>On this page</strong>
-      <a href="#quick-start">Quick Start</a>
       <a href="#agents">Connect over MCP</a>
+      <a href="#quick-start">Quick Start</a>
       <a href="#several-agents">Run several agents</a>
       <a href="#follow">Follow an agent</a>
       <a href="#navigation">Navigation &amp; buttons</a>
@@ -55,33 +55,12 @@
       <a href="#inspector">Built-in Places &amp; Inspector</a>
     </nav>
 
-    <section class="doc-section" id="quick-start">
-      <h2>Quick Start</h2>
-      <p><strong>Upgrading from 1.1?</strong> Quit Studio, open the signed disk image and replace the app in Applications. Connect your agent once. Studio 1.2 gives each agent a separate preview, saves feedback one note at a time and checks new files before offering them to a paired device. For future DMG updates, choose <strong>Check for Updates…</strong> in the app menu.</p>
-      <p><a href="../make-a-room/#amber-vale-video">Watch the 8-minute Room tutorial</a> to see a single image become an apartment with two seats.</p>
-      <ol class="step-list">
-        <li><strong><a href="#agents">Connect your agent with one command.</a></strong></li>
-        <li><strong>Choose a project.</strong> Open a local copy of <a href="https://github.com/EnterLocus/locus-support">locus-support</a> with your agent. Choose the <a href="../make-a-room/">Room</a>, <a href="../build-a-view/">View</a> or <a href="../make-a-scene/">Scene</a> skill. Attach a reference image if you have one.
-          <div class="callout agent-prompt">
-            <strong class="prompt-label">Prompt for your agent</strong>
-            <q>Build this apartment with the build-original-locus-room skill. Give me a sofa seat and a chair by the window. Check both views in Studio and show me what you see.</q>
-          </div>
-        </li>
-        <li><strong>Explore the result.</strong> Select the new item in the sidebar. Try the seats, turn on the lamps and change the sun angle in the Inspector.</li>
-        <li><strong>Leave a note.</strong> Click <strong>Annotate</strong> or press <kbd class="studio-kbd">F</kbd>, circle a detail and choose <strong>Add Feedback</strong>. Add as many notes as you need.</li>
-        <li><strong>Try it at full scale.</strong> To see the changes on Apple Vision Pro, <a href="#pair-vision-pro">pair your Mac</a> and enable Auto-Reload.</li>
-        <li><strong>Return to the same chat.</strong> Say “Continue”. Your agent checks open notes, revises the source and verifies the replacement. Look for the updates in Feedback History.</li>
-      </ol>
-
-      <figure class="guide-figure">
-        <img src="../assets/tutorials/locus-studio/workbench.jpg" width="1600" height="989" loading="lazy" decoding="async" alt="Locus Studio workbench showing Local and Remote sidebar tabs, Preview Drop Folder with copy and reveal icons, Horizon Atelier paired with Autumn Hill View, bottom-right navigation and shortcut help bar, and collapsible Room and Picture &amp; Sunlight Inspector">
-        <figcaption>Locus Studio with the left Place list, zero-prompt Preview Drop Folder, 3D RealityKit viewport, bottom navigation bar, and collapsible AVP-parity Quick Settings Inspector (<kbd class="studio-kbd">⌥⌘I</kbd>).</figcaption>
-      </figure>
-    </section>
-
     <section class="doc-section" id="agents">
-      <h2>Connect your agent over MCP</h2>
-      <p>Locus Studio has a built-in MCP server. It runs on your Mac and needs no account or API key. Install Studio in Applications, then run the command for your agent in Terminal.</p>
+      <h2>First, connect your agent over MCP</h2>
+      <p>Locus Studio has a built-in MCP server. It runs on your Mac and needs no account or API key.</p>
+      <p>When you first open Studio, choose <strong>Agent Setup…</strong> in the welcome window. You can reopen it any time with the question mark in the toolbar. Choose your agent, copy the command and run it in Terminal.</p>
+      <figure class="guide-figure agent-setup-shot"><img src="../assets/tutorials/locus-studio/agent-setup.png" width="780" height="500" decoding="async" alt="The Connect an Agent window in Locus Studio, with Claude Code selected and its MCP command ready to copy"></figure>
+      <p>If Studio is in your Applications folder, you can also copy the command here.</p>
       <h3>Claude Code</h3>
       <div class="terminal"><pre><code>claude mcp add <span>--scope user</span> <span>locus-studio</span> <span>--</span> /usr/bin/python3 <span>-IB</span> "/Applications/Locus Studio.app/<wbr>Contents/<wbr>Resources/<wbr>Agent/<wbr>studio.py" mcp</code></pre></div>
       <h3>Codex</h3>
@@ -100,7 +79,6 @@
     }
   }
 }</code></pre></div>
-      <p>For Antigravity or Paseo, or if Studio is in another folder, click the question mark in the Studio toolbar and choose <strong>Agent Setup…</strong> to copy the right command.</p>
       <p>Restart your agent and check the connection:</p>
       <div class="callout agent-prompt"><strong class="prompt-label">Prompt for your agent</strong><q>Call get_workspace in Locus Studio and tell me which folder to use.</q></div>
       <p>If it cannot connect, install Apple’s Command Line Tools with <code>xcode-select --install</code> and check that Studio is still in the same folder.</p>
@@ -112,6 +90,29 @@
         <li><strong>Work through your notes</strong> — Read your feedback, return to the exact view you marked, and report what changed.</li>
       </ul>
       <p><a href="https://github.com/EnterLocus/locus-support/blob/main/docs/studio-agent-preview.md">Read the full MCP and CLI guide.</a></p>
+    </section>
+
+    <section class="doc-section" id="quick-start">
+      <h2>Quick Start</h2>
+      <p><strong>Upgrading from 1.1?</strong> Quit Studio, open the signed disk image and replace the app in Applications. Connect your agent once. Studio 1.2 gives each agent a separate preview, saves feedback one note at a time and checks new files before offering them to a paired device. For future DMG updates, choose <strong>Check for Updates…</strong> in the app menu.</p>
+      <p><a href="../make-a-room/#amber-vale-video">Watch the 8-minute Room tutorial</a> to see a single image become an apartment with two seats.</p>
+      <ol class="step-list">
+        <li><strong>Choose a project.</strong> Open a local copy of <a href="https://github.com/EnterLocus/locus-support">locus-support</a> with your agent. Choose the <a href="../make-a-room/">Room</a>, <a href="../build-a-view/">View</a> or <a href="../make-a-scene/">Scene</a> skill. Attach a reference image if you have one.
+          <div class="callout agent-prompt">
+            <strong class="prompt-label">Prompt for your agent</strong>
+            <q>Build this apartment with the build-original-locus-room skill. Give me a sofa seat and a chair by the window. Check both views in Studio and show me what you see.</q>
+          </div>
+        </li>
+        <li><strong>Explore the result.</strong> Select the new item in the sidebar. Try the seats, turn on the lamps and change the sun angle in the Inspector.</li>
+        <li><strong>Leave a note.</strong> Click <strong>Annotate</strong> or press <kbd class="studio-kbd">F</kbd>, circle a detail and choose <strong>Add Feedback</strong>. Add as many notes as you need.</li>
+        <li><strong>Try it at full scale.</strong> To see the changes on Apple Vision Pro, <a href="#pair-vision-pro">pair your Mac</a> and enable Auto-Reload.</li>
+        <li><strong>Return to the same chat.</strong> Say “Continue”. Your agent checks open notes, revises the source and verifies the replacement. Look for the updates in Feedback History.</li>
+      </ol>
+
+      <figure class="guide-figure">
+        <img src="../assets/tutorials/locus-studio/workbench.jpg" width="1600" height="989" loading="lazy" decoding="async" alt="Locus Studio workbench showing Local and Remote sidebar tabs, Preview Drop Folder with copy and reveal icons, Horizon Atelier paired with Autumn Hill View, bottom-right navigation and shortcut help bar, and collapsible Room and Picture &amp; Sunlight Inspector">
+        <figcaption>Locus Studio with the left Place list, zero-prompt Preview Drop Folder, 3D RealityKit viewport, bottom navigation bar, and collapsible AVP-parity Quick Settings Inspector (<kbd class="studio-kbd">⌥⌘I</kbd>).</figcaption>
+      </figure>
     </section>
 
     <section class="doc-section" id="several-agents">
