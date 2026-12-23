@@ -403,6 +403,9 @@ class PublicSiteTests(unittest.TestCase):
                      for item in gallery['places']}
         generated.update((ROOT / 'gallery/series' / item['id'] / 'index.html').resolve()
                          for item in gallery.get('series', []))
+        scenes = json.loads((ROOT / 'data/gallery-scenes.json').read_text())
+        generated.update((ROOT / 'gallery/scene' / item['slug'] / 'index.html').resolve()
+                         for item in scenes['scenes'])
         for path in html_files():
             parser = PageParser()
             parser.feed(path.read_text())
@@ -1289,8 +1292,13 @@ class PublicSiteTests(unittest.TestCase):
             "For authors",
             "../../underwater/",
             "../2-0-1/",
+            "Available now for Apple Vision Pro",
+            "The Train Across the Sea",
+            "../../gallery/scene/ocean-line/",
         ]:
             self.assertIn(phrase, article)
+        for page in ("index.html", "whats-new/index.html", "whats-new/2-0-2/index.html"):
+            self.assertNotIn("Coming soon to the App Store", (ROOT / page).read_text())
         previous = (ROOT / "whats-new/2-0-1/index.html").read_text()
         self.assertIn("../2-0-2/", previous)
         release_sources = localization._sources_in_html(article)

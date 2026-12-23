@@ -1,8 +1,570 @@
 {
   "formatVersion": 1,
-  "appVersion": "2.0.1",
-  "catalogGeneration": "ea54f2a5-dd7a-4574-be04-288fcfd26d18",
+  "appVersion": "2.0.2",
+  "catalogGeneration": "0e86802f-656e-48c1-bbe2-cd31ff92baf9",
   "places": [
+    {
+      "id": "destination.ocean-line",
+      "slug": "ocean-line",
+      "type": "view",
+      "title": "Ocean Line",
+      "description": "Glide across a clear, shallow sea where the rails run just beneath the surface.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-f2486df680d1f09111e9f431d693192d9cd2cb07e4a303274c2ffd45af67bfc0.jpg",
+        "width": 1024,
+        "height": 512,
+        "sha256": "f2486df680d1f09111e9f431d693192d9cd2cb07e4a303274c2ffd45af67bfc0"
+      },
+      "access": "free",
+      "animated": true,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": false,
+        "creator": "Locus",
+        "licenseName": "Locus private preview",
+        "licenseURL": "https://enterlocus.com/",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.0.3",
+      "addedAt": "2026-12-23T00:22:13Z",
+      "searchTerms": [
+        "Sea",
+        "Train",
+        "Railway",
+        "Shallow Water",
+        "Cherry Blossoms",
+        "Lighthouse",
+        "Clouds",
+        "Japan"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Meeresbahn",
+          "description": "Gleite über ein klares, flaches Meer, dessen Gleise dicht unter der Oberfläche verlaufen.",
+          "searchTerms": [
+            "Meer",
+            "Zug",
+            "Eisenbahn",
+            "Flachwasser",
+            "Kirschblüte",
+            "Leuchtturm",
+            "Wolken",
+            "Japan"
+          ]
+        },
+        "en": {
+          "title": "Ocean Line",
+          "description": "Glide across a clear, shallow sea where the rails run just beneath the surface.",
+          "searchTerms": [
+            "Sea",
+            "Train",
+            "Railway",
+            "Shallow Water",
+            "Cherry Blossoms",
+            "Lighthouse",
+            "Clouds",
+            "Japan"
+          ]
+        },
+        "es": {
+          "title": "Línea del océano",
+          "description": "Deslízate sobre un mar claro y poco profundo, con los raíles justo bajo la superficie.",
+          "searchTerms": [
+            "Mar",
+            "Tren",
+            "Ferrocarril",
+            "Aguas someras",
+            "Cerezos",
+            "Faro",
+            "Nubes",
+            "Japón"
+          ]
+        },
+        "fr": {
+          "title": "Ligne de l'océan",
+          "description": "Glissez sur une mer claire et peu profonde, où les rails affleurent sous la surface.",
+          "searchTerms": [
+            "Mer",
+            "Train",
+            "Chemin de fer",
+            "Eau peu profonde",
+            "Cerisiers",
+            "Phare",
+            "Nuages",
+            "Japon"
+          ]
+        },
+        "ja": {
+          "title": "海上鉄道",
+          "description": "澄んだ浅い海を渡る列車の旅。線路は水面のすぐ下に延びています。",
+          "searchTerms": [
+            "海",
+            "列車",
+            "鉄道",
+            "浅い海",
+            "桜",
+            "灯台",
+            "入道雲",
+            "日本"
+          ]
+        },
+        "ko": {
+          "title": "바다 위의 철길",
+          "description": "맑고 얕은 바다를 건너는 기차 여행. 선로가 수면 바로 아래로 이어집니다.",
+          "searchTerms": [
+            "바다",
+            "열차",
+            "철도",
+            "얕은 바다",
+            "벚꽃",
+            "등대",
+            "구름",
+            "일본"
+          ]
+        },
+        "zh-Hans": {
+          "title": "海上铁道",
+          "description": "驶过清澈的浅海，铁轨就在水面之下延伸。",
+          "searchTerms": [
+            "海",
+            "列车",
+            "铁道",
+            "浅海",
+            "樱花",
+            "灯塔",
+            "积云",
+            "日本"
+          ]
+        },
+        "zh-Hant": {
+          "title": "海上鐵道",
+          "description": "駛過清澈的淺海，鐵軌就在水面之下延伸。",
+          "searchTerms": [
+            "海",
+            "列車",
+            "鐵道",
+            "淺海",
+            "櫻花",
+            "燈塔",
+            "積雲",
+            "日本"
+          ]
+        }
+      }
+    },
+    {
+      "id": "space.ocean-line-car",
+      "slug": "ocean-line-car",
+      "type": "room",
+      "title": "Shiokaze",
+      "description": "A walnut and brass observation saloon with an open front lookout and deep green seats.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-9b4ec66caa59059fa0b475fc32f9a3700a62ae86f2805801468660c1ee9edae9.jpg",
+        "width": 1024,
+        "height": 512,
+        "sha256": "9b4ec66caa59059fa0b475fc32f9a3700a62ae86f2805801468660c1ee9edae9"
+      },
+      "access": "free",
+      "animated": false,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {},
+      "contentVersion": "1.0.3",
+      "addedAt": "2026-12-23T00:22:13Z",
+      "searchTerms": [
+        "Train",
+        "Railcar",
+        "Observation Car",
+        "Vintage",
+        "Japan",
+        "Walnut",
+        "Sea"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Shiokaze",
+          "description": "Ein Aussichtswagen aus Nussbaum und Messing mit offenem Blick nach vorn und tiefgrünen Sitzen.",
+          "searchTerms": [
+            "Zug",
+            "Triebwagen",
+            "Aussichtswagen",
+            "Vintage",
+            "Japan",
+            "Nussbaum",
+            "Meer"
+          ]
+        },
+        "en": {
+          "title": "Shiokaze",
+          "description": "A walnut and brass observation saloon with an open front lookout and deep green seats.",
+          "searchTerms": [
+            "Train",
+            "Railcar",
+            "Observation Car",
+            "Vintage",
+            "Japan",
+            "Walnut",
+            "Sea"
+          ]
+        },
+        "es": {
+          "title": "Shiokaze",
+          "description": "Un coche panorámico de nogal y latón, con mirador delantero abierto y asientos verde intenso.",
+          "searchTerms": [
+            "Tren",
+            "Automotor",
+            "Coche panorámico",
+            "Clásico",
+            "Japón",
+            "Nogal",
+            "Mar"
+          ]
+        },
+        "fr": {
+          "title": "Shiokaze",
+          "description": "Une voiture panoramique en noyer et laiton, ouverte sur la voie, aux sièges vert profond.",
+          "searchTerms": [
+            "Train",
+            "Autorail",
+            "Voiture panoramique",
+            "Rétro",
+            "Japon",
+            "Noyer",
+            "Mer"
+          ]
+        },
+        "ja": {
+          "title": "潮風",
+          "description": "ウォールナットと真鍮の展望車。先頭にも後方にも、大きな展望窓があります。",
+          "searchTerms": [
+            "列車",
+            "電車",
+            "展望車",
+            "レトロ",
+            "日本",
+            "ウォールナット",
+            "海"
+          ]
+        },
+        "ko": {
+          "title": "시오카제",
+          "description": "호두나무와 황동으로 꾸민 전망 객차. 앞뒤로 탁 트인 전망창이 있습니다.",
+          "searchTerms": [
+            "열차",
+            "기차",
+            "전망 객차",
+            "빈티지",
+            "일본",
+            "호두나무",
+            "바다"
+          ]
+        },
+        "zh-Hans": {
+          "title": "潮风号",
+          "description": "胡桃木与黄铜装点的观景车厢，车头通透，前后都能远眺。",
+          "searchTerms": [
+            "列车",
+            "电车",
+            "观景车厢",
+            "复古",
+            "日式",
+            "胡桃木",
+            "海"
+          ]
+        },
+        "zh-Hant": {
+          "title": "潮風號",
+          "description": "胡桃木與黃銅裝點的觀景車廂，車頭通透，前後都能遠眺。",
+          "searchTerms": [
+            "列車",
+            "電車",
+            "觀景車廂",
+            "復古",
+            "日式",
+            "胡桃木",
+            "海"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.cloud-towers",
+      "slug": "cloud-towers",
+      "type": "view",
+      "title": "Cloud Towers",
+      "description": "Watch towering clouds rise and drift above a sea of white as sunlight moves across their peaks.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-405beab4241231a289afc50f53f8df155a281c8dda593d339b1b3396527a70b7.jpg",
+        "width": 1280,
+        "height": 640,
+        "sha256": "405beab4241231a289afc50f53f8df155a281c8dda593d339b1b3396527a70b7"
+      },
+      "access": "free",
+      "animated": true,
+      "hasSound": false,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "Google Nano Banana 3",
+        "creator": "Locus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.0.1",
+      "addedAt": "2026-12-21T22:30:27Z",
+      "updatedAt": "2026-12-21T22:30:27Z",
+      "searchTerms": [
+        "Clouds",
+        "Cloud Sea",
+        "Cumulus",
+        "Cumulonimbus",
+        "Day & Night"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Wolkentürme",
+          "description": "Über einem weißen Wolkenmeer wachsen mächtige Wolkentürme. Im Lauf des Tages wandert das Licht über ihre Gipfel.",
+          "searchTerms": [
+            "Wolkenmeer",
+            "Wolken",
+            "Cumulus",
+            "Gewitterwolken",
+            "Tag und Nacht"
+          ]
+        },
+        "en": {
+          "title": "Cloud Towers",
+          "description": "Watch towering clouds rise and drift above a sea of white as sunlight moves across their peaks.",
+          "searchTerms": [
+            "Clouds",
+            "Cloud Sea",
+            "Cumulus",
+            "Cumulonimbus",
+            "Day & Night"
+          ]
+        },
+        "es": {
+          "title": "Torres de nubes",
+          "description": "Sobre un mar de nubes blancas se alzan lentamente grandes cumulonimbos. La luz recorre sus cimas a lo largo del día.",
+          "searchTerms": [
+            "Mar de nubes",
+            "Nubes",
+            "Cúmulos",
+            "Cumulonimbos",
+            "Día y noche"
+          ]
+        },
+        "fr": {
+          "title": "Tours de nuages",
+          "description": "Des cumulonimbus se dressent peu à peu au-dessus d’une mer de nuages blancs. La lumière glisse sur leurs sommets au fil des heures.",
+          "searchTerms": [
+            "Mer de nuages",
+            "Nuages",
+            "Cumulus",
+            "Cumulonimbus",
+            "Jour et nuit"
+          ]
+        },
+        "ja": {
+          "title": "入道雲の海",
+          "description": "白い雲海の上にいくつもの入道雲がゆっくりと立ち上がり、時とともに光と影が移ろいます。",
+          "searchTerms": [
+            "雲海",
+            "積乱雲",
+            "入道雲",
+            "積雲",
+            "昼夜"
+          ]
+        },
+        "ko": {
+          "title": "뭉게구름의 바다",
+          "description": "하얀 구름 바다 위로 적란운이 무리 지어 솟아오르고, 시간이 흐르며 구름 봉우리의 빛과 그림자가 달라집니다.",
+          "searchTerms": [
+            "운해",
+            "적란운",
+            "적운",
+            "구름",
+            "낮과 밤"
+          ]
+        },
+        "zh-Hans": {
+          "title": "积雨云海",
+          "description": "层层白云之上，成群的积雨云缓缓生长，云峰的光影随昼夜变换。",
+          "searchTerms": [
+            "云海",
+            "积雨云",
+            "积云",
+            "云塔",
+            "日夜"
+          ]
+        },
+        "zh-Hant": {
+          "title": "積雨雲海",
+          "description": "層層白雲之上，成群的積雨雲緩緩生長，雲峰的光影隨晝夜變換。",
+          "searchTerms": [
+            "雲海",
+            "積雨雲",
+            "積雲",
+            "雲塔",
+            "日夜"
+          ]
+        }
+      }
+    },
+    {
+      "id": "destination.sunvault",
+      "slug": "sunvault",
+      "type": "view",
+      "title": "Sunvault",
+      "description": "Follow ribbons of kelp through a sunlit reef.",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/library-359dd4da49cbe74c38432f4bd86bd8124a5af844192d9e5a38f6d0ffb3ea8d6f.jpg",
+        "width": 1024,
+        "height": 512,
+        "sha256": "359dd4da49cbe74c38432f4bd86bd8124a5af844192d9e5a38f6d0ffb3ea8d6f"
+      },
+      "access": "supporter",
+      "animated": true,
+      "hasSound": true,
+      "builtIn": false,
+      "credits": {
+        "aiGenerated": true,
+        "aiProvider": "fal.ai Nano Banana Pro, fal.ai Hyper3D Rodin 2.5, fal.ai ElevenLabs Sound Effects v3, fal.ai Mirelo SFX 2.0",
+        "creator": "EnterLocus",
+        "modification": "Adapted for use in Locus."
+      },
+      "contentVersion": "1.2.10",
+      "addedAt": "2026-12-18T06:22:02Z",
+      "updatedAt": "2026-12-18T06:22:02Z",
+      "searchTerms": [
+        "Underwater",
+        "Ocean",
+        "Seabed",
+        "Kelp",
+        "Seaweed",
+        "Fish",
+        "Coral Reef",
+        "Sunlight",
+        "Day & Night"
+      ],
+      "localizations": {
+        "de": {
+          "title": "Licht unter Wasser",
+          "description": "Folge den langen, wogenden Tangblättern durch ein sonnendurchflutetes Riff voller Fischschwärme.",
+          "searchTerms": [
+            "Unterwasser",
+            "Meeresgrund",
+            "Ozean",
+            "Seetang",
+            "Fischschwärme",
+            "Korallenriff",
+            "Sonnenlicht",
+            "Tag und Nacht"
+          ]
+        },
+        "en": {
+          "title": "Sunvault",
+          "description": "Follow ribbons of kelp through a sunlit reef.",
+          "searchTerms": [
+            "Underwater",
+            "Ocean",
+            "Seabed",
+            "Kelp",
+            "Seaweed",
+            "Fish",
+            "Coral Reef",
+            "Sunlight",
+            "Day & Night"
+          ]
+        },
+        "es": {
+          "title": "Luz bajo el mar",
+          "description": "Sigue las largas cintas de algas entre bancos de peces por un arrecife iluminado por el sol.",
+          "searchTerms": [
+            "Submarino",
+            "Fondo marino",
+            "Océano",
+            "Algas",
+            "Bancos de peces",
+            "Arrecife de coral",
+            "Luz solar",
+            "Día y noche"
+          ]
+        },
+        "fr": {
+          "title": "Lumière sous les flots",
+          "description": "Suivez les rubans de varech parmi les bancs de poissons dans un récif baigné de soleil.",
+          "searchTerms": [
+            "Sous-marin",
+            "Fonds marins",
+            "Océan",
+            "Algues",
+            "Bancs de poissons",
+            "Récif corallien",
+            "Soleil",
+            "Jour et nuit"
+          ]
+        },
+        "ja": {
+          "title": "海底に降る光",
+          "description": "光が差し込む岩礁を、ゆらめく海藻に沿って魚の群れと進みます。",
+          "searchTerms": [
+            "海底",
+            "水中",
+            "海",
+            "海藻",
+            "魚の群れ",
+            "サンゴ礁",
+            "日差し",
+            "昼夜"
+          ]
+        },
+        "ko": {
+          "title": "바닷속 햇살",
+          "description": "길게 나부끼는 해초를 따라 햇살이 비치는 암초와 물고기 떼 사이를 지나가 보세요.",
+          "searchTerms": [
+            "해저",
+            "수중",
+            "바다",
+            "해초",
+            "물고기 떼",
+            "산호초",
+            "햇살",
+            "낮과 밤"
+          ]
+        },
+        "zh-Hans": {
+          "title": "海底天光",
+          "description": "沿着摇曳的长海藻，穿过洒满阳光的礁石与鱼群。",
+          "searchTerms": [
+            "海底",
+            "水下",
+            "海洋",
+            "海藻",
+            "海草",
+            "鱼群",
+            "珊瑚礁",
+            "阳光",
+            "昼夜"
+          ]
+        },
+        "zh-Hant": {
+          "title": "海底天光",
+          "description": "沿著搖曳的長海藻，穿過灑滿陽光的礁石與魚群。",
+          "searchTerms": [
+            "海底",
+            "水下",
+            "海洋",
+            "海藻",
+            "海草",
+            "魚群",
+            "珊瑚礁",
+            "陽光",
+            "晝夜"
+          ]
+        }
+      }
+    },
     {
       "id": "destination.misty-redwood-grove",
       "slug": "misty-redwood-grove",
@@ -24,7 +586,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.0.0",
+      "contentVersion": "1.0.3",
       "addedAt": "2026-12-11T00:04:00Z",
       "updatedAt": "2026-12-11T00:04:00Z",
       "searchTerms": [
@@ -43,15 +605,14 @@
           "title": "Nebeliger Mammutbaumwald",
           "description": "Hohe Küstenmammutbäume, moosige Farne und ziehender Waldnebel im pazifischen Nordwesten mit Echtzeit-Baumschatten und Vogelgesang im 24-Stunden-Zyklus.",
           "searchTerms": [
+            "Mammutbaum",
             "Redwood",
-            "Forest",
-            "Mist",
-            "Fog",
-            "Trees",
-            "Woods",
-            "Pacific Northwest",
-            "Nature",
-            "Day & Night"
+            "Wald",
+            "Nebel",
+            "Bäume",
+            "Pazifischer Nordwesten",
+            "Natur",
+            "Tag & Nacht"
           ]
         },
         "en": {
@@ -73,90 +634,86 @@
           "title": "Bosque de secuoyas entre niebla",
           "description": "Imponentes secuoyas costeras, helechos cubiertos de musgo y niebla cambiante del Pacífico Noroeste, con sombras de árboles en tiempo real y cantos de aves durante un ciclo de 24 horas.",
           "searchTerms": [
-            "Redwood",
-            "Forest",
-            "Mist",
-            "Fog",
-            "Trees",
-            "Woods",
-            "Pacific Northwest",
-            "Nature",
-            "Day & Night"
+            "Secuoya",
+            "Bosque",
+            "Niebla",
+            "Bruma",
+            "Árboles",
+            "Noroeste del Pacífico",
+            "Naturaleza",
+            "Día y noche"
           ]
         },
         "fr": {
           "title": "Forêt de séquoias brumeuse",
           "description": "Immenses séquoias côtiers, fougères moussues et brume forestière du Nord-Ouest Pacifique, animés par des ombres d'arbres en temps réel et des chants d'oiseaux sur 24 heures.",
           "searchTerms": [
-            "Redwood",
-            "Forest",
-            "Mist",
-            "Fog",
-            "Trees",
-            "Woods",
-            "Pacific Northwest",
+            "Séquoia",
+            "Forêt",
+            "Brume",
+            "Brouillard",
+            "Arbres",
+            "Nord-Ouest Pacifique",
             "Nature",
-            "Day & Night"
+            "Jour et nuit"
           ]
         },
         "ja": {
           "title": "霧のレッドウッドの森",
           "description": "太平洋岸北西部のそびえ立つレッドウッドと苔むしたシダの森。漂う霧と時間とともに移ろう木漏れ日・樹影、森の鳥のさえずりを24時間楽しめます。",
           "searchTerms": [
-            "Redwood",
-            "Forest",
-            "Mist",
-            "Fog",
-            "Trees",
-            "Woods",
-            "Pacific Northwest",
-            "Nature",
-            "Day & Night"
+            "レッドウッド",
+            "森",
+            "森林",
+            "霧",
+            "木々",
+            "太平洋岸北西部",
+            "自然",
+            "昼と夜"
           ]
         },
         "ko": {
           "title": "안개 낀 레드우드 숲",
           "description": "태평양 북서부의 우뚝 솟은 해안 레드우드와 이끼 낀 고사리 숲. 흐르는 안개와 24시간 태양에 따라 움직이는 나무 그림자, 숲속 새소리를 담았습니다.",
           "searchTerms": [
-            "Redwood",
-            "Forest",
-            "Mist",
-            "Fog",
-            "Trees",
-            "Woods",
-            "Pacific Northwest",
-            "Nature",
-            "Day & Night"
+            "레드우드",
+            "숲",
+            "안개",
+            "나무",
+            "삼림",
+            "태평양 북서부",
+            "자연",
+            "낮과 밤"
           ]
         },
         "zh-Hans": {
           "title": "雾林红杉",
           "description": "置身太平洋西北岸高耸入云的海岸红杉与苔藓蕨林间，看薄雾缭绕、树影随 24 小时日光缓缓流转，耳畔回响林间鸟鸣。",
           "searchTerms": [
-            "Redwood",
-            "Forest",
-            "Mist",
-            "Fog",
-            "Trees",
-            "Woods",
-            "Pacific Northwest",
-            "Nature",
-            "Day & Night"
+            "红杉",
+            "森林",
+            "薄雾",
+            "雾气",
+            "树木",
+            "树林",
+            "太平洋西北",
+            "自然",
+            "日夜"
           ]
         },
         "zh-Hant": {
           "title": "霧林紅杉",
           "description": "置身太平洋西北岸高聳入雲的海岸紅杉與苔蘚蕨林間，看薄霧繚繞、樹影隨 24 小時日光緩緩流轉，耳畔迴響林間鳥鳴。",
           "searchTerms": [
-            "Redwood",
-            "Forest",
-            "Mist",
-            "Fog",
-            "Trees",
-            "Woods",
-            "Pacific Northwest",
-            "Nature",
-            "Day & Night"
+            "紅杉",
+            "森林",
+            "薄霧",
+            "霧氣",
+            "樹木",
+            "樹林",
+            "太平洋西北",
+            "自然",
+            "日夜"
           ]
         }
       }
@@ -183,7 +740,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.0.2",
+      "contentVersion": "1.0.3",
       "addedAt": "2026-12-10T16:45:00Z",
       "updatedAt": "2026-12-10T16:45:00Z",
       "searchTerms": [
@@ -202,15 +759,15 @@
           "title": "Korallenatoll über den Wolken",
           "description": "Hoch über leuchtend türkisfarbenen Korallenlagunen, weißen Sandbänken und tropischen Inselchen schwebend, während 3D-Kumuluswolken unter Ihnen vorbeiziehen.",
           "searchTerms": [
-            "Coral",
+            "Korallen",
             "Atoll",
-            "Lagoon",
-            "Ocean",
-            "Tropical",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Lagune",
+            "Ozean",
+            "Tropisch",
+            "Wolken",
+            "Über den Wolken",
+            "Luftbild",
+            "Tag & Nacht"
           ]
         },
         "en": {
@@ -233,89 +790,89 @@
           "description": "Suspendido sobre luminosas lagunas de coral turquesa, bancos de arena blanca e islotes tropicales, con nubes cúmulos 3D flotando debajo bajo un cielo de 24 horas.",
           "searchTerms": [
             "Coral",
-            "Atoll",
-            "Lagoon",
-            "Ocean",
+            "Atolón",
+            "Laguna",
+            "Océano",
             "Tropical",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Nubes",
+            "Sobre las nubes",
+            "Aéreo",
+            "Día y noche"
           ]
         },
         "fr": {
           "title": "Atoll corallien au-dessus des nuages",
           "description": "Suspendu haut au-dessus de lagons turquoise, de bancs de sable blanc et d'îlots tropicaux, avec des cumulus 3D dérivant sous vos pieds sous un ciel de 24 heures.",
           "searchTerms": [
-            "Coral",
+            "Corail",
             "Atoll",
-            "Lagoon",
-            "Ocean",
+            "Lagon",
+            "Océan",
             "Tropical",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Nuages",
+            "Au-dessus des nuages",
+            "Vue aérienne",
+            "Jour et nuit"
           ]
         },
         "ja": {
           "title": "雲の上のサンゴ環礁",
           "description": "透き通るターコイズブルーのサンゴ礁と白い砂州をはるか上空から見下ろし、足元を漂う3Dの雲越しに南国の昼夜を楽しめます。",
           "searchTerms": [
-            "Coral",
-            "Atoll",
-            "Lagoon",
-            "Ocean",
-            "Tropical",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "サンゴ",
+            "環礁",
+            "ラグーン",
+            "海",
+            "南国",
+            "雲",
+            "雲の上",
+            "空撮",
+            "昼と夜"
           ]
         },
         "ko": {
           "title": "구름 위 산호 환초",
           "description": "투명한 에메랄드빛 산호 라군과 하얀 모래톱 상공에 떠서, 발아래 흐르는 3D 구름 너머로 열대 바다의 낮과 밤을 감상합니다.",
           "searchTerms": [
-            "Coral",
-            "Atoll",
-            "Lagoon",
-            "Ocean",
-            "Tropical",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "산호",
+            "환초",
+            "석호",
+            "바다",
+            "열대",
+            "구름",
+            "구름 위",
+            "항공",
+            "낮과 밤"
           ]
         },
         "zh-Hans": {
           "title": "云端珊瑚环礁",
           "description": "悬浮在澄澈松石绿珊瑚潟湖、弯月白沙洲与碧蓝深海高空，透过脚下漂浮的 3D 积云俯瞰热带环礁的日夜光影流转。",
           "searchTerms": [
-            "Coral",
-            "Atoll",
-            "Lagoon",
-            "Ocean",
-            "Tropical",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "珊瑚",
+            "环礁",
+            "潟湖",
+            "海洋",
+            "热带",
+            "云层",
+            "云端",
+            "高空",
+            "日夜"
           ]
         },
         "zh-Hant": {
           "title": "雲端珊瑚環礁",
           "description": "懸浮在澄澈松石綠珊瑚潟湖、彎月白沙洲與碧藍深海高空，透過腳下漂浮的 3D 積雲俯瞰熱帶環礁的日夜光影流轉。",
           "searchTerms": [
-            "Coral",
-            "Atoll",
-            "Lagoon",
-            "Ocean",
-            "Tropical",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "珊瑚",
+            "環礁",
+            "潟湖",
+            "海洋",
+            "熱帶",
+            "雲層",
+            "雲端",
+            "高空",
+            "日夜"
           ]
         }
       }
@@ -342,7 +899,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.1.2",
+      "contentVersion": "1.1.3",
       "addedAt": "2026-12-08T05:25:00Z",
       "updatedAt": "2026-12-10T16:45:00Z",
       "searchTerms": [
@@ -361,13 +918,13 @@
           "description": "Hoch über monumentalen roten Felswänden und einem smaragdgrünen Flussbogen, mit 3D-Wolken unter Ihnen im 24-Stunden-Wüstenhimmel.",
           "searchTerms": [
             "Canyon",
-            "Red Rock",
-            "Desert",
-            "River",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Rote Felsen",
+            "Wüste",
+            "Fluss",
+            "Wolken",
+            "Über den Wolken",
+            "Luftbild",
+            "Tag & Nacht"
           ]
         },
         "en": {
@@ -388,14 +945,14 @@
           "title": "Cañón rojo sobre las nubes",
           "description": "Suspendido sobre monumentales paredes de roca roja y un río esmeralda serpenteante, con nubes 3D flotando bajo un cielo desértico de 24 horas.",
           "searchTerms": [
-            "Canyon",
-            "Red Rock",
-            "Desert",
-            "River",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Cañón",
+            "Roca roja",
+            "Desierto",
+            "Río",
+            "Nubes",
+            "Sobre las nubes",
+            "Aéreo",
+            "Día y noche"
           ]
         },
         "fr": {
@@ -403,69 +960,69 @@
           "description": "Suspendu au-dessus d’un canyon de grès rouge et d’un méandre émeraude, avec des nuages 3D dérivant sous un ciel désertique de 24 heures.",
           "searchTerms": [
             "Canyon",
-            "Red Rock",
-            "Desert",
-            "River",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Roches rouges",
+            "Désert",
+            "Rivière",
+            "Nuages",
+            "Au-dessus des nuages",
+            "Vue aérienne",
+            "Jour et nuit"
           ]
         },
         "ja": {
           "title": "雲上のレッドロック渓谷",
           "description": "壮大な赤岩の渓谷と蛇行するエメラルドの川の上空に浮かび、足元を流れる3Dの雲越しに24時間移ろう砂漠の空を楽しめます。",
           "searchTerms": [
-            "Canyon",
-            "Red Rock",
-            "Desert",
-            "River",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "渓谷",
+            "レッドロック",
+            "砂漠",
+            "川",
+            "雲",
+            "雲の上",
+            "空撮",
+            "昼と夜"
           ]
         },
         "ko": {
           "title": "구름 위 붉은 암석 협곡",
           "description": "웅장한 붉은 암석 협곡과 굽이치는 에메랄드빛 강 상공에 떠서, 발아래 흐르는 3D 구름 너머로 24시간 사막 하늘의 변화를 감상합니다.",
           "searchTerms": [
-            "Canyon",
-            "Red Rock",
-            "Desert",
-            "River",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "협곡",
+            "붉은 바위",
+            "사막",
+            "강",
+            "구름",
+            "구름 위",
+            "항공",
+            "낮과 밤"
           ]
         },
         "zh-Hans": {
           "title": "云端红岩峡谷",
           "description": "悬浮于科罗拉多高原红岩峡谷与蜿蜒翡翠河曲高空，透过脚下飘动的 3D 立体积云俯瞰赭红层岩的 24 小时日夜光影。",
           "searchTerms": [
-            "Canyon",
-            "Red Rock",
-            "Desert",
-            "River",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "峡谷",
+            "红岩",
+            "沙漠",
+            "河流",
+            "云层",
+            "云端",
+            "高空",
+            "日夜"
           ]
         },
         "zh-Hant": {
           "title": "雲端紅岩峽谷",
           "description": "懸浮於科羅拉多高原紅岩峽谷與蜿蜒翡翠河曲高空，透過腳下飄動的 3D 立體積雲俯瞰赭紅層岩的 24 小時日夜光影。",
           "searchTerms": [
-            "Canyon",
-            "Red Rock",
-            "Desert",
-            "River",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "峽谷",
+            "紅岩",
+            "沙漠",
+            "河流",
+            "雲層",
+            "雲端",
+            "高空",
+            "日夜"
           ]
         }
       }
@@ -492,7 +1049,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "2.0.1",
+      "contentVersion": "2.0.2",
       "addedAt": "2026-12-09T17:10:00Z",
       "updatedAt": "2026-12-09T18:20:00Z",
       "searchTerms": [
@@ -512,16 +1069,16 @@
           "title": "Nachtmetropole über den Wolken",
           "description": "1.200 Meter über einer Küstenmetropole mit Wolkenkratzern und Schrägseilbrücken, während 3D-Wolken darunter im 24-Stunden-Zyklus vom Tageslicht bis zur funkelnden Mitternacht ziehen.",
           "searchTerms": [
-            "City",
-            "Metropolis",
+            "Stadt",
+            "Metropole",
             "Skyline",
-            "Skyscrapers",
-            "Night",
-            "Bridge",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Wolkenkratzer",
+            "Nacht",
+            "Brücke",
+            "Wolken",
+            "Über den Wolken",
+            "Luftbild",
+            "Tag & Nacht"
           ]
         },
         "en": {
@@ -544,96 +1101,96 @@
           "title": "Metrópolis nocturna sobre las nubes",
           "description": "A 1.200 metros sobre una metrópolis costera de rascacielos y puentes atirantados, con nubes 3D flotando en un ciclo de 24 horas del día soleado a la medianoche iluminada.",
           "searchTerms": [
-            "City",
-            "Metropolis",
-            "Skyline",
-            "Skyscrapers",
-            "Night",
-            "Bridge",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Ciudad",
+            "Metrópolis",
+            "Horizonte",
+            "Rascacielos",
+            "Noche",
+            "Puente",
+            "Nubes",
+            "Sobre las nubes",
+            "Aéreo",
+            "Día y noche"
           ]
         },
         "fr": {
           "title": "Métropole nocturne au-dessus des nuages",
           "description": "À 1 200 mètres au-dessus d'une métropole côtière aux gratte-ciel et ponts à haubans, les nuages 3D dérivant sous vos pieds du plein jour jusqu'à la skyline scintillante de minuit.",
           "searchTerms": [
-            "City",
-            "Metropolis",
-            "Skyline",
-            "Skyscrapers",
-            "Night",
-            "Bridge",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Ville",
+            "Métropole",
+            "Horizon urbain",
+            "Gratte-ciel",
+            "Nuit",
+            "Pont",
+            "Nuages",
+            "Au-dessus des nuages",
+            "Vue aérienne",
+            "Jour et nuit"
           ]
         },
         "ja": {
           "title": "雲の上の夜景都市",
           "description": "海辺の大都市上空1,200メートルに浮かび、足元に流れる3Dの雲越しに摩天楼群と斜張橋を見下ろす24時間の空。澄み渡る昼から煌めく真夜中の夜景まで移ろいます。",
           "searchTerms": [
-            "City",
-            "Metropolis",
-            "Skyline",
-            "Skyscrapers",
-            "Night",
-            "Bridge",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "都市",
+            "大都市",
+            "スカイライン",
+            "摩天楼",
+            "夜景",
+            "橋",
+            "雲",
+            "雲の上",
+            "空撮",
+            "昼と夜"
           ]
         },
         "ko": {
           "title": "구름 위 야경 도시",
           "description": "해안 대도시 상공 1,200m에 떠서 발아래 흐르는 3D 구름 너머로 마천루와 사장교를 내려다보며, 맑은 낮부터 빛나는 한밤중까지 24시간 변화를 감상합니다.",
           "searchTerms": [
-            "City",
-            "Metropolis",
-            "Skyline",
-            "Skyscrapers",
-            "Night",
-            "Bridge",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "도시",
+            "대도시",
+            "스카이라인",
+            "마천루",
+            "야경",
+            "다리",
+            "구름",
+            "구름 위",
+            "항공",
+            "낮과 밤"
           ]
         },
         "zh-Hans": {
           "title": "云端不夜城",
           "description": "悬浮在滨海国际大都会千余米高空，透过脚下飘动的 3D 云层俯瞰玻璃摩天楼群、跨海斜拉桥与港湾大道，从晴朗白昼一路过渡到流光溢彩的午夜不夜城。",
           "searchTerms": [
-            "City",
-            "Metropolis",
-            "Skyline",
-            "Skyscrapers",
-            "Night",
-            "Bridge",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "城市",
+            "大都会",
+            "天际线",
+            "摩天楼",
+            "夜景",
+            "大桥",
+            "云层",
+            "云端",
+            "高空",
+            "日夜"
           ]
         },
         "zh-Hant": {
           "title": "雲端不夜城",
           "description": "懸浮在濱海國際大都會千餘米高空，透過腳下飄動的 3D 雲層俯瞰玻璃摩天樓群、跨海斜拉橋與港灣大道，從晴朗白晝一路過渡到流光溢彩的午夜不夜城。",
           "searchTerms": [
-            "City",
-            "Metropolis",
-            "Skyline",
-            "Skyscrapers",
-            "Night",
-            "Bridge",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "城市",
+            "大都會",
+            "天際線",
+            "摩天樓",
+            "夜景",
+            "大橋",
+            "雲層",
+            "雲端",
+            "高空",
+            "日夜"
           ]
         }
       }
@@ -660,16 +1217,18 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.0.0",
+      "contentVersion": "1.0.1",
       "addedAt": "2026-12-08T21:25:00Z",
       "updatedAt": "2026-12-08T21:25:00Z",
       "searchTerms": [
+        "Glacier",
         "Fjord",
         "Norway",
-        "Glacier",
-        "Mountains",
+        "Arctic",
+        "Ice",
+        "Water",
         "Clouds",
-        "3D Clouds",
+        "Above Clouds",
         "Aerial",
         "Day & Night"
       ],
@@ -678,26 +1237,30 @@
           "title": "Gletscherfjord über den Wolken",
           "description": "Hoch über steilen norwegischen Fjordklippen, einem zerklüfteten Gletscher und tiefblauem Wasser schwebend, mit 3D-Wolken darunter unter einem arktischen Sternenhimmel bei Nacht.",
           "searchTerms": [
+            "Gletscher",
             "Fjord",
-            "Norway",
-            "Glacier",
-            "Mountains",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "Norwegen",
+            "Arktis",
+            "Eis",
+            "Wasser",
+            "Wolken",
+            "Über den Wolken",
+            "Luftbild",
+            "Tag & Nacht"
           ]
         },
         "en": {
           "title": "Glacier Fjord Above Clouds",
           "description": "Soaring high above steep dark-granite Norwegian fjord cliffs, a crevassed glacier tongue, and deep ink-blue ice-flecked waters, with 3D clouds below under a 24-hour Arctic sky of midnight stars and moonlight.",
           "searchTerms": [
+            "Glacier",
             "Fjord",
             "Norway",
-            "Glacier",
-            "Mountains",
+            "Arctic",
+            "Ice",
+            "Water",
             "Clouds",
-            "3D Clouds",
+            "Above Clouds",
             "Aerial",
             "Day & Night"
           ]
@@ -706,84 +1269,96 @@
           "title": "Fiordo glaciar sobre las nubes",
           "description": "Suspendido sobre escarpados acantilados noruegos, un glaciar agrietado y aguas azul profundo, con nubes 3D debajo bajo un cielo ártico estrellado por la noche.",
           "searchTerms": [
-            "Fjord",
-            "Norway",
-            "Glacier",
-            "Mountains",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "Glaciar",
+            "Fiordo",
+            "Noruega",
+            "Ártico",
+            "Hielo",
+            "Agua",
+            "Nubes",
+            "Sobre las nubes",
+            "Aéreo",
+            "Día y noche"
           ]
         },
         "fr": {
           "title": "Fjord glaciaire au-dessus des nuages",
           "description": "Suspendu haut au-dessus d'un fjord norvégien aux falaises sombres et de son glacier, avec des nuages 3D sous vos pieds sous un ciel arctique étoilé la nuit.",
           "searchTerms": [
-            "Fjord",
-            "Norway",
             "Glacier",
-            "Mountains",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "Fjord",
+            "Norvège",
+            "Arctique",
+            "Glace",
+            "Eau",
+            "Nuages",
+            "Au-dessus des nuages",
+            "Vue aérienne",
+            "Jour et nuit"
           ]
         },
         "ja": {
           "title": "雲の上の氷河フィヨルド",
           "description": "切り立つノルウェーのフィヨルドと氷河、深い藍色の海をはるか上空から見下ろし、足元の3Dの雲とともに夜には満天の星と月明かりを楽しめます。",
           "searchTerms": [
-            "Fjord",
-            "Norway",
-            "Glacier",
-            "Mountains",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "氷河",
+            "フィヨルド",
+            "ノルウェー",
+            "北極",
+            "氷",
+            "海",
+            "雲",
+            "雲の上",
+            "空撮",
+            "昼と夜"
           ]
         },
         "ko": {
           "title": "구름 위 빙하 피오르",
           "description": "깎아지른 노르웨이 피오르 절벽과 빙하, 깊은 남빛 바다 상공에 떠서 발아래 3D 구름과 밤하늘의 별빛과 달빛을 감상합니다.",
           "searchTerms": [
-            "Fjord",
-            "Norway",
-            "Glacier",
-            "Mountains",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "빙하",
+            "피오르드",
+            "노르웨이",
+            "북극",
+            "얼음",
+            "바다",
+            "구름",
+            "구름 위",
+            "항공",
+            "낮과 밤"
           ]
         },
         "zh-Hans": {
           "title": "云端冰川峡湾",
           "description": "悬浮在挪威陡峭黑岩峡湾、冰裂冰川舌与幽蓝浮冰水道高空，脚下 3D 云层飘过，夜晚星空与月色映照极地冰川。",
           "searchTerms": [
-            "Fjord",
-            "Norway",
-            "Glacier",
-            "Mountains",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "冰川",
+            "峡湾",
+            "挪威",
+            "极地",
+            "浮冰",
+            "水域",
+            "云层",
+            "云端",
+            "高空",
+            "日夜"
           ]
         },
         "zh-Hant": {
           "title": "雲端冰川峽灣",
           "description": "懸浮在挪威陡峭黑岩峽灣、冰裂冰川舌與幽藍浮冰水道高空，腳下 3D 雲層飄過，夜晚星空與月色映照極地冰川。",
           "searchTerms": [
-            "Fjord",
-            "Norway",
-            "Glacier",
-            "Mountains",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "冰川",
+            "峽灣",
+            "挪威",
+            "極地",
+            "浮冰",
+            "水域",
+            "雲層",
+            "雲端",
+            "高空",
+            "日夜"
           ]
         }
       }
@@ -810,16 +1385,18 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.0.0",
+      "contentVersion": "1.0.1",
       "addedAt": "2026-12-08T21:25:00Z",
       "updatedAt": "2026-12-08T21:25:00Z",
       "searchTerms": [
         "Volcano",
-        "Volcanic Caldera",
+        "Caldera",
         "Lava",
         "Magma",
+        "Basalt",
+        "Crater",
         "Clouds",
-        "3D Clouds",
+        "Above Clouds",
         "Aerial",
         "Day & Night"
       ],
@@ -828,14 +1405,16 @@
           "title": "Vulkankaldera über den Wolken",
           "description": "Hoch über einer gewaltigen schwarzen Basalt-Vulkankaldera schwebend, während 3D-Wolken unter Ihnen ziehen und nachts glühende Magmaspalten erwachen.",
           "searchTerms": [
-            "Volcano",
-            "Volcanic Caldera",
+            "Vulkan",
+            "Caldera",
             "Lava",
             "Magma",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "Basalt",
+            "Krater",
+            "Wolken",
+            "Über den Wolken",
+            "Luftbild",
+            "Tag & Nacht"
           ]
         },
         "en": {
@@ -843,11 +1422,13 @@
           "description": "Soaring high above a monumental black-basalt volcanic caldera and fractured lava plains, with 3D cumulus clouds drifting below as glowing crimson magma fissures awaken from dusk to midnight.",
           "searchTerms": [
             "Volcano",
-            "Volcanic Caldera",
+            "Caldera",
             "Lava",
             "Magma",
+            "Basalt",
+            "Crater",
             "Clouds",
-            "3D Clouds",
+            "Above Clouds",
             "Aerial",
             "Day & Night"
           ]
@@ -856,84 +1437,94 @@
           "title": "Caldera volcánica sobre las nubes",
           "description": "Suspendido sobre una monumental caldera de basalto negro y campos de lava fracturados, con nubes 3D flotando mientras las fisuras de magma carmesí brillan al caer la noche.",
           "searchTerms": [
-            "Volcano",
-            "Volcanic Caldera",
+            "Volcán",
+            "Caldera",
             "Lava",
             "Magma",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "Basalto",
+            "Cráter",
+            "Nubes",
+            "Sobre las nubes",
+            "Aéreo",
+            "Día y noche"
           ]
         },
         "fr": {
           "title": "Caldeira volcanique au-dessus des nuages",
           "description": "Suspendu haut au-dessus d'une caldeira de basalte noir et de plaines de lave fracturées, tandis que des nuages 3D dérivent au-dessus des fissures de magma rougeoyantes la nuit.",
           "searchTerms": [
-            "Volcano",
-            "Volcanic Caldera",
-            "Lava",
+            "Volcan",
+            "Caldeira",
+            "Lave",
             "Magma",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "Basalte",
+            "Cratère",
+            "Nuages",
+            "Au-dessus des nuages",
+            "Vue aérienne",
+            "Jour et nuit"
           ]
         },
         "ja": {
           "title": "雲の上の火山カルデラ",
           "description": "雄大な黒玄武岩のカルデラと溶岩台地のはるか上空に浮かび、足元の3D雲の切れ間から夜に目覚める真紅の溶岩脈を見下ろします。",
           "searchTerms": [
-            "Volcano",
-            "Volcanic Caldera",
-            "Lava",
-            "Magma",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "火山",
+            "カルデラ",
+            "溶岩",
+            "マグマ",
+            "玄武岩",
+            "火口",
+            "雲",
+            "雲の上",
+            "空撮",
+            "昼と夜"
           ]
         },
         "ko": {
           "title": "구름 위 화산 칼데라",
           "description": "웅장한 검은 현무암 화산 칼데라와 용암 지대 상공에 떠서, 발아래 3D 구름 사이로 밤마다 붉게 타오르는 용암 균열을 내려다봅니다.",
           "searchTerms": [
-            "Volcano",
-            "Volcanic Caldera",
-            "Lava",
-            "Magma",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "화산",
+            "칼데라",
+            "용암",
+            "마그마",
+            "현무암",
+            "분화구",
+            "구름",
+            "구름 위",
+            "항공",
+            "낮과 밤"
           ]
         },
         "zh-Hans": {
           "title": "云端火山口",
           "description": "悬浮在宏伟黑色玄武岩破火山口与断裂熔岩高原高空，脚下 3D 云层翻涌，入夜后火山口与裂谷亮起炽热暗红熔岩脉络。",
           "searchTerms": [
-            "Volcano",
-            "Volcanic Caldera",
-            "Lava",
-            "Magma",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "火山",
+            "火山口",
+            "熔岩",
+            "岩浆",
+            "玄武岩",
+            "云层",
+            "云端",
+            "高空",
+            "日夜"
           ]
         },
         "zh-Hant": {
           "title": "雲端火山口",
           "description": "懸浮在宏偉黑色玄武岩破火山口與斷裂熔岩高原高空，腳下 3D 雲層翻湧，入夜後火山口與裂谷亮起熾熱暗紅熔岩脈絡。",
           "searchTerms": [
-            "Volcano",
-            "Volcanic Caldera",
-            "Lava",
-            "Magma",
-            "Clouds",
-            "3D Clouds",
-            "Aerial",
-            "Day & Night"
+            "火山",
+            "火山口",
+            "熔岩",
+            "岩漿",
+            "玄武岩",
+            "雲層",
+            "雲端",
+            "高空",
+            "日夜"
           ]
         }
       }
@@ -1138,7 +1729,7 @@
       "hasSound": true,
       "builtIn": false,
       "credits": {},
-      "contentVersion": "1.0.4",
+      "contentVersion": "1.0.5",
       "addedAt": "2026-12-04T15:15:00Z",
       "updatedAt": "2026-12-08T18:55:00Z",
       "searchTerms": [
@@ -1505,15 +2096,15 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.0.1",
+      "contentVersion": "1.0.2",
       "addedAt": "2026-12-07T22:50:00Z",
       "updatedAt": "2026-12-07T22:50:00Z",
       "searchTerms": [
-        "Coastal",
-        "Town",
+        "Coast",
+        "Coastal Town",
         "Mediterranean",
-        "Bay",
         "Harbor",
+        "Bay",
         "Clouds",
         "Above Clouds",
         "Aerial",
@@ -1524,26 +2115,26 @@
           "title": "Küstenstadt über den Wolken",
           "description": "Hoch über einer sonnigen mediterranen Klippen-Hafenstadt und einer türkisfarbenen Bucht schwebend, während unter Ihnen vereinzelte 3D-Wolken vom Tag in die beleuchtete Nacht ziehen.",
           "searchTerms": [
-            "Coastal",
-            "Town",
-            "Mediterranean",
-            "Bay",
-            "Harbor",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Küste",
+            "Küstenstadt",
+            "Mittelmeer",
+            "Hafen",
+            "Bucht",
+            "Wolken",
+            "Über den Wolken",
+            "Luftbild",
+            "Tag & Nacht"
           ]
         },
         "en": {
           "title": "Coastal Town Above Clouds",
           "description": "Hovering high above a sunlit Mediterranean cliffside harbor town and turquoise bay, with sparse 3D clouds drifting below as warm town lights awaken from dusk to midnight.",
           "searchTerms": [
-            "Coastal",
-            "Town",
+            "Coast",
+            "Coastal Town",
             "Mediterranean",
-            "Bay",
             "Harbor",
+            "Bay",
             "Clouds",
             "Above Clouds",
             "Aerial",
@@ -1554,90 +2145,90 @@
           "title": "Pueblo costero sobre las nubes",
           "description": "Suspendido sobre un luminoso pueblo portuario mediterráneo y su bahía turquesa, con ligeras nubes 3D flotando debajo mientras las luces nocturnas despiertan al anochecer.",
           "searchTerms": [
-            "Coastal",
-            "Town",
-            "Mediterranean",
-            "Bay",
-            "Harbor",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Costa",
+            "Pueblo costero",
+            "Mediterráneo",
+            "Puerto",
+            "Bahía",
+            "Nubes",
+            "Sobre las nubes",
+            "Aéreo",
+            "Día y noche"
           ]
         },
         "fr": {
           "title": "Village côtier au-dessus des nuages",
           "description": "Suspendu haut au-dessus d'un port méditerranéen à flanc de falaise et d'une baie turquoise, avec de légers nuages 3D dérivant sous vos pieds du jour à la nuit illuminée.",
           "searchTerms": [
-            "Coastal",
-            "Town",
-            "Mediterranean",
-            "Bay",
-            "Harbor",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Côte",
+            "Ville côtière",
+            "Méditerranée",
+            "Port",
+            "Baie",
+            "Nuages",
+            "Au-dessus des nuages",
+            "Vue aérienne",
+            "Jour et nuit"
           ]
         },
         "ja": {
           "title": "雲の上の海辺の町",
           "description": "地中海の崖沿いの港町とターコイズブルーの湾をはるか上空から見下ろし、足元を漂う3Dの雲越しに昼から満天の星と夜景への移ろいを楽しめます。",
           "searchTerms": [
-            "Coastal",
-            "Town",
-            "Mediterranean",
-            "Bay",
-            "Harbor",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "海岸",
+            "海辺の町",
+            "地中海",
+            "港町",
+            "湾",
+            "雲",
+            "雲の上",
+            "空撮",
+            "昼と夜"
           ]
         },
         "ko": {
           "title": "구름 위 해안 마을",
           "description": "햇살 가득한 지중해 절벽 항구 마을과 터키색 만 상공에 떠서, 발아래 흩날리는 3D 구름 사이로 낮부터 반짝이는 야경까지의 변화를 감상합니다.",
           "searchTerms": [
-            "Coastal",
-            "Town",
-            "Mediterranean",
-            "Bay",
-            "Harbor",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "해안",
+            "해변 마을",
+            "지중해",
+            "항구",
+            "만",
+            "구름",
+            "구름 위",
+            "항공",
+            "낮과 밤"
           ]
         },
         "zh-Hans": {
           "title": "云畔海湾小镇",
           "description": "悬浮在阳光照耀的地中海悬崖港湾与碧蓝海湾高空，透过脚下稀疏飘动的 3D 立体碎云俯瞰小镇日夜流转与夜晚万家灯火。",
           "searchTerms": [
-            "Coastal",
-            "Town",
-            "Mediterranean",
-            "Bay",
-            "Harbor",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "海岸",
+            "海湾小镇",
+            "地中海",
+            "港湾",
+            "高空",
+            "云层",
+            "云端",
+            "俯瞰",
+            "日夜"
           ]
         },
         "zh-Hant": {
           "title": "雲畔海灣小鎮",
           "description": "懸浮在陽光照耀的地中海懸崖港灣與碧藍海灣高空，透過腳下稀疏飄動的 3D 立體碎雲俯瞰小鎮日夜流轉與夜晚萬家燈火。",
           "searchTerms": [
-            "Coastal",
-            "Town",
-            "Mediterranean",
-            "Bay",
-            "Harbor",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "海岸",
+            "海灣小鎮",
+            "地中海",
+            "港灣",
+            "高空",
+            "雲層",
+            "雲端",
+            "俯瞰",
+            "日夜"
           ]
         }
       }
@@ -1664,14 +2255,15 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.0.1",
+      "contentVersion": "1.0.2",
       "addedAt": "2026-12-07T22:50:00Z",
       "updatedAt": "2026-12-07T22:50:00Z",
       "searchTerms": [
-        "Mountains",
         "Alps",
-        "Peaks",
+        "Alpine",
         "Snow",
+        "Peaks",
+        "Mountains",
         "Glacier",
         "Clouds",
         "Above Clouds",
@@ -1683,25 +2275,26 @@
           "title": "Alpengipfel über den Wolken",
           "description": "Hoch über schneebedeckten Alpengipfeln und einem gewundenen Gletschertal, mit lockeren 3D-Wolken darunter unter einem 24-Stunden-Himmel.",
           "searchTerms": [
-            "Mountains",
-            "Alps",
-            "Peaks",
-            "Snow",
-            "Glacier",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Alpen",
+            "Gipfel",
+            "Schnee",
+            "Berge",
+            "Gletscher",
+            "Wolken",
+            "Über den Wolken",
+            "Luftbild",
+            "Tag & Nacht"
           ]
         },
         "en": {
           "title": "Alpine Peaks Above Clouds",
           "description": "Suspended high above snow-clad Alpine peaks and a winding glacier valley, with sparse 3D cumulus clouds drifting below under a 24-hour sky.",
           "searchTerms": [
-            "Mountains",
             "Alps",
-            "Peaks",
+            "Alpine",
             "Snow",
+            "Peaks",
+            "Mountains",
             "Glacier",
             "Clouds",
             "Above Clouds",
@@ -1713,90 +2306,90 @@
           "title": "Cumbres alpinas sobre las nubes",
           "description": "Suspendido sobre cumbres alpinas nevadas y un valle glaciar, con ligeras nubes 3D flotando debajo bajo un cielo de 24 horas.",
           "searchTerms": [
-            "Mountains",
-            "Alps",
-            "Peaks",
-            "Snow",
-            "Glacier",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Alpes",
+            "Picos",
+            "Nieve",
+            "Montañas",
+            "Glaciar",
+            "Nubes",
+            "Sobre las nubes",
+            "Aéreo",
+            "Día y noche"
           ]
         },
         "fr": {
           "title": "Sommets alpins au-dessus des nuages",
           "description": "Suspendu au-dessus des sommets alpins enneigés et d’une vallée glaciaire, entre quelques nuages 3D dérivant sous un ciel de 24 heures.",
           "searchTerms": [
-            "Mountains",
-            "Alps",
-            "Peaks",
-            "Snow",
+            "Alpes",
+            "Sommets",
+            "Neige",
+            "Montagnes",
             "Glacier",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "Nuages",
+            "Au-dessus des nuages",
+            "Vue aérienne",
+            "Jour et nuit"
           ]
         },
         "ja": {
           "title": "雲上のアルプス雪峰",
           "description": "アルプスの雪峰と氷河谷の上空に浮かび、足元を流れる立体3D雲の切れ間から大地を見下ろす24時間スカイビュー。",
           "searchTerms": [
-            "Mountains",
-            "Alps",
-            "Peaks",
-            "Snow",
-            "Glacier",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "アルプス",
+            "雪峰",
+            "雪山",
+            "山脈",
+            "氷河",
+            "雲",
+            "雲の上",
+            "空撮",
+            "昼と夜"
           ]
         },
         "ko": {
           "title": "구름 위 알프스 설봉",
           "description": "알프스 설봉과 빙하 계곡 상공에 떠서 발아래 성기게 흐르는 3D 입체 구름 사이로 대지를 내려다보는 24시간 스카이 뷰.",
           "searchTerms": [
-            "Mountains",
-            "Alps",
-            "Peaks",
-            "Snow",
-            "Glacier",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "알프스",
+            "설봉",
+            "설산",
+            "산맥",
+            "빙하",
+            "구름",
+            "구름 위",
+            "항공",
+            "낮과 밤"
           ]
         },
         "zh-Hans": {
           "title": "云巅雪峰",
           "description": "悬浮于阿尔卑斯雪峰与蜿蜒冰川河谷两千米高空，透过脚下稀疏飘动的 3D 碎云俯瞰大地，尽览 24 小时日照金山与月光星空。",
           "searchTerms": [
-            "Mountains",
-            "Alps",
-            "Peaks",
-            "Snow",
-            "Glacier",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "阿尔卑斯",
+            "雪峰",
+            "雪山",
+            "山峰",
+            "冰川",
+            "云层",
+            "云端",
+            "高空",
+            "日夜"
           ]
         },
         "zh-Hant": {
           "title": "雲巔雪峰",
           "description": "懸浮於阿爾卑斯雪峰與蜿蜒冰川河谷兩千米高空，透過腳下稀疏飄動的 3D 碎雲俯瞰大地，盡覽 24 小時日照金山與月光星空。",
           "searchTerms": [
-            "Mountains",
-            "Alps",
-            "Peaks",
-            "Snow",
-            "Glacier",
-            "Clouds",
-            "Above Clouds",
-            "Aerial",
-            "Day & Night"
+            "阿爾卑斯",
+            "雪峰",
+            "雪山",
+            "山峰",
+            "冰川",
+            "雲層",
+            "雲端",
+            "高空",
+            "日夜"
           ]
         }
       }
@@ -1818,7 +2411,7 @@
       "hasSound": true,
       "builtIn": false,
       "credits": {},
-      "contentVersion": "1.4.4",
+      "contentVersion": "1.4.5",
       "addedAt": "2026-11-23T01:51:00Z",
       "updatedAt": "2026-12-07T22:32:00Z",
       "searchTerms": [
@@ -2183,10 +2776,10 @@
       "title": "Celestial Cloud Sea",
       "description": "An endless, sunlit 3D sea of billowing clouds stretching to every horizon beneath a 24-hour sky.",
       "image": {
-        "url": "https://media.enterlocus.net/gallery/library-b5f3633adcb9dea1cb5f4d0a4c5169c26ed687970780b062dc6bf2215def3a71.jpg",
-        "width": 1024,
-        "height": 512,
-        "sha256": "b5f3633adcb9dea1cb5f4d0a4c5169c26ed687970780b062dc6bf2215def3a71"
+        "url": "https://media.enterlocus.net/gallery/library-01c6cdd159bba28e685a5fff93d8261eda548d98dc4bd03ca1025be250baa8c3.jpg",
+        "width": 1280,
+        "height": 640,
+        "sha256": "01c6cdd159bba28e685a5fff93d8261eda548d98dc4bd03ca1025be250baa8c3"
       },
       "access": "free",
       "animated": true,
@@ -2198,7 +2791,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.0.8",
+      "contentVersion": "1.0.14",
       "addedAt": "2026-12-04T15:15:00Z",
       "updatedAt": "2026-12-04T15:15:00Z",
       "searchTerms": [
@@ -2215,13 +2808,13 @@
           "title": "Himmlisches Wolkenmeer",
           "description": "Ein endloses, sonnenbeschienenes 3D-Wolkenmeer bis an jeden Horizont unter einem 24-Stunden-Himmel.",
           "searchTerms": [
-            "Clouds",
-            "Cloud Sea",
-            "3D Clouds",
-            "Day & Night",
-            "Sky",
-            "Fantasy",
-            "Celestial"
+            "Wolken",
+            "Wolkenmeer",
+            "3D-Wolken",
+            "Tag & Nacht",
+            "Himmel",
+            "Fantasie",
+            "Himmlisch"
           ]
         },
         "en": {
@@ -2241,12 +2834,12 @@
           "title": "Mar de nubes celestial",
           "description": "Un mar infinito de nubes 3D iluminadas por el sol hasta cada horizonte bajo un cielo de 24 horas.",
           "searchTerms": [
-            "Clouds",
-            "Cloud Sea",
-            "3D Clouds",
-            "Day & Night",
-            "Sky",
-            "Fantasy",
+            "Nubes",
+            "Mar de nubes",
+            "Nubes 3D",
+            "Día y noche",
+            "Cielo",
+            "Fantasía",
             "Celestial"
           ]
         },
@@ -2254,65 +2847,65 @@
           "title": "Mer de nuages céleste",
           "description": "Une mer de nuages 3D ensoleillée à perte de vue jusqu’à chaque horizon, sous un ciel évoluant sur 24 heures.",
           "searchTerms": [
-            "Clouds",
-            "Cloud Sea",
-            "3D Clouds",
-            "Day & Night",
-            "Sky",
-            "Fantasy",
-            "Celestial"
+            "Nuages",
+            "Mer de nuages",
+            "Nuages 3D",
+            "Jour et nuit",
+            "Ciel",
+            "Fantaisie",
+            "Céleste"
           ]
         },
         "ja": {
           "title": "天境の雲海",
           "description": "24時間の空の下、地平線の果てまで広がる立体3D雲海。どんな空間にも自在に合わせられます。",
           "searchTerms": [
-            "Clouds",
-            "Cloud Sea",
-            "3D Clouds",
-            "Day & Night",
-            "Sky",
-            "Fantasy",
-            "Celestial"
+            "雲海",
+            "雲",
+            "3D 雲",
+            "昼と夜",
+            "空",
+            "ファンタジー",
+            "天境"
           ]
         },
         "ko": {
           "title": "천경 운해",
           "description": "24시간 하늘 아래 수평선 끝까지 펼쳐진 입체 3D 운해로, 어떤 공간과도 자연스럽게 어우러집니다.",
           "searchTerms": [
-            "Clouds",
-            "Cloud Sea",
-            "3D Clouds",
-            "Day & Night",
-            "Sky",
-            "Fantasy",
-            "Celestial"
+            "운해",
+            "구름",
+            "3D 구름",
+            "낮과 밤",
+            "하늘",
+            "판타지",
+            "천경"
           ]
         },
         "zh-Hans": {
           "title": "天境云海",
           "description": "无垠翻涌的 3D 立体云海与 24 小时天光，纯净自然，可自由搭配任意建筑空间。",
           "searchTerms": [
-            "Clouds",
-            "Cloud Sea",
-            "3D Clouds",
-            "Day & Night",
-            "Sky",
-            "Fantasy",
-            "Celestial"
+            "云海",
+            "云层",
+            "3D 云层",
+            "日夜",
+            "天空",
+            "幻想",
+            "天境"
           ]
         },
         "zh-Hant": {
           "title": "天境雲海",
           "description": "無垠翻湧的 3D 立體雲海與 24 小時天光，純淨自然，可自由搭配任意建築空間。",
           "searchTerms": [
-            "Clouds",
-            "Cloud Sea",
-            "3D Clouds",
-            "Day & Night",
-            "Sky",
-            "Fantasy",
-            "Celestial"
+            "雲海",
+            "雲層",
+            "3D 雲層",
+            "日夜",
+            "天空",
+            "幻想",
+            "天境"
           ]
         }
       }
@@ -4912,7 +5505,7 @@
       "hasSound": false,
       "builtIn": false,
       "credits": {},
-      "contentVersion": "1.1.9",
+      "contentVersion": "1.1.10",
       "addedAt": "2026-11-17T22:30:57Z",
       "updatedAt": "2026-11-18T20:57:33Z",
       "searchTerms": [
@@ -5276,10 +5869,10 @@
       "title": "Tropical Shallow Bay",
       "description": "Clear turquoise water reveals a pale sand bottom beneath low sandbars and distant islets, shifting from sunlit tropical skies through sunset to stars and the Milky Way.",
       "image": {
-        "url": "https://media.enterlocus.net/gallery/library-b23a5e59a036e0d219118fc9b82dadffe060faf7dea06cb06516b7c369ea75f7.jpg",
+        "url": "https://media.enterlocus.net/gallery/library-cb1d368cf06fc32c06c959b1d056e0461273e52146ba9a3c4d3e9ed5affc9a5c.jpg",
         "width": 1024,
         "height": 512,
-        "sha256": "b23a5e59a036e0d219118fc9b82dadffe060faf7dea06cb06516b7c369ea75f7"
+        "sha256": "cb1d368cf06fc32c06c959b1d056e0461273e52146ba9a3c4d3e9ed5affc9a5c"
       },
       "access": "free",
       "animated": true,
@@ -5291,7 +5884,7 @@
         "creator": "Locus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.1.2",
+      "contentVersion": "2.0.13",
       "addedAt": "2026-10-02T20:38:24Z",
       "updatedAt": "2026-11-16T22:22:25Z",
       "searchTerms": [
@@ -5839,7 +6432,7 @@
       "hasSound": false,
       "builtIn": false,
       "credits": {},
-      "contentVersion": "1.0.3",
+      "contentVersion": "1.0.4",
       "addedAt": "2026-11-11T22:57:22Z",
       "updatedAt": "2026-11-12T18:54:36Z",
       "searchTerms": [
@@ -17992,6 +18585,7 @@
       },
       "members": [
         "destination.celestial-cloud-sea",
+        "destination.cloud-towers",
         "destination.cloud-sea-level",
         "destination.cloud-sea-morning",
         "destination.sunlit-cloud-walkway",
