@@ -4,20 +4,35 @@ Make your own places for [Locus](https://enterlocus.com/) on Apple Vision Pro.
 
 ## Make a Room from one picture
 
-1. Install [Locus Studio](https://enterlocus.com/locus-studio/) and [Blender](https://www.blender.org/download/):
+**You need:** a Mac with Apple Silicon and macOS 27 or later, an AI coding agent such as Claude Code or Codex, and one picture. Add [Locus on Apple Vision Pro](https://apps.apple.com/app/id6802168265) to step inside.
+
+1. Install Locus Studio to preview your Room and Blender to model it:
 
    ```bash
    brew install --cask blender enterlocus/tap/locus-studio
    ```
 
-   Already have Blender? Leave it out of the command.
+   No Homebrew? Download [Locus Studio (.dmg)](https://enterlocus.com/locus-studio/) and [Blender](https://www.blender.org/download/). Already have one of them? Leave it out of the command.
 
-2. Open this repo in your AI agent and [connect it to Studio](https://enterlocus.com/locus-studio/#agents).
-3. Attach a picture and say:
+   The package checks also need Apple's command line tools. Skip this if you have Xcode:
 
-   > Build this as a Locus Room with the build-original-locus-room skill. Check every seat in Studio and show me what you made.
+   ```bash
+   xcode-select --install
+   ```
+
+2. Get this repo, open the folder in your agent and [connect the agent to Studio](https://enterlocus.com/locus-studio/#agents):
+
+   ```bash
+   git clone https://github.com/EnterLocus/locus-support.git
+   ```
+
+3. Attach your picture and say:
+
+   > Build this as a Locus Room with the build-original-locus-room skill in `.agents/skills`. Check every seat in Studio and show me what you made.
 
 Your agent does the rest. [Pair Apple Vision Pro](https://enterlocus.com/locus-studio/#pair-vision-pro) to step inside.
+
+No picture yet? Generate one with any image tool, or use a photo or sketch. [How to choose a good one](.agents/skills/build-original-locus-room/references/concept-and-brief.md).
 
 ## Go deeper
 
