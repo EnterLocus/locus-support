@@ -23,7 +23,8 @@ Your agent does the rest. [Pair Apple Vision Pro](https://enterlocus.com/locus-s
 
 - [Make a Room](https://enterlocus.com/make-a-room/), [a View](https://enterlocus.com/make-a-view/) or [a Scene](https://enterlocus.com/make-a-scene/)
 - [Free examples](https://enterlocus.com/gallery/?examples)
-- [Studio for agents](docs/studio-agent-preview.md)
+- [Connect any agent over MCP](https://enterlocus.com/locus-studio/#agents), [run several at once](https://enterlocus.com/locus-studio/#several-agents) and [follow them live](https://enterlocus.com/locus-studio/#follow)
+- [Studio MCP and CLI guide](docs/studio-agent-preview.md)
 - [Tools and formats](docs/authoring-tools.md), including experimental features
 - [All tutorials](https://enterlocus.com/tutorials/)
 

@@ -33,8 +33,9 @@ not expose every current feature.
 The skill bundles offline references, a Package v2 seat conversion helper, and
 compatibility tools. For automated authoring from a blank brief, it defaults to
 headless Blender Python with saved render review; creators can still use their
-preferred professional 3D workflow. No open Blender window or MCP connection is
-required for that default route. The free Cloud Fan Pavilion download
+preferred professional 3D workflow. No open Blender window or Blender MCP is
+required for that default route. For previews, [connect the agent to Locus
+Studio over MCP](https://enterlocus.com/locus-studio/#agents). The free Cloud Fan Pavilion download
 demonstrates experimental Room animation playback.
 
 For a complete, candid worked record—including the creator brief, concept,

@@ -1704,7 +1704,8 @@ class PublicSiteTests(unittest.TestCase):
 
     def test_studio_guide_has_current_controls_and_translations(self):
         guide = (ROOT / "locus-studio/index.html").read_text()
-        for label in ("Agent Setup", "Follow Agent", "Add Feedback", "My Workspace"):
+        for label in ("Agent Setup", "Follow Agent", "Add Feedback", "My Workspace",
+                      "built-in MCP server", 'id="agents"', 'id="several-agents"', 'id="follow"'):
             self.assertIn(label, guide)
         for obsolete in ("Drop Feedback Now", "Add to Round", "latest.json"):
             self.assertNotIn(obsolete, guide)
@@ -1781,7 +1782,7 @@ class PublicSiteTests(unittest.TestCase):
             "Build with an AI assistant",
             "Package v2", "check_room.py", "Preview in 3D",
             "cannot operate a suitable 3D tool", "exported model",
-            "No Blender window or MCP setup required",
+            "It needs no MCP setup of its own", "../locus-studio/#agents",
         ]:
             self.assertIn(required, room_guide)
 
