@@ -488,6 +488,10 @@ class PublicSiteTests(unittest.TestCase):
                 "13.2 × 8.2 m", "visionOS Simulator", "ChatGPT subscription",
                 "no Tripo, Meshy, Hunyuan3D or Trellis", "If you’re curious",
             ],
+            "train-across-the-sea": [
+                "The full prompt", "This prompt is ZZ Dream’s, not mine", "riWt_04CfEA",
+                "# The Ocean Terminus", "../locus-studio/#setup", "../gallery/place/ocean-line-car/",
+            ],
             "make-a-room": ["1. Generate a concept image", "2. Plan the floor and seats", "3. Build and check the Room", "4. Save the Room", "5. Import the Room", "6. Refine and import again", "Apple Vision Pro"],
             "add-a-tv": ["How Room TVs work", "TV_Screen_Living", "1.4.9", "Play on TV", "Open in Window", "tools/check_room.py"],
             "sakura-coast": ["Sakura Express", "Sakura Coast", "Technical preview", "Agent tutorial"],
@@ -1926,7 +1930,8 @@ class PublicSiteTests(unittest.TestCase):
                  "make-a-black-hole-view/index.html", "hilltop-villa/index.html",
                  "build-a-view/index.html", "add-a-tv/index.html",
                  "make-a-day-night-view/index.html", "tropical-shallow-bay/index.html",
-                 "sakura-coast/index.html", "underwater/index.html"]
+                 "sakura-coast/index.html", "underwater/index.html",
+                 "train-across-the-sea/index.html"]
         extracted = localization.extract_sources(ROOT)["pages"]
         for locale in localization.TRANSLATED_LOCALES:
             catalog = localization.load_catalog(ROOT, locale)

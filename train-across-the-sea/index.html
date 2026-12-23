@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>How I made the train across the sea — Locus</title>
+  <meta name="description" content="The full prompt, the screenshot and the steps an AI agent took to build a train across the sea for Apple Vision Pro, and how to make your own place.">
+  <meta property="og:title" content="How I made the train across the sea — Locus"><meta property="og:description" content="The full prompt, one screenshot and the steps behind a train across the sea."><meta property="og:type" content="website"><meta property="og:url" content="https://enterlocus.com/train-across-the-sea/"><meta property="og:image" content="https://enterlocus.com/assets/examples/train-across-the-sea/front-lookout.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/assets/examples/train-across-the-sea/front-lookout.jpg">
+  <link rel="canonical" href="https://enterlocus.com/train-across-the-sea/"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="/assets/search.css"><script type="module" src="/assets/search.js"></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><a class="brand" href="../" aria-label="Locus home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Locus</span></a><nav aria-label="Primary navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a aria-current="page" href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><button class="search-trigger" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button></nav></header>
+  <main data-pagefind-body id="main" class="page-main tutorial-page making-of">
+    <header class="page-header"><h1>How I made the train across the sea</h1><p>An AI agent built this train and the sea around it from one long prompt, one screenshot and a few rounds of my notes. The first complete version took about two hours.</p></header>
+    <figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/front-lookout.jpg" width="1800" height="1012" decoding="async" alt="View from the front of the train over two tracks under clear water"><figcaption>The front lookout.</figcaption></figure>
+    <nav class="tutorial-toc" aria-label="On this page"><a href="#input">What went in</a><a href="#message">What I wrote to the agent</a><a href="#prompt">The full prompt</a><a href="#plan">The plan it came back with</a><a href="#build">How it was built</a><a href="#check">How it was checked</a><a href="#notes">What I asked for next</a><a href="#make">Make a place of your own</a></nav>
+    <section class="doc-section" id="input"><h2>What went in</h2><ol class="step-list">
+      <li><strong>The earlier version.</strong> A day before, another agent (GPT-6.3 Astra) had built a first train for me. It proved that a moving train works in the app, but it looked rough.<div class="example-device-grid"><figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/earlier-car.jpg" width="1000" height="562" loading="lazy" decoding="async" alt="Two green seats facing each other across a small table"><figcaption>The earlier train car.</figcaption></figure><figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/earlier-coast.jpg" width="1000" height="625" loading="lazy" decoding="async" alt="Grass, a gray shore and a lighthouse through a train window"><figcaption>And its coast.</figcaption></figure></div></li>
+      <li><strong>The screenshot.</strong> A frame from a video by ZZ Dream, a channel that tests new AI models by having them build things. <a href="https://www.youtube.com/watch?v=riWt_04CfEA&amp;t=660s">Watch ZZ Dream’s video</a><figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/reference-screenshot.jpg" width="1600" height="459" loading="lazy" decoding="async" alt="A green and cream train at a small station in the sea, with cherry trees, a lighthouse and a huge white cloud"><figcaption>The screenshot I pasted in, cropped.</figcaption></figure></li>
+      <li><strong>The prompt.</strong> The one from the same video, pasted in full, with my own lines before and after it.</li></ol>
+      <p>This version was built by Claude Opus 5.6. The prompt and the model both changed from the earlier version, so the prompt alone doesn’t explain the difference.</p></section>
+    <section class="doc-section" id="message"><h2>What I wrote to the agent</h2><div class="callout agent-prompt"><strong class="prompt-label">Before the prompt</strong><q>I want to turn this scene into a proper Room and View. The current model is too rough, especially the houses, the coast and the mountains. I’d like fewer big things close to the rails, like the cherry trees there now. The train itself could be more refined too. I saw a piece online, and its prompt goes like this:</q></div>
+      <div class="callout agent-prompt"><strong class="prompt-label">After the prompt</strong><q>But we’re limited by our app, so we may have to make some compromises. And we’re not at a fixed station, we’re moving. So maybe rails in the water won’t work? Use the same standard, that every carefully composed shot could be an HD desktop wallpaper, to make this View and Room. Give it everything you’ve got!</q></div>
+      <p>In Locus, a Room is the place you sit in and a View is the world outside it. Here the Room is the train car and the View is the sea.</p></section>
+    <section class="doc-section" id="prompt"><h2>The full prompt</h2><p>This prompt is ZZ Dream’s, not mine. The original is in Chinese, and this is a full English translation. It asks for a web page, so I told the agent to keep the visual standard and build for Locus instead. <a href="https://www.youtube.com/@ZZDream67">Visit ZZ Dream on YouTube</a></p>
+      <div class="prompt-box"><div class="terminal prompt-text"><pre lang="en"><code># The Ocean Terminus
+
+## 1. Goal and art style
+
+You are a top game environment artist, 3D modeler, technical artist and real-time rendering engineer.
+
+Design and develop a high-quality, interactive real-time 3D scene themed around a train on the sea and a seaside station. Deliver it as a single, complete HTML file that runs offline.
+
+The core style is the look of a high-quality Japanese anime open-world game, combining the color of animated film, refined Japanese architecture, artistic stylized-realistic modeling, a clear and airy natural environment, and cinematic light.
+
+Art keywords:
+
+- Anime Open World Environment
+- Japanese Anime Aesthetics
+- Anime Stylized Realism
+- Cinematic Environmental Art
+- Dreamlike Coastal Landscape
+- Atmospheric Lighting
+- High Fidelity Real-time Rendering
+
+The image should feel fresh, romantic, dreamlike, clear, refined and full of life. Emphasize the idealized color, delicate light and romantic mood of anime scenery, not plain photorealism, low-poly or Western cartoon style.
+
+## 2. Scene design and composition
+
+Theme: a train bound for where the sea meets the sky.
+
+A railway submerged in clear shallow water leaves an exquisite little station surrounded by flowers and sea breeze, and runs to the distant line where sea and sky meet. An elegant tram glides slowly over the water, sunlight on its windows, cherry petals drifting on the wind, a lighthouse standing quietly in the distance.
+
+Design the whole scene as a living anime landscape painting that can be explored freely.
+
+- Foreground: transparent shallows, underwater rails, sand ripples, rocks, floating petals and fine glints of light.
+- Middle ground: a retro sea train, a refined Japanese station, lush cherry trees, platform canopies, flowers and overhead wires.
+- Background: open ocean, a lighthouse, islands, sailing boats, huge cumulus clouds, birds and pale blue distant mountains.
+
+Pay attention to cinematic composition, focal point, perspective, empty space and layers of depth. These elements are only creative reference. Add, remove or redesign them freely, with overall beauty as the highest standard.
+
+## 3. Detailed modeling and environment
+
+Create a sea train and station with anime game-art character, both romantic and finely engineered.
+
+- Train: a graceful body outline, rounded surfaces, fine bevels, transparent windows, metal trim, lamps, doors, mechanical parts and a warm interior. Emerald green, ivory white and champagne gold would work, or design your own.
+- Station: a blend of Japanese coastal architecture and retro railway architecture, with a refined roof, canopies, trusses, platform, benches, station signs, a clock and decoration that feels lived in.
+- Railway: finely made rails, sleepers, track bed, poles and catenary, so the railway runs naturally to where sea meets sky.
+- Vegetation: naturally curved trunks, rich branches, finely layered cherry blossom crowns, seaside wildflowers and natural plants.
+- Environment: add travel posters, wind chimes, flower baskets, a coffee window, suitcases and similar details that bring Japanese everyday life and storytelling.
+
+All models should have natural proportions, rich outlines and fine materials that hold up to a close look. Avoid stiff assemblies of basic shapes and a cheap plastic feel.
+
+## 4. Ocean, sky and light
+
+The ocean is the visual soul of the whole work and the highest rendering priority.
+
+Use custom shaders or other advanced rendering techniques to achieve clear transparent water, layered moving waves, Fresnel reflection, refraction, depth gradients, moving underwater caustics, sun highlights, shore foam, and the spray and wake of the moving train.
+
+The underwater rails, sleepers and sand should be clearly visible. Nearby water is as clear as a gemstone, and it gradually turns to deep azure in the distance.
+
+The sky has the azure blue of Japanese animated film, huge cumulus clouds, soft atmospheric scattering and natural distant haze.
+
+Emphasize the idealized light of anime environment art:
+
+- Bright, clear ambient light and soft shadows.
+- Rich, harmonious layers of color.
+- Delicate material reflections and surface highlights.
+- Warm sunlight against a clear, cool sea.
+- Moderate ambient occlusion, bloom, tone mapping and cinematic post-processing.
+
+The whole image should have the refined, bright, vivid texture of an animated film. Avoid overexposure, oversaturation, dead black shadows and crude flat-color materials.
+
+## 5. A living world
+
+Keep the whole world alive at all times.
+
+Create smooth, natural animation of the train arriving, slowing, stopping, opening and closing its doors and leaving, in step with the rails, wheels, spray and wake.
+
+Add moving waves, falling cherry blossom, swaying plants, drifting clouds, flying seabirds and other details that deepen immersion.
+
+You are encouraged to design different moods, such as a clear afternoon, a romantic dusk, blue hour, a starry night and light misty rain, with sky, sea, light and building lamps changing together.
+
+Even if the user does nothing, the whole scene should feel like a beautiful Japanese animated film that never stops playing.
+
+## 6. Camera, interaction and interface
+
+Carefully design a stunning default camera, and provide free rotation, zoom, pan, preset cameras and automatic cinematic camera moves.
+
+You may add immersive experiences such as walking the platform, following the train, looking out from the car, a bird's-eye view, weather changes, a photo mode and ambient sound.
+
+Use a full-screen scene with a minimal, refined photo-mode interface, elegant type, translucent glass, fine lines and smooth transitions, blocking the scene as little as possible.
+
+Judge every feature by the actual experience. Don't sacrifice image quality to add more of them.
+
+## 7. Technical delivery and quality
+
+Use Three.js, WebGL or another suitable real-time 3D technology, and make full use of procedural modeling, custom geometry, GLSL shaders, procedural textures, instanced rendering, particle systems and advanced lighting.
+
+The final delivery is a single complete HTML file with all code and assets embedded. No CDN, network connection, local server or extra installation. It runs with a double-click.
+
+Don't use a still image to fake a 3D scene. No crude piles of geometry, monotonous water, wrong proportions, intersecting models, broken interactions or unfinished code.
+
+Use your full artistic freedom. You may change the layout, colors, architecture, landscape and technical approach on your own initiative.
+
+Artistic finish comes before number of features, refinement before number of elements, and overall beauty before mechanically carrying out requirements.
+
+If you can run a browser, actively check the actual rendered image and keep refining it. Don't stop developing once the basic models are done.
+
+Take the promotional images of a high-quality anime open-world game as the visual standard and animated film as the aesthetic reference. Create a fantasy world on the sea that amazes, that people long for, and that is worth stopping to enjoy.
+
+Every carefully designed shot should have the potential to become an HD desktop wallpaper.</code></pre></div><details><summary><span>Show the whole prompt</span><span>Show less</span></summary></details></div></section>
+    <section class="doc-section" id="plan"><h2>The plan it came back with</h2><p>The agent said rails in the water would work, and that it would start over instead of patching the old model. Its plan, shortened:</p>
+      <ul><li><strong>Near, 0 to 15 m:</strong> only clear shallow water, sand ripples and rails under the surface. Nothing large sweeping past the window.</li><li><strong>Middle, 30 to 150 m:</strong> the station in the sea, a lighthouse island and sailing boats on one side. A small seaside town and a cherry blossom hill on the other.</li><li><strong>Far:</strong> huge cumulus clouds, pale blue mountains and a clean horizon.</li><li><strong>The car:</strong> dark green, ivory and champagne gold, stitched seats, luggage racks, brass details, and a big window at the back where you can watch the rails run to the horizon.</li></ul></section>
+    <section class="doc-section" id="build"><h2>How it was built</h2><p>The agent wrote Python, and Blender turned that into models and textures. No 3D models were downloaded and no image generator was used.</p>
+      <h3>Water first</h3>
+      <p>It tested the riskiest part before anything else: a sandy seabed, rails under the surface, light patterns on the sand and moving water on top.</p>
+      <div class="example-device-grid"><figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/water-test.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Light patterns on a sandy seabed at two depths"><figcaption>The first water test.</figcaption></figure><figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/rails-under-water.jpg" width="1000" height="625" loading="lazy" decoding="async" alt="Two railway tracks under shallow water"><figcaption>The rails once they were under it.</figcaption></figure></div>
+      <h3>Sky</h3>
+      <p>It rendered the clouds in Blender. The first try was too small and round, so it rebuilt them as big towers with smaller puffs growing out of them, lit from the side.</p>
+      <figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/clouds-first.jpg" width="1400" height="287" loading="lazy" decoding="async" alt="Small round clouds in a row"><figcaption>The first try.</figcaption></figure>
+      <figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/clouds-rebuilt.jpg" width="1400" height="462" loading="lazy" decoding="async" alt="A large cumulus cloud"><figcaption>The rebuilt clouds.</figcaption></figure>
+      <h3>Station, hills and coast</h3>
+      <p>Each one was modeled and checked on its own first: roof tiles, wooden walls, the platform, flowers, the cherry blossom hill.</p>
+      <div class="example-device-grid"><figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/station.jpg" width="1000" height="627" loading="lazy" decoding="async" alt="A wooden station with a teal tiled roof on a stone platform"><figcaption>The station.</figcaption></figure><figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/cherry-hill.jpg" width="1000" height="627" loading="lazy" decoding="async" alt="A green hill covered in cherry blossom"><figcaption>The hill.</figcaption></figure></div>
+      <h3>Putting the outside together</h3>
+      <p>The light was baked into the textures, then everything was placed along the line. The car never moves. The world moves past it in a loop.</p>
+      <figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/first-assembly.jpg" width="1600" height="1001" loading="lazy" decoding="async" alt="Four views of the train, station, hill and rails"><figcaption>The first time everything was in one place.</figcaption></figure>
+      <h3>The car</h3>
+      <p>Walnut, green seats with a Japanese wave pattern, brass racks, lamps, a tea table and the curved window at the back.</p>
+      <figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/materials.jpg" width="1400" height="700" loading="lazy" decoding="async" alt="Wood, linen, wave-pattern fabric, a carpet and printed signs"><figcaption>Wood, fabric, carpet and signs, all drawn by code.</figcaption></figure>
+      <figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/car-early.jpg" width="1600" height="1001" loading="lazy" decoding="async" alt="Four dark views inside the train car"><figcaption>An early version of the car, before the light was right.</figcaption></figure>
+      <h3>Polish</h3>
+      <p>Many rounds of looking and fixing, such as wood that was too orange, sails that came out black and rails that were hard to see.</p>
+      <figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/car-finished.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The finished car looking forward to the cab"><figcaption>The same car later that day.</figcaption></figure>
+      <p>Sound came later. The sea and gulls were made with ElevenLabs, the music with Google Lyria, and the sounds of the car itself with code.</p></section>
+    <section class="doc-section" id="check"><h2>How it was checked</h2><ol class="step-list">
+      <li><strong>The agent looks at its own work.</strong> It loads the train in Locus Studio, takes pictures from the seats, fixes what’s wrong and looks again.<figure class="guide-figure"><a href="../assets/examples/train-across-the-sea/locus-studio.jpg"><img src="../assets/examples/train-across-the-sea/locus-studio.jpg" width="1683" height="1080" loading="lazy" decoding="async" alt="Locus Studio with the train open, seats listed on the right"></a><figcaption>The train in Locus Studio.</figcaption></figure></li>
+      <li><strong>A second agent reviews the pictures.</strong> It didn’t build anything, so it judges with fresh eyes. It said no twice and yes the third time.</li>
+      <li><strong>I sit in it.</strong> You can open a scene from Studio straight in Vision Pro, and that’s how I looked at the train. Size, distance and comfort are hard to judge on a flat screen.</li></ol></section>
+    <section class="doc-section" id="notes"><h2>What I asked for next</h2><p>My notes were short and in plain language. These changed the scene most, all on the same day.</p>
+      <table><thead><tr><th>What I wrote</th><th>What changed</th></tr></thead><tbody><tr><td>Let’s do the sound. The scenery in the distance doesn’t feel repetitive, does it?</td><td>The agent measured it, and it did repeat. The loop went from two minutes to four, with new island shapes.</td></tr><tr><td>This reminds me of Spirited Away. Does your loop have a station? Other small buildings? You could look at those scenes for reference.</td><td>A quiet middle stretch: a fishing hut on stilts, a tiny unmanned station, a lonely house on an island and a small shrine.</td></tr><tr><td>This is so beautiful!! The books on the table don’t make much sense, especially the titles. Remove them or use more poetic ones.</td><td>Three Japanese classics, including Night on the Galactic Railroad.</td></tr><tr><td>Check that all the Japanese makes sense.</td><td>Every sign was checked. The line got a name and seven stops, in the right order for the direction you travel.</td></tr><tr><td>The train isn’t running in the center of the rails.</td><td>It was about a meter off. Fixed.</td></tr><tr><td>There’s a lookout at the back but nothing at the front. Retro, but driverless, with a clear cab and a seat in it?</td><td>A glass front with a wooden desk, two dials and one armchair.</td></tr></tbody></table>
+      <div class="example-device-grid"><figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/island-house.jpg" width="1000" height="625" loading="lazy" decoding="async" alt="A small house on an island through the train window"><figcaption>The lonely house.</figcaption></figure><figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/street-lamps.jpg" width="1000" height="625" loading="lazy" decoding="async" alt="A level crossing and street lamps leading through the water to the house"><figcaption>The street lamps leading to it.</figcaption></figure></div>
+      <figure class="guide-figure"><img src="../assets/examples/train-across-the-sea/wayside-places.jpg" width="1300" height="1231" loading="lazy" decoding="async" alt="A tiny platform, a house, a fishing hut, a shrine, a crossing signal and a sandbank"><figcaption>The small places along the way, before they went into the scene.</figcaption></figure></section>
+    <section class="doc-section" id="make"><h2>Make a place of your own</h2><p>You need a Mac with Blender, Locus Studio, the Locus skills and an AI coding agent. <a href="../locus-studio/#setup">Follow the full setup.</a></p>
+      <ol class="step-list">
+      <li>Describe your place to the agent. Start with where you sit, then what is close, what is in the middle and what is far away. Add a style, and what to avoid.</li>
+      <li>Ask it to look at the result from the seat in Studio, and to have a separate agent review the pictures.</li>
+      <li><a href="../locus-studio/#pair-vision-pro">Pair Studio with your Vision Pro and sit in it while the agent works.</a></li>
+      <li>Tell the agent what bothers you, in plain words, and let it continue.</li></ol>
+      <p>A place that moves is harder than one that stands still, so a still place is a better first try.</p></section>
+    <div class="callout"><p>The train is free in Locus. Things close to the track still ghost a bit, and the frame rate dips in places.</p><a href="../gallery/place/ocean-line/">Get the sea</a> · <a href="../gallery/place/ocean-line-car/">Get the train car</a></div>
+    <nav class="tutorial-pagination" aria-label="Tutorial navigation"><a href="../tutorials/"><span>All tutorials</span><strong>Back to the tutorial hub</strong></a><a href="../locus-studio/#setup"><span>Next</span><strong>Set up your Mac</strong></a></nav>
+  </main>
+  <footer><div><span class="brand-footer">Locus</span><span>Locus for Apple Vision Pro.</span></div><nav aria-label="Footer navigation"><a href="../whats-new/">What’s New</a><a href="../gallery/">Gallery</a><a href="../tutorials/">Tutorials</a><a href="../faq/">FAQ</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><a href="https://github.com/EnterLocus/locus-support/issues/new?template=bug.yml">Report a Bug</a></nav></footer>
+</body>
+</html>
