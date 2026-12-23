@@ -280,6 +280,14 @@ class GallerySiteTests(unittest.TestCase):
         self.assertEqual(fireworks["access"], "free")
         self.assertEqual(fireworks["download"]["minimumAppVersion"], "2.0.1")
 
+        # 2.0.2 Beneath the Waves series and the free train Scene, right after the seasonal series
+        self.assertEqual([sr["id"] for sr in scenes_manifest["series"]][2], "beneath-the-waves")
+        self.assertEqual(len(series_by_id["beneath-the-waves"]["members"]), 3)
+        for scene_id in ["official.ocean-line", *series_by_id["beneath-the-waves"]["members"]]:
+            self.assertEqual(by_id[scene_id]["download"]["minimumAppVersion"], "2.0.2")
+        self.assertEqual(by_id["official.ocean-line"]["access"], "free")
+        self.assertEqual([s["id"] for s in scenes_manifest["scenes"]].index("official.ocean-line"), 20)
+
         # Every Scene thumbnail is registered in external-assets.json with matching SHA-256
         assets = external_assets.load_manifest()
         by_url = {asset["url"]: asset for asset in assets.values()}
@@ -303,13 +311,13 @@ class GallerySiteTests(unittest.TestCase):
         self.assertEqual(set(by_id) & blind_box_only_ids, set())
         self.assertFalse(any(s.get("browseVisibility") == "blindBoxOnly" for s in scenes_manifest["scenes"]))
 
-        # Rendered snowfall & eclipse detail pages advertise 2.0.1 accurately
+        # Rendered snowfall & eclipse detail pages advertise the live App version
         places_by_id = {place["id"]: place for place in self.manifest["places"]}
         snowfall_html = render_gallery.scene_page(snowfall, places_by_id, scenes_manifest, "en", self.manifest["appVersion"])
-        self.assertIn("Available in Locus 2.0.1.", snowfall_html)
+        self.assertIn("Available in Locus 2.0.2.", snowfall_html)
         self.assertIn("Locus\u00a02.0.0 or later", snowfall_html)
         eclipse_html = render_gallery.scene_page(by_id["official.eclipse-at-sea"], places_by_id, scenes_manifest, "en", self.manifest["appVersion"])
-        self.assertIn("Available in Locus 2.0.1.", eclipse_html)
+        self.assertIn("Available in Locus 2.0.2.", eclipse_html)
         self.assertIn("Locus\u00a02.0.1 or later", eclipse_html)
 
         # Gallery index marks Scene Series members so they fold into their Series cards by default

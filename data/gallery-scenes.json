@@ -1078,120 +1078,238 @@
       }
     },
     {
-      "id": "official.eclipse-at-sea",
-      "slug": "eclipse-at-sea",
-      "exampleID": "scene.example-eclipse-at-sea",
-      "title": "Eclipse at Sea",
-      "description": "Settle into the balcony lounger as the Sun slips behind the Moon and a band of pink light lingers on the horizon.",
-      "roomID": "space.coastal-pergola-patio",
-      "viewID": "destination.sunlit-bay",
-      "roomTitle": "Limestone Pergola",
-      "viewTitle": "Crescent Shore",
-      "seatID": "seat.lower-balcony-lounger",
-      "dayCycleMode": "fixed",
-      "fixedHour": 12,
+      "id": "official.ocean-line",
+      "slug": "ocean-line",
+      "exampleID": "scene.example-ocean-line",
+      "title": "The Train Across the Sea",
+      "description": "Take a forward-facing window seat in a driverless vintage railcar. The rails run just beneath clear, shallow water, past blossom hills, a lighthouse and a station that seems to float.",
+      "roomID": "space.ocean-line-car",
+      "viewID": "destination.ocean-line",
+      "roomTitle": "Shiokaze",
+      "viewTitle": "Ocean Line",
+      "seatID": "sea",
+      "dayCycleMode": "followSystem",
+      "fixedHour": null,
       "access": "free",
       "image": {
-        "url": "https://media.enterlocus.net/gallery/scene-cf074664824a798e2d7bb2a374b1b98bfb626c65614a497319bbcb4433d9e139.jpg",
+        "url": "https://media.enterlocus.net/gallery/scene-e5c06507df01030953928b1a6f8c7c8748c43c87db3055d6bd35096a61137c76.jpg",
         "width": 1280,
         "height": 720,
-        "sha256": "cf074664824a798e2d7bb2a374b1b98bfb626c65614a497319bbcb4433d9e139"
+        "sha256": "e5c06507df01030953928b1a6f8c7c8748c43c87db3055d6bd35096a61137c76"
       },
       "localizations": {
         "de": {
-          "description": "Von der Balkonliege aus siehst du die Sonne hinter dem Mond verschwinden. Am Horizont bleibt ein rosa Lichtstreifen.",
-          "title": "Finsternis am Meer"
+          "description": "Nimm in einem fahrerlosen Oldtimer-Triebwagen am Fenster Platz, mit Blick in Fahrtrichtung. Die Gleise liegen knapp unter klarem, flachem Wasser und führen an Blütenhügeln, einem Leuchtturm und einem Bahnhof vorbei, der zu schweben scheint.",
+          "title": "Der Zug übers Meer"
         },
         "es": {
-          "description": "Desde la tumbona del balcón, observa cómo la Luna cubre el Sol. En el horizonte queda una franja de luz rosa.",
-          "title": "Eclipse en el mar"
+          "description": "Siéntate junto a la ventana, mirando hacia delante, en un tren clásico sin conductor. Las vías corren justo bajo un agua clara y poco profunda, entre colinas en flor, un faro y una estación que parece flotar.",
+          "title": "El tren sobre el mar"
         },
         "fr": {
-          "description": "Sur la chaise longue du balcon, regardez la Lune masquer le Soleil. Un ruban rose persiste à l’horizon.",
-          "title": "Éclipse en bord de mer"
+          "description": "Installez-vous côté fenêtre, dans le sens de la marche, à bord d’un autorail rétro sans conducteur. Les rails affleurent sous une eau claire et peu profonde, le long de collines en fleurs, d’un phare et d’une gare qui semble flotter.",
+          "title": "Le train sur la mer"
         },
         "ja": {
-          "description": "バルコニーの寝椅子から眺める日食。太陽が月に隠れても、水平線には淡い桃色の光が残ります。",
-          "title": "海辺の日食"
+          "description": "レトロな自動運転の展望車で、進行方向を向いた窓側の席へ。線路は澄んだ浅瀬のすぐ下。桜の丘、灯台、海に浮かぶような駅を通り過ぎていきます。",
+          "title": "海をゆく列車"
         },
         "ko": {
-          "description": "발코니 긴 의자에 기대어 달이 해를 가린 뒤에도 수평선에 남은 분홍빛을 바라보세요.",
-          "title": "바다 위의 일식"
+          "description": "무인으로 달리는 빈티지 전망차에서 앞을 바라보는 창가 자리에 앉아 보세요. 맑고 얕은 물 바로 아래로 선로가 이어지고, 벚꽃 언덕과 등대, 바다에 떠 있는 듯한 역을 지나갑니다.",
+          "title": "바다 위를 달리는 열차"
         },
         "zh-Hans": {
-          "description": "倚在露台躺椅上，月亮渐渐遮住太阳，海平线还留着一抹粉霞。",
-          "title": "海上日蚀"
+          "description": "坐进一列无人驾驶复古观光车的窗边座位，面朝前方。铁轨就铺在清澈的浅水下，沿途有开满樱花的山坡、灯塔，还有仿佛浮在海面上的车站。",
+          "title": "海上列车"
         },
         "zh-Hant": {
-          "description": "倚在露臺躺椅上，月亮漸漸遮住太陽，海平線還留著一抹粉霞。",
-          "title": "海上日蝕"
+          "description": "坐進一列無人駕駛復古觀光車的窗邊座位，面朝前方。鐵軌就鋪在清澈的淺水下，沿途有開滿櫻花的山坡、燈塔，還有彷彿浮在海面上的車站。",
+          "title": "海上列車"
         }
       },
       "download": {
-        "fileName": "scene.example-eclipse-at-sea-1.0.0.locusplace",
-        "url": "https://media.enterlocus.net/examples/scene.example-eclipse-at-sea/scene.example-eclipse-at-sea-1.0.0.locusplace",
-        "byteCount": 154103,
-        "sha256": "23d2a195af5e5f57ab882de45bab12dd87e8d4a7a094dce49c39c96f86d753bd",
-        "minimumAppVersion": "2.0.1",
+        "fileName": "scene.example-ocean-line-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-ocean-line/scene.example-ocean-line-1.0.0.locusplace",
+        "byteCount": 312050,
+        "sha256": "e31b5d355e22386e4fb277778fc200c3bd28dbb4f2cbda94bce7fcb866b4318c",
+        "minimumAppVersion": "2.0.2",
         "contentVersion": "1.0.0"
       }
     },
     {
-      "id": "official.crimson-campfire",
-      "slug": "crimson-campfire",
-      "exampleID": "scene.example-crimson-campfire",
-      "title": "Crimson Campfire",
-      "description": "Beside the tent, the glow of the campfire finds an echo in the red Moon above the pines.",
-      "roomID": "space.starlight-campsite",
-      "viewID": "destination.starlight-pine-canyon",
-      "roomTitle": "Starlight Camp",
-      "viewTitle": "Starlight Pine Canyon",
-      "seatID": "seat.camp-desk",
+      "id": "official.reef-lounge",
+      "slug": "reef-lounge",
+      "exampleID": "scene.example-reef-lounge",
+      "title": "Reefside Lounge",
+      "description": "Take a seat by the curved window. A sea turtle glides past the coral as sunlight ripples across the cabin.",
+      "roomID": "space.orbital-lounge-fan",
+      "viewID": "destination.sunvault",
+      "roomTitle": "Orbital Lounge",
+      "viewTitle": "Sunvault",
+      "seatID": "seat.window-left",
       "dayCycleMode": "fixed",
-      "fixedHour": 0,
-      "access": "free",
+      "fixedHour": 14,
+      "access": "supporter",
       "image": {
-        "url": "https://media.enterlocus.net/gallery/scene-5d0eee6ddee5001bc953e21083a0def222aa7e5278e7567b7e140cd0d8ee54bf.jpg",
+        "url": "https://media.enterlocus.net/gallery/scene-e0d93b3b038da3cb6ab2a589e36d20ab7e634e2d25f63973824232c0ce3f2c3a.jpg",
         "width": 1280,
         "height": 720,
-        "sha256": "5d0eee6ddee5001bc953e21083a0def222aa7e5278e7567b7e140cd0d8ee54bf"
+        "sha256": "e0d93b3b038da3cb6ab2a589e36d20ab7e634e2d25f63973824232c0ce3f2c3a"
       },
       "localizations": {
         "de": {
-          "description": "Neben dem Zelt flackert das Lagerfeuer. Über den Kiefern nimmt der Mond sein warmes Rot an.",
-          "title": "Lagerfeuer und roter Mond"
+          "description": "Vom Platz am Panoramafenster aus siehst du eine Meeresschildkröte über die Korallen gleiten. Lichtwellen tanzen an den Kabinenwänden.",
+          "title": "Lounge am Riff"
         },
         "es": {
-          "description": "Junto a la tienda, el resplandor de la hoguera hace juego con la Luna roja sobre los pinos.",
-          "title": "Hoguera y luna roja"
+          "description": "Toma asiento junto al ventanal curvo. Una tortuga marina se desliza entre los corales mientras los reflejos del sol ondulan por la cabina.",
+          "title": "Salón del arrecife"
         },
         "fr": {
-          "description": "Près de la tente, les flammes du feu de camp font écho aux tons rouges de la Lune au-dessus des pins.",
-          "title": "Feu de camp et lune rouge"
+          "description": "Installez-vous près de la baie vitrée incurvée. Une tortue glisse au-dessus des coraux et les reflets du soleil ondulent sur les parois de la cabine.",
+          "title": "Salon du récif"
         },
         "ja": {
-          "description": "テントのそばで揺れる炎に呼応するように、松林の上の月が赤く染まります。",
-          "title": "焚き火と赤い月"
+          "description": "曲面窓のそばに腰を下ろすと、サンゴ礁をウミガメがゆったりと泳ぎ、船内に光の波が揺らめきます。",
+          "title": "サンゴ礁のラウンジ"
         },
         "ko": {
-          "description": "텐트 옆 모닥불이 데크를 밝히고 솔숲 위로 달이 붉게 물듭니다.",
-          "title": "모닥불과 붉은 달"
+          "description": "둥근 창가에 앉아 산호초 사이를 유유히 헤엄치는 바다거북을 바라보세요. 선실 벽에 물빛이 일렁입니다.",
+          "title": "산호초 라운지"
         },
         "zh-Hans": {
-          "description": "帐篷边的篝火映亮木台，松林上方的月亮也泛起红光。",
-          "title": "赤月营火"
+          "description": "在弧形舷窗前落座。海龟从珊瑚间缓缓游过，粼粼波光映上舱壁。",
+          "title": "珊瑚礁畔"
         },
         "zh-Hant": {
-          "description": "帳篷邊的營火映亮木臺，松林上方的月亮也泛起紅光。",
-          "title": "赤月營火"
+          "description": "在弧形舷窗前坐下。海龜從珊瑚間緩緩游過，粼粼波光映上艙壁。",
+          "title": "珊瑚礁畔"
         }
       },
       "download": {
-        "fileName": "scene.example-crimson-campfire-1.0.0.locusplace",
-        "url": "https://media.enterlocus.net/examples/scene.example-crimson-campfire/scene.example-crimson-campfire-1.0.0.locusplace",
-        "byteCount": 245811,
-        "sha256": "fe8a34bd9c84f244b71ca2671aaf3d4ab76e3bc1076d3b38d53796a4e3eb9f97",
-        "minimumAppVersion": "2.0.1",
+        "fileName": "scene.example-reef-lounge-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-reef-lounge/scene.example-reef-lounge-1.0.0.locusplace",
+        "byteCount": 240028,
+        "sha256": "17417f82b046d7b9b95bb72e61e77a2e5d8861724140efa96dc2dd69dcf9f940",
+        "minimumAppVersion": "2.0.2",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.reef-deck",
+      "slug": "reef-deck",
+      "exampleID": "scene.example-reef-deck",
+      "title": "Reef Observatory",
+      "description": "Watch schools of fish pass the wide windows of the observation deck in the late morning light.",
+      "roomID": "space.starship-observation-deck",
+      "viewID": "destination.sunvault",
+      "roomTitle": "Observation Deck",
+      "viewTitle": "Sunvault",
+      "seatID": "seat.window-lounge-left",
+      "dayCycleMode": "fixed",
+      "fixedHour": 11,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-13760e85f3c72be9538f2c10b9439adaf0f8928fa913ca7aea4256ee08ca4fa5.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "13760e85f3c72be9538f2c10b9439adaf0f8928fa913ca7aea4256ee08ca4fa5"
+      },
+      "localizations": {
+        "de": {
+          "description": "Im Licht des späten Vormittags ziehen Fischschwärme an den Panoramafenstern des Aussichtsdecks vorbei.",
+          "title": "Unterwasserwarte"
+        },
+        "es": {
+          "description": "Poco antes del mediodía, los bancos de peces pasan frente a los ventanales del mirador.",
+          "title": "Mirador submarino"
+        },
+        "fr": {
+          "description": "Dans la lumière de fin de matinée, des bancs de poissons défilent devant les grandes baies du pont d’observation.",
+          "title": "Observatoire sous-marin"
+        },
+        "ja": {
+          "description": "昼前の光が差し込む展望デッキ。大きな窓の向こうを魚の群れが泳いでいきます。",
+          "title": "海底展望デッキ"
+        },
+        "ko": {
+          "description": "한낮이 가까워질 무렵, 전망대의 넓은 창 너머로 물고기 떼가 헤엄쳐 지나갑니다.",
+          "title": "해저 전망대"
+        },
+        "zh-Hans": {
+          "description": "临近正午，坐在观景台的宽窗前，看鱼群从眼前游过。",
+          "title": "海底观景台"
+        },
+        "zh-Hant": {
+          "description": "將近中午，坐在觀景台的寬窗前，看魚群從眼前游過。",
+          "title": "海底觀景台"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-reef-deck-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-reef-deck/scene.example-reef-deck-1.0.0.locusplace",
+        "byteCount": 251832,
+        "sha256": "fb27f3abcdd4cc48b38bcffd25c05d5498e97f21758db8f47d2955b462415698",
+        "minimumAppVersion": "2.0.2",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.reef-villa",
+      "slug": "reef-villa",
+      "exampleID": "scene.example-reef-villa",
+      "title": "Submerged Hilltop Villa",
+      "description": "The reef reaches inside Hilltop Villa. Ripples of sunlight wander across the living room and out onto the terrace.",
+      "roomID": "space.hilltop-villa",
+      "viewID": "destination.sunvault",
+      "roomTitle": "Hilltop Villa",
+      "viewTitle": "Sunvault",
+      "seatID": "seat.ottoman-west",
+      "dayCycleMode": "fixed",
+      "fixedHour": 14,
+      "access": "supporter",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-e4c4fa1df471ae185f43f396d552a1e2df3158e8eb01416f0b3f7c141e066b94.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "e4c4fa1df471ae185f43f396d552a1e2df3158e8eb01416f0b3f7c141e066b94"
+      },
+      "localizations": {
+        "de": {
+          "description": "Die Villa auf dem Hügel liegt unter Wasser. Sonnenreflexe wandern vom Wohnzimmer bis auf die Terrasse.",
+          "title": "Die versunkene Villa"
+        },
+        "es": {
+          "description": "La villa de la colina yace bajo el mar. Los reflejos del sol ondulan desde el salón hasta la terraza.",
+          "title": "La villa sumergida"
+        },
+        "fr": {
+          "description": "La villa sur la colline est sous les eaux. Les reflets du soleil ondulent du salon jusqu’à la terrasse.",
+          "title": "La villa engloutie"
+        },
+        "ja": {
+          "description": "海に沈んだ丘の上のヴィラ。水面のゆらめきがリビングからテラスへと広がります。",
+          "title": "海に沈んだ丘のヴィラ"
+        },
+        "ko": {
+          "description": "바닷속에 잠긴 언덕 위 빌라에서 햇빛이 물결을 따라 거실부터 테라스까지 일렁입니다.",
+          "title": "바다에 잠긴 언덕 위 빌라"
+        },
+        "zh-Hans": {
+          "description": "山顶别墅沉入海中，粼粼水光从客厅一路铺向露台。",
+          "title": "沉入海底的山顶别墅"
+        },
+        "zh-Hant": {
+          "description": "山頂別墅沉入海中，粼粼水光從客廳一路鋪向露臺。",
+          "title": "沉入海底的山頂別墅"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-reef-villa-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-reef-villa/scene.example-reef-villa-1.0.0.locusplace",
+        "byteCount": 227183,
+        "sha256": "7aadb4cb24124dc5d21b861a1c7eb6b15ab75129bd0f8bb46029c15e17594e92",
+        "minimumAppVersion": "2.0.2",
         "contentVersion": "1.0.0"
       }
     },
@@ -1250,6 +1368,65 @@
         "url": "https://media.enterlocus.net/examples/scene.example-totality-above-the-clouds/scene.example-totality-above-the-clouds-1.0.0.locusplace",
         "byteCount": 91062,
         "sha256": "11c1c57a4f8bcbc4972617c250d1818d6450976d43beac2f7828a5401c85c90b",
+        "minimumAppVersion": "2.0.1",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.eclipse-at-sea",
+      "slug": "eclipse-at-sea",
+      "exampleID": "scene.example-eclipse-at-sea",
+      "title": "Eclipse at Sea",
+      "description": "Settle into the balcony lounger as the Sun slips behind the Moon and a band of pink light lingers on the horizon.",
+      "roomID": "space.coastal-pergola-patio",
+      "viewID": "destination.sunlit-bay",
+      "roomTitle": "Limestone Pergola",
+      "viewTitle": "Crescent Shore",
+      "seatID": "seat.lower-balcony-lounger",
+      "dayCycleMode": "fixed",
+      "fixedHour": 12,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-cf074664824a798e2d7bb2a374b1b98bfb626c65614a497319bbcb4433d9e139.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "cf074664824a798e2d7bb2a374b1b98bfb626c65614a497319bbcb4433d9e139"
+      },
+      "localizations": {
+        "de": {
+          "description": "Von der Balkonliege aus siehst du die Sonne hinter dem Mond verschwinden. Am Horizont bleibt ein rosa Lichtstreifen.",
+          "title": "Finsternis am Meer"
+        },
+        "es": {
+          "description": "Desde la tumbona del balcón, observa cómo la Luna cubre el Sol. En el horizonte queda una franja de luz rosa.",
+          "title": "Eclipse en el mar"
+        },
+        "fr": {
+          "description": "Sur la chaise longue du balcon, regardez la Lune masquer le Soleil. Un ruban rose persiste à l’horizon.",
+          "title": "Éclipse en bord de mer"
+        },
+        "ja": {
+          "description": "バルコニーの寝椅子から眺める日食。太陽が月に隠れても、水平線には淡い桃色の光が残ります。",
+          "title": "海辺の日食"
+        },
+        "ko": {
+          "description": "발코니 긴 의자에 기대어 달이 해를 가린 뒤에도 수평선에 남은 분홍빛을 바라보세요.",
+          "title": "바다 위의 일식"
+        },
+        "zh-Hans": {
+          "description": "倚在露台躺椅上，月亮渐渐遮住太阳，海平线还留着一抹粉霞。",
+          "title": "海上日蚀"
+        },
+        "zh-Hant": {
+          "description": "倚在露臺躺椅上，月亮漸漸遮住太陽，海平線還留著一抹粉霞。",
+          "title": "海上日蝕"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-eclipse-at-sea-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-eclipse-at-sea/scene.example-eclipse-at-sea-1.0.0.locusplace",
+        "byteCount": 154103,
+        "sha256": "23d2a195af5e5f57ab882de45bab12dd87e8d4a7a094dce49c39c96f86d753bd",
         "minimumAppVersion": "2.0.1",
         "contentVersion": "1.0.0"
       }
@@ -1368,6 +1545,65 @@
         "url": "https://media.enterlocus.net/examples/scene.example-blood-moon-tea/scene.example-blood-moon-tea-1.0.0.locusplace",
         "byteCount": 222405,
         "sha256": "a16b869021801b05a6f6d6e5a765e402730b66b3e1a6b99a942b86bc31b038b3",
+        "minimumAppVersion": "2.0.1",
+        "contentVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "official.crimson-campfire",
+      "slug": "crimson-campfire",
+      "exampleID": "scene.example-crimson-campfire",
+      "title": "Crimson Campfire",
+      "description": "Beside the tent, the glow of the campfire finds an echo in the red Moon above the pines.",
+      "roomID": "space.starlight-campsite",
+      "viewID": "destination.starlight-pine-canyon",
+      "roomTitle": "Starlight Camp",
+      "viewTitle": "Starlight Pine Canyon",
+      "seatID": "seat.camp-desk",
+      "dayCycleMode": "fixed",
+      "fixedHour": 0,
+      "access": "free",
+      "image": {
+        "url": "https://media.enterlocus.net/gallery/scene-5d0eee6ddee5001bc953e21083a0def222aa7e5278e7567b7e140cd0d8ee54bf.jpg",
+        "width": 1280,
+        "height": 720,
+        "sha256": "5d0eee6ddee5001bc953e21083a0def222aa7e5278e7567b7e140cd0d8ee54bf"
+      },
+      "localizations": {
+        "de": {
+          "description": "Neben dem Zelt flackert das Lagerfeuer. Über den Kiefern nimmt der Mond sein warmes Rot an.",
+          "title": "Lagerfeuer und roter Mond"
+        },
+        "es": {
+          "description": "Junto a la tienda, el resplandor de la hoguera hace juego con la Luna roja sobre los pinos.",
+          "title": "Hoguera y luna roja"
+        },
+        "fr": {
+          "description": "Près de la tente, les flammes du feu de camp font écho aux tons rouges de la Lune au-dessus des pins.",
+          "title": "Feu de camp et lune rouge"
+        },
+        "ja": {
+          "description": "テントのそばで揺れる炎に呼応するように、松林の上の月が赤く染まります。",
+          "title": "焚き火と赤い月"
+        },
+        "ko": {
+          "description": "텐트 옆 모닥불이 데크를 밝히고 솔숲 위로 달이 붉게 물듭니다.",
+          "title": "모닥불과 붉은 달"
+        },
+        "zh-Hans": {
+          "description": "帐篷边的篝火映亮木台，松林上方的月亮也泛起红光。",
+          "title": "赤月营火"
+        },
+        "zh-Hant": {
+          "description": "帳篷邊的營火映亮木臺，松林上方的月亮也泛起紅光。",
+          "title": "赤月營火"
+        }
+      },
+      "download": {
+        "fileName": "scene.example-crimson-campfire-1.0.0.locusplace",
+        "url": "https://media.enterlocus.net/examples/scene.example-crimson-campfire/scene.example-crimson-campfire-1.0.0.locusplace",
+        "byteCount": 245811,
+        "sha256": "fe8a34bd9c84f244b71ca2671aaf3d4ab76e3bc1076d3b38d53796a4e3eb9f97",
         "minimumAppVersion": "2.0.1",
         "contentVersion": "1.0.0"
       }
@@ -3357,6 +3593,52 @@
         "official.christmas-snowy-valley-fireworks",
         "official.christmas-snowy-valley-sunrise",
         "official.christmas-snowy-valley"
+      ]
+    },
+    {
+      "id": "beneath-the-waves",
+      "title": "Beneath the Waves",
+      "description": "See the reef through the windows of a lounge and an observation deck, then step inside a villa filled with seawater.",
+      "members": [
+        "official.reef-lounge",
+        "official.reef-deck",
+        "official.reef-villa"
+      ],
+      "localizations": {
+        "de": {
+          "description": "Betrachte das Riff durch die Fenster der Lounge und des Aussichtsdecks und erkunde anschließend eine versunkene Villa.",
+          "title": "Unter den Wellen"
+        },
+        "es": {
+          "description": "Contempla el arrecife desde el salón y el mirador y entra en una villa inundada por el mar.",
+          "title": "Bajo las olas"
+        },
+        "fr": {
+          "description": "Admirez le récif depuis le salon et le pont d’observation, puis entrez dans une villa envahie par la mer.",
+          "title": "Sous les vagues"
+        },
+        "ja": {
+          "description": "ラウンジと展望デッキの窓からサンゴ礁を眺めたら、海水に満たされたヴィラへ。",
+          "title": "波の下で"
+        },
+        "ko": {
+          "description": "라운지와 전망대의 창 너머로 산호초를 감상한 뒤, 바닷물로 가득 찬 빌라에 들어가 보세요.",
+          "title": "파도 아래"
+        },
+        "zh-Hans": {
+          "description": "先在休息舱和观景台隔窗看珊瑚礁，再走进一座浸没在海水里的别墅。",
+          "title": "海面之下"
+        },
+        "zh-Hant": {
+          "description": "先在休息艙和觀景台隔窗欣賞珊瑚礁，再走進一座浸沒在海水裡的別墅。",
+          "title": "海面之下"
+        }
+      },
+      "kind": "curated",
+      "cover": [
+        "official.reef-lounge",
+        "official.reef-deck",
+        "official.reef-villa"
       ]
     },
     {

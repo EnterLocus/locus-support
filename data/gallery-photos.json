@@ -1828,6 +1828,44 @@
       ]
     },
     {
+      "id": "space.alpine-scriptorium",
+      "contentVersion": "1.1.10",
+      "photos": [
+        {
+          "url": "https://media.enterlocus.net/gallery/rendered-65f058d425bbc92ab86ce9262a7af9163126032e511bfb1bd7e59f1a45f94a66.jpg",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "65f058d425bbc92ab86ce9262a7af9163126032e511bfb1bd7e59f1a45f94a66",
+          "captureKind": "visionos-simulator",
+          "label": "front"
+        },
+        {
+          "url": "https://media.enterlocus.net/gallery/rendered-274cffa9b7947817ca802fe4a705ab88f8332b7ba5bedcc72226c7d2aac5db7b.jpg",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "274cffa9b7947817ca802fe4a705ab88f8332b7ba5bedcc72226c7d2aac5db7b",
+          "captureKind": "visionos-simulator",
+          "label": "left"
+        },
+        {
+          "url": "https://media.enterlocus.net/gallery/rendered-08da3f1b587681609e7804e855a6d2808dd53d4ea92f6431cab4be74cd22b862.jpg",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "08da3f1b587681609e7804e855a6d2808dd53d4ea92f6431cab4be74cd22b862",
+          "captureKind": "visionos-simulator",
+          "label": "right"
+        },
+        {
+          "url": "https://media.enterlocus.net/gallery/rendered-cc3d2853772529ff59b60f4aed7573ef9e95063c1c4b574b802caea0b132cc70.jpg",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "cc3d2853772529ff59b60f4aed7573ef9e95063c1c4b574b802caea0b132cc70",
+          "captureKind": "visionos-simulator",
+          "label": "alternate-seat"
+        }
+      ]
+    },
+    {
       "id": "space.canopy-stargazing-deck",
       "contentVersion": "1.0.2",
       "photos": [
@@ -2366,6 +2404,44 @@
     {
       "id": "space.starship-observation-deck",
       "contentVersion": "1.0.3",
+      "photos": [
+        {
+          "url": "https://media.enterlocus.net/gallery/rendered-0aae74a2ff01dc0d6d1e3f0bc0652db30098432cbe84f1fccbb0e249b6d8b654.jpg",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "0aae74a2ff01dc0d6d1e3f0bc0652db30098432cbe84f1fccbb0e249b6d8b654",
+          "captureKind": "visionos-simulator",
+          "label": "front"
+        },
+        {
+          "url": "https://media.enterlocus.net/gallery/rendered-4fe38d53aa81af60dbf9d2b43b39a0c66ff948db61951815ff07a7d76b04ac72.jpg",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "4fe38d53aa81af60dbf9d2b43b39a0c66ff948db61951815ff07a7d76b04ac72",
+          "captureKind": "visionos-simulator",
+          "label": "left"
+        },
+        {
+          "url": "https://media.enterlocus.net/gallery/rendered-3ada47763ea10627bf07e5b04598b8b8e720a1ecfa5bd329ae5f7201ed610c96.jpg",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "3ada47763ea10627bf07e5b04598b8b8e720a1ecfa5bd329ae5f7201ed610c96",
+          "captureKind": "visionos-simulator",
+          "label": "right"
+        },
+        {
+          "url": "https://media.enterlocus.net/gallery/rendered-08c460bba9042bedcf1a1cf5970c4aa5e9cc8bdd127c968621f3c1aea9ff55d2.jpg",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "08c460bba9042bedcf1a1cf5970c4aa5e9cc8bdd127c968621f3c1aea9ff55d2",
+          "captureKind": "visionos-simulator",
+          "label": "alternate-seat"
+        }
+      ]
+    },
+    {
+      "id": "space.starship-observation-deck",
+      "contentVersion": "1.0.4",
       "photos": [
         {
           "url": "https://media.enterlocus.net/gallery/rendered-0aae74a2ff01dc0d6d1e3f0bc0652db30098432cbe84f1fccbb0e249b6d8b654.jpg",

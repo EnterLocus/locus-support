@@ -998,6 +998,49 @@
       },
       "source": null,
       "notes": "Technical preview. Pair with Sakura Coast in Virtual Space."
+    },
+    {
+      "packageID": "destination.ocean-line",
+      "kind": "view",
+      "title": "Ocean Line",
+      "license": "LicenseRef-EnterLocus-Example",
+      "features": [
+        "midground",
+        "view-animation",
+        "background-sound"
+      ],
+      "package": {
+        "contentVersion": "1.0.3",
+        "minimumAppVersion": "2.0.2",
+        "fileName": "destination.ocean-line-1.0.3.locusplace",
+        "url": "https://media.enterlocus.net/examples/destination.ocean-line/destination.ocean-line-1.0.3.locusplace",
+        "byteCount": 74057641,
+        "sha256": "2d347c5e3334f366cd73c36ba83287014791193c70a9a57034ded2217c79ac98"
+      },
+      "source": null,
+      "notes": "Pair with Shiokaze for the train ride."
+    },
+    {
+      "packageID": "space.ocean-line-car",
+      "kind": "room",
+      "title": "Shiokaze",
+      "license": "LicenseRef-EnterLocus-Example",
+      "features": [
+        "background-sound",
+        "sound",
+        "music",
+        "light-layers"
+      ],
+      "package": {
+        "contentVersion": "1.0.3",
+        "minimumAppVersion": "2.0.2",
+        "fileName": "space.ocean-line-car-1.0.3.locusplace",
+        "url": "https://media.enterlocus.net/examples/space.ocean-line-car/space.ocean-line-car-1.0.3.locusplace",
+        "byteCount": 104823611,
+        "sha256": "7a398b8a3e9345deab831977ad74f1bfc6a4acac876eed328a585c1692b19f1e"
+      },
+      "source": null,
+      "notes": "Pair with Ocean Line for the train ride."
     }
   ]
 }
