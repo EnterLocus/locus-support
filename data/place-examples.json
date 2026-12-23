@@ -1021,6 +1021,27 @@
       "notes": "Pair with Shiokaze for the train ride."
     },
     {
+      "packageID": "destination.sunvault",
+      "kind": "view",
+      "title": "Sunvault",
+      "license": "LicenseRef-EnterLocus-Example",
+      "features": [
+        "view-animation",
+        "day-night",
+        "background-sound",
+        "sound"
+      ],
+      "package": {
+        "contentVersion": "1.2.11",
+        "minimumAppVersion": "2.0.2",
+        "fileName": "destination.sunvault-1.2.11.locusplace",
+        "url": "https://media.enterlocus.net/examples/destination.sunvault/destination.sunvault-1.2.11.locusplace",
+        "byteCount": 81401821,
+        "sha256": "dafa48562cd2e59dc3e2661056575921ea3cb04c0254aee7eb8f2ec18d52d145"
+      },
+      "source": null
+    },
+    {
       "packageID": "space.ocean-line-car",
       "kind": "room",
       "title": "Shiokaze",
