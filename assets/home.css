@@ -59,6 +59,8 @@
 .home-page .studio .heading-aside p { color:#45493f; }
 .home-page .studio-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; margin-top:20px; }
 .home-page .studio-actions .link { margin-top:0; }
+.home-page .studio-command { display:block; margin-top:18px; color:#45493f; font:13px/1.6 SFMono-Regular,Menlo,monospace; }
+.home-page .studio-command span { white-space:nowrap; }
 .home-page .btn--studio { min-height:46px; padding:10px 22px; gap:16px; background:#191a1c; color:#f2f2f2; transition:transform .16s ease, background-color .16s ease; }
 .home-page .btn--studio span { font-size:16px; line-height:1; }
 .home-page .btn--studio:hover { background:#2a2c30; transform:translateY(-1px); }
