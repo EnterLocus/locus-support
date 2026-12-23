@@ -10,8 +10,8 @@ const pages = [
   ['/', [studio]],
   ['/locus-studio/', [
     studio,
-    `claude mcp add --scope user locus-studio -- ${server}`,
     `codex mcp add locus-studio -- ${server}`,
+    `claude mcp add --scope user locus-studio -- ${server}`,
     config,
   ]],
   ['/make-a-room/', [
