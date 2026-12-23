@@ -387,7 +387,7 @@ class GuideTests(unittest.TestCase):
         self.assertIn('## Locus Example License', license_map)
         self.assertIn('LICENSES/LicenseRef-EnterLocus-Example.txt', license_map)
         self.assertIn('Blender source', license_map)
-        readme = (ROOT / 'README.md').read_text()
+        readme = (ROOT / 'docs' / 'site-maintenance.md').read_text()
         self.assertNotIn('Place-package download links', readme)
         self.assertIn('## Place example downloads', readme)
 
