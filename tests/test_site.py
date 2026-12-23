@@ -1819,8 +1819,10 @@ class PublicSiteTests(unittest.TestCase):
         self.assertIn("Show me the plan", page)
         self.assertIn("Make a floor plan and seat layout", page)
         self.assertNotIn("Draw a floor plan", page)
-        # Five step prompts, then three in the optional Add a TV section.
-        self.assertEqual(page.count('<strong class="prompt-label">Prompt for your agent</strong><q>'), 8)
+        # Quick Start, five step prompts, then three in the optional Add a TV section.
+        self.assertEqual(page.count('<strong class="prompt-label">Prompt for your agent</strong><q>'), 9)
+        self.assertLess(page.index('id="start"'), page.index('id="amber-vale-video"'))
+        self.assertIn("brew install --cask blender enterlocus/tap/locus-studio", re.sub(r"</?span>", "", page))
         self.assertLess(page.index('id="iterate"'), page.index('id="tv"'))
         self.assertIn('href="#tv"', page)
         self.assertIn("Copy them into your agent session and send them to the agent.", page)
@@ -1843,7 +1845,7 @@ class PublicSiteTests(unittest.TestCase):
             self.assertIn(command, room)
         self.assertLess(room.index('git clone https://github.com/EnterLocus/locus-support.git'),
                         room.index('id="worked-example"'))
-        self.assertIn("Open this folder in Codex and start a session.", room)
+        self.assertIn("Open this folder in Codex, Claude Code or another AI agent.", room)
         self.assertIn("Other agents work too", room)
         self.assertIn("Generate an interior concept image for a 3D room", room)
         self.assertIn("Build a custom Locus Room from this concept image using the build-original-locus-room skill", room)
