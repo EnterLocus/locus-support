@@ -1715,6 +1715,7 @@ class PublicSiteTests(unittest.TestCase):
         for label in ("Agent Setup", "Follow Agent", "Add Feedback", "My Workspace",
                       "built-in MCP server", 'id="agents"', 'id="several-agents"', 'id="follow"'):
             self.assertIn(label, guide)
+        self.assertLess(guide.index('id="agents"'), guide.index('id="quick-start"'))
         for obsolete in ("Drop Feedback Now", "Add to Round", "latest.json"):
             self.assertNotIn(obsolete, guide)
         for locale in localization.TRANSLATED_LOCALES:

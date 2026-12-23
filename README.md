@@ -20,13 +20,15 @@ Make your own places for [Locus](https://enterlocus.com/) on Apple Vision Pro.
    xcode-select --install
    ```
 
-2. Get this repo, open the folder in your agent and [connect the agent to Studio](https://enterlocus.com/locus-studio/#agents):
+2. [Connect your agent to Studio over MCP](https://enterlocus.com/locus-studio/#agents). Open Studio, choose **Agent Setup…** and run the command in Terminal.
+
+3. Get this repo and open the folder in your agent:
 
    ```bash
    git clone https://github.com/EnterLocus/locus-support.git
    ```
 
-3. Attach your picture and say:
+4. Attach your picture and say:
 
    > Build this as a Locus Room with the build-original-locus-room skill in `.agents/skills`. Check every seat in Studio and show me what you made.
 
