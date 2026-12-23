@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
   <title>Locus Studio for Mac: preview Rooms and Views for Apple Vision Pro — Locus Tutorial</title>
-  <meta name="description" content="Locus Studio for Mac is the companion app for making Locus Rooms, Views, and Scenes. Preview them on your Mac, leave feedback for your agent, and try each revision on Apple Vision Pro.">
-  <meta property="og:title" content="Locus Studio for Mac: preview Rooms and Views for Apple Vision Pro — Locus Tutorial"><meta property="og:description" content="Locus Studio for Mac is the companion app for making Locus Rooms, Views, and Scenes. Preview them on your Mac, leave feedback for your agent, and try each revision on Apple Vision Pro."><meta property="og:type" content="website"><meta property="og:url" content="https://enterlocus.com/locus-studio/"><meta property="og:image" content="https://enterlocus.com/assets/tutorials/locus-studio/workbench.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/assets/tutorials/locus-studio/workbench.jpg">
+  <meta name="description" content="Connect Claude Code, Codex or any local MCP client to Locus Studio for Mac. Run several agents side by side, follow them live, and try each Room, View, or Scene on Apple Vision Pro.">
+  <meta property="og:title" content="Locus Studio for Mac: preview Rooms and Views for Apple Vision Pro — Locus Tutorial"><meta property="og:description" content="Connect Claude Code, Codex or any local MCP client to Locus Studio for Mac. Run several agents side by side, follow them live, and try each Room, View, or Scene on Apple Vision Pro."><meta property="og:type" content="website"><meta property="og:url" content="https://enterlocus.com/locus-studio/"><meta property="og:image" content="https://enterlocus.com/assets/tutorials/locus-studio/workbench.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/assets/tutorials/locus-studio/workbench.jpg">
   <link rel="canonical" href="https://enterlocus.com/locus-studio/"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/docs.css">
   <link rel="stylesheet" href="/assets/search.css"><script type="module" src="/assets/search.js"></script>
@@ -31,7 +31,7 @@
     <header class="page-header">
       <p class="kicker">Creator workbench · macOS</p>
       <h1>Preview with Locus&nbsp;Studio for Mac.</h1>
-      <p>Build a Room, View, or Scene with your agent. Walk through it on Mac, leave notes on the exact frame, and try the revision on Apple Vision Pro.</p>
+      <p>Connect your AI agents over MCP. Each one builds its own Room, View, or Scene while you follow along, leave notes on the exact frame, and try the revision on Apple Vision Pro.</p>
       <div class="studio-download-row">
         <a class="studio-download-btn" href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.3.3-b20/LocusStudio-1.3.3-b20.dmg">Download Locus Studio (.dmg) <span aria-hidden="true">↓</span></a>
         <span class="studio-download-meta">Version 1.3.3 · Apple Silicon · macOS 27+ · Signed &amp; notarized DMG</span>
@@ -44,7 +44,9 @@
     <nav class="tutorial-toc" aria-label="On this page">
       <strong>On this page</strong>
       <a href="#quick-start">Quick Start</a>
-      <a href="#agents">Connect &amp; follow your agent</a>
+      <a href="#agents">Connect over MCP</a>
+      <a href="#several-agents">Run several agents</a>
+      <a href="#follow">Follow an agent</a>
       <a href="#navigation">Navigation &amp; buttons</a>
       <a href="#feedback">Annotate &amp; AI feedback</a>
       <a href="#scenes">Author &amp; export Scenes</a>
@@ -58,7 +60,7 @@
       <p><strong>Upgrading from 1.1?</strong> Quit Studio, open the signed disk image and replace the app in Applications. Connect your agent once. Studio 1.2 gives each agent a separate preview, saves feedback one note at a time and checks new files before offering them to a paired device. For future DMG updates, choose <strong>Check for Updates…</strong> in the app menu.</p>
       <p><a href="../make-a-room/#amber-vale-video">Watch the 8-minute Room tutorial</a> to see a single image become an apartment with two seats.</p>
       <ol class="step-list">
-        <li><strong>Open Studio.</strong> Click the question mark in the toolbar, then <strong>Agent Setup…</strong> Follow the <a href="#agents">connection steps</a> below.</li>
+        <li><strong><a href="#agents">Connect your agent with one command.</a></strong></li>
         <li><strong>Choose a project.</strong> Open a local copy of <a href="https://github.com/EnterLocus/locus-support">locus-support</a> with your agent. Choose the <a href="../make-a-room/">Room</a>, <a href="../build-a-view/">View</a> or <a href="../make-a-scene/">Scene</a> skill. Attach a reference image if you have one.
           <div class="callout agent-prompt">
             <strong class="prompt-label">Prompt for your agent</strong>
@@ -78,14 +80,58 @@
     </section>
 
     <section class="doc-section" id="agents">
-      <h2>Connect and follow your agent</h2>
-      <p>In <strong>Agent Setup…</strong> choose your client. For Codex, Claude Code or Antigravity, install its command-line tool and run the displayed command in Terminal on the Mac running your agent. For Paseo, enable trusted plugins, review permissions and run the displayed command in Terminal. For another MCP client choose <strong>Other</strong> and merge the JSON into its configuration. Restart the client and ask your agent to check its Studio connection.</p>
-      <p>Studio’s local tools let your agent find the Preview Drop Folder, validate its files, try different seats, take screenshots and record a short clip. If the connection fails, check that the app is still in the same location and that <code>/usr/bin/python3</code> is available. You can also copy the folder path from the sidebar for a manual preview.</p>
-      <h3>Watch a check in progress</h3>
-      <p>Your camera stays yours. Once an agent starts rendering on this Mac, open <strong>Viewport → Follow Agent</strong> and choose a preview. Switch between active sessions or choose <strong>My Workspace</strong> to return. Pressing Esc, moving the pointer in the viewport or using WASD also ends following. Your agent keeps working.</p>
+      <h2>Connect your agent over MCP</h2>
+      <p>Locus Studio has a built-in MCP server. It runs on your Mac and needs no account or API key. Install Studio in Applications, then run the command for your agent in Terminal.</p>
+      <h3>Claude Code</h3>
+      <div class="terminal"><pre><code>claude mcp add <span>--scope user</span> <span>locus-studio</span> <span>--</span> /usr/bin/python3 <span>-IB</span> "/Applications/Locus Studio.app/<wbr>Contents/<wbr>Resources/<wbr>Agent/<wbr>studio.py" mcp</code></pre></div>
+      <h3>Codex</h3>
+      <div class="terminal"><pre><code>codex mcp add <span>locus-studio</span> <span>--</span> /usr/bin/python3 <span>-IB</span> "/Applications/Locus Studio.app/<wbr>Contents/<wbr>Resources/<wbr>Agent/<wbr>studio.py" mcp</code></pre></div>
+      <h3>Other MCP clients</h3>
+      <p>Merge this into your client’s MCP configuration:</p>
+      <div class="terminal"><pre><code>{
+  "mcpServers": {
+    "locus-studio": {
+      "command": "/usr/bin/python3",
+      "args": [
+        "-IB",
+        "/Applications/Locus Studio.app/<wbr>Contents/<wbr>Resources/<wbr>Agent/<wbr>studio.py",
+        "mcp"
+      ]
+    }
+  }
+}</code></pre></div>
+      <p>For Antigravity or Paseo, or if Studio is in another folder, click the question mark in the Studio toolbar and choose <strong>Agent Setup…</strong> to copy the right command.</p>
+      <p>Restart your agent and check the connection:</p>
+      <div class="callout agent-prompt"><strong class="prompt-label">Prompt for your agent</strong><q>Call get_workspace in Locus Studio and tell me which folder to use.</q></div>
+      <p>If it cannot connect, install Apple’s Command Line Tools with <code>xcode-select --install</code> and check that Studio is still in the same folder.</p>
+      <h3>What your agent can do</h3>
+      <ul class="setting-list">
+        <li><strong>Check its files</strong> — Find the Preview Drop Folder and validate a Room, View, or Scene before you open it.</li>
+        <li><strong>Look around</strong> — Try every seat, move the camera, and change the lights, weather, and time of day.</li>
+        <li><strong>Show you the result</strong> — Take screenshots, compare before and after, and record short clips.</li>
+        <li><strong>Work through your notes</strong> — Read your feedback, return to the exact view you marked, and report what changed.</li>
+      </ul>
+      <p><a href="https://github.com/EnterLocus/locus-support/blob/main/docs/studio-agent-preview.md">Read the full MCP and CLI guide.</a></p>
+    </section>
+
+    <section class="doc-section" id="several-agents">
+      <h2>Run several agents at once</h2>
+      <p>One agent can build a Room while another works on a View and a third on a Scene. They share one Studio and one folder without getting in each other’s way.</p>
+      <ul class="setting-list">
+        <li><strong>Separate previews</strong> — Each agent gets its own preview, camera, and recordings. When one moves around or reloads, your viewport and the other agents’ previews stay as they are.</li>
+        <li><strong>Separate files</strong> — Give each agent a different Room, View, or Scene with its own ID and filename. Each one replaces only its own file.</li>
+        <li><strong>Separate notes</strong> — Your feedback is saved with the work you marked, so each agent can pick up its own.</li>
+      </ul>
+      <p>Tell each agent what it owns:</p>
+      <div class="callout agent-prompt"><strong class="prompt-label">Prompt for your agent</strong><q>Build only the View. Another agent is building the Room in the same Studio folder. Use your own ID and filename, and leave the other files unchanged.</q></div>
+      <p>An agent can still load another agent’s Room or View to check how the two look together. Let only one agent write to each file.</p>
+    </section>
+
+    <section class="doc-section" id="follow">
+      <h2>Follow an agent live</h2>
+      <p>Once an agent starts rendering on this Mac, open <strong>Viewport → Follow Agent</strong> and choose its preview. You see what it sees as it tries seats, changes the light, or records a clip. Switch to another agent at any time.</p>
+      <p>Following is view-only. Your agent keeps working, and your own camera stays where you left it. To return, press Esc, move the pointer in the viewport, or choose <strong>My Workspace</strong>.</p>
       <p>During a reload, Studio may hold the last frame while the same session reconnects. If the session ends, that frame stays still. An idle preview wakes on the next command. Keep the Mac signed in for rendering.</p>
-      <h3>Share one project folder</h3>
-      <p>Several agents can use the same folder. Give each a different Room, View or Scene with a unique ID and filename, and a separate MCP connection. An agent can inspect another work as a dependency. Agree on one writer per file. See the <a href="https://github.com/EnterLocus/locus-support/blob/main/docs/studio-agent-preview.md">MCP and CLI workflow</a> for revision checks and examples.</p>
     </section>
 
     <section class="doc-section" id="navigation">

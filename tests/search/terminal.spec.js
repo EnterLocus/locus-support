@@ -1,9 +1,19 @@
 const { test, expect } = require('@playwright/test');
 
 const studio = 'brew install --cask enterlocus/tap/locus-studio';
+const server = '/usr/bin/python3 -IB "/Applications/Locus Studio.app/Contents/Resources/Agent/studio.py" mcp';
+const config = JSON.stringify({ mcpServers: { 'locus-studio': {
+  command: '/usr/bin/python3',
+  args: ['-IB', '/Applications/Locus Studio.app/Contents/Resources/Agent/studio.py', 'mcp'],
+} } }, null, 2);
 const pages = [
   ['/', [studio]],
-  ['/locus-studio/', [studio]],
+  ['/locus-studio/', [
+    studio,
+    `claude mcp add --scope user locus-studio -- ${server}`,
+    `codex mcp add locus-studio -- ${server}`,
+    config,
+  ]],
   ['/make-a-room/', [
     'brew install --cask blender enterlocus/tap/locus-studio',
     'git clone https://github.com/EnterLocus/locus-support.git\ncd locus-support',
@@ -32,7 +42,7 @@ test('terminal copy is localized and falls back to selecting the command', async
     navigator.clipboard.writeText = () => Promise.reject(new Error('blocked'));
   });
   await page.goto('/zh-Hans/locus-studio/');
-  const button = page.locator('.terminal-copy');
+  const button = page.locator('.terminal-copy').first();
   await expect(button).toHaveText('复制');
   await button.click();
   await expect(button).toHaveText('复制');
