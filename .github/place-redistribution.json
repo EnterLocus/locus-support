@@ -146,12 +146,12 @@
     "role": "source",
     "sha256": "7989bff31314ff1ab00fee06bda892917ffa40ea275b59564b90d556a45ea37a"
   },
-  "destination.ocean-line/destination.ocean-line-1.0.3.locusplace": {
-    "byteCount": 74057641,
-    "evidence": "2026-12-23 Ocean Line and Shiokaze review of procedural geometry and textures, synthesized carriage sounds, Locus-generated sea, gulls and music, nested USDZ textures and archive",
+  "destination.ocean-line/destination.ocean-line-1.0.4.locusplace": {
+    "byteCount": 74057639,
+    "evidence": "2026-12-23 Ocean Line and Shiokaze review of procedural geometry and textures, synthesized carriage sounds, Locus-generated sea, gulls and music, nested USDZ textures and archive; 1.0.4 changes only the rights statement and version",
     "license": "LicenseRef-EnterLocus-Example",
     "role": "package",
-    "sha256": "2d347c5e3334f366cd73c36ba83287014791193c70a9a57034ded2217c79ac98"
+    "sha256": "b16c27dfdb4abbd11447478012ba8a04639b9c34d792b75f59521c8d93db651b"
   },
   "destination.sakura-coast/destination.sakura-coast-1.0.4.locusplace": {
     "byteCount": 17061430,
@@ -412,12 +412,12 @@
     "role": "source",
     "sha256": "897c9c1f983abc50c38288e5354618fc13061c3b6245699119c640e89f23bc01"
   },
-  "space.ocean-line-car/space.ocean-line-car-1.0.3.locusplace": {
-    "byteCount": 104823611,
-    "evidence": "2026-12-23 Ocean Line and Shiokaze review of procedural geometry and textures, synthesized carriage sounds, Locus-generated sea, gulls and music, nested USDZ textures and archive",
+  "space.ocean-line-car/space.ocean-line-car-1.0.4.locusplace": {
+    "byteCount": 104823615,
+    "evidence": "2026-12-23 Ocean Line and Shiokaze review of procedural geometry and textures, synthesized carriage sounds, Locus-generated sea, gulls and music, nested USDZ textures and archive; 1.0.4 changes only the rights statement and version",
     "license": "LicenseRef-EnterLocus-Example",
     "role": "package",
-    "sha256": "7a398b8a3e9345deab831977ad74f1bfc6a4acac876eed328a585c1692b19f1e"
+    "sha256": "57ebe0f99a87786946118bda66d75e6b3177280f272aff67240873228be9c1ee"
   },
   "space.sakura-express/space.sakura-express-1.0.6.locusplace": {
     "byteCount": 7307189,
