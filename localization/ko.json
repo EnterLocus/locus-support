@@ -1524,6 +1524,8 @@
     "Cool, low night curves:": "낮고 차분한 야간 커브:",
     "Coordinates are right-handed, meters, +Y up, and −Z forward. Quaternions are": "좌표는 오른손 좌표계이며 단위는 미터, 위쪽은 +Y, 앞쪽은 −Z입니다. 쿼터니언의 순서는",
     "Coordinates, supported fields, and limits.": "좌표, 지원 필드 및 제한 사항.",
+    "Copied": "복사됨",
+    "Copy": "복사",
     "Copy the validated": "검증된",
     "Copy the version details from": "버전 세부 정보를 복사하세요",
     "Core Virtual Space controls": "Virtual Space의 핵심 컨트롤",

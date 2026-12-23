@@ -1,0 +1,40 @@
+const { test, expect } = require('@playwright/test');
+
+const studio = 'brew install --cask enterlocus/tap/locus-studio';
+const pages = [
+  ['/', [studio]],
+  ['/locus-studio/', [studio]],
+  ['/make-a-room/', [
+    'brew install --cask blender enterlocus/tap/locus-studio',
+    'git clone https://github.com/EnterLocus/locus-support.git\ncd locus-support',
+  ]],
+];
+
+for (const [path, commands] of pages) {
+  test(`terminal copies the exact command on ${path}`, async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    const buttons = page.locator('.terminal-copy');
+    await expect(buttons).toHaveCount(commands.length);
+    for (const [index, command] of commands.entries()) {
+      await buttons.nth(index).focus();
+      await page.keyboard.press('Enter');
+      await expect(buttons.nth(index)).toHaveText('Copied');
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(command);
+    }
+    await expect(buttons.first()).toHaveText('Copy');
+  });
+}
+
+test('terminal copy is localized and falls back to selecting the command', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error('blocked'));
+  });
+  await page.goto('/zh-Hans/locus-studio/');
+  const button = page.locator('.terminal-copy');
+  await expect(button).toHaveText('复制');
+  await button.click();
+  await expect(button).toHaveText('复制');
+  expect(await page.evaluate(() => getSelection().toString())).toBe(studio);
+});

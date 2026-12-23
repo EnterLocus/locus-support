@@ -1524,6 +1524,8 @@
     "Cool, low night curves:": "沉穩低冷的夜間曲線：",
     "Coordinates are right-handed, meters, +Y up, and −Z forward. Quaternions are": "坐標採用右手系，單位為米，+Y 向上、−Z 向前。四元數順序為",
     "Coordinates, supported fields, and limits.": "座標、支援的欄位和限制。",
+    "Copied": "已複製",
+    "Copy": "複製",
     "Copy the validated": "將通過驗證的",
     "Copy the version details from": "複製來自的版本詳細資訊",
     "Core Virtual Space controls": "Virtual Space 核心控制元件",
