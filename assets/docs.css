@@ -53,8 +53,7 @@
 .step-list li { position: relative; padding: .25rem 0 1.5rem 3rem; counter-increment: steps; }
 .step-list li::before { position: absolute; top: .2rem; left: 0; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); content: counter(steps); font-size: .8rem; font-weight: 700; }
 pre { overflow-x: auto; padding: 1.15rem 1.2rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2); color: var(--ink); font: .82rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
-.install-command { white-space: pre-wrap; overflow-wrap: anywhere; }
-.install-command span, .download-links a { white-space: nowrap; }
+.download-links a { white-space: nowrap; }
 :lang(ja) :is(pre, code) { font-family: SFMono-Regular, Menlo, monospace; }
 table { width: 100%; margin: 1.75rem 0; border-collapse: collapse; font-size: .92rem; }
 th, td { padding: .85rem .65rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.5; }

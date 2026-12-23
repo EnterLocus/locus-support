@@ -39,4 +39,33 @@
   narrow.addEventListener('change', () => setOpen(false));
 })();
 
+// Terminal commands: copy exactly what is shown, without wrapping.
+for (const terminal of document.querySelectorAll('.terminal')) {
+  const code = terminal.querySelector('code');
+  const t = text => window.LocusLocalization?.strings?.[text] || text;
+  const icons = {
+    Copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+    Copied: '<path d="m5 13 4 4L19 7"/>',
+  };
+  const button = document.createElement('button');
+  button.className = 'terminal-copy'; button.type = 'button';
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"></svg><span aria-live="polite"></span>';
+  const show = state => {
+    button.firstChild.innerHTML = icons[state];
+    button.lastChild.textContent = t(state);
+    button.classList.toggle('is-copied', state === 'Copied');
+  };
+  let timer;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      show('Copied'); clearTimeout(timer); timer = setTimeout(show, 2000, 'Copy');
+    } catch {
+      // Without clipboard access, select the command for a manual copy.
+      getSelection().selectAllChildren(code);
+    }
+  });
+  show('Copy'); terminal.append(button);
+}
+
 import('/assets/motion/motion.js');

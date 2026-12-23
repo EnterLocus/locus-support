@@ -1524,6 +1524,8 @@
     "Cool, low night curves:": "Curvas nocturnas bajas y frías:",
     "Coordinates are right-handed, meters, +Y up, and −Z forward. Quaternions are": "Las coordenadas usan un sistema de mano derecha, en metros, con +Y hacia arriba y −Z hacia delante. Los cuaterniones se expresan como",
     "Coordinates, supported fields, and limits.": "Coordenadas, campos compatibles y límites.",
+    "Copied": "Copiado",
+    "Copy": "Copiar",
     "Copy the validated": "Copia el archivo validado",
     "Copy the version details from": "Copie los detalles de la versión de",
     "Core Virtual Space controls": "Controles principales de Virtual Space",

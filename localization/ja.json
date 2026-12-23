@@ -1524,6 +1524,8 @@
     "Cool, low night curves:": "低くクールな夜間カーブ：",
     "Coordinates are right-handed, meters, +Y up, and −Z forward. Quaternions are": "座標系は右手系で、単位はメートル、上方向は +Y、前方は −Z です。クォータニオンは",
     "Coordinates, supported fields, and limits.": "座標、対応フィールド、制限事項。",
+    "Copied": "コピーしました",
+    "Copy": "コピー",
     "Copy the validated": "検証済みの",
     "Copy the version details from": "バージョン詳細をコピーしてください",
     "Core Virtual Space controls": "Virtual Space の基本コントロール",

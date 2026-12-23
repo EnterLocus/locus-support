@@ -241,3 +241,15 @@ footer nav a { font-size:12px; white-space:normal; }
 }
 @media(prefers-reduced-motion:reduce) { .button,.app-store-link { transition:none; transform:none!important; } }
 .site-header .site-actions .search-trigger { position:static; border:0; background:transparent; padding:8px 0; }
+
+/* Terminal commands. site.js adds the Copy button to the bar. */
+.terminal { --bar: 36px; position: relative; margin: 1rem 0; padding-top: var(--bar); overflow: hidden; border: 1px solid rgba(255, 255, 255, .13); border-radius: 10px; background: #1b1c1e; color: #f2f2f2; }
+.terminal::before { position: absolute; inset: 0 0 auto; height: var(--bar); border-bottom: 1px solid rgba(255, 255, 255, .08); background: radial-gradient(circle at 18px 50%, #ff5f57 5px, transparent 5.5px), radial-gradient(circle at 36px 50%, #febc2e 5px, transparent 5.5px), radial-gradient(circle at 54px 50%, #28c840 5px, transparent 5.5px), #292a2d; content: ""; }
+.terminal pre { margin: 0; padding: .9rem 1.1rem; overflow: visible; border: 0; border-radius: 0; background: none; color: inherit; font: 13px/1.6 SFMono-Regular, Menlo, Consolas, monospace; font-variant-ligatures: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal code { font: inherit; }
+.terminal pre span { white-space: nowrap; }
+.terminal-copy { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; gap: .4rem; height: var(--bar); padding: 0 .85rem; border: 0; background: none; color: #c9cac6; font: inherit; font-size: 12px; font-weight: 500; line-height: 1; cursor: pointer; }
+.terminal-copy:hover, .terminal-copy.is-copied { color: #fff; }
+.terminal-copy:focus-visible { outline: 2px solid #d2bba4; outline-offset: -4px; border-radius: 8px; }
+.terminal-copy svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 639px) { .terminal { --bar: 44px; } }
