@@ -237,12 +237,3 @@ td { color: var(--muted); }
 @media (max-width: 389px) {
   #overrides-2-0 pre { padding-inline: .45rem; white-space: pre-wrap; overflow-wrap: normal; font-size: .75rem; word-spacing: -.15em; }
 }
-.prompt-text::before { background: none; }
-.prompt-text pre { font-family: inherit; font-size: .95rem; line-height: 1.65; }
-.prompt-box:not(:has(details[open])) pre { max-height: 20rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
-.doc-section .prompt-box details { margin: 0; padding: 0; border: 0; }
-.prompt-box summary { display: inline-block; padding: .6rem 0; color: var(--accent); cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: .25em; }
-.prompt-box summary::-webkit-details-marker { display: none; }
-.prompt-box details[open] span:first-child, .prompt-box details:not([open]) span:last-child { display: none; }
-.making-of .example-device-grid .guide-figure img { aspect-ratio: 8 / 5; object-fit: cover; }
-.making-of table { display: table; table-layout: fixed; }
