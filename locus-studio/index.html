@@ -33,16 +33,16 @@
       <h1>Preview with Locus&nbsp;Studio for Mac.</h1>
       <p>Connect your AI agents over MCP. Each one builds its own Room, View, or Scene while you follow along, leave notes on the exact frame, and try the revision on Apple Vision Pro.</p>
       <div class="studio-download-row">
-        <a class="studio-download-btn" href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.3.3-b20/LocusStudio-1.3.3-b20.dmg">Download Locus Studio (.dmg) <span aria-hidden="true">↓</span></a>
-        <span class="studio-download-meta">Version 1.3.3 · Apple Silicon · macOS 27+ · Signed &amp; notarized DMG</span>
+        <a class="studio-download-btn" href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.3.4-b21/LocusStudio-1.3.4-b21.dmg">Download Locus Studio (.dmg) <span aria-hidden="true">↓</span></a>
+        <span class="studio-download-meta">Version 1.3.4 · Apple Silicon · macOS 27+ · Signed &amp; notarized DMG</span>
       </div>
-      <p class="studio-download-meta">Or with Homebrew:</p>
-      <div class="terminal"><pre><code><span>brew install --cask</span> <span>enterlocus/tap/locus-studio</span></code></pre></div>
+      <p class="studio-download-meta"><a href="#setup">New here? Follow the full setup.</a></p>
       <p class="studio-download-meta">New exports require Locus 2.0 or later on Apple Vision Pro.</p>
     </header>
 
     <nav class="tutorial-toc" aria-label="On this page">
       <strong>On this page</strong>
+      <a href="#setup">Set up your Mac</a>
       <a href="#agents">Connect over MCP</a>
       <a href="#quick-start">Quick Start</a>
       <a href="#several-agents">Run several agents</a>
@@ -55,8 +55,30 @@
       <a href="#inspector">Built-in Places &amp; Inspector</a>
     </nav>
 
+    <section class="doc-section" id="setup">
+      <h2>Set up your Mac</h2>
+      <p>You need a Mac with Apple Silicon and macOS 27 or later, and an AI coding agent such as Codex or Claude Code. You only do these steps once.</p>
+      <p>No agent yet? <a href="https://developers.openai.com/codex/">Get Codex</a> · <a href="https://code.claude.com/docs/en/quickstart">Get Claude Code</a></p>
+      <ol class="step-list">
+        <li><strong>Install Blender and Locus Studio.</strong> Your agent models in Blender and checks the result in Studio.
+          <div class="terminal"><pre><code><span>brew install --cask</span> blender <span>enterlocus/tap/locus-studio</span></code></pre></div>
+          <p>No Homebrew? Download Studio with the button above and <a href="https://www.blender.org/download/">download Blender</a>. Drag both to Applications. If you already have one of them, leave it out of the command.</p>
+        </li>
+        <li><strong>Install Apple’s Command Line Tools.</strong> Skip this if you have Xcode.
+          <div class="terminal"><pre><code>xcode-select --install</code></pre></div>
+        </li>
+        <li><strong>Get the Locus skills.</strong> They teach your agent how to build Rooms, Views, and Scenes. The same folder has the tools that check its files.
+          <div class="terminal"><pre><code>git clone <span>https://github.com/EnterLocus/<wbr>locus-support.git</span></code></pre></div>
+        </li>
+        <li><strong>Connect Studio to your agent.</strong> Open Studio and choose <strong>Agent Setup…</strong> Pick your agent, copy the command and run it in Terminal. <a href="#agents">See the commands for each agent</a></li>
+        <li><strong>Open the locus-support folder in your agent.</strong> It is in your home folder, unless you ran the command somewhere else. Start a new chat and let it check the setup:
+          <div class="callout agent-prompt"><strong class="prompt-label">Prompt for your agent</strong><q>Check that Blender, Apple’s Command Line Tools, the Locus Studio MCP server and the skills in .agents/skills are ready. Tell me what is missing and how to fix it.</q></div>
+        </li>
+      </ol>
+    </section>
+
     <section class="doc-section" id="agents">
-      <h2>First, connect your agent over MCP</h2>
+      <h2>Connect your agent over MCP</h2>
       <p>Locus Studio has a built-in MCP server. It runs on your Mac and needs no account or API key.</p>
       <p>When you first open Studio, choose <strong>Agent Setup…</strong> in the welcome window. You can reopen it any time with the question mark in the toolbar. Choose your agent, copy the command and run it in Terminal.</p>
       <figure class="guide-figure agent-setup-shot"><img src="../assets/tutorials/locus-studio/agent-setup.png" width="780" height="500" decoding="async" alt="The Connect an Agent window in Locus Studio, with Codex selected and its MCP command ready to copy"></figure>
