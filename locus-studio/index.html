@@ -59,12 +59,12 @@
       <h2>First, connect your agent over MCP</h2>
       <p>Locus Studio has a built-in MCP server. It runs on your Mac and needs no account or API key.</p>
       <p>When you first open Studio, choose <strong>Agent Setup…</strong> in the welcome window. You can reopen it any time with the question mark in the toolbar. Choose your agent, copy the command and run it in Terminal.</p>
-      <figure class="guide-figure agent-setup-shot"><img src="../assets/tutorials/locus-studio/agent-setup.png" width="780" height="500" decoding="async" alt="The Connect an Agent window in Locus Studio, with Claude Code selected and its MCP command ready to copy"></figure>
+      <figure class="guide-figure agent-setup-shot"><img src="../assets/tutorials/locus-studio/agent-setup.png" width="780" height="500" decoding="async" alt="The Connect an Agent window in Locus Studio, with Codex selected and its MCP command ready to copy"></figure>
       <p>If Studio is in your Applications folder, you can also copy the command here.</p>
-      <h3>Claude Code</h3>
-      <div class="terminal"><pre><code>claude mcp add <span>--scope user</span> <span>locus-studio</span> <span>--</span> /usr/bin/python3 <span>-IB</span> "/Applications/Locus Studio.app/<wbr>Contents/<wbr>Resources/<wbr>Agent/<wbr>studio.py" mcp</code></pre></div>
       <h3>Codex</h3>
       <div class="terminal"><pre><code>codex mcp add <span>locus-studio</span> <span>--</span> /usr/bin/python3 <span>-IB</span> "/Applications/Locus Studio.app/<wbr>Contents/<wbr>Resources/<wbr>Agent/<wbr>studio.py" mcp</code></pre></div>
+      <h3>Claude Code</h3>
+      <div class="terminal"><pre><code>claude mcp add <span>--scope user</span> <span>locus-studio</span> <span>--</span> /usr/bin/python3 <span>-IB</span> "/Applications/Locus Studio.app/<wbr>Contents/<wbr>Resources/<wbr>Agent/<wbr>studio.py" mcp</code></pre></div>
       <h3>Other MCP clients</h3>
       <p>Merge this into your client’s MCP configuration:</p>
       <div class="terminal"><pre><code>{
