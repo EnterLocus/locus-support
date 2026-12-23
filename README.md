@@ -131,7 +131,7 @@ For a moving coastline outside a stationary train, see the
 [straight-line travel example](reference/locusplace-format.md#straight-line-travel-with-a-stationary-room)
 and the [View ambient animations schema](schemas/view-ambient-animations-v1.schema.json).
 
-## Preview with Locus Studio
+## Preview with Locus Studio for Mac
 
 In [Studio for Mac](https://enterlocus.com/locus-studio/) 1.2 or later, open **? → Agent Setup**.
 Your agent can check files and render its own preview while you work. Use **Viewport → Follow Agent**
