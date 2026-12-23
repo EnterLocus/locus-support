@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "appVersion": "2.0.2",
-  "catalogGeneration": "7436a510-4cea-4296-8806-6dcc68ab39c7",
+  "catalogGeneration": "e374ce50-f86d-45ef-bfe5-e7a1b964f5fa",
   "places": [
     {
       "id": "destination.ocean-line",
@@ -421,7 +421,7 @@
         "height": 512,
         "sha256": "359dd4da49cbe74c38432f4bd86bd8124a5af844192d9e5a38f6d0ffb3ea8d6f"
       },
-      "access": "supporter",
+      "access": "free",
       "animated": true,
       "hasSound": true,
       "builtIn": false,
@@ -431,7 +431,7 @@
         "creator": "EnterLocus",
         "modification": "Adapted for use in Locus."
       },
-      "contentVersion": "1.2.10",
+      "contentVersion": "1.2.11",
       "addedAt": "2026-12-18T06:22:02Z",
       "updatedAt": "2026-12-18T06:22:02Z",
       "searchTerms": [
