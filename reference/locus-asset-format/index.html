@@ -1174,7 +1174,8 @@ exposed recently-wetted sand band is drawn; presence (even <code>true</code>) re
 }
 </code></pre>
 <ul>
-<li><strong><code>daySky</code></strong>, <strong><code>panoramaGrade</code></strong>, and <strong><code>light</code></strong> (Locus 1.4.9 or later,
+<li>
+<p><strong><code>daySky</code></strong>, <strong><code>panoramaGrade</code></strong>, and <strong><code>light</code></strong> (Locus 1.4.9 or later,
 <code>locus.view.sun-path.day-night.v1</code>): <code>daySky</code> renders a clear-sky atmosphere
 (<code>haze</code> <code>0...1</code> default <code>0.3</code>, <code>exposure</code> <code>0.25...4</code> default <code>1</code>) screened
 with the procedural night sky through <code>sky.mask</code>. <code>panoramaGrade</code> tints and
@@ -1185,23 +1186,39 @@ Room sun and IBL; <code>light.midground: true</code> also lights <code>midground
 Locus 1.6.0 / protocol <code>1.5.2</code> or later, <code>UsdPreviewSurface</code> foliage cards and
 standees exported with <code>inputs:opacityThreshold &gt; 0</code> and <code>doubleSided = 1</code>
 automatically receive two-sided hardware alpha-cutout solar/ambient lighting).
-<strong><code>light.midground</code> draws no emission</strong>: a glowing material in
-<code>midground.path</code> stays dark, and so does an <code>interactiveStates</code> lamp until
-the visitor changes it. Use <code>pointLights</code> for lit windows, or leave
-<code>light.midground</code> out of a View whose lamps must glow.
-<code>daySky</code> and <code>panoramaGrade</code> require root <code>sky</code> with <code>sky.mask</code>. These
+<strong><code>light.midground</code> draws no emission</strong>: a <code>UsdPreviewSurface</code> with
+<code>emissiveColor</code> in <code>midground.path</code> stays dark, and so does an
+<code>interactiveStates</code> lamp until the visitor changes it. For windows and lamps
+that glow at every hour, give those faces their own mesh and a material whose
+<code>outputs:mtlx:surface</code> is a RealityKit unlit shader; it keeps its color while
+the sun lights everything else. It stays lit by day too. For small distant
+lights use <code>pointLights</code>.</p>
+<pre><code class="language-usda">def Material &quot;WindowGlow&quot; {
+    token outputs:mtlx:surface.connect = &lt;/Root/Materials/WindowGlow/Unlit.outputs:out&gt;
+    def Shader &quot;Unlit&quot; {
+        uniform token info:id = &quot;ND_realitykit_unlit_surfaceshader&quot;
+        color3f inputs:color = (1.9, 1.05, 0.38)
+        token outputs:out
+    }
+}
+</code></pre>
+<p><code>daySky</code> and <code>panoramaGrade</code> require root <code>sky</code> with <code>sky.mask</code>. These
 fields exclude <code>clouds</code>, <code>media</code> (unless paired via <code>media.dayNight</code>),
 <code>midground.water</code>, <code>midground.flowingWater</code>, and <code>sky.aurora</code>. Pairing with
 root <code>water</code> (including <code>water.contactCalibration</code>, without <code>sky.aurora</code>)
-requires Locus <code>1.5.1</code> or later (<code>locus.view.water.day-night.v1</code>).</li>
-<li><strong>Keeping painted clouds with procedural sky and variable sun transmittance</strong>:
+requires Locus <code>1.5.1</code> or later (<code>locus.view.water.day-night.v1</code>).</p>
+</li>
+<li>
+<p><strong>Keeping painted clouds with procedural sky and variable sun transmittance</strong>:
 set <code>sky.mask</code> to <code>255</code> only in open clear-sky blue gaps (<code>0</code> inside clouds
 with a gentle clearness feather so clouds preserve painted detail and water
 reflections by day while occluding stars at night), and set
 <code>environment.sunPath.disc.skyMask</code> to continuous cloud-thickness transmittance
 (high grays in thin wisps, low grays in thick cloud cores, <code>0</code> on solid
-terrain/horizon ridges with a <code>2–3 px</code> ridge feather).</li>
-<li><strong><code>panoramaBlend</code></strong> (Locus 1.4.10 or later,
+terrain/horizon ridges with a <code>2–3 px</code> ridge feather).</p>
+</li>
+<li>
+<p><strong><code>panoramaBlend</code></strong> (Locus 1.4.10 or later,
 <code>locus.view.sun-path.panorama-blend.v1</code>): blends a distinct full-frame 2:1
 night panorama (<code>path</code>, exact same dimensions as <code>panorama.path</code>) over the
 root daylight panorama between <code>dayElevationDegrees</code> and
@@ -1209,15 +1226,18 @@ root daylight panorama between <code>dayElevationDegrees</code> and
 scaled by <code>nightGrade</code> (three <code>0...4</code> values, default <code>[1, 1, 1]</code>). Requires
 <code>daySky</code>, root <code>sky</code>, and <code>gpuTextures</code> v2 <code>astc-6x6-srgb</code> sidecars for both
 <code>panorama.path</code> and <code>panoramaBlend.path</code> (legacy <code>gpuTexture</code> is rejected).
-Pairing with <code>shore</code> requires <code>1.4.11</code>.</li>
-<li><strong><code>media.dayNight</code></strong> (Locus 1.4.11 or later,
+Pairing with <code>shore</code> requires <code>1.4.11</code>.</p>
+</li>
+<li>
+<p><strong><code>media.dayNight</code></strong> (Locus 1.4.11 or later,
 <code>locus.view.media.day-night.v1</code>): the sole <code>media</code> shape allowed with a
 day/night sun path. Valid only alongside <code>sunPath.panoramaBlend</code>, <code>daySky</code>,
 <code>sky.mask</code>, and both <code>gpuTextures</code> v2 sidecars. Requires <code>version: 1</code>,
 <code>nightPanoramaSHA256</code> (SHA-256 of <code>panoramaBlend.path</code>), and <code>sources</code>
 covering every video source in <code>media.sources</code> exactly once with 8-bit RGB
 PNGs (no alpha, &lt;= <code>4096×2048</code>) for linear <code>lighting</code> and sRGB <code>emission</code>,
-within an aggregate decode budget of <code>4096×2048×30.1</code>.</li>
+within an aggregate decode budget of <code>4096×2048×30.1</code>.</p>
+</li>
 </ul>
 <p>Two-eye depth, shimmer, performance and comfort for these effects still need
 review on Apple Vision Pro for each new View; Simulator captures do not

@@ -63,6 +63,9 @@ land in `midground.path` rather than the panorama:
   under `sunPath.light.midground: true`, Locus 1.6.0+ (`1.5.2+`) automatically
   upgrades those materials to two-sided hardware alpha-cutout shading with full
   24-hour solar and ambient lighting.
+- **Lit windows and lamps**: under `sunPath.light.midground: true` ordinary
+  emission stays dark. Use an unlit material, shown under "`light.midground` draws
+  no emission" in `reference/locus-asset-format.md`.
 
 ## Large-scale 4-layer parallax, terrain, geology, and GPU/VRAM craft
 
