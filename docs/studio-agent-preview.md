@@ -50,55 +50,90 @@ Use one MCP session across loads, captures and recording. With the CLI run `/usr
 
 ## Review the work as it changes
 
-One agent can run the entire loop. Start with the brief, a reference when useful
-and a short list of things the creator should see from the intended position.
-For an edit, focus on the change, past failures and nearby states.
+One agent can run the entire loop. Apply the full **Draft-1 Craft Pass** below
+for new Rooms, Views, Scenes, or look-development passes; keep bounded bug
+fixes, metadata edits, and single-item feedback follow-ups fast and focused on
+the requested change.
 
-1. **Check the first usable layout.** Look from the starting seat, a reverse or
-   offset angle and a close view of a join. Check proportions, sightlines, floor
-   contact, panorama seams and the horizon. Keep experiments in a private
-   workspace. A CLI batch can use `--root` with a Studio-readable directory
-   outside watched folders.
-2. **Check materials and light before an expensive bake.** Pair the intended
-   Room and View. Toggle the relevant lights or time of day. After loading,
-   repeat a suspicious frame once assets settle. Inspect each PNG at a useful
-   scale. Use `inspect_point` to locate a suspect surface when helpful.
-3. **Save a baseline.** Record the validated revision, seat, camera position,
+> Credit: The Draft-1 craft-iteration workflow below is adapted from
+> Alex Albert (`@alexalbert__`,
+> [x.com/alexalbert__/status/2135109365401309225](https://x.com/alexalbert__/status/2135109365401309225)),
+> tailored to Locus Studio's preview tools, editable sources, and budget limits.
+
+Aim for quality that would impress a working domain specialist (architectural
+visualization artist, environment artist, or lighting artist), not merely a
+first export that clears schema checks.
+
+1. **Study references first and get a rough end-to-end draft loading early.**
+   Break down real-world proportions, joinery, material grain scale,
+   micro-roughness, foliage/water layering, and light sources from the brief and
+   real references. Get a rough loadable version into Studio early, then spend
+   most of your iteration time looking at actual renders and improving them.
+   Keep intermediate experiments in a private workspace. A CLI batch can use
+   `--root` with a Studio-readable directory outside watched folders.
+2. **Use quick previews while iterating, zoom in, and playtest like a user.**
+   Check eye height, clearance, floor contact, panorama seams, and horizon from
+   the starting seat, a reverse or offset angle, and close crops of materials
+   and joins before an expensive final bake. Pair the intended Room and View,
+   switch seats, toggle individual light circuits and interactive states, scrub
+   time of day, and inspect back-to-back motion frames for flicker, pops, or
+   stiff movement. After loading, repeat a suspicious frame once assets settle.
+   Use `inspect_point` to locate a suspect surface when helpful.
+3. **Fix whatever looks worst first — and throw out what refuses to look real.**
+   Small details betray the whole scene (one fake plant, a boxy chair, a
+   moiré rug, flat terrain, or muddy lighting). If a component, material,
+   lighting rig, or motion sequence still looks off after 2–3 tweaks, stop
+   nudging parameters and **rebuild that part cleanly from scratch** (while
+   strictly honoring any paid API or credit budget).
+4. **Save a baseline.** Record the validated revision, seat, camera position,
    yaw, pitch, vertical field of view, aspect, environment and any held time.
    Select the seat before setting the camera. To restore a returned camera
    with `set_camera`, copy only `worldPosition`, `yawDegrees`, `pitchDegrees`
    and `fovDegrees`. Omit the output field `mode`. Call `capture_comparison` with
    `{"phase":"before"}` in the session you will keep for the next export.
-4. **Critique the images.** Rank reproducible defects by impact. Then look for
-   what still feels artificial, such as repeated textures, uniformly sharp
-   edges or inconsistent shadows. Separate preferences from defects. Connect
-   each proposed change to an image, location and visible improvement.
-5. **Fix and compare.** Keep the last good source and package. Edit the source,
-   rebuild, validate and reload the new revision. Reapply the controls you want
-   to hold fixed. `capture_comparison` with `{"phase":"after"}` restores the
-   seat, camera and, in 1.3, a held baseline time. It keeps the new lighting.
-   Inspect both images and an adjacent angle. Repeat the same motion inputs.
-   Keep changes that improve the brief without introducing regressions.
+5. **Treat "done" as Draft 1 -> fresh picky-expert critique -> full second pass.**
+   When validation passes and a new build feels finished, treat that revision as
+   **Draft 1**, not the final deliverable. Run an independent critique (below)
+   hunting not only reproducible defects, but anything that still reads as
+   synthetic, flat, generic, or stiff. Then take a **full second improvement
+   pass** addressing the highest-impact findings (rebuilding weak parts where
+   needed), revalidate, reload, and compare with `capture_comparison`
+   (`{"phase":"after"}` restores the seat, camera, and in 1.3 a held baseline
+   time while keeping the new lighting). Inspect adjacent angles and repeat the
+   same motion inputs; keep changes only when they improve the brief without
+   regressions.
+6. **Leave time for a sharp final render and inspect it honestly.**
+   Always open and inspect the final high-quality bake/export itself (including
+   close crops) to catch regressions introduced at final export or encoding.
+   Report the revision, comparisons, key Draft-1 -> Final rebuilds, **what is
+   still visually weakest** in the delivered result, and any checks you could
+   not perform. Keep Studio review separate from headset checks for stereo
+   scale, tracking, device performance, comfort and audio.
 
-Stop when the brief is met, another pass brings no useful gain or the agreed
-budget is reached. Report the revision, comparisons, fixes, remaining issues
-and any checks you could not perform. Keep Studio review separate from headset
-checks for stereo scale, tracking, device performance, comfort and audio.
+### Picky-expert second opinion
 
-### Optional second opinion
+For new visual builds, start a **fresh subagent** (same model or another
+image-capable reviewer when available and permitted) to critique Draft 1 like a
+picky working professional. No second model, provider account or external upload
+is required. If subagents are unavailable, do a disciplined solo pass with fresh
+close-up crops against the brief and real references before deciding what to
+rebuild.
 
-The author can start a **fresh subagent** with the same model or use another
-image-capable reviewer when available and permitted. No second model, provider
-account or external upload is required. For a solo review, revisit the frames
-against the brief before deciding what to change.
+Give the reviewer the brief, intended changes, permitted references, full
+frames, 1:1 close crops, and back-to-back motion frames **without the author's
+verdict**. Ask it to:
+- rank reproducible defects by impact first;
+- then call out everything that still looks synthetic, flat, repeated, stiff, or
+  generic from the user's position (missing contact, moiré, uniform roughness,
+  weak silhouette, flat lighting, awkward reverse angles), naming whether each
+  issue needs a tweak or a full rebuild;
+- tie every finding to a frame, location, and concrete verification step.
 
-Give a reviewer the brief, intended changes, permitted references and matching
-frames without the author's verdict. Ask for the highest-impact visible issue,
-its location and a way to verify a fix. A reviewer with Studio access can use
-a separate MCP connection or CLI batch, load the same validated drops and
-capture an extra angle. Keep it read-only apart from its own camera, environment
-and captures. The author reproduces findings and verifies fixes. Keep model
-comments separate from creator feedback. Respect sharing and cost limits.
+A reviewer with Studio access can use a separate MCP connection or CLI batch,
+load the same validated drops, and capture an extra angle. Keep it read-only
+apart from its own camera, environment and captures. The author reproduces
+findings, fixes the editable source, and verifies fixes. Keep model comments
+separate from creator feedback. Respect sharing and cost limits.
 
 ## Repeatable motion in Studio 1.3
 

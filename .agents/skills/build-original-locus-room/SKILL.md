@@ -21,9 +21,19 @@ drops and Share settings alone. See [Studio checks and runnable examples](https:
   `capture_sequence` or `replay_camera_path`. Compare changed and repeated
   phases. Resume live time and inspect a real recording for cadence. If a tool
   is missing, repeat poses manually and report what remains unverified.
-- One agent can complete the review. Optionally ask a fresh read-only subagent
-  or another visual reviewer to assess the brief and frames independently.
-  Reproduce findings, fix the editable source, revalidate and reload. Use
+- For new Rooms or look-dev passes, follow the Draft-1 craft workflow in
+  `docs/studio-agent-preview.md`: study real architectural and material
+  references first, get a rough loadable Room into Studio early, zoom into 1:1
+  close crops of furniture, foliage, joins and materials, and playtest every
+  seat, reverse angle and light circuit like a visitor. If a prop, material or
+  lighting setup still looks fake after 2–3 tweaks, throw that part out and
+  rebuild it cleanly (within any paid API budget). Treat the first validated
+  build as **Draft 1**, ask a fresh picky-expert subagent to critique full
+  frames and close crops without your verdict, take a full second improvement
+  pass before the sharp final bake, and inspect the final export itself while
+  reporting what is still visually weakest. (Skip the Draft-1 rebuild pass for
+  small bug fixes or single-item feedback edits.)
+- Reproduce findings, fix the editable source, revalidate and reload. Use
   `capture_comparison` before and after with matching settings. Recheck nearby
   states. For live delivery confirm `submit_update` is ready for the same revision.
 
