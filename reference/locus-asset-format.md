@@ -1146,10 +1146,25 @@ rejected:
   Locus 1.6.0 / protocol `1.5.2` or later, `UsdPreviewSurface` foliage cards and
   standees exported with `inputs:opacityThreshold > 0` and `doubleSided = 1`
   automatically receive two-sided hardware alpha-cutout solar/ambient lighting).
-  **`light.midground` draws no emission**: a glowing material in
-  `midground.path` stays dark, and so does an `interactiveStates` lamp until
-  the visitor changes it. Use `pointLights` for lit windows, or leave
-  `light.midground` out of a View whose lamps must glow.
+  **`light.midground` draws no emission**: a `UsdPreviewSurface` with
+  `emissiveColor` in `midground.path` stays dark, and so does an
+  `interactiveStates` lamp until the visitor changes it. For windows and lamps
+  that glow at every hour, give those faces their own mesh and a material whose
+  `outputs:mtlx:surface` is a RealityKit unlit shader; it keeps its color while
+  the sun lights everything else. It stays lit by day too. For small distant
+  lights use `pointLights`.
+
+  ```usda
+  def Material "WindowGlow" {
+      token outputs:mtlx:surface.connect = </Root/Materials/WindowGlow/Unlit.outputs:out>
+      def Shader "Unlit" {
+          uniform token info:id = "ND_realitykit_unlit_surfaceshader"
+          color3f inputs:color = (1.9, 1.05, 0.38)
+          token outputs:out
+      }
+  }
+  ```
+
   `daySky` and `panoramaGrade` require root `sky` with `sky.mask`. These
   fields exclude `clouds`, `media` (unless paired via `media.dayNight`),
   `midground.water`, `midground.flowingWater`, and `sky.aurora`. Pairing with
