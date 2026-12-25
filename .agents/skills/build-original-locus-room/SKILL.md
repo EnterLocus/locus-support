@@ -37,6 +37,15 @@ drops and Share settings alone. See [Studio checks and runnable examples](https:
 - Reproduce findings, fix the editable source, revalidate and reload. Use
   `capture_comparison` before and after with matching settings. Recheck nearby
   states. For live delivery confirm `submit_update` is ready for the same revision.
+- **Post-build 3D asset optimization pass (automatic before final delivery):**
+  Right after visual sign-off (post Draft-1 polish) and before final `.locusplace`
+  delivery, read and run `.agents/skills/optimize-asset-pass/SKILL.md` in `toolkit`
+  (Pass A cutout foliage trim/ordering, Pass B region/module mesh merging respecting
+  all light layers, Hide Desk, roof/wall, glass and animation boundaries, and Pass D
+  low-frequency texture hygiene; skip if Step 1 triage already passes within budget).
+  Revalidate with `tools/check_room.py` and `tools/validate_locusplace.py`, and
+  verify zero visual regression with `capture_comparison` (day, night lights ON/OFF,
+  and Hide Desk) before calling `submit_update`.
 
 On “continue” or “继续”, check `get_feedback` for the assigned `targetID` with
 `status=open` **before editing**. Read every note and attachment, replay the
@@ -103,7 +112,7 @@ the canonical online contracts.
 | --- | --- | --- |
 | 1. Choose a concept image | The creator supplies or selects one clear visual target. | [Concept and brief](references/concept-and-brief.md) and [design language](references/design-language.md) |
 | 2. Derive a metric layout | The agent turns that image into a buildable floor plan and seat layout before modeling. | [Concept and brief](references/concept-and-brief.md) and [larger Rooms](references/larger-rooms.md) |
-| 3. Build, review, and package | The agent models from both inputs, repairs the editable source, and produces a checked Room-only Package v2 archive plus portable editable source. | [Headless Blender](references/blender-headless.md), [materials and export](references/materials-and-export.md), [lighting and glass](references/lighting-and-glass.md), [Room TVs](references/room-tvs.md), [interactive states](references/room-interactive-states.md), [special features](references/room-special-features.md), [Room interface](references/room-interface.md), and [Package v2 delivery](references/package-v2.md) |
+| 3. Build, review, optimize, and package | The agent models from both inputs, repairs the editable source, runs the post-build 3D asset optimization pass (`.agents/skills/optimize-asset-pass/SKILL.md` in `toolkit`), and produces a checked Room-only Package v2 archive plus portable editable source. | [Headless Blender](references/blender-headless.md), [materials and export](references/materials-and-export.md), [lighting and glass](references/lighting-and-glass.md), [Room TVs](references/room-tvs.md), [interactive states](references/room-interactive-states.md), [special features](references/room-special-features.md), [Room interface](references/room-interface.md), and [Package v2 delivery](references/package-v2.md) |
 | 4. Check on Apple Vision Pro and iterate | The creator checks the exact archive on the physical device and sends screenshots and concrete findings back to the agent for revisions. | [Device preview and report](references/device-preview-and-report.md) |
 
 ## 1. Choose a concept image

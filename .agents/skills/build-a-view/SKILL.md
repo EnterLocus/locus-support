@@ -37,6 +37,16 @@ drops and Share settings alone. See [Studio checks and runnable examples](https:
 - Reproduce findings, fix the editable source, revalidate and reload. Use
   `capture_comparison` before and after with matching settings. Recheck nearby
   states. For live delivery confirm `submit_update` is ready for the same revision.
+- **Post-build 3D asset optimization pass (automatic for any View with 3D midground):**
+  Right after visual sign-off (post Draft-1 polish) and before final `.locusplace`
+  delivery, if the View includes a 3D `midground.usdz`, read and run
+  `.agents/skills/optimize-asset-pass/SKILL.md` in `toolkit` (Pass A mip-safe cutout
+  trim/ordering, Pass B outer-zone AABB-disjoint regional merging mounted as direct
+  children of the midground root while keeping `[-40..+40]² m` near props individual
+  for Room `viewGroundKeepOut`, and Pass C/D where applicable; skip pure 2D skybox
+  Views). Revalidate with `tools/validate_locusplace.py` and verify zero visual
+  regression with `capture_comparison` — including a paired Room (`isRoomVisible: true`)
+  check confirming `viewGroundKeepOut` behaves identically — before calling `submit_update`.
 
 On “continue” or “继续”, check `get_feedback` for the assigned `targetID` with
 `status=open` **before editing**. Read every note and attachment, replay the
@@ -81,6 +91,7 @@ asks for:
 | **4. Sky, clouds & 24-hour daylight** — procedural night `sky` (`stars`, `milkyWay`, `moon`, `aurora`, and 2.0 `sky.body` `blackHole`/`planet`), standalone `skyMask` (`1.7.1+`, universal 3D weather clouds/rain/snow), painted `clouds`, 3D volumetric `cloudSea` (`1.6.3+`, 2.0 `coverage`, `altitudeMeters` `[-250, 250]`), `weatherCloudsDefaultVisible`, and `environment.sunPath` (`daySky`, `panoramaGrade`, `light`, `panoramaBlend`, cloud-preserving dual masks) | [Sky, clouds, and daylight](references/sky-clouds-and-daylight.md). For a full day and night also read `guides/make-a-day-night-view.md` ([web](https://enterlocus.com/make-a-day-night-view/)) |
 | **5. Video, atmosphere & spatial sound** — looping `.mp4` panorama regions (`media` + `media.dayNight`), `fireflies`, `pointLights`, and View `sound` v1/v2 | [Video, atmosphere, and sound](references/video-atmosphere-and-sound.md) |
 | **6. Space & orbital profiles** — `blackHole`, `celestial` v1/v2 (`rings`, `advection`), and `nearOrbit` v1/v2 (`tiles`, `surface`, fallback proof) | [Space and black hole Views](references/space-and-black-hole.md). For a black hole also read `guides/make-a-black-hole-view.md` ([web](https://enterlocus.com/make-a-black-hole-view/)) |
+| **Post-build 3D optimization** — automatic zero-visual-loss pass on any 3D `midground.usdz` (cutout card trim/order, keep-out-safe outer-zone merge, far LOD `>= 100 m`, texture hygiene) | `.agents/skills/optimize-asset-pass/SKILL.md` in `toolkit` |
 | **Packaging & delivery** — Package v2 `.locusplace`, `thumbnail.jpg` vs `lighting-ibl.jpg`, `environment.condition`, ASTC KTX1 `gpuTextures`, `localizations`, validation & Apple Vision Pro check | [Package v2 delivery](references/package-v2-delivery.md) |
 
 The toolkit also carries complete offline format specs
