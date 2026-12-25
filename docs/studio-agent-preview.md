@@ -102,7 +102,15 @@ first export that clears schema checks.
    time while keeping the new lighting). Inspect adjacent angles and repeat the
    same motion inputs; keep changes only when they improve the brief without
    regressions.
-6. **Leave time for a sharp final render and inspect it honestly.**
+6. **Run the post-build 3D asset optimization pass before final delivery.**
+   Once visual polish is signed off on any 3D Room or 3D midground View, read
+   and run `.agents/skills/optimize-asset-pass/SKILL.md` in `toolkit` to triage
+   draw calls, alpha-cutout overdraw, regional/module batching, and texture
+   footprint without altering picture quality or runtime bindings (skip pure 2D
+   skybox Views or assets already within budget). Revalidate, reload, and confirm
+   parity with `capture_comparison` (including paired Room+View `viewGroundKeepOut`
+   checks for 3D Views).
+7. **Leave time for a sharp final render and inspect it honestly.**
    Always open and inspect the final high-quality bake/export itself (including
    close crops) to catch regressions introduced at final export or encoding.
    Report the revision, comparisons, key Draft-1 -> Final rebuilds, **what is
