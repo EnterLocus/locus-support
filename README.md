@@ -14,23 +14,13 @@ Make your own places for [Locus](https://enterlocus.com/) on Apple Vision Pro.
 
    No Homebrew? Download [Locus Studio (.dmg)](https://enterlocus.com/locus-studio/) and [Blender](https://www.blender.org/download/). Already have one of them? Leave it out of the command.
 
-   The package checks also need Apple's command line tools. Skip this if you have Xcode:
+2. Open Studio and choose **Agent Setup…** Pick your agent, copy the setup prompt and paste it into a chat. Your agent [connects itself over MCP](https://enterlocus.com/locus-studio/#agents) and tells you if anything is missing. The skills come with Studio.
 
-   ```bash
-   xcode-select --install
-   ```
+   If macOS offers to install Apple's Command Line Tools, choose Install.
 
-2. [Connect your agent to Studio over MCP](https://enterlocus.com/locus-studio/#agents). Open Studio, choose **Agent Setup…** and run the command in Terminal.
+3. Start a new chat in an empty folder. Attach your picture and say:
 
-3. Get this repo and open the folder in your agent:
-
-   ```bash
-   git clone https://github.com/EnterLocus/locus-support.git
-   ```
-
-4. Attach your picture and say:
-
-   > Build this as a Locus Room with the build-original-locus-room skill in `.agents/skills`. Check every seat in Studio and show me what you made.
+   > Make this a Locus Room. Check every seat in Studio and show me what you made.
 
 Your agent does the rest. [Pair Apple Vision Pro](https://enterlocus.com/locus-studio/#pair-vision-pro) to step inside.
 
