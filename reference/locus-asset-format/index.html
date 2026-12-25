@@ -165,8 +165,7 @@ per full sway cycle) is finite within <code>0.5...30</code>. The optional
 <li><code>water.levelMeters</code> is required and must be finite from <code>-20</code> through <code>0</code>.
 <code>water.mask</code> is a package-relative grayscale 2:1 PNG in the panorama’s
 equirectangular coordinates. <code>water.normalMap</code> is a package-relative RGB or
-RGBA PNG. The optional numeric surface controls are range-checked before
-import.</li>
+RGBA PNG. The surface controls below are optional and range-checked.</li>
 <li><code>water.waves</code> may name a PNG normal atlas plus <code>frames</code> (<code>2...512</code>),
 <code>columns</code> (<code>1...64</code>), <code>loopSeconds</code> (<code>1...120</code>), and <code>tileMeters</code>
 (<code>0.5...50</code>). The atlas dimensions must fit the declared square frames.</li>
@@ -180,7 +179,7 @@ so caustics and the direct-sun share of the bed’s lighting fade out where
 it is low; omitting it means fully sunlit everywhere. It shares
 <code>bedHeight</code>’s extent and orientation by authoring convention, but Locus
 checks only that it is an 8-bit grayscale PNG, not that its pixel
-dimensions match <code>bedHeight</code>.</li>
+dimensions match <code>bedHeight</code>. See the shore table below.</li>
 <li><code>water.surf</code> adds real-time shallow-water surf breaking on top of <code>shore</code>,
 and is valid only when <code>water.shore</code> is also present. <code>preset</code> is one of
 <code>calm-lake</code>, <code>lake-swell</code>, or <code>ocean-surf</code>. Optional <code>strength</code> (amplitude
@@ -196,6 +195,180 @@ Optional <code>cellMeters</code> defaults to <code>0.25</code> and must be finit
 <code>alongShoreMeters</code>, each divided by <code>cellMeters</code> and rounded up) must be at
 least 4 and at most 256 cells on each axis.</li>
 </ul>
+<p>Optional <code>midground.water</code> surface controls:</p>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tileMeters</code></td>
+<td><code>0.25...100</code></td>
+<td><code>5</code></td>
+<td>Size of one normal-map tile on the water. Larger looks calmer and farther away.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>three values <code>0...1</code></td>
+<td><code>[0.02, 0.05, 0.06]</code></td>
+<td>Linear RGB of the water seen straight down, before reflection.</td>
+</tr>
+<tr>
+<td><code>normalStrength</code></td>
+<td><code>0...4</code></td>
+<td><code>0.35</code></td>
+<td>How strongly ripples bend the reflection.</td>
+</tr>
+<tr>
+<td><code>waveSpeed</code></td>
+<td><code>0...10</code></td>
+<td><code>1</code></td>
+<td>Speed of the moving normal map.</td>
+</tr>
+<tr>
+<td><code>waveDirectionDegrees</code></td>
+<td><code>-360...360</code></td>
+<td><code>0</code></td>
+<td>Direction the waves come from. <code>0</code> is straight ahead, so they travel toward the visitor.</td>
+</tr>
+<tr>
+<td><code>reflectionBlur</code></td>
+<td><code>0...8</code></td>
+<td><code>1.5</code></td>
+<td>Higher is a softer reflection.</td>
+</tr>
+<tr>
+<td><code>sunGlint</code></td>
+<td><code>0...20</code></td>
+<td><code>1</code></td>
+<td>Strength of the sun’s glitter. <code>0</code> turns it off.</td>
+</tr>
+<tr>
+<td><code>fadeStartMeters</code></td>
+<td><code>1...5000</code></td>
+<td><code>45</code></td>
+<td>Distance where fine ripples start to soften.</td>
+</tr>
+<tr>
+<td><code>fadeEndMeters</code></td>
+<td><code>1...5000</code></td>
+<td><code>75</code></td>
+<td>Distance where they have fully softened. Greater than <code>fadeStartMeters</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The two fade distances change only fine detail. They do not end the water: it
+always reaches the edge of the white area in <code>mask</code>.</p>
+<p><code>midground.water.shore</code> lets shallow water show its bed. It needs a top-down
+picture of the shore in the same frame as <code>midground.path</code>; the top of the
+image is <code>-Z</code> and its left is <code>-X</code>.</p>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Range and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bedAlbedo</code></td>
+<td>yes</td>
+<td>JPEG or PNG colour of the bed from above.</td>
+</tr>
+<tr>
+<td><code>bedHeight</code></td>
+<td>yes</td>
+<td>8-bit grayscale PNG. <code>0</code> means no ground there; <code>1...255</code> maps evenly onto <code>heightRangeMeters</code>.</td>
+</tr>
+<tr>
+<td><code>detail</code></td>
+<td>yes</td>
+<td>Tileable PNG. Red is the caustics pattern, green is foam noise.</td>
+</tr>
+<tr>
+<td><code>extentMeters</code></td>
+<td>yes</td>
+<td><code>[minX, minZ, maxX, maxZ]</code> covered by the images, each within <code>±200</code>.</td>
+</tr>
+<tr>
+<td><code>heightRangeMeters</code></td>
+<td>yes</td>
+<td><code>[low, high]</code> for <code>bedHeight</code>, each within <code>±50</code>.</td>
+</tr>
+<tr>
+<td><code>clarity</code></td>
+<td>no</td>
+<td><code>0...20</code>, default <code>1.3</code>. Higher lets the visitor see deeper.</td>
+</tr>
+<tr>
+<td><code>swashAmplitudeMeters</code></td>
+<td>no</td>
+<td><code>0...0.5</code>, default <code>0.04</code>. How far the waterline runs up the beach.</td>
+</tr>
+<tr>
+<td><code>swashPeriodSeconds</code></td>
+<td>no</td>
+<td><code>0.5...60</code>, default <code>5.5</code>. Time for one run-up and return.</td>
+</tr>
+<tr>
+<td><code>foam</code></td>
+<td>no</td>
+<td><code>0...4</code>, default <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>caustics</code></td>
+<td>no</td>
+<td><code>0...4</code>, default <code>0.9</code>. Contrast of the moving light on the bed, not its brightness.</td>
+</tr>
+<tr>
+<td><code>beachSlope</code></td>
+<td>no</td>
+<td><code>0.02...1</code>, default <code>0.15</code>. Tangent of the beach angle; sets swash timing and foam width.</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td>no</td>
+<td>8-bit RGB PNG. Red is height above the still waterline, <code>-0.3...0.3</code> m; green and blue are cosine and sine of the wave phase. With it the waterline itself moves instead of the whole plane.</td>
+</tr>
+<tr>
+<td><code>sunVisibility</code></td>
+<td>no</td>
+<td>8-bit grayscale PNG. <code>255</code> is sunlit; lower is shaded by terrain, rocks or trees.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A complete <code>midground.water</code> with a shore and breaking waves:</p>
+<pre><code class="language-json">&quot;midground&quot;: {
+  &quot;path&quot;: &quot;midground.usdz&quot;,
+  &quot;terrainEntities&quot;: [&quot;Terrain&quot;],
+  &quot;water&quot;: {
+    &quot;levelMeters&quot;: -1.2,
+    &quot;mask&quot;: &quot;water-mask.png&quot;,
+    &quot;normalMap&quot;: &quot;water-normal.png&quot;,
+    &quot;tileMeters&quot;: 6, &quot;normalStrength&quot;: 0.35, &quot;waveSpeed&quot;: 1,
+    &quot;waveDirectionDegrees&quot;: 0, &quot;reflectionBlur&quot;: 1.5, &quot;sunGlint&quot;: 1,
+    &quot;fadeStartMeters&quot;: 45, &quot;fadeEndMeters&quot;: 90,
+    &quot;waves&quot;: {&quot;atlas&quot;: &quot;wave-atlas.png&quot;, &quot;frames&quot;: 64, &quot;columns&quot;: 8, &quot;loopSeconds&quot;: 8, &quot;tileMeters&quot;: 4},
+    &quot;shore&quot;: {
+      &quot;bedAlbedo&quot;: &quot;bed-color.jpg&quot;, &quot;bedHeight&quot;: &quot;bed-height.png&quot;, &quot;detail&quot;: &quot;shore-detail.png&quot;,
+      &quot;extentMeters&quot;: [-40, -60, 40, 20], &quot;heightRangeMeters&quot;: [-4, 1.5],
+      &quot;clarity&quot;: 1.3, &quot;swashAmplitudeMeters&quot;: 0.04, &quot;swashPeriodSeconds&quot;: 5.5, &quot;foam&quot;: 1
+    },
+    &quot;surf&quot;: {
+      &quot;preset&quot;: &quot;lake-swell&quot;, &quot;originMeters&quot;: [0, -6], &quot;shoreNormalDegrees&quot;: 180,
+      &quot;crossShoreMeters&quot;: 24, &quot;alongShoreMeters&quot;: 40, &quot;strength&quot;: 1
+    }
+  }
+}
+</code></pre>
 <p>The currently reserved or retired Destination fields <code>depthLayers</code>, <code>splat</code>,
 and legacy <code>audio</code> remain unsupported in complete public imports because this
 binary has no active runtime consumer for them. Use <code>sound</code>, not <code>audio</code>, for
@@ -429,8 +602,23 @@ names one strict JSON table with 1–64 groups and 1–4000 total rows:</p>
 <p>Each row is <code>[u, v, angularSizeDegrees, intensity]</code>: <code>u</code> is <code>[0,1)</code>, <code>v</code> is
 <code>0...1</code>, angular size is <code>0.001...0.5</code> degrees, and intensity is <code>0...4</code>.
 Use either a <code>blink</code> group (period <code>1...20</code> seconds, phase, minimum, and
-softness) or a <code>twinkle</code> group (amplitude <code>0...0.3</code>, speed <code>0.05...2</code>). The
-sidecar uses the same equirectangular seam convention as the panorama.</p>
+softness) or a <code>twinkle</code> group (amplitude <code>0...0.3</code>, speed <code>0.05...2</code>). At
+0.1 degrees a light looks like a faint star; use about 0.3 degrees and
+intensity 3 for a window you can see across a valley. The
+sidecar uses the same equirectangular seam convention as the panorama:
+<code>u = 0.5 + yaw / 360</code> and <code>v = 0.5 - elevation / 180</code>, in degrees.</p>
+<pre><code class="language-json">{
+  &quot;format&quot;: &quot;locus-point-lights&quot;, &quot;version&quot;: 1,
+  &quot;groups&quot;: [
+    {&quot;id&quot;: &quot;village&quot;, &quot;color&quot;: [1, 0.72, 0.38],
+     &quot;behavior&quot;: {&quot;type&quot;: &quot;twinkle&quot;, &quot;amplitude&quot;: 0.12, &quot;speed&quot;: 0.6},
+     &quot;lights&quot;: [[0.36, 0.492, 0.28, 3], [0.364, 0.4915, 0.28, 3]]},
+    {&quot;id&quot;: &quot;mast&quot;, &quot;color&quot;: [1, 0.12, 0.08],
+     &quot;behavior&quot;: {&quot;type&quot;: &quot;blink&quot;, &quot;periodSeconds&quot;: 3, &quot;phaseSeconds&quot;: 0, &quot;minimum&quot;: 0.05, &quot;softness&quot;: 1.5},
+     &quot;lights&quot;: [[0.55, 0.467, 0.35, 4]]}
+  ]
+}
+</code></pre>
 <h4 id="procedural-sky-celestial-bodies-and-near-orbit" tabindex="-1">Procedural sky, celestial bodies, and near orbit</h4>
 <p>The existing <code>sky</code> profile remains the procedural-sky contract: a 2:1
 grayscale <code>sky.mask</code> selects pixels the renderer replaces, while <code>stars</code>,
@@ -511,7 +699,70 @@ required keys and machine-readable ranges.</p>
 more than half the distance, and distance plus radius must be at most 1100 m.
 The cloud shell is optional: height is <code>0...0.03</code> of body
 radius, with zero keeping flat compositing, drift is <code>0.5...2</code>, shadow strength and evolution are <code>0...1</code>, and
-the evolution period is <code>60...3600</code> seconds. The presence of any cloud-shell
+the evolution period is <code>60...3600</code> seconds.</p>
+<p>These optional fields work in both versions:</p>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rotationPeriodSeconds</code> (required)</td>
+<td><code>120...86400</code></td>
+<td>none</td>
+<td>Time for one turn. <code>1200</code> is a 20-minute turn; smaller is faster.</td>
+</tr>
+<tr>
+<td><code>initialRotationDegrees</code></td>
+<td><code>-360...360</code></td>
+<td><code>0</code></td>
+<td>Which side faces the visitor at the start. Keep the static panorama at the same phase.</td>
+</tr>
+<tr>
+<td><code>axialTiltDegrees</code></td>
+<td><code>-180...180</code></td>
+<td><code>0</code></td>
+<td>Leans the spin axis sideways. Earth is about <code>23</code>.</td>
+</tr>
+<tr>
+<td><code>sunAzimuthDegrees</code>, <code>sunElevationDegrees</code></td>
+<td><code>-360...360</code>, <code>-90...90</code></td>
+<td><code>-120</code>, <code>20</code></td>
+<td>Where the light on the body comes from. Room lights do not change it.</td>
+</tr>
+<tr>
+<td><code>nightTexture</code></td>
+<td>JPEG or PNG, 2:1</td>
+<td>none</td>
+<td>City lights. Shown only on the side away from the sun.</td>
+</tr>
+<tr>
+<td><code>nightGain</code></td>
+<td><code>0...2</code></td>
+<td><code>1</code></td>
+<td>Brightness of <code>nightTexture</code>.</td>
+</tr>
+<tr>
+<td><code>atmosphereStrength</code></td>
+<td><code>0...1</code></td>
+<td><code>0</code></td>
+<td>Thin glow around the edge, brighter on the day side. <code>0</code> means no air. It is a drawn haze, not simulated scattering.</td>
+</tr>
+<tr>
+<td><code>atmosphereColor</code></td>
+<td>three values <code>0...1</code></td>
+<td><code>[0.1, 0.3, 0.8]</code></td>
+<td>Linear RGB of that glow.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The presence of any cloud-shell
 key or <code>sunDisc</code> requires the 1.3.0 floor. <code>sunDisc.skyMask</code> is a grayscale
 2:1 PNG no wider than 8192 pixels. Regenerate the complete static panorama
 after changing body, cloud-shell, or disc parameters.</p>
@@ -541,7 +792,11 @@ cloud drift <code>0.5...2</code>, and every full-sphere colour texture is 2:1 an
 wider than 8192 pixels. Optional tiles have 1–360 columns, 1–180 rows, no
 more than 1024 total tiles, and a 16–4096-pixel square size. Version 1 keeps
 its fixed 1024-square regional texture and its 4096-wide full-sphere texture
-limit. A horizontal <code>locus-star-catalog</code> v1 is required in either profile,
+limit. It also requires <code>regionTexture</code>, <code>regionMask</code> and <code>regionBounds</code>:
+<code>[west, south, east, north]</code> in degrees, the patch of ground the regional
+texture covers. West must be less than east and south less than north, and
+neither side may span more than 10 degrees. Version 2 replaces all three with
+tiles and rejects them. A horizontal <code>locus-star-catalog</code> v1 is required in either profile,
 with 1–20000 stars and a 1 MiB limit.</p>
 <h4 id="gpu-texture-sidecars" tabindex="-1">GPU texture sidecars</h4>
 <p><code>gpuTextures</code> is the 1.3.0 View fast path (<code>locus.view.gpu-texture.v2</code>). It
@@ -728,7 +983,20 @@ coverage mask covers the original water mask and the removed area. An optional
 <code>sourceProjection</code> records a latitude correction already baked into the source
 (<code>latitude-mobius-v1</code> with one horizon elevation, or
 <code>latitude-mobius-profile-v1</code> with 3–64 horizon samples); it is not a runtime
-transform.</p>
+transform. Use the first when the horizon in the source is level, the second
+when it wanders:</p>
+<pre><code class="language-json">&quot;sourceProjection&quot;: {&quot;model&quot;: &quot;latitude-mobius-v1&quot;, &quot;sourceHorizonElevationDegrees&quot;: -2.5}
+</code></pre>
+<pre><code class="language-json">&quot;sourceProjection&quot;: {
+  &quot;model&quot;: &quot;latitude-mobius-profile-v1&quot;,
+  &quot;sourceHorizonSamples&quot;: [[0, -2.5], [0.35, -1.8], [0.7, -3.1]]
+}
+</code></pre>
+<p>Each sample is <code>[imageU, elevationDegrees]</code>. The first <code>imageU</code> is <code>0</code>, later
+ones increase and stay below <code>1</code>, and elevations are between <code>-89</code> and <code>89</code>
+degrees. Values between samples are interpolated, also from the last back to
+the first. Both models need <code>referenceSkyCenterMeters</code> with <code>x</code> and <code>z</code> at <code>0</code>.
+Leave the field out when the source was not corrected.</p>
 <p><code>landMesh</code> is a <code>.locusmesh</code> file: UTF-8 JSON of at most 32 MiB with exactly
 <code>formatVersion</code> (1), <code>positionsMeters</code>, <code>sourceUV</code>, <code>textureUV</code>, <code>indices</code> and
 <code>contacts</code>. It has 3–250,000 vertices within ±1000 m at or above the water
@@ -917,6 +1185,10 @@ Room sun and IBL; <code>light.midground: true</code> also lights <code>midground
 Locus 1.6.0 / protocol <code>1.5.2</code> or later, <code>UsdPreviewSurface</code> foliage cards and
 standees exported with <code>inputs:opacityThreshold &gt; 0</code> and <code>doubleSided = 1</code>
 automatically receive two-sided hardware alpha-cutout solar/ambient lighting).
+<strong><code>light.midground</code> draws no emission</strong>: a glowing material in
+<code>midground.path</code> stays dark, and so does an <code>interactiveStates</code> lamp until
+the visitor changes it. Use <code>pointLights</code> for lit windows, or leave
+<code>light.midground</code> out of a View whose lamps must glow.
 <code>daySky</code> and <code>panoramaGrade</code> require root <code>sky</code> with <code>sky.mask</code>. These
 fields exclude <code>clouds</code>, <code>media</code> (unless paired via <code>media.dayNight</code>),
 <code>midground.water</code>, <code>midground.flowingWater</code>, and <code>sky.aurora</code>. Pairing with
@@ -976,6 +1248,8 @@ establish them.</p>
 <ul>
 <li><strong>Required fields</strong>: <code>version</code> (<code>1</code>), <code>altitudeMeters</code> (<code>[-250, 250]</code> as of Locus 2.0.0 / protocol <code>1.7.1</code>; previously <code>[-250, 10]</code>), <code>reliefMeters</code> (<code>[2, 80]</code>), <code>windMetersPerSecond</code> (<code>[0, 40]</code>), <code>windTowardDegrees</code> (<code>[-180, 180]</code>).</li>
 <li><strong>Optional tuning</strong>: <code>shellHeightMeters</code> (<code>[0, 30]</code>, default <code>6.5</code>), <code>shellCount</code> (<code>0...6</code>, default <code>4</code>), <code>macroTileMeters</code> (<code>[80, 1200]</code>, default <code>340</code>), <code>detailTileMeters</code> (<code>[20, 400]</code>, default <code>92</code>), <code>opacity</code> (<code>[0.2, 1.0]</code>, default <code>0.96</code>), <code>coverage</code> (<code>[0.0, 1.0]</code>, default <code>0.85</code>), <code>silverLining</code> (<code>[0, 3.0]</code>, default <code>1.35</code>), <code>selfShadow</code> (<code>[0, 3.0]</code>, default <code>1.25</code>), <code>exposure</code> (<code>[0.3, 3.0]</code>, default <code>1.08</code>), <code>cloudTint</code> (<code>[r, g, b]</code> in <code>[0, 2]</code>). (<code>baseDeck</code> is deprecated in Locus 2.0.1 and ignored by the viewer; <code>coverage</code> controls cloud density.)</li>
+<li><strong>Optional <code>cumulus</code></strong> (Locus 2.0.2; set <code>minimumAppVersion</code> to <code>2.0.2</code>): a field of growing storm towers. <code>{ &quot;growthProgress&quot;: 0.35, &quot;growthSpeed&quot;: 1 }</code>, both required. <code>growthProgress</code> (<code>[0, 1]</code>) is how far the towers have grown when the View opens. <code>growthSpeed</code> (<code>[0, 10]</code>) is how fast they go on: <code>1</code> runs a full cycle in 35 minutes, <code>0</code> keeps them still. Wind does not change it. Towers need a layer below the visitor or well above: <code>altitudeMeters</code> at most <code>1.5</code> or at least <code>7.5</code>.</li>
+<li>How far the clouds reach toward the horizon and how sharp their detail is are not manifest fields. A Scene sets them with <code>horizonReach</code> and <code>detail</code> in its <a href="#scene-decor-lights-decorlights-ldec-v1-and-scene-weather--sky-show-overrides"><code>cloudSea</code> group</a>.</li>
 <li><strong>Optional <code>contact</code> heightfield</strong>: <code>{ &quot;path&quot;, &quot;sizeMeters&quot;: [w, d], &quot;centerMeters&quot;: [x, z], &quot;heightRangeMeters&quot;: [minY, maxY] }</code> (<code>sizeMeters</code> in <code>[8, 4000]</code>, <code>centerMeters</code> in <code>[-4000, 4000]</code>, <code>heightRangeMeters</code> in <code>[-200, 200]</code> with <code>maxY &gt; minY</code>, grayscale image <code>&lt;= 2048 px</code>).</li>
 <li><strong>Optional <code>light</code></strong>: <code>follow</code> (<code>&quot;sun&quot;</code>, <code>&quot;moon&quot;</code>, or <code>&quot;none&quot;</code>), fallback <code>azimuthDegrees</code> (<code>[-180, 180]</code>), <code>elevationDegrees</code> (<code>[-90, 90]</code>), <code>night</code> (<code>[0, 1]</code>), and linear RGB colors <code>color</code>, <code>skyZenith</code>, <code>skyHorizon</code>, <code>valleyTint</code> (each in <code>[0, 2]</code>).</li>
 <li><strong>Coexistence</strong>: cannot coexist with root <code>water</code>, <code>shore</code>, <code>midground.water</code>, painted <code>clouds</code>, <code>celestial</code>, <code>nearOrbit</code>, or <code>blackHole</code>. Coexists with <code>midground.path</code>, <code>sky</code> (<code>stars</code>, <code>moon</code>), <code>environment.sunPath</code>, <code>fireflies</code>, <code>pointLights</code>, sound, and any paired Room.</li>
@@ -1062,8 +1336,23 @@ establish them.</p>
 <p>Drives real-time 24-hour moving shadows across opaque/blended 3D midground geometry via 10 unrolled heightmap/canopy raymarch taps without enabling per-triangle shadow casting on dense midground meshes. Requires <code>midground.path</code>, <code>environment.sunPath.light.midground == true</code>, and <code>minimumAppVersion &gt;= &quot;1.7.1&quot;</code>.</p>
 <ul>
 <li><strong>Required</strong>: <code>path</code> (relative grayscale, RGB, or RGBA <code>.png</code>, centred on midground local <code>(0, 0)</code> with <code>u = localX / spanMeters + 0.5</code> and <code>v = localZ / spanMeters + 0.5</code>; <code>R</code> = normalized solid occluder height, <code>G</code> = canopy height, <code>B</code> = canopy density <code>[0, 1]</code>), <code>spanMeters</code> (<code>(0, 4000]</code>), <code>maxHeightMeters</code> (<code>(0, 1000]</code>).</li>
-<li><strong>Optional</strong>: <code>baseHeightMeters</code> (<code>[-1000, 1000]</code>, default <code>0</code>), <code>strength</code> (<code>[0, 1]</code>, default <code>0.75</code>), <code>softnessMeters</code> (<code>[0.1, 50]</code>, default <code>2.5</code>).</li>
+<li><strong>Optional</strong>: <code>baseHeightMeters</code> (<code>[-1000, 1000]</code>, default <code>0</code>), <code>strength</code> (<code>[0, 1]</code>, default <code>0.75</code>), <code>softnessMeters</code> (<code>[0.1, 50]</code>, default <code>2.5</code>), <code>projectCasters</code> (boolean, default <code>false</code>; Locus 2.0.2).</li>
+<li><strong><code>projectCasters</code></strong>: draws the real outline of the <code>midground.shadowCasterEntities</code> meshes on the ground instead of reading the height map, so leaves and railings cast their own shape. Contact shadows stay sharp and high canopies turn soft. It needs <code>shadowCasterEntities</code> and <code>minimumAppVersion</code> <code>2.0.2</code>. Keep the PNG: it is still required, and Locus uses it when the casters exceed 200,000 triangles. Place canopy casters at their real height, let them reach beyond <code>spanMeters</code> for low sun, and split wide ones into compact entities.</li>
 </ul>
+<pre><code class="language-json">&quot;midground&quot;: {
+  &quot;path&quot;: &quot;midground.usdz&quot;,
+  &quot;terrainEntities&quot;: [&quot;Terrain&quot;],
+  &quot;sunShadowMap&quot;: {
+    &quot;path&quot;: &quot;shadow-height.png&quot;, &quot;spanMeters&quot;: 120, &quot;maxHeightMeters&quot;: 14,
+    &quot;strength&quot;: 0.75, &quot;softnessMeters&quot;: 2.5, &quot;projectCasters&quot;: true
+  },
+  &quot;shadowCasterEntities&quot;: [&quot;Tree_Caster&quot;, &quot;Fence_Caster&quot;],
+  &quot;atmosphericMist&quot;: {
+    &quot;startDistanceMeters&quot;: 60, &quot;endDistanceMeters&quot;: 900, &quot;maxOpacity&quot;: 0.55,
+    &quot;horizonHeightMeters&quot;: 0, &quot;heightFalloffMeters&quot;: 80, &quot;sunScattering&quot;: 0.35
+  }
+}
+</code></pre>
 <h4 id="view-midground-room-shadow-casters-midgroundshadowcasterentities-locusviewmidgroundshadow-castersv1" tabindex="-1">View midground Room shadow casters (<code>midground.shadowCasterEntities</code>, <code>locus.view.midground.shadow-casters.v1</code>)</h4>
 <p>Non-empty array of <code>1...32</code> unique, non-overlapping entity-name prefixes matching non-terrain prims in <code>midground.path</code> (disjoint from <code>midground.terrainEntities</code>). Requires <code>midground.path</code> and <code>minimumAppVersion &gt;= &quot;1.7.1&quot;</code>. At load, matching subtrees are detached from the View portal midground and mirrored into a main-scene shadow-caster rig so low-poly proxy trunks, canopies, or cliffs cast real-time moving directional sun shadows onto the paired Room’s decks, roofs, and furnishings.</p>
 <h4 id="view-skyradiusmeters-terrestrial-default" tabindex="-1">View <code>skyRadiusMeters</code> terrestrial default</h4>

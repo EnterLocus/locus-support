@@ -199,6 +199,10 @@ Try the [Sakura Coast + Sakura Express technical preview](https://enterlocus.com
 The [agent tutorial](../examples/sakura-coast/README.md) verifies both packages and
 builds a slower View with the [ambient animation schema](../schemas/view-ambient-animations-v1.schema.json).
 
+`data/sample-index.json` maps manifest fields to the samples that use them. After
+the Gallery's Scenes or `data/place-examples.json` change, run
+`python3 tools/sample_index.py --write`. `tests.test_sample_index` fails until then.
+
 Free Rooms and selected free Views are offered as teaching examples: the final
 Place package and, where one exists, a sanitized Blender source bundle.
 `data/place-examples.json` lists them and is published unchanged at

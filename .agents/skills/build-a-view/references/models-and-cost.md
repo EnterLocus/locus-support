@@ -19,7 +19,7 @@ affect density, not coverage. Use the [native sampling calculation](resolution.m
 2880² gives about 7326×3663 ERP, 4096² about 10420×5210, subject to actual
 rounded FOV and returned sizes. These are sample-density estimates, not proof
 of resolved detail. GPT's 8,294,400-pixel calculator budget is not 4096².
-The same-base [trial](../../../../examples/skybox-comparison/README.md) confirmed
+The same-base [trial](https://github.com/EnterLocus/locus-support/blob/main/examples/skybox-comparison/README.md) confirmed
 these returned native sizes. Its sharpness, repair effort and remaining defects
 must be judged separately; size does not establish quality equivalence.
 
@@ -41,7 +41,7 @@ Standard G/R and actual asynchronous Batch for all six F, including the probe.
 
 These are calculations from saved response usage and dated list prices,
 **not reconciled provider invoices**. The Google residual/input discrepancies
-are explained below and retained in [every request's counters](../../../../examples/skybox-comparison/usage.json).
+are explained below and retained in [every request's counters](https://github.com/EnterLocus/locus-support/blob/main/examples/skybox-comparison/usage.json).
 The $5 authorization was a combined agent stop boundary, not an expected
 charge or provider-enforced billing cap. Rejected paid repairs are included.
 Local authoring and reassembly add no image-API fees; agent/subscription time
@@ -64,7 +64,7 @@ change to the baseline or default.
 | Usage-priced total if residual candidate tokens are text | $1.0942455 |
 | Conservative accounting, residual reserved at image rate | $1.1840655 |
 
-The nine sanitized response counters are in [usage.json](../../../../examples/skybox-comparison/usage.json).
+The nine sanitized response counters are in [usage.json](https://github.com/EnterLocus/locus-support/blob/main/examples/skybox-comparison/usage.json).
 These are usage calculations, not reconciled invoices. The original 18 outputs
 and $5 combined authorization remain a separate historical cohort; 27 outputs
 across both cohorts does not mean the original authorization covered the trial.

@@ -218,7 +218,9 @@ Each group holds optional `numbers`, `flags`, `colors`, and `choices` maps:
     (`-60..60`).
 - **`fireworks`** (Locus 2.0.0+ Sky Shows › Fireworks; Locus 2.0.1+ also
   supports bundled top-level inline `fireworks` scripts with `program: "scene"`
-  and optional `.m4a` soundtrack `<= 16 MiB` when `minimumAppVersion >= 2.0.1`):
+  and optional `.m4a` soundtrack `<= 16 MiB` when `minimumAppVersion >= 2.0.1`;
+  every cue field is explained under
+  [Custom fireworks](../../../../reference/locusplace-format.md#custom-fireworks-fireworks-locus-201)):
   - `flags`: `enabled` (default `false`), `musicEnabled` (default `true`).
   - `choices`: `program` (`"golden-cascade"` default, `"quiet-evening"`, or
     `"scene"` with a bundled top-level `fireworks` script),

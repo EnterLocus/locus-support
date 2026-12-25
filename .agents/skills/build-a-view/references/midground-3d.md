@@ -432,7 +432,7 @@ real-time 24-hour shadows across both midground scenery and paired Rooms
 
 ## Downloadable Blender source examples
 
-Check `data/place-examples.json` for downloadable `midground` Views with
+Check <https://enterlocus.com/data/place-examples.json> for downloadable `midground` Views with
 editable Blender 5.2 source bundles (`LicenseRef-EnterLocus-Example`):
 `destination.cloud-garden-isles`, `destination.ancient-forest`,
 `destination.jungle-terraces`, `destination.moonlit-silvergrass-ridge`, and

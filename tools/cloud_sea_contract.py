@@ -20,6 +20,7 @@ ALLOWED_KEYS = {
     "detailTileMeters",
     "opacity",
     "coverage",
+    "cumulus",
     "baseDeck",
     "silverLining",
     "selfShadow",
@@ -71,6 +72,12 @@ def validate_definition(value, require, field="cloudSea"):
         _check_range(value["opacity"], 0.2, 1.0, require, f"{field}.opacity")
     if "coverage" in value:
         _check_range(value["coverage"], 0.0, 1.0, require, f"{field}.coverage")
+    if "cumulus" in value:
+        towers = value["cumulus"]
+        require(isinstance(towers, dict) and set(towers) == {"growthProgress", "growthSpeed"},
+                f"{field}.cumulus requires growthProgress and growthSpeed")
+        _check_range(towers["growthProgress"], 0, 1, require, f"{field}.cumulus.growthProgress")
+        _check_range(towers["growthSpeed"], 0, 10, require, f"{field}.cumulus.growthSpeed")
     if "baseDeck" in value:
         require(isinstance(value["baseDeck"], bool), f"{field}.baseDeck must be a boolean")
     if "silverLining" in value:

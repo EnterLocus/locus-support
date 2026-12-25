@@ -1589,7 +1589,254 @@ for light colors, sound role arrays, animation intervals and capability groups.<
 <tr>
 <td><code>fireworks</code></td>
 <td style="text-align:right">no</td>
-<td>Inline Night Sky Fireworks script carried by the Scene (Locus 2.0.1+): <code>version</code> (<code>1</code>), <code>programID</code>, <code>revision</code>, <code>durationSeconds</code> (<code>1..1800</code>), <code>repeatMode</code> (<code>once</code>/<code>intermission</code>/<code>continuous</code>), <code>cues</code> (1–256 entries, <code>&lt;= 1600</code> expanded shells), optional <code>title</code>, <code>localizedTitles</code>, <code>seed</code>, <code>defaultIntermissionSeconds</code>, <code>stage</code>, <code>palette</code>, and optional <code>soundtrack: { &quot;path&quot;, &quot;offsetSeconds&quot; }</code> (<code>.m4a</code>, <code>&lt;= 16 MiB</code>). Requires <code>minimumAppVersion &gt;= 2.0.1</code>.</td>
+<td>Inline Night Sky Fireworks script carried by the Scene (Locus 2.0.1+): <code>version</code> (<code>1</code>), <code>programID</code>, <code>revision</code>, <code>durationSeconds</code> (<code>1..1800</code>), <code>repeatMode</code> (<code>once</code>/<code>intermission</code>/<code>continuous</code>), <code>cues</code> (1–256 entries, <code>&lt;= 1600</code> expanded shells), optional <code>title</code>, <code>localizedTitles</code>, <code>seed</code>, <code>defaultIntermissionSeconds</code>, <code>stage</code>, <code>palette</code>, and optional <code>soundtrack: { &quot;path&quot;, &quot;offsetSeconds&quot; }</code> (<code>.m4a</code>, <code>&lt;= 16 MiB</code>). Requires <code>minimumAppVersion &gt;= 2.0.1</code>. See <a href="#custom-fireworks-fireworks-locus-201">Custom fireworks</a>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 id="custom-fireworks-fireworks-locus-201" tabindex="-1">Custom fireworks (<code>fireworks</code>, Locus 2.0.1+)</h4>
+<p>A Scene can carry its own fireworks show as plain JSON in <code>scene.json</code>. No
+compiler is needed. Turn it on in the same Scene by choosing the program
+<code>&quot;scene&quot;</code>:</p>
+<pre><code class="language-json">&quot;fireworks&quot;: {
+  &quot;version&quot;: 1,
+  &quot;programID&quot;: &quot;winter-lake.v1&quot;,
+  &quot;revision&quot;: 1,
+  &quot;title&quot;: &quot;Winter Lake&quot;,
+  &quot;seed&quot;: 20261224,
+  &quot;durationSeconds&quot;: 40,
+  &quot;repeatMode&quot;: &quot;once&quot;,
+  &quot;palette&quot;: &quot;classic&quot;,
+  &quot;stage&quot;: {&quot;azimuthDegrees&quot;: 0, &quot;elevationOffsetDegrees&quot;: 0},
+  &quot;cues&quot;: [
+    {&quot;id&quot;: &quot;opening-wall&quot;, &quot;atSeconds&quot;: 2.5, &quot;kind&quot;: &quot;volley&quot;, &quot;form&quot;: &quot;cometWall&quot;,
+     &quot;color&quot;: &quot;gold&quot;, &quot;colorShift&quot;: &quot;silver&quot;, &quot;count&quot;: 5, &quot;spacingSeconds&quot;: 0.2, &quot;spreadDegrees&quot;: 24},
+    {&quot;id&quot;: &quot;first-flower&quot;, &quot;atSeconds&quot;: 8, &quot;kind&quot;: &quot;shell&quot;, &quot;form&quot;: &quot;chrysanthemum&quot;,
+     &quot;caliber&quot;: &quot;large&quot;, &quot;color&quot;: &quot;gold&quot;, &quot;colorShift&quot;: &quot;crimson&quot;, &quot;pistil&quot;: &quot;silver&quot;},
+    {&quot;id&quot;: &quot;sparkle-bed&quot;, &quot;atSeconds&quot;: 14, &quot;kind&quot;: &quot;starmine&quot;, &quot;form&quot;: &quot;strobe&quot;,
+     &quot;count&quot;: 12, &quot;spacingSeconds&quot;: 0.45, &quot;spreadDegrees&quot;: 20},
+    {&quot;id&quot;: &quot;finale&quot;, &quot;atSeconds&quot;: 30, &quot;kind&quot;: &quot;shell&quot;, &quot;form&quot;: &quot;kamuro&quot;, &quot;caliber&quot;: &quot;giant&quot;}
+  ]
+},
+&quot;overrides&quot;: {
+  &quot;viewAdjustments&quot;: {
+    &quot;capabilityOverrides&quot;: {&quot;groups&quot;: {&quot;fireworks&quot;: {
+      &quot;flags&quot;: {&quot;enabled&quot;: true, &quot;musicEnabled&quot;: true},
+      &quot;choices&quot;: {&quot;program&quot;: &quot;scene&quot;, &quot;repeatMode&quot;: &quot;interval&quot;},
+      &quot;numbers&quot;: {&quot;distance&quot;: 450, &quot;repeatIntervalMinutes&quot;: 5, &quot;sound&quot;: 0.75}
+    }}}
+  }
+}
+</code></pre>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th style="text-align:right">Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td style="text-align:right">yes</td>
+<td><code>1</code>.</td>
+</tr>
+<tr>
+<td><code>programID</code></td>
+<td style="text-align:right">yes</td>
+<td>Your name for the show: lowercase letters, digits, <code>.</code>, <code>_</code>, <code>-</code>; at most 96.</td>
+</tr>
+<tr>
+<td><code>revision</code></td>
+<td style="text-align:right">yes</td>
+<td>Integer from <code>1</code>. Raise it when you change the show.</td>
+</tr>
+<tr>
+<td><code>durationSeconds</code></td>
+<td style="text-align:right">yes</td>
+<td><code>1...1800</code>. Every cue must burst inside it.</td>
+</tr>
+<tr>
+<td><code>cues</code></td>
+<td style="text-align:right">yes</td>
+<td>1–256 cues, at most 1600 shells together.</td>
+</tr>
+<tr>
+<td><code>repeatMode</code></td>
+<td style="text-align:right">yes</td>
+<td><code>once</code>, <code>intermission</code> or <code>continuous</code>. <strong>Kept as information only.</strong> What plays is <code>choices.repeatMode</code> and <code>numbers.repeatIntervalMinutes</code> in the <code>fireworks</code> group.</td>
+</tr>
+<tr>
+<td><code>defaultIntermissionSeconds</code></td>
+<td style="text-align:right">no</td>
+<td><code>1...3600</code>. Also information only.</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>localizedTitles</code></td>
+<td style="text-align:right">no</td>
+<td>Name shown to the visitor; the second maps language codes to names.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td style="text-align:right">no</td>
+<td>Integer. The same seed gives the same scatter every time.</td>
+</tr>
+<tr>
+<td><code>palette</code></td>
+<td style="text-align:right">no</td>
+<td>Colours for cues that name none: <code>classic</code> (default; gold, crimson, sapphire, emerald, silver, violet), <code>gold</code> (gold, amber, silver) or <code>pastel</code> (peach, mint, sapphire, violet, silver).</td>
+</tr>
+<tr>
+<td><code>stage.azimuthDegrees</code></td>
+<td style="text-align:right">no</td>
+<td><code>-180...180</code>. Direction of the show; <code>0</code> is straight ahead in the View, positive is right. Without it Locus finds open sky. <code>numbers.direction</code> in the group wins over it.</td>
+</tr>
+<tr>
+<td><code>stage.elevationOffsetDegrees</code></td>
+<td style="text-align:right">no</td>
+<td><code>-45...15</code>. Moves the whole show up or down. It is added to <code>numbers.height</code>.</td>
+</tr>
+<tr>
+<td><code>stage.distanceMeters</code></td>
+<td style="text-align:right">no</td>
+<td><code>12...1200</code>. Accepted but not used in playback. Set <code>numbers.distance</code> in the group.</td>
+</tr>
+<tr>
+<td><code>soundtrack</code></td>
+<td style="text-align:right">no</td>
+<td><code>{ &quot;path&quot;, &quot;offsetSeconds&quot; }</code>. An <code>.m4a</code> of at most 16 MiB and 30 minutes that plays with the show. <code>offsetSeconds</code> (<code>-60...60</code>): <code>3</code> skips the first 3 seconds of the track, <code>-3</code> starts it 3 seconds into the show.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each cue:</p>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th style="text-align:right">Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td style="text-align:right">yes</td>
+<td>Unique in the show. Changing one cue never moves the sparks of another.</td>
+</tr>
+<tr>
+<td><code>atSeconds</code></td>
+<td style="text-align:right">yes</td>
+<td>When the first shell <strong>bursts</strong>, not when it is launched. Put it on the beat. Rockets rise for 2.1 s (small) to 3.9 s (giant) before that, so start the first cue a few seconds in.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td style="text-align:right">yes</td>
+<td><code>shell</code>: one planned shell. <code>volley</code>: <code>count</code> shells spread evenly from left to right. <code>starmine</code>: a fast dense run at random places in the spread, small unless you set <code>caliber</code>. <code>soloSequence</code>: single shells one after another; Locus picks each form, so <code>form</code> is ignored, and each size too when <code>caliber</code> is absent.</td>
+</tr>
+<tr>
+<td><code>form</code></td>
+<td style="text-align:right">yes</td>
+<td>The look, see below.</td>
+</tr>
+<tr>
+<td><code>caliber</code></td>
+<td style="text-align:right">no</td>
+<td><code>small</code>, <code>medium</code>, <code>large</code>, <code>giant</code>. Bursts at about 125, 190, 285 and 385 m, and about 120, 185, 290 and 430 m wide.</td>
+</tr>
+<tr>
+<td><code>color</code>, <code>colorShift</code>, <code>pistil</code></td>
+<td style="text-align:right">no</td>
+<td>Main colour, second colour and centre: <code>gold</code>, <code>crimson</code>, <code>sapphire</code>, <code>emerald</code>, <code>silver</code>, <code>violet</code>, <code>peach</code>, <code>mint</code>, <code>amber</code>.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td style="text-align:right">no</td>
+<td><code>1...120</code>, default <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>spacingSeconds</code></td>
+<td style="text-align:right">no</td>
+<td><code>0...120</code>. Time between shells of one cue. Default <code>0.45</code> for <code>starmine</code>, else <code>0.65</code>. The last shell must burst no later than half a second after <code>durationSeconds</code>.</td>
+</tr>
+<tr>
+<td><code>spreadDegrees</code></td>
+<td style="text-align:right">no</td>
+<td><code>0...180</code>. Width of the cue. Default <code>16</code> with more than one shell, else <code>0</code>.</td>
+</tr>
+<tr>
+<td><code>azimuthOffsetDegrees</code></td>
+<td style="text-align:right">no</td>
+<td><code>-180...180</code>. Left or right of the stage. Locus keeps shells inside the open sky it found, at most 18 degrees to each side.</td>
+</tr>
+<tr>
+<td><code>elevationOffsetDegrees</code></td>
+<td style="text-align:right">no</td>
+<td><code>-45...45</code>. Higher or lower than normal.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>form</code></th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>peony</code></td>
+<td>Round ball of points without tails.</td>
+</tr>
+<tr>
+<td><code>chrysanthemum</code></td>
+<td>Round ball with tails. <code>colorShift</code> changes the colour on the way out.</td>
+</tr>
+<tr>
+<td><code>kamuro</code></td>
+<td>Long golden rain that hangs and falls.</td>
+</tr>
+<tr>
+<td><code>willow</code></td>
+<td>The same shape in silver, slower.</td>
+</tr>
+<tr>
+<td><code>brocade</code></td>
+<td>Very fine dense gold crown; <code>colorShift</code> colours the tips.</td>
+</tr>
+<tr>
+<td><code>palm</code></td>
+<td>Thick arching branches with a bright rising trunk.</td>
+</tr>
+<tr>
+<td><code>ring</code></td>
+<td>Tilted ring around a round core (<code>pistil</code>).</td>
+</tr>
+<tr>
+<td><code>doubleRing</code></td>
+<td>Three layers in <code>color</code>, <code>colorShift</code> and <code>pistil</code>.</td>
+</tr>
+<tr>
+<td><code>crossette</code></td>
+<td>Comets fly out and each splits in four; the split uses <code>colorShift</code>.</td>
+</tr>
+<tr>
+<td><code>strobe</code></td>
+<td>A slow cloud of blinking glitter.</td>
+</tr>
+<tr>
+<td><code>senrin</code></td>
+<td>Many small flowers opening one after another.</td>
+</tr>
+<tr>
+<td><code>cometWall</code></td>
+<td>A wide curtain of tall rising comets.</td>
+</tr>
+<tr>
+<td><code>mineWall</code></td>
+<td>A low wall of fountains from the ground. It has no rise time.</td>
 </tr>
 </tbody>
 </table>
@@ -2070,6 +2317,13 @@ python3 tools/validate_locusplace.py --current-app-version 2.0.0 /tmp/weather-sh
 calling a paid service. The builder and expected layouts are documented in
 <a href="../../examples/locusplace/README.md">the example README</a>.</p>
 <h3 id="worked-examples-from-the-gallery" tabindex="-1">Worked examples from the Gallery</h3>
+<p><code>tools/sample_index.py --find &lt;field&gt;</code> lists the published samples that use a
+manifest field, and <code>--get &lt;id&gt;</code> downloads, checks and unpacks one. The same
+data is at
+<a href="https://enterlocus.com/data/sample-index.json"><code>https://enterlocus.com/data/sample-index.json</code></a>:
+<code>samples</code> holds the download records of Rooms, Views and Scenes, and <code>fields</code>
+maps each field to the samples that use it. Most Gallery Scenes can be
+downloaded too.</p>
 <p>Free Rooms and selected free Views are published as worked examples. Their
 machine-readable list is
 <a href="https://enterlocus.com/data/place-examples.json"><code>https://enterlocus.com/data/place-examples.json</code></a>.</p>

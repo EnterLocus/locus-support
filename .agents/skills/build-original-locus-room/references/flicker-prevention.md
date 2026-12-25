@@ -26,7 +26,7 @@ A still render and an import-validator pass cannot establish temporal stability.
 
 ## Run the public surface-risk audit
 
-From this repository, with Blender installed, audit the editable source:
+With Blender installed, audit the editable source. `tools/` is in the public toolkit:
 
 ```sh
 blender --factory-startup -b /absolute/path/to/Room.blend --disable-autoexec \

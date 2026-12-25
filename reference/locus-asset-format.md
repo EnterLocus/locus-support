@@ -174,8 +174,7 @@ A `midground` object must contain `path`, `water`, or both:
 - `water.levelMeters` is required and must be finite from `-20` through `0`.
   `water.mask` is a package-relative grayscale 2:1 PNG in the panorama's
   equirectangular coordinates. `water.normalMap` is a package-relative RGB or
-  RGBA PNG. The optional numeric surface controls are range-checked before
-  import.
+  RGBA PNG. The surface controls below are optional and range-checked.
 - `water.waves` may name a PNG normal atlas plus `frames` (`2...512`),
   `columns` (`1...64`), `loopSeconds` (`1...120`), and `tileMeters`
   (`0.5...50`). The atlas dimensions must fit the declared square frames.
@@ -189,7 +188,7 @@ A `midground` object must contain `path`, `water`, or both:
   it is low; omitting it means fully sunlit everywhere. It shares
   `bedHeight`'s extent and orientation by authoring convention, but Locus
   checks only that it is an 8-bit grayscale PNG, not that its pixel
-  dimensions match `bedHeight`.
+  dimensions match `bedHeight`. See the shore table below.
 - `water.surf` adds real-time shallow-water surf breaking on top of `shore`,
   and is valid only when `water.shore` is also present. `preset` is one of
   `calm-lake`, `lake-swell`, or `ocean-surf`. Optional `strength` (amplitude
@@ -204,6 +203,70 @@ A `midground` object must contain `path`, `water`, or both:
   `0.05...1.0`; the resulting solver grid (`crossShoreMeters` and
   `alongShoreMeters`, each divided by `cellMeters` and rounded up) must be at
   least 4 and at most 256 cells on each axis.
+
+Optional `midground.water` surface controls:
+
+| Field | Range | Default | Effect |
+| --- | --- | --- | --- |
+| `tileMeters` | `0.25...100` | `5` | Size of one normal-map tile on the water. Larger looks calmer and farther away. |
+| `color` | three values `0...1` | `[0.02, 0.05, 0.06]` | Linear RGB of the water seen straight down, before reflection. |
+| `normalStrength` | `0...4` | `0.35` | How strongly ripples bend the reflection. |
+| `waveSpeed` | `0...10` | `1` | Speed of the moving normal map. |
+| `waveDirectionDegrees` | `-360...360` | `0` | Direction the waves come from. `0` is straight ahead, so they travel toward the visitor. |
+| `reflectionBlur` | `0...8` | `1.5` | Higher is a softer reflection. |
+| `sunGlint` | `0...20` | `1` | Strength of the sun's glitter. `0` turns it off. |
+| `fadeStartMeters` | `1...5000` | `45` | Distance where fine ripples start to soften. |
+| `fadeEndMeters` | `1...5000` | `75` | Distance where they have fully softened. Greater than `fadeStartMeters`. |
+
+The two fade distances change only fine detail. They do not end the water: it
+always reaches the edge of the white area in `mask`.
+
+`midground.water.shore` lets shallow water show its bed. It needs a top-down
+picture of the shore in the same frame as `midground.path`; the top of the
+image is `-Z` and its left is `-X`.
+
+| Field | Required | Range and meaning |
+| --- | --- | --- |
+| `bedAlbedo` | yes | JPEG or PNG colour of the bed from above. |
+| `bedHeight` | yes | 8-bit grayscale PNG. `0` means no ground there; `1...255` maps evenly onto `heightRangeMeters`. |
+| `detail` | yes | Tileable PNG. Red is the caustics pattern, green is foam noise. |
+| `extentMeters` | yes | `[minX, minZ, maxX, maxZ]` covered by the images, each within `±200`. |
+| `heightRangeMeters` | yes | `[low, high]` for `bedHeight`, each within `±50`. |
+| `clarity` | no | `0...20`, default `1.3`. Higher lets the visitor see deeper. |
+| `swashAmplitudeMeters` | no | `0...0.5`, default `0.04`. How far the waterline runs up the beach. |
+| `swashPeriodSeconds` | no | `0.5...60`, default `5.5`. Time for one run-up and return. |
+| `foam` | no | `0...4`, default `1`. |
+| `caustics` | no | `0...4`, default `0.9`. Contrast of the moving light on the bed, not its brightness. |
+| `beachSlope` | no | `0.02...1`, default `0.15`. Tangent of the beach angle; sets swash timing and foam width. |
+| `field` | no | 8-bit RGB PNG. Red is height above the still waterline, `-0.3...0.3` m; green and blue are cosine and sine of the wave phase. With it the waterline itself moves instead of the whole plane. |
+| `sunVisibility` | no | 8-bit grayscale PNG. `255` is sunlit; lower is shaded by terrain, rocks or trees. |
+
+A complete `midground.water` with a shore and breaking waves:
+
+```json
+"midground": {
+  "path": "midground.usdz",
+  "terrainEntities": ["Terrain"],
+  "water": {
+    "levelMeters": -1.2,
+    "mask": "water-mask.png",
+    "normalMap": "water-normal.png",
+    "tileMeters": 6, "normalStrength": 0.35, "waveSpeed": 1,
+    "waveDirectionDegrees": 0, "reflectionBlur": 1.5, "sunGlint": 1,
+    "fadeStartMeters": 45, "fadeEndMeters": 90,
+    "waves": {"atlas": "wave-atlas.png", "frames": 64, "columns": 8, "loopSeconds": 8, "tileMeters": 4},
+    "shore": {
+      "bedAlbedo": "bed-color.jpg", "bedHeight": "bed-height.png", "detail": "shore-detail.png",
+      "extentMeters": [-40, -60, 40, 20], "heightRangeMeters": [-4, 1.5],
+      "clarity": 1.3, "swashAmplitudeMeters": 0.04, "swashPeriodSeconds": 5.5, "foam": 1
+    },
+    "surf": {
+      "preset": "lake-swell", "originMeters": [0, -6], "shoreNormalDegrees": 180,
+      "crossShoreMeters": 24, "alongShoreMeters": 40, "strength": 1
+    }
+  }
+}
+```
 
 The currently reserved or retired Destination fields `depthLayers`, `splat`,
 and legacy `audio` remain unsupported in complete public imports because this
@@ -482,8 +545,25 @@ names one strict JSON table with 1–64 groups and 1–4000 total rows:
 Each row is `[u, v, angularSizeDegrees, intensity]`: `u` is `[0,1)`, `v` is
 `0...1`, angular size is `0.001...0.5` degrees, and intensity is `0...4`.
 Use either a `blink` group (period `1...20` seconds, phase, minimum, and
-softness) or a `twinkle` group (amplitude `0...0.3`, speed `0.05...2`). The
-sidecar uses the same equirectangular seam convention as the panorama.
+softness) or a `twinkle` group (amplitude `0...0.3`, speed `0.05...2`). At
+0.1 degrees a light looks like a faint star; use about 0.3 degrees and
+intensity 3 for a window you can see across a valley. The
+sidecar uses the same equirectangular seam convention as the panorama:
+`u = 0.5 + yaw / 360` and `v = 0.5 - elevation / 180`, in degrees.
+
+```json
+{
+  "format": "locus-point-lights", "version": 1,
+  "groups": [
+    {"id": "village", "color": [1, 0.72, 0.38],
+     "behavior": {"type": "twinkle", "amplitude": 0.12, "speed": 0.6},
+     "lights": [[0.36, 0.492, 0.28, 3], [0.364, 0.4915, 0.28, 3]]},
+    {"id": "mast", "color": [1, 0.12, 0.08],
+     "behavior": {"type": "blink", "periodSeconds": 3, "phaseSeconds": 0, "minimum": 0.05, "softness": 1.5},
+     "lights": [[0.55, 0.467, 0.35, 4]]}
+  ]
+}
+```
 
 #### Procedural sky, celestial bodies, and near orbit
 
@@ -576,7 +656,22 @@ For v2, distance is `400...800` m, radius is `1...400` m, radius must be no
 more than half the distance, and distance plus radius must be at most 1100 m.
 The cloud shell is optional: height is `0...0.03` of body
 radius, with zero keeping flat compositing, drift is `0.5...2`, shadow strength and evolution are `0...1`, and
-the evolution period is `60...3600` seconds. The presence of any cloud-shell
+the evolution period is `60...3600` seconds.
+
+These optional fields work in both versions:
+
+| Field | Range | Default | Effect |
+| --- | --- | --- | --- |
+| `rotationPeriodSeconds` (required) | `120...86400` | none | Time for one turn. `1200` is a 20-minute turn; smaller is faster. |
+| `initialRotationDegrees` | `-360...360` | `0` | Which side faces the visitor at the start. Keep the static panorama at the same phase. |
+| `axialTiltDegrees` | `-180...180` | `0` | Leans the spin axis sideways. Earth is about `23`. |
+| `sunAzimuthDegrees`, `sunElevationDegrees` | `-360...360`, `-90...90` | `-120`, `20` | Where the light on the body comes from. Room lights do not change it. |
+| `nightTexture` | JPEG or PNG, 2:1 | none | City lights. Shown only on the side away from the sun. |
+| `nightGain` | `0...2` | `1` | Brightness of `nightTexture`. |
+| `atmosphereStrength` | `0...1` | `0` | Thin glow around the edge, brighter on the day side. `0` means no air. It is a drawn haze, not simulated scattering. |
+| `atmosphereColor` | three values `0...1` | `[0.1, 0.3, 0.8]` | Linear RGB of that glow. |
+
+The presence of any cloud-shell
 key or `sunDisc` requires the 1.3.0 floor. `sunDisc.skyMask` is a grayscale
 2:1 PNG no wider than 8192 pixels. Regenerate the complete static panorama
 after changing body, cloud-shell, or disc parameters.
@@ -610,7 +705,11 @@ cloud drift `0.5...2`, and every full-sphere colour texture is 2:1 and no
 wider than 8192 pixels. Optional tiles have 1–360 columns, 1–180 rows, no
 more than 1024 total tiles, and a 16–4096-pixel square size. Version 1 keeps
 its fixed 1024-square regional texture and its 4096-wide full-sphere texture
-limit. A horizontal `locus-star-catalog` v1 is required in either profile,
+limit. It also requires `regionTexture`, `regionMask` and `regionBounds`:
+`[west, south, east, north]` in degrees, the patch of ground the regional
+texture covers. West must be less than east and south less than north, and
+neither side may span more than 10 degrees. Version 2 replaces all three with
+tiles and rejects them. A horizontal `locus-star-catalog` v1 is required in either profile,
 with 1–20000 stars and a 1 MiB limit.
 
 #### GPU texture sidecars
@@ -830,7 +929,25 @@ coverage mask covers the original water mask and the removed area. An optional
 `sourceProjection` records a latitude correction already baked into the source
 (`latitude-mobius-v1` with one horizon elevation, or
 `latitude-mobius-profile-v1` with 3–64 horizon samples); it is not a runtime
-transform.
+transform. Use the first when the horizon in the source is level, the second
+when it wanders:
+
+```json
+"sourceProjection": {"model": "latitude-mobius-v1", "sourceHorizonElevationDegrees": -2.5}
+```
+
+```json
+"sourceProjection": {
+  "model": "latitude-mobius-profile-v1",
+  "sourceHorizonSamples": [[0, -2.5], [0.35, -1.8], [0.7, -3.1]]
+}
+```
+
+Each sample is `[imageU, elevationDegrees]`. The first `imageU` is `0`, later
+ones increase and stay below `1`, and elevations are between `-89` and `89`
+degrees. Values between samples are interpolated, also from the last back to
+the first. Both models need `referenceSkyCenterMeters` with `x` and `z` at `0`.
+Leave the field out when the source was not corrected.
 
 `landMesh` is a `.locusmesh` file: UTF-8 JSON of at most 32 MiB with exactly
 `formatVersion` (1), `positionsMeters`, `sourceUV`, `textureUV`, `indices` and
@@ -1029,6 +1146,10 @@ rejected:
   Locus 1.6.0 / protocol `1.5.2` or later, `UsdPreviewSurface` foliage cards and
   standees exported with `inputs:opacityThreshold > 0` and `doubleSided = 1`
   automatically receive two-sided hardware alpha-cutout solar/ambient lighting).
+  **`light.midground` draws no emission**: a glowing material in
+  `midground.path` stays dark, and so does an `interactiveStates` lamp until
+  the visitor changes it. Use `pointLights` for lit windows, or leave
+  `light.midground` out of a View whose lamps must glow.
   `daySky` and `panoramaGrade` require root `sky` with `sky.mask`. These
   fields exclude `clouds`, `media` (unless paired via `media.dayNight`),
   `midground.water`, `midground.flowingWater`, and `sky.aurora`. Pairing with
@@ -1093,6 +1214,8 @@ establish them.
 
 - **Required fields**: `version` (`1`), `altitudeMeters` (`[-250, 250]` as of Locus 2.0.0 / protocol `1.7.1`; previously `[-250, 10]`), `reliefMeters` (`[2, 80]`), `windMetersPerSecond` (`[0, 40]`), `windTowardDegrees` (`[-180, 180]`).
 - **Optional tuning**: `shellHeightMeters` (`[0, 30]`, default `6.5`), `shellCount` (`0...6`, default `4`), `macroTileMeters` (`[80, 1200]`, default `340`), `detailTileMeters` (`[20, 400]`, default `92`), `opacity` (`[0.2, 1.0]`, default `0.96`), `coverage` (`[0.0, 1.0]`, default `0.85`), `silverLining` (`[0, 3.0]`, default `1.35`), `selfShadow` (`[0, 3.0]`, default `1.25`), `exposure` (`[0.3, 3.0]`, default `1.08`), `cloudTint` (`[r, g, b]` in `[0, 2]`). (`baseDeck` is deprecated in Locus 2.0.1 and ignored by the viewer; `coverage` controls cloud density.)
+- **Optional `cumulus`** (Locus 2.0.2; set `minimumAppVersion` to `2.0.2`): a field of growing storm towers. `{ "growthProgress": 0.35, "growthSpeed": 1 }`, both required. `growthProgress` (`[0, 1]`) is how far the towers have grown when the View opens. `growthSpeed` (`[0, 10]`) is how fast they go on: `1` runs a full cycle in 35 minutes, `0` keeps them still. Wind does not change it. Towers need a layer below the visitor or well above: `altitudeMeters` at most `1.5` or at least `7.5`.
+- How far the clouds reach toward the horizon and how sharp their detail is are not manifest fields. A Scene sets them with `horizonReach` and `detail` in its [`cloudSea` group](#scene-decor-lights-decorlights-ldec-v1-and-scene-weather--sky-show-overrides).
 - **Optional `contact` heightfield**: `{ "path", "sizeMeters": [w, d], "centerMeters": [x, z], "heightRangeMeters": [minY, maxY] }` (`sizeMeters` in `[8, 4000]`, `centerMeters` in `[-4000, 4000]`, `heightRangeMeters` in `[-200, 200]` with `maxY > minY`, grayscale image `<= 2048 px`).
 - **Optional `light`**: `follow` (`"sun"`, `"moon"`, or `"none"`), fallback `azimuthDegrees` (`[-180, 180]`), `elevationDegrees` (`[-90, 90]`), `night` (`[0, 1]`), and linear RGB colors `color`, `skyZenith`, `skyHorizon`, `valleyTint` (each in `[0, 2]`).
 - **Coexistence**: cannot coexist with root `water`, `shore`, `midground.water`, painted `clouds`, `celestial`, `nearOrbit`, or `blackHole`. Coexists with `midground.path`, `sky` (`stars`, `moon`), `environment.sunPath`, `fireflies`, `pointLights`, sound, and any paired Room.
@@ -1198,7 +1321,24 @@ Evaluates world-space distance, height-falloff, and forward solar Mie-scattering
 Drives real-time 24-hour moving shadows across opaque/blended 3D midground geometry via 10 unrolled heightmap/canopy raymarch taps without enabling per-triangle shadow casting on dense midground meshes. Requires `midground.path`, `environment.sunPath.light.midground == true`, and `minimumAppVersion >= "1.7.1"`.
 
 - **Required**: `path` (relative grayscale, RGB, or RGBA `.png`, centred on midground local `(0, 0)` with `u = localX / spanMeters + 0.5` and `v = localZ / spanMeters + 0.5`; `R` = normalized solid occluder height, `G` = canopy height, `B` = canopy density `[0, 1]`), `spanMeters` (`(0, 4000]`), `maxHeightMeters` (`(0, 1000]`).
-- **Optional**: `baseHeightMeters` (`[-1000, 1000]`, default `0`), `strength` (`[0, 1]`, default `0.75`), `softnessMeters` (`[0.1, 50]`, default `2.5`).
+- **Optional**: `baseHeightMeters` (`[-1000, 1000]`, default `0`), `strength` (`[0, 1]`, default `0.75`), `softnessMeters` (`[0.1, 50]`, default `2.5`), `projectCasters` (boolean, default `false`; Locus 2.0.2).
+- **`projectCasters`**: draws the real outline of the `midground.shadowCasterEntities` meshes on the ground instead of reading the height map, so leaves and railings cast their own shape. Contact shadows stay sharp and high canopies turn soft. It needs `shadowCasterEntities` and `minimumAppVersion` `2.0.2`. Keep the PNG: it is still required, and Locus uses it when the casters exceed 200,000 triangles. Place canopy casters at their real height, let them reach beyond `spanMeters` for low sun, and split wide ones into compact entities.
+
+```json
+"midground": {
+  "path": "midground.usdz",
+  "terrainEntities": ["Terrain"],
+  "sunShadowMap": {
+    "path": "shadow-height.png", "spanMeters": 120, "maxHeightMeters": 14,
+    "strength": 0.75, "softnessMeters": 2.5, "projectCasters": true
+  },
+  "shadowCasterEntities": ["Tree_Caster", "Fence_Caster"],
+  "atmosphericMist": {
+    "startDistanceMeters": 60, "endDistanceMeters": 900, "maxOpacity": 0.55,
+    "horizonHeightMeters": 0, "heightFalloffMeters": 80, "sunScattering": 0.35
+  }
+}
+```
 
 #### View midground Room shadow casters (`midground.shadowCasterEntities`, `locus.view.midground.shadow-casters.v1`)
 

@@ -57,7 +57,7 @@ regions anchored to `panorama.path` via `sourcePanoramaSHA256`:
   PNG (**raw linear RGB8** multipliers) plus `emission` PNG (**sRGB RGB8**) per
   video source — both 8-bit RGB PNGs **without alpha**, exact video pixel
   dimensions (`<= 4096×2048`, aggregate decode budget `<= 4096×2048`).
-- **Worked examples** in `data/place-examples.json`: `destination.emerald-grotto`,
+- **Worked examples** in <https://enterlocus.com/data/place-examples.json>: `destination.emerald-grotto`,
   `destination.desert-canyon-oasis`, `destination.graniteperch`.
 
 ## 2. Shader fireflies (`fireflies`, App 1.3.0+)

@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "99a53938585507b6071a3af1fd6a8b965ee4eb3c",
+  "sourceCommit": "451b79f6f62b92d54eb1502322c0e5eef041f989",
   "files": [
     {
       "source": "scripts/pack_locusplace.py",
@@ -11,7 +11,7 @@
       "source": "scripts/validate_locusplace.py",
       "target": "tools/validate_locusplace.py",
       "sourceSHA256": "48a866d131663dbeb3239c639e0eb5480a7c9d6b13512dc1d884bed448b6399f",
-      "publicSHA256": "dbe085791ce1206aebc073cab662157da558ee35fac04ac002091a2a97303614",
+      "publicSHA256": "96ed2b49cd964fde7a878b398fdb8d73806f2ce54024b45a5584d5f8926cb730",
       "adaptation": "Reject retired publisher-only oceanGlint data, enforce nonzero seatedOrigin quaternion, and run public room_bindings check"
     },
     {
@@ -27,7 +27,7 @@
     {
       "source": "scripts/verify_mac_preview.py",
       "target": "tools/verify_mac_preview.py",
-      "sourceSHA256": "6e123dbc5ab8aa4a526df612041e370accad52ab47c8e7fc5e33922179b6cf5a"
+      "sourceSHA256": "68fc2e7011f392258181dad78c6c0db0de2115e635886b92fc6a3d0b4b0a4a88"
     },
     {
       "source": "scripts/black_hole_view.py",
@@ -48,6 +48,11 @@
       "source": "scripts/celestial_view.py",
       "target": "tools/celestial_view.py",
       "sourceSHA256": "f4e9f07f5ceb5c00e000cd3699046f68a8c29b9794c27da54570f26300b6dc24"
+    },
+    {
+      "source": "scripts/cloud_sea_contract.py",
+      "target": "tools/cloud_sea_contract.py",
+      "sourceSHA256": "61ed5c9665c2c9cc0ee308206e35f83d99f0927c7a73b5ba3b7afb6cf96a2cb4"
     },
     {
       "source": "scripts/clouds_contract.py",
