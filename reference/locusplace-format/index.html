@@ -1665,7 +1665,7 @@ compiler is needed. Turn it on in the same Scene by choosing the program
 <tr>
 <td><code>repeatMode</code></td>
 <td style="text-align:right">yes</td>
-<td><code>once</code>, <code>intermission</code> or <code>continuous</code>. <strong>Kept as information only.</strong> What plays is <code>choices.repeatMode</code> and <code>numbers.repeatIntervalMinutes</code> in the <code>fireworks</code> group.</td>
+<td><code>once</code>, <code>intermission</code> or <code>continuous</code>. <strong>Kept as information only.</strong> Playback follows this group: <code>fireworks</code> (<code>choices.repeatMode</code>, <code>numbers.repeatIntervalMinutes</code>).</td>
 </tr>
 <tr>
 <td><code>defaultIntermissionSeconds</code></td>
@@ -1733,7 +1733,7 @@ compiler is needed. Turn it on in the same Scene by choosing the program
 <tr>
 <td><code>kind</code></td>
 <td style="text-align:right">yes</td>
-<td><code>shell</code>: one planned shell. <code>volley</code>: <code>count</code> shells spread evenly from left to right. <code>starmine</code>: a fast dense run at random places in the spread, small unless you set <code>caliber</code>. <code>soloSequence</code>: single shells one after another; Locus picks each form, so <code>form</code> is ignored, and each size too when <code>caliber</code> is absent.</td>
+<td><code>shell</code>: one planned shell. <code>volley</code>: <code>count</code> shells spread evenly from left to right. <code>starmine</code>: a fast dense run at random places in the spread, small unless you set <code>caliber</code>. <code>soloSequence</code>: single shells one after another; Locus picks each form (<code>form</code> is ignored). It also picks each size unless you set this field: <code>caliber</code>.</td>
 </tr>
 <tr>
 <td><code>form</code></td>
@@ -1758,12 +1758,12 @@ compiler is needed. Turn it on in the same Scene by choosing the program
 <tr>
 <td><code>spacingSeconds</code></td>
 <td style="text-align:right">no</td>
-<td><code>0...120</code>. Time between shells of one cue. Default <code>0.45</code> for <code>starmine</code>, else <code>0.65</code>. The last shell must burst no later than half a second after <code>durationSeconds</code>.</td>
+<td><code>0...120</code>. Time between shells of one cue. Default: <code>0.65</code>, in a starmine: <code>0.45</code>. The last shell must burst no later than half a second after <code>durationSeconds</code>.</td>
 </tr>
 <tr>
 <td><code>spreadDegrees</code></td>
 <td style="text-align:right">no</td>
-<td><code>0...180</code>. Width of the cue. Default <code>16</code> with more than one shell, else <code>0</code>.</td>
+<td><code>0...180</code>. Width of the cue. Default with one shell: <code>0</code>, with more: <code>16</code>.</td>
 </tr>
 <tr>
 <td><code>azimuthOffsetDegrees</code></td>

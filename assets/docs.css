@@ -157,8 +157,8 @@ td { color: var(--muted); }
   .import-guide-crop { aspect-ratio: 1.45; }
   .guide-figure .import-guide-crop > :is(img, svg) { width: 480%; }
   .guide-figure .import-guide-entry > :is(img, svg) { transform: translate(-64%, -36%); }
-  .agent-setup-shot { position: relative; aspect-ratio: 560 / 375; }
-  .agent-setup-shot img { position: absolute; width: 139.3%; max-width: none; left: -19.6%; top: -16.5%; }
+  .agent-setup-shot { position: relative; aspect-ratio: 570 / 448; }
+  .agent-setup-shot img { position: absolute; width: 136.8%; max-width: none; left: -18.4%; top: -5.8%; }
   .guide-figure .import-guide-files > :is(img, svg) { transform: translate(-60%, -51%); }
   .page-main { padding-top: 3.75rem; }
   .page-header { margin-bottom: 3.25rem; }

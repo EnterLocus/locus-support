@@ -36,9 +36,8 @@
         <div><a href="https://enterlocus.com/underwater/SKILL.md">https://enterlocus.com/underwater/SKILL.md</a></div>
       </div>
       <p><a href="https://github.com/EnterLocus/locus-support/tree/main/.agents/skills/build-underwater-place">Standalone skill</a> · <a href="../examples/locusplace/build_underwater_place.py">Python example</a></p>
-      <p>Run these commands from the public tools repository on a Mac with Python 3.9+ and Xcode.</p>
-      <pre><code>git clone https://github.com/EnterLocus/locus-support.git
-cd locus-support
+      <p><a href="../locus-studio/#agents">Connect your agent to Locus Studio over MCP.</a> To run the commands yourself, first ask your agent to install the Locus tools.</p>
+      <pre><code>cd "$(ls -dt ~/.locus-studio/toolkit/*/ | head -1)"
 work=$(mktemp -d)
 python3 examples/locusplace/build_underwater_place.py "$work/source"
 python3 tools/pack_locusplace.py --current-app-version 2.0.2 \
@@ -46,7 +45,6 @@ python3 tools/pack_locusplace.py --current-app-version 2.0.2 \
 python3 tools/validate_locusplace.py --current-app-version 2.0.2 \
   "$work/underwater.locusplace"
 open "$work"</code></pre>
-      <p>You can check it on your Mac first. <a href="../locus-studio/#agents">Connect your agent to Locus Studio over MCP.</a></p>
       <p>Import the package from Files, open Sunlit Reef Deck in Places, and switch between Dry Cabin and Submerged Terrace.</p>
     </section>
     <section class="doc-section" id="how-it-works">

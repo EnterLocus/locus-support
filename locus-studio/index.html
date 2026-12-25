@@ -33,8 +33,8 @@
       <h1>Preview with Locus&nbsp;Studio for Mac.</h1>
       <p>Connect your AI agents over MCP. Each one builds its own Room, View, or Scene while you follow along, leave notes on the exact frame, and try the revision on Apple Vision Pro.</p>
       <div class="studio-download-row">
-        <a class="studio-download-btn" href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.3.4-b21/LocusStudio-1.3.4-b21.dmg">Download Locus Studio (.dmg) <span aria-hidden="true">↓</span></a>
-        <span class="studio-download-meta">Version 1.3.4 · Apple Silicon · macOS 27+ · Signed &amp; notarized DMG</span>
+        <a class="studio-download-btn" href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.4.1-b26/LocusStudio-1.4.1-b26.dmg">Download Locus Studio (.dmg) <span aria-hidden="true">↓</span></a>
+        <span class="studio-download-meta">Version 1.4.1 · Apple Silicon · macOS 27+ · Signed &amp; notarized DMG</span>
       </div>
       <p class="studio-download-meta"><a href="#setup">New here? Follow the full setup.</a></p>
       <p class="studio-download-meta">New exports require Locus 2.0 or later on Apple Vision Pro.</p>
@@ -64,15 +64,11 @@
           <div class="terminal"><pre><code><span>brew install --cask</span> blender <span>enterlocus/tap/locus-studio</span></code></pre></div>
           <p>No Homebrew? Download Studio with the button above and <a href="https://www.blender.org/download/">download Blender</a>. Drag both to Applications. If you already have one of them, leave it out of the command.</p>
         </li>
-        <li><strong>Install Apple’s Command Line Tools.</strong> Skip this if you have Xcode.
-          <div class="terminal"><pre><code>xcode-select --install</code></pre></div>
+        <li><strong>Connect Studio to your agent.</strong> Open Studio and choose <strong>Agent Setup…</strong> Pick your agent, copy the setup prompt and paste it into a chat. Your agent connects itself and tells you if anything is missing.
+          <p>If macOS offers to install Apple’s Command Line Tools, choose Install. If it asks whether your agent may access data from other apps, choose Allow. Wait until your agent says Ready.</p>
         </li>
-        <li><strong>Get the Locus skills.</strong> They teach your agent how to build Rooms, Views, and Scenes. The same folder has the tools that check its files.
-          <div class="terminal"><pre><code>git clone <span>https://github.com/EnterLocus/<wbr>locus-support.git</span></code></pre></div>
-        </li>
-        <li><strong>Connect Studio to your agent.</strong> Open Studio and choose <strong>Agent Setup…</strong> Pick your agent, copy the command and run it in Terminal. <a href="#agents">See the commands for each agent</a></li>
-        <li><strong>Open the locus-support folder in your agent.</strong> It is in your home folder, unless you ran the command somewhere else. Start a new chat and let it check the setup:
-          <div class="callout agent-prompt"><strong class="prompt-label">Prompt for your agent</strong><q>Check that Blender, Apple’s Command Line Tools, the Locus Studio MCP server and the skills in .agents/skills are ready. Tell me what is missing and how to fix it.</q></div>
+        <li><strong>Start a new chat in an empty folder.</strong> Attach a picture and send this prompt:
+          <div class="callout agent-prompt"><strong class="prompt-label">Prompt for your agent</strong><q>Make this a Locus Room. Check every seat in Studio and show me what you made.</q></div>
         </li>
       </ol>
     </section>
@@ -80,13 +76,13 @@
     <section class="doc-section" id="agents">
       <h2>Connect your agent over MCP</h2>
       <p>Locus Studio has a built-in MCP server. It runs on your Mac and needs no account or API key.</p>
-      <p>When you first open Studio, choose <strong>Agent Setup…</strong> in the welcome window. You can reopen it any time with the question mark in the toolbar. Choose your agent, copy the command and run it in Terminal.</p>
-      <figure class="guide-figure agent-setup-shot"><img src="../assets/tutorials/locus-studio/agent-setup.png" width="780" height="500" decoding="async" alt="The Connect an Agent window in Locus Studio, with Codex selected and its MCP command ready to copy"></figure>
-      <p>If Studio is in your Applications folder, you can also copy the command here.</p>
+      <p>When you first open Studio, choose <strong>Agent Setup…</strong> in the welcome window. You can reopen it any time with the question mark in the toolbar. Choose your agent, copy the setup prompt and paste it into a chat.</p>
+      <figure class="guide-figure agent-setup-shot"><img src="../assets/tutorials/locus-studio/agent-setup.png" width="780" height="500" decoding="async" alt="The Connect an Agent window in Locus Studio, with Codex selected and its setup prompt ready to copy"></figure>
+      <p>Prefer Terminal? If Studio is in your Applications folder, run the command for your agent.</p>
       <h3>Codex</h3>
-      <div class="terminal"><pre><code>codex mcp add <span>locus-studio</span> <span>--</span> /usr/bin/python3 <span>-IB</span> "/Applications/Locus Studio.app/<wbr>Contents/<wbr>Resources/<wbr>Agent/<wbr>studio.py" mcp</code></pre></div>
+      <div class="terminal"><pre><code>/usr/bin/python3 <span>-IB</span> "/Applications/Locus Studio.app/<wbr>Contents/<wbr>Resources/<wbr>Agent/<wbr>studio.py" <span>setup codex</span></code></pre></div>
       <h3>Claude Code</h3>
-      <div class="terminal"><pre><code>claude mcp add <span>--scope user</span> <span>locus-studio</span> <span>--</span> /usr/bin/python3 <span>-IB</span> "/Applications/Locus Studio.app/<wbr>Contents/<wbr>Resources/<wbr>Agent/<wbr>studio.py" mcp</code></pre></div>
+      <div class="terminal"><pre><code>/usr/bin/python3 <span>-IB</span> "/Applications/Locus Studio.app/<wbr>Contents/<wbr>Resources/<wbr>Agent/<wbr>studio.py" <span>setup claude</span></code></pre></div>
       <h3>Other MCP clients</h3>
       <p>Merge this into your client’s MCP configuration:</p>
       <div class="terminal"><pre><code>{
@@ -116,10 +112,9 @@
 
     <section class="doc-section" id="quick-start">
       <h2>Quick Start</h2>
-      <p><strong>Upgrading from 1.1?</strong> Quit Studio, open the signed disk image and replace the app in Applications. Connect your agent once. Studio 1.2 gives each agent a separate preview, saves feedback one note at a time and checks new files before offering them to a paired device. For future DMG updates, choose <strong>Check for Updates…</strong> in the app menu.</p>
       <p><a href="../make-a-room/#amber-vale-video">Watch the 8-minute Room tutorial</a> to see a single image become an apartment with two seats.</p>
       <ol class="step-list">
-        <li><strong>Choose a project.</strong> Open a local copy of <a href="https://github.com/EnterLocus/locus-support">locus-support</a> with your agent. Choose the <a href="../make-a-room/">Room</a>, <a href="../build-a-view/">View</a> or <a href="../make-a-scene/">Scene</a> skill. Attach a reference image if you have one.
+        <li><strong>Choose a project.</strong> Open an empty folder in your agent and say what to make: <a href="../make-a-room/">Room</a> · <a href="../build-a-view/">View</a> · <a href="../make-a-scene/">Scene</a>. Attach a reference image if you have one.
           <div class="callout agent-prompt">
             <strong class="prompt-label">Prompt for your agent</strong>
             <q>Build this apartment with the build-original-locus-room skill. Give me a sofa seat and a chair by the window. Check both views in Studio and show me what you see.</q>
@@ -130,6 +125,8 @@
         <li><strong>Try it at full scale.</strong> To see the changes on Apple Vision Pro, <a href="#pair-vision-pro">pair your Mac</a> and enable Auto-Reload.</li>
         <li><strong>Return to the same chat.</strong> Say “Continue”. Your agent checks open notes, revises the source and verifies the replacement. Look for the updates in Feedback History.</li>
       </ol>
+      <p><strong>Updating Studio?</strong> Open the app menu and choose “Check for Updates…”. If macOS asks to let Studio access files on a removable volume, choose Allow. That is the update’s disk image. Coming from 1.3 or earlier, run Agent Setup once more to add the new Locus skill.</p>
+      <p>On Studio 1.3.4 to 1.3.6, checking for updates can close the app. Quit Studio, download the new version with the button above and replace the app in Applications.</p>
 
       <figure class="guide-figure">
         <img src="../assets/tutorials/locus-studio/workbench.jpg" width="1600" height="989" loading="lazy" decoding="async" alt="Locus Studio workbench showing Local and Remote sidebar tabs, Preview Drop Folder with copy and reveal icons, Horizon Atelier paired with Autumn Hill View, bottom-right navigation and shortcut help bar, and collapsible Room and Picture &amp; Sunlight Inspector">

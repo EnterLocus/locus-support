@@ -1329,7 +1329,7 @@ class PublicSiteTests(unittest.TestCase):
             "./tune-your-place/#weather",
             "./scenes/#surprise-me",
             "./faq/#shareplay-rooms",
-            "LocusStudio-1.3.4-b21.dmg",
+            "LocusStudio-1.4.1-b26.dmg",
         ]:
             self.assertIn(phrase, homepage)
         self.assertNotIn("App Review", homepage)
@@ -1852,14 +1852,10 @@ class PublicSiteTests(unittest.TestCase):
         self.assertIn('href="https://enterlocus.com/make-a-room/"', room)
         for anchor in ["basic", "five-files", "worked-example", "concept", "layout", "build", "device"]:
             self.assertIn(f'id="{anchor}"', room)
-        for command in [
-            "git clone https://github.com/EnterLocus/locus-support.git",
-            "cd locus-support",
-        ]:
-            self.assertIn(command, room)
-        self.assertLess(room.index('git clone https://github.com/EnterLocus/locus-support.git'),
-                        room.index('id="worked-example"'))
-        self.assertIn("Open this folder in Codex, Claude Code or another AI agent.", room)
+        # Studio carries the skills and tools, so nobody needs a clone to start.
+        self.assertNotIn("git clone", room)
+        self.assertLess(room.index("copy the setup prompt"), room.index('id="worked-example"'))
+        self.assertIn("Start a new chat in an empty folder.", room)
         self.assertIn("Other agents work too", room)
         self.assertIn("Generate an interior concept image for a 3D room", room)
         self.assertIn("Build a custom Locus Room from this concept image using the build-original-locus-room skill", room)

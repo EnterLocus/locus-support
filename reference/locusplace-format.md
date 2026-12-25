@@ -1140,7 +1140,7 @@ compiler is needed. Turn it on in the same Scene by choosing the program
 | `revision` | yes | Integer from `1`. Raise it when you change the show. |
 | `durationSeconds` | yes | `1...1800`. Every cue must burst inside it. |
 | `cues` | yes | 1–256 cues, at most 1600 shells together. |
-| `repeatMode` | yes | `once`, `intermission` or `continuous`. **Kept as information only.** What plays is `choices.repeatMode` and `numbers.repeatIntervalMinutes` in the `fireworks` group. |
+| `repeatMode` | yes | `once`, `intermission` or `continuous`. **Kept as information only.** Playback follows this group: `fireworks` (`choices.repeatMode`, `numbers.repeatIntervalMinutes`). |
 | `defaultIntermissionSeconds` | no | `1...3600`. Also information only. |
 | `title`, `localizedTitles` | no | Name shown to the visitor; the second maps language codes to names. |
 | `seed` | no | Integer. The same seed gives the same scatter every time. |
@@ -1156,13 +1156,13 @@ Each cue:
 |---|---:|---|
 | `id` | yes | Unique in the show. Changing one cue never moves the sparks of another. |
 | `atSeconds` | yes | When the first shell **bursts**, not when it is launched. Put it on the beat. Rockets rise for 2.1 s (small) to 3.9 s (giant) before that, so start the first cue a few seconds in. |
-| `kind` | yes | `shell`: one planned shell. `volley`: `count` shells spread evenly from left to right. `starmine`: a fast dense run at random places in the spread, small unless you set `caliber`. `soloSequence`: single shells one after another; Locus picks each form, so `form` is ignored, and each size too when `caliber` is absent. |
+| `kind` | yes | `shell`: one planned shell. `volley`: `count` shells spread evenly from left to right. `starmine`: a fast dense run at random places in the spread, small unless you set `caliber`. `soloSequence`: single shells one after another; Locus picks each form (`form` is ignored). It also picks each size unless you set this field: `caliber`. |
 | `form` | yes | The look, see below. |
 | `caliber` | no | `small`, `medium`, `large`, `giant`. Bursts at about 125, 190, 285 and 385 m, and about 120, 185, 290 and 430 m wide. |
 | `color`, `colorShift`, `pistil` | no | Main colour, second colour and centre: `gold`, `crimson`, `sapphire`, `emerald`, `silver`, `violet`, `peach`, `mint`, `amber`. |
 | `count` | no | `1...120`, default `1`. |
-| `spacingSeconds` | no | `0...120`. Time between shells of one cue. Default `0.45` for `starmine`, else `0.65`. The last shell must burst no later than half a second after `durationSeconds`. |
-| `spreadDegrees` | no | `0...180`. Width of the cue. Default `16` with more than one shell, else `0`. |
+| `spacingSeconds` | no | `0...120`. Time between shells of one cue. Default: `0.65`, in a starmine: `0.45`. The last shell must burst no later than half a second after `durationSeconds`. |
+| `spreadDegrees` | no | `0...180`. Width of the cue. Default with one shell: `0`, with more: `16`. |
 | `azimuthOffsetDegrees` | no | `-180...180`. Left or right of the stage. Locus keeps shells inside the open sky it found, at most 18 degrees to each side. |
 | `elevationOffsetDegrees` | no | `-45...45`. Higher or lower than normal. |
 

@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 const studio = 'brew install --cask enterlocus/tap/locus-studio';
 const setup = 'brew install --cask blender enterlocus/tap/locus-studio';
-const server = '/usr/bin/python3 -IB "/Applications/Locus Studio.app/Contents/Resources/Agent/studio.py" mcp';
+const agent = '/usr/bin/python3 -IB "/Applications/Locus Studio.app/Contents/Resources/Agent/studio.py"';
 const config = JSON.stringify({ mcpServers: { 'locus-studio': {
   command: '/usr/bin/python3',
   args: ['-IB', '/Applications/Locus Studio.app/Contents/Resources/Agent/studio.py', 'mcp'],
@@ -11,16 +11,11 @@ const pages = [
   ['/', [studio]],
   ['/locus-studio/', [
     setup,
-    'xcode-select --install',
-    'git clone https://github.com/EnterLocus/locus-support.git',
-    `codex mcp add locus-studio -- ${server}`,
-    `claude mcp add --scope user locus-studio -- ${server}`,
+    `${agent} setup codex`,
+    `${agent} setup claude`,
     config,
   ]],
-  ['/make-a-room/', [
-    setup,
-    'git clone https://github.com/EnterLocus/locus-support.git\ncd locus-support',
-  ]],
+  ['/make-a-room/', [setup]],
 ];
 
 for (const [path, commands] of pages) {
