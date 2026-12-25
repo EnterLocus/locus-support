@@ -39,12 +39,23 @@ archive that a creator checks on Apple Vision Pro. A concept image guides the
 design; it is not proof that the delivered Room works, looks right, or is
 comfortable on device.
 
-It runs from a clone of the public `locus-support` repository with Blender,
-macOS, Xcode or the Xcode Command Line Tools, and the installed Locus app. It
-does not need private Locus source code, internal tools, a Simulator, an API
-key, or a particular image-model vendor. Commands below are relative to the
-public repository root. Use Python 3.9 or later and pass the Locus version
-being targeted to `--current-app-version`.
+It needs macOS, Blender, Xcode or the Xcode Command Line Tools, and the installed
+Locus app. It does not need private Locus source code, internal tools, a
+Simulator, an API key, or a particular image-model vendor. Use Python 3.9 or
+later and pass the Locus version being targeted to `--current-app-version`.
+
+Paths such as `tools/`, `schemas/`, `reference/`, `examples/` and `.agents/` are
+inside the public toolkit. With Locus Studio connected, call `get_workspace` and
+use the folder it returns as `toolkit`. Studio ships the skills and schemas. If
+`check_setup` lists the Locus tools as missing, call `install_tools` once to
+download the rest. Without Studio, use a clone of
+`EnterLocus/locus-support`. Run its commands by absolute path from the creator's
+own project folder. Keep sources, renders and packages in that project. Never
+write into the toolkit.
+
+When Studio offers `check_setup`, call it before the first build. It returns the
+paths of Blender and Blender's own Python, and says what is missing. Ask the
+creator before installing anything.
 
 Headless Blender, its bundled Python, and the Swift tools that the validators
 and checker compile may fail to start, hang, or fail to write their module
@@ -130,7 +141,8 @@ When the Room has a natural place to sit and watch, such as a living room
 sofa, media room, den or bedroom, offer a TV; Room TVs require Locus 1.4.9 or
 later. Plan each TV with the seats that watch it: size it by viewing distance,
 face it toward its main seat, keep its center near seated eye level, and leave
-the area under it clear for the remote. See [Room TVs](references/room-tvs.md).
+the area under it clear for the remote. See [Room TVs](references/room-tvs.md)
+  and the step-by-step `guides/add-a-tv.md` ([web](https://enterlocus.com/add-a-tv/)).
 
 ## 3. Build from the image and layout, then package the result
 
@@ -359,8 +371,20 @@ Finished Locus Places are published as worked examples. Study one that matches
 the brief before building, to see how a real Room solves the same problem, and
 use it freely as a template for the creator's own Room.
 
-- **Manifest:** <https://enterlocus.com/data/place-examples.json> (in a clone,
-  `data/place-examples.json`). Each record has `packageID`, `kind` (`room` or
+Find one by the field it uses. The index covers every downloadable Room, View
+and Scene, plus small samples a script makes on this computer:
+
+```sh
+python3 tools/sample_index.py --find interactiveStates --kind room
+python3 tools/sample_index.py --get <ID> --to <scratch folder>
+```
+
+`--get` checks the file and unpacks it into a new folder. Read its manifest and
+look at its assets there. `examples/locusplace/build_feature_samples.py` makes
+minimal samples of rarely used features. They show
+how the parts fit together, not how good a finished place should look.
+
+- **Manifest:** <https://enterlocus.com/data/place-examples.json>. Each record has `packageID`, `kind` (`room` or
   `view`), `title`, `license`, `features`, `package`, and `source`, which is
   `null` when no Blender source is offered. Both files list `url`,
   `byteCount`, and `sha256`; the package adds `contentVersion` and
@@ -427,4 +451,4 @@ use it freely as a template for the creator's own Room.
 
 This skill, its references, and bundled scripts are licensed under the
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). See
-`LICENSE.md` and `LICENSES/Apache-2.0.txt` in the repository for scope.
+`LICENSE.md` and `LICENSES/Apache-2.0.txt` in the toolkit for scope.

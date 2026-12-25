@@ -83,8 +83,11 @@ and inspected with `tools/decor_lights.py`, with editable examples in
 [`examples/locusplace/decor-lights-scene/`](../examples/locusplace/decor-lights-scene/)
 and [`examples/locusplace/weather-show-scene/`](../examples/locusplace/weather-show-scene/src/locusplace.json))
 plus Scene weather (`rain` / `snow` / `lightning`) and opt-in built-in Sky Show
-(`droneShow`, `fireworks`, `meteors`) overrides (custom fireworks scripts and
-`.ldsh` drone choreography remain official-only). See the
+(`droneShow`, `fireworks`, `meteors`) overrides. Since Locus 2.0.1 a Scene can
+also carry its own
+[fireworks show](../reference/locusplace-format.md#custom-fireworks-fireworks-locus-201),
+written as JSON, and a finished `.ldsh` drone show with its music. The tool that
+makes `.ldsh` files is not public. See the
 [Complete Package v2 guide](../reference/locusplace-format.md#locus-200-view-room-and-scene-additions-protocol-171),
 the [field reference](../reference/locus-asset-format.md#locus-200-view-room-and-scene-capabilities-protocol-171),
 and the skill's

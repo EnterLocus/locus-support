@@ -63,7 +63,7 @@ mask.
     (`[-60, 60]`), `brightness` (`[0.25, 2.0]`), `flowSpeed` (`[0.25, 3.0]`),
     `doppler` (`[0.0, 1.0]`), `glow` (`[0.0, 2.0]`), `flares` (`[0.0, 2.0]`).
 - `defaultMode`: visitor default Real vs Free sky.
-- **Worked examples** in `data/place-examples.json`:
+- **Worked examples** in <https://enterlocus.com/data/place-examples.json>:
   `destination.aurora-black-ice-shore` (`procedural-sky` with aurora),
   `destination.galactic-ledge` (`procedural-sky` with stars & moon).
 
@@ -218,7 +218,7 @@ Contract: `tools/sun_path_contract.py` (`1.3.0+`).
     visually confirm every finding is a sunlit cumulus top rather than a
     painted sun before recording `sunFreeSky: true`.
 - **Worked example**: `destination.chalk-dune-dawn` (`1.4.0`, includes Blender
-  source bundle in `data/place-examples.json`).
+  source bundle in <https://enterlocus.com/data/place-examples.json>).
 
 ```json
 {

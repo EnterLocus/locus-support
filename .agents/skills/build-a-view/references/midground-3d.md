@@ -63,6 +63,9 @@ land in `midground.path` rather than the panorama:
   under `sunPath.light.midground: true`, Locus 1.6.0+ (`1.5.2+`) automatically
   upgrades those materials to two-sided hardware alpha-cutout shading with full
   24-hour solar and ambient lighting.
+- **Lit windows and lamps**: under `sunPath.light.midground: true` ordinary
+  emission stays dark. Use an unlit material, shown under "`light.midground` draws
+  no emission" in `reference/locus-asset-format.md`.
 
 ## Large-scale 4-layer parallax, terrain, geology, and GPU/VRAM craft
 
@@ -432,7 +435,7 @@ real-time 24-hour shadows across both midground scenery and paired Rooms
 
 ## Downloadable Blender source examples
 
-Check `data/place-examples.json` for downloadable `midground` Views with
+Check <https://enterlocus.com/data/place-examples.json> for downloadable `midground` Views with
 editable Blender 5.2 source bundles (`LicenseRef-EnterLocus-Example`):
 `destination.cloud-garden-isles`, `destination.ancient-forest`,
 `destination.jungle-terraces`, `destination.moonlit-silvergrass-ridge`, and

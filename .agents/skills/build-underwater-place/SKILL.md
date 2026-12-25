@@ -9,7 +9,7 @@ Work on an editable copy. Preserve the creator's original Rooms, Views, seats, l
 
 ## Establish a working baseline
 
-Use the current [public tools](https://github.com/EnterLocus/locus-support) on macOS with Python 3.9+ and Xcode command-line tools (`usdchecker`, `usdcat`). Run from the repository root.
+Use the current [public tools](https://github.com/EnterLocus/locus-support) on macOS with Python 3.9+ and Xcode command-line tools (`usdchecker`, `usdcat`). With Locus Studio connected they are in the `toolkit` folder returned by `get_workspace`, so no clone is needed. Call `install_tools` if `check_setup` lists them as missing. Run from that folder and write only to absolute paths outside it.
 
 ```sh
 work=$(mktemp -d)

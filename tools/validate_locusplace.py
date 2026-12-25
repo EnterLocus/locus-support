@@ -3993,12 +3993,21 @@ def validate_payload(
                 "waterShimmer requires minimumAppVersion >= 1.7.1",
             )
             validate_water_shimmer(destination, require, field=base + ".waterShimmer")
+            motion = destination["waterShimmer"]["version"] == 2
+            if motion:
+                from water_shimmer_contract import MOTION_MINIMUM_APP
+                require(parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= MOTION_MINIMUM_APP,
+                        "waterShimmer v2 requires minimumAppVersion >= 2.0.2")
             mask_path = referenced_asset(base, destination["waterShimmer"]["mask"], "waterShimmer.mask")
             mask_dimensions = archive_image_dimensions(archive, infos[mask_path], mask_path, allow_exr=False)
             total_pixels = add_pixels(
                 total_pixels, mask_dimensions, mask_path,
                 maximum_dimension=2048, maximum_total=TOTAL_IMAGE_PIXELS,
             )
+            if motion:
+                width, height, depth, mode = png_ihdr(archive, infos[mask_path], mask_path)
+                require((depth, mode) == (8, 2) and width == 2 * height,
+                        f"{mask_path} must be a 2:1 RGB8 water mask")
             flow_map = destination["waterShimmer"].get("flowMap")
             if flow_map is not None:
                 flow_path = referenced_asset(base, flow_map, "waterShimmer.flowMap")
@@ -4007,6 +4016,10 @@ def validate_payload(
                     total_pixels, flow_dimensions, flow_path,
                     maximum_dimension=2048, maximum_total=TOTAL_IMAGE_PIXELS,
                 )
+                if motion:
+                    width, height, depth, mode = png_ihdr(archive, infos[flow_path], flow_path)
+                    require((depth, mode) == (8, 2) and 3 * width == 2 * height,
+                            f"{flow_path} must be three vertically stacked 2:1 RGB8 motion fields")
         gpu_texture = destination.get("gpuTexture")
         if gpu_texture is not None:
             from gpu_texture_sidecar import MINIMUM_APP as GPU_TEXTURE_MINIMUM_APP
@@ -4629,9 +4642,16 @@ def validate_payload(
                 exact_keys(
                     smap,
                     required={"path", "spanMeters", "maxHeightMeters"},
-                    optional={"baseHeightMeters", "strength", "softnessMeters"},
+                    optional={"baseHeightMeters", "strength", "softnessMeters", "projectCasters"},
                     context=smap_ctx,
                 )
+                project = smap.get("projectCasters", False)
+                require(isinstance(project, bool), f"{smap_ctx}.projectCasters must be boolean")
+                if project:
+                    require(bool(midground.get("shadowCasterEntities")),
+                            f"{smap_ctx}.projectCasters requires shadowCasterEntities")
+                    require(parse_version(manifest["minimumAppVersion"], "minimumAppVersion") >= (2, 0, 2),
+                            f"{smap_ctx}.projectCasters requires minimumAppVersion >= 2.0.2")
                 smap_rel = smap["path"]
                 require(
                     isinstance(smap_rel, str) and bool(smap_rel.strip())
@@ -4775,6 +4795,9 @@ def validate_payload(
             validate_definition(destination['water'], owner='view', require=require, asset=water_asset, field=base+'.water')
             required_water_minimum = minimum_app(destination['water'])
             for region in destination['water']['regions']:
+                if 'geometryRadiusMeters' in (region.get('bed') or {}).get('deepening', {}):
+                    require((destination.get('midground') or {}).get('path'),
+                            'water geometryRadiusMeters requires midground.path')
                 calibration = region.get('contactCalibration')
                 if calibration is not None:
                     from sun_path_contract import uses_day_night

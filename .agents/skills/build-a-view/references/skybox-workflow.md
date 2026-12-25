@@ -2,7 +2,7 @@
 
 ## Install and choose the image route
 
-Use Python 3.9+ on macOS, Linux or Windows:
+Use Python 3.9+ on macOS, Linux or Windows. Create the environment in the project folder:
 
 ```sh
 python3 -m venv .venv
@@ -307,7 +307,7 @@ outputs, and discard a candidate if repeated content drift remains.
 For sky dots or noise, prefer retaining the smooth source sky or an explicitly
 reviewed sky mask with a soft boundary. Do not apply a blanket blur that wipes
 cloud edges, palm fronds and roof silhouettes. Masked sky replacement still requires an inspected scene-specific mask. The
-[Maldives demo](../../../../examples/skybox-comparison/README.md) includes its
+[Maldives demo](https://github.com/EnterLocus/locus-support/blob/main/examples/skybox-comparison/README.md) includes its
 local sky and sand recipes; they are not universal segmentation algorithms.
 For an observed seam, the local patch helper projects a perspective edit
 centered on that direction and reinserts it with a bounded feather:
@@ -379,6 +379,6 @@ This correction restores the high-resolution API prerequisite and complete
 face/repair acceptance requirements. It does not claim a new accepted scene or
 blanket-equivalent replacement model. The new same-base comparison records
 actual returned sizes, repairs, costs and residual limitations in the
-[demo](../../../../examples/skybox-comparison/README.md). The failed built-in trial
+[demo](https://github.com/EnterLocus/locus-support/blob/main/examples/skybox-comparison/README.md). The failed built-in trial
 and its original findings remain
-in the [verification record](../../../../docs/verification/build-a-view-skybox-20261112.md).
+in the [verification record](https://github.com/EnterLocus/locus-support/blob/main/docs/verification/build-a-view-skybox-20261112.md).

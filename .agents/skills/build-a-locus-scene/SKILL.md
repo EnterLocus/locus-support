@@ -51,8 +51,17 @@ Show/sound overrides, optional Room-attached **Decor Lights** (`decorLights`
 `.ldec` track), up to 16 custom seats, an optional custom Room Music loop, and a
 preview thumbnail.
 
-This public skill and its schemas/tools live in `EnterLocus/locus-support` under
-Apache-2.0. No private app source or internal catalog paths are required.
+This public skill and its schemas and tools are Apache-2.0. No private app source
+or internal catalog paths are required.
+
+Paths such as `tools/`, `schemas/`, `reference/`, `examples/` and `.agents/` are
+inside the public toolkit. With Locus Studio connected, call `get_workspace` and
+use the folder it returns as `toolkit`. Studio ships the skills and schemas. If
+`check_setup` lists the Locus tools as missing, call `install_tools` once to
+download the rest. Without Studio, use a clone of
+`EnterLocus/locus-support`. Run its commands by absolute path from the creator's
+own project folder. Keep sources, renders and packages in that project. Never
+write into the toolkit.
 
 ## Start from the requested task
 
@@ -66,6 +75,27 @@ Apache-2.0. No private app source or internal catalog paths are required.
 - For an existing package, keep unrelated fields and dependency IDs intact.
   Preserve the package ID for updates and advance the content version for
   a distributed revision. Keep the version floor high enough for all assets.
+
+## Learn from published Scenes
+
+Find one by the field it uses. The index covers every downloadable Room, View
+and Scene, plus small samples a script makes on this computer:
+
+```sh
+python3 tools/sample_index.py --find cloudSea --kind scene
+python3 tools/sample_index.py --get <ID> --to <scratch folder>
+```
+
+`--get` checks the file and unpacks it into a new folder. Read its manifest and
+look at its assets there. `examples/locusplace/build_feature_samples.py` makes
+minimal samples of rarely used features. They show
+how the parts fit together, not how good a finished place should look.
+
+More than 50 Gallery Scenes can be downloaded, most under 1 MB. A Scene is only
+settings, so its `scene.json` shows the whole recipe. The index also names the
+Room and View it needs. When a request resembles a published Scene, read that
+one first, then write your own. People can browse them at
+<https://enterlocus.com/gallery/>.
 
 ## Why Scenes are lightweight and shareable
 
@@ -206,9 +236,13 @@ weather and Sky Show Scene package.
 Use the [Drone Show settings and viewing checks](references/scene-overrides.md#compose-and-review-the-show)
 to frame Living Earth or Drone Fireworks from the starting seat. Public Scenes
 can select a program and set its placement, brightness and repeat behavior.
-If the brief calls for original formations or timed changes inside a show,
-explain that custom choreography cannot be imported. Keep any proposed
-storyboard separate from the playable Scene and identify what it actually plays.
+A Scene can also carry a finished `.ldsh` show the creator already has, but the
+tool that makes `.ldsh` files is not public. If the brief calls for original
+formations, say so, and keep any storyboard separate from the playable Scene.
+
+For an original show without drones, write
+[custom fireworks](../../../reference/locusplace-format.md#custom-fireworks-fireworks-locus-201):
+timed bursts as plain JSON, with 13 forms, 9 colors and an optional soundtrack.
 
 ## Decor Lights (`decorLights`, Locus 2.0.0+ / protocol `1.7.1`)
 

@@ -44,9 +44,17 @@ Resume at the stage the creator needs: adding spatial sound, tuning `shore`
 parameters, converting an existing View to day/night, or optimizing midground
 textures does not require regenerating a base panorama. Preserve source assets
 and save edits separately. This public skill, `tools/skybox/`, and the public
-authoring tools are Apache-2.0. Commands run from a clone of the public
-`EnterLocus/locus-support` repository; no private app source, internal tools,
-or private catalog paths are used.
+authoring tools are Apache-2.0. No private app source, internal tools, or
+private catalog paths are used.
+
+Paths such as `tools/`, `schemas/`, `reference/`, `examples/` and `.agents/` are
+inside the public toolkit. With Locus Studio connected, call `get_workspace` and
+use the folder it returns as `toolkit`. Studio ships the skills and schemas. If
+`check_setup` lists the Locus tools as missing, call `install_tools` once to
+download the rest. Without Studio, use a clone of
+`EnterLocus/locus-support`. Run its commands by absolute path from the creator's
+own project folder. Keep sources, renders and packages in that project. Never
+write into the toolkit.
 
 ## Choose your View route
 
@@ -59,12 +67,12 @@ asks for:
 | **1. Static 360° skybox** — concept base, restoration, 6-face enhancement, frequency-split merge, seam/wrap repair, native resolution & cost quotes | [Skybox workflow](references/skybox-workflow.md), [models and costs](references/models-and-cost.md), and [native resolution](references/resolution.md) |
 | **2. 3D midground & large-scale parallax** — `midground.usdz`, `skyRadiusMeters` (`80..1600`, 1600 m default on terrestrial Views), 4-layer parallax (`< 150 m` real 3D + `>= 150 m` 3D-baked standees), terrain/foliage/rock/VRAM craft, `skyEntities`, `windSway`, `textureFlow`, `flowingWater`, View `ambientAnimations` & `interactiveStates`, plus 2.0 `midground.atmosphericMist`, `midground.sunShadowMap`, and `midground.shadowCasterEntities` | [3D midground](references/midground-3d.md) |
 | **3. Realtime water, breaking surf & shimmer** — painted waterline rules, `water` (`ocean`/`still`, `bed.deepening` & `macro`, `reflectionRegistration`, `contactCalibration`, `glow`), computed `shore` (`1.4.9–1.4.11`, 4-edge bed taper, night horizon calibration), and high-altitude `waterShimmer` (`1.7.1+`, ocean/lagoon/reef + river `flowMap`) | [Water and shore](references/water-and-shore.md) |
-| **4. Sky, clouds & 24-hour daylight** — procedural night `sky` (`stars`, `milkyWay`, `moon`, `aurora`, and 2.0 `sky.body` `blackHole`/`planet`), standalone `skyMask` (`1.7.1+`, universal 3D weather clouds/rain/snow), painted `clouds`, 3D volumetric `cloudSea` (`1.6.3+`, 2.0 `coverage`, `altitudeMeters` `[-250, 250]`), `weatherCloudsDefaultVisible`, and `environment.sunPath` (`daySky`, `panoramaGrade`, `light`, `panoramaBlend`, cloud-preserving dual masks) | [Sky, clouds, and daylight](references/sky-clouds-and-daylight.md) |
+| **4. Sky, clouds & 24-hour daylight** — procedural night `sky` (`stars`, `milkyWay`, `moon`, `aurora`, and 2.0 `sky.body` `blackHole`/`planet`), standalone `skyMask` (`1.7.1+`, universal 3D weather clouds/rain/snow), painted `clouds`, 3D volumetric `cloudSea` (`1.6.3+`, 2.0 `coverage`, `altitudeMeters` `[-250, 250]`), `weatherCloudsDefaultVisible`, and `environment.sunPath` (`daySky`, `panoramaGrade`, `light`, `panoramaBlend`, cloud-preserving dual masks) | [Sky, clouds, and daylight](references/sky-clouds-and-daylight.md). For a full day and night also read `guides/make-a-day-night-view.md` ([web](https://enterlocus.com/make-a-day-night-view/)) |
 | **5. Video, atmosphere & spatial sound** — looping `.mp4` panorama regions (`media` + `media.dayNight`), `fireflies`, `pointLights`, and View `sound` v1/v2 | [Video, atmosphere, and sound](references/video-atmosphere-and-sound.md) |
-| **6. Space & orbital profiles** — `blackHole`, `celestial` v1/v2 (`rings`, `advection`), and `nearOrbit` v1/v2 (`tiles`, `surface`, fallback proof) | [Space and black hole Views](references/space-and-black-hole.md) |
+| **6. Space & orbital profiles** — `blackHole`, `celestial` v1/v2 (`rings`, `advection`), and `nearOrbit` v1/v2 (`tiles`, `surface`, fallback proof) | [Space and black hole Views](references/space-and-black-hole.md). For a black hole also read `guides/make-a-black-hole-view.md` ([web](https://enterlocus.com/make-a-black-hole-view/)) |
 | **Packaging & delivery** — Package v2 `.locusplace`, `thumbnail.jpg` vs `lighting-ibl.jpg`, `environment.condition`, ASTC KTX1 `gpuTextures`, `localizations`, validation & Apple Vision Pro check | [Package v2 delivery](references/package-v2-delivery.md) |
 
-A clone of `EnterLocus/locus-support` also carries complete offline format specs
+The toolkit also carries complete offline format specs
 (`reference/locusplace-format.md` and `reference/locus-asset-format.md`), JSON
 Schemas (`schemas/locusplace-v1.schema.json`, `schemas/provenance-v1.schema.json`,
 `schemas/room-interactive-states-v1.schema.json`,
@@ -195,9 +203,22 @@ creator checkpoints (full step-by-step workflow in
 
 ## Worked examples
 
+Find one by the field it uses. The index covers every downloadable Room, View
+and Scene, plus small samples a script makes on this computer:
+
+```sh
+python3 tools/sample_index.py --find midground.water --kind view
+python3 tools/sample_index.py --get <ID> --to <scratch folder>
+```
+
+`--get` checks the file and unpacks it into a new folder. Read its manifest and
+look at its assets there. `examples/locusplace/build_feature_samples.py` makes
+minimal samples of rarely used features (lake with shore and surf, storm
+clouds, moving shadows, point lights, water shimmer). They show
+how the parts fit together, not how good a finished place should look.
+
 Finished Locus Views are published as worked examples. The manifest is
-<https://enterlocus.com/data/place-examples.json> (in a clone,
-`data/place-examples.json`); people can browse the same files at
+<https://enterlocus.com/data/place-examples.json>; people can browse the same files at
 <https://enterlocus.com/gallery/?examples>. Records with `kind: "view"` give
 `packageID`, `title`, `license`, `features`, a `package` (`contentVersion`,
 `minimumAppVersion`, `url`, `byteCount`, `sha256`), and usually `source: null`.

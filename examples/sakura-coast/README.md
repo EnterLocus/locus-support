@@ -14,7 +14,8 @@ original View and any installed content untouched.
 Use macOS with Git, curl, Python 3.12 and Xcode's USD tools. Start in a fresh
 directory. Run the shell blocks in order in the same Bash session. If you
 already have a current [locus-support checkout](https://github.com/EnterLocus/locus-support),
-start at its root and skip the clone and first cd. Stop on any failed check.
+or the `toolkit` folder that `get_workspace` in Locus Studio names, start at its
+root and skip the clone and first cd. Stop on any failed check.
 
 ```bash
 set -euo pipefail

@@ -432,6 +432,20 @@ def _load_status_snapshot(
     return None, None
 
 
+def _watching_studios(target: Path) -> List[Dict[str, Any]]:
+    """Status snapshots of every preview server that watches the target's folder."""
+    watching = []
+    for path in _default_studio_status_candidates():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        roots = data.get("watchedRoots") if isinstance(data, dict) else None
+        if isinstance(roots, list) and any(_is_inside_dir(target, Path(str(root))) for root in roots):
+            watching.append(data)
+    return watching
+
+
 def _match_status_item(
     snapshot: Dict[str, Any], target: Path
 ) -> Optional[Dict[str, Any]]:
@@ -474,6 +488,22 @@ def check_live_preview_server(
     if require_server and not server_id:
         return {"status": "fail", "serverURL": server_url, "error": "No server identity in preview health response."}
     resolved = target.expanduser().resolve()
+    # Release and Dev Studio can run side by side. The one that answers here may
+    # not be the one this file belongs to.
+    watching = _watching_studios(resolved) if status_file is None else []
+    if server_id and watching and all(data.get("serverID") != server_id for data in watching):
+        port = next((data["port"] for data in watching if data.get("port")), None)
+        hint = (f"Run again with --server-url http://127.0.0.1:{port}." if port
+                else "Sharing is off there. Ask the user to turn on Share if they want to see it in Vision Pro.")
+        return {
+            "status": "fail" if require_server else "skipped",
+            "serverURL": server_url,
+            "serverName": server_name,
+            "error" if require_server else "note": (
+                f"{target.name} is in the right folder, but a different Studio is sharing at {server_url}. "
+                f"Do not move or copy the file there. {hint}"
+            ),
+        }
     expected_bytes = resolved.stat().st_size if resolved.is_file() else None
 
     try:

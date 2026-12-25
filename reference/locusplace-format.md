@@ -1093,7 +1093,94 @@ schema is [`locusplace-scene-v1.schema.json`](../schemas/locusplace-scene-v1.sch
 | `overrides` | no | Sparse View/Room overrides (`viewAdjustments`, `viewSoundAdjustments`, `viewVideoPlaybackEnabled`, `roomLightsOn`, `roomLightingAdjustments`, `roomInteractiveStates`, `roomSoundAdjustments`, `roomAmbientAnimations`, `roomCapabilityOverrides`, `deskHidden`, up to 16 `customSeats` with Room-local eye-point `positionMeters`, and `roomMusicOverride`). Custom music audio (`.m4a`, `.aac`, `.mp3`, `.wav`, `.caf`) is limited to 32 MiB and must decode cleanly. See Scene weather, Sky Show, and capability overrides below. |
 | `decorLights` | no | Lights the Scene hangs on its Room (Locus 2.0.0+ / protocol `1.7.1`): `{ "title", "path" }` with optional `yardViewIDs` and `localizations`. See [Decor Lights](#decor-lights-decorlights-app-171). |
 | `droneShow` | no | Custom Night Sky Drone Show carried by the Scene (Locus 2.0.1+): `{ "title", "path" | "builtInShowID" }` with optional `id`, `placement`, `brightness`, `repeatMode`, `repeatIntervalMinutes`, `localizations`, and `soundtrack: { "path", "offsetSeconds", "gain" }`. `.ldsh` track `<= 12 MiB`; `.m4a` soundtrack `<= 16 MiB`. Requires `minimumAppVersion >= 2.0.1`. |
-| `fireworks` | no | Inline Night Sky Fireworks script carried by the Scene (Locus 2.0.1+): `version` (`1`), `programID`, `revision`, `durationSeconds` (`1..1800`), `repeatMode` (`once`/`intermission`/`continuous`), `cues` (1–256 entries, `<= 1600` expanded shells), optional `title`, `localizedTitles`, `seed`, `defaultIntermissionSeconds`, `stage`, `palette`, and optional `soundtrack: { "path", "offsetSeconds" }` (`.m4a`, `<= 16 MiB`). Requires `minimumAppVersion >= 2.0.1`. |
+| `fireworks` | no | Inline Night Sky Fireworks script carried by the Scene (Locus 2.0.1+): `version` (`1`), `programID`, `revision`, `durationSeconds` (`1..1800`), `repeatMode` (`once`/`intermission`/`continuous`), `cues` (1–256 entries, `<= 1600` expanded shells), optional `title`, `localizedTitles`, `seed`, `defaultIntermissionSeconds`, `stage`, `palette`, and optional `soundtrack: { "path", "offsetSeconds" }` (`.m4a`, `<= 16 MiB`). Requires `minimumAppVersion >= 2.0.1`. See [Custom fireworks](#custom-fireworks-fireworks-locus-201). |
+
+#### Custom fireworks (`fireworks`, Locus 2.0.1+)
+
+A Scene can carry its own fireworks show as plain JSON in `scene.json`. No
+compiler is needed. Turn it on in the same Scene by choosing the program
+`"scene"`:
+
+```json
+"fireworks": {
+  "version": 1,
+  "programID": "winter-lake.v1",
+  "revision": 1,
+  "title": "Winter Lake",
+  "seed": 20261224,
+  "durationSeconds": 40,
+  "repeatMode": "once",
+  "palette": "classic",
+  "stage": {"azimuthDegrees": 0, "elevationOffsetDegrees": 0},
+  "cues": [
+    {"id": "opening-wall", "atSeconds": 2.5, "kind": "volley", "form": "cometWall",
+     "color": "gold", "colorShift": "silver", "count": 5, "spacingSeconds": 0.2, "spreadDegrees": 24},
+    {"id": "first-flower", "atSeconds": 8, "kind": "shell", "form": "chrysanthemum",
+     "caliber": "large", "color": "gold", "colorShift": "crimson", "pistil": "silver"},
+    {"id": "sparkle-bed", "atSeconds": 14, "kind": "starmine", "form": "strobe",
+     "count": 12, "spacingSeconds": 0.45, "spreadDegrees": 20},
+    {"id": "finale", "atSeconds": 30, "kind": "shell", "form": "kamuro", "caliber": "giant"}
+  ]
+},
+"overrides": {
+  "viewAdjustments": {
+    "capabilityOverrides": {"groups": {"fireworks": {
+      "flags": {"enabled": true, "musicEnabled": true},
+      "choices": {"program": "scene", "repeatMode": "interval"},
+      "numbers": {"distance": 450, "repeatIntervalMinutes": 5, "sound": 0.75}
+    }}}
+  }
+}
+```
+
+| Field | Required | Meaning |
+|---|---:|---|
+| `version` | yes | `1`. |
+| `programID` | yes | Your name for the show: lowercase letters, digits, `.`, `_`, `-`; at most 96. |
+| `revision` | yes | Integer from `1`. Raise it when you change the show. |
+| `durationSeconds` | yes | `1...1800`. Every cue must burst inside it. |
+| `cues` | yes | 1–256 cues, at most 1600 shells together. |
+| `repeatMode` | yes | `once`, `intermission` or `continuous`. **Kept as information only.** What plays is `choices.repeatMode` and `numbers.repeatIntervalMinutes` in the `fireworks` group. |
+| `defaultIntermissionSeconds` | no | `1...3600`. Also information only. |
+| `title`, `localizedTitles` | no | Name shown to the visitor; the second maps language codes to names. |
+| `seed` | no | Integer. The same seed gives the same scatter every time. |
+| `palette` | no | Colours for cues that name none: `classic` (default; gold, crimson, sapphire, emerald, silver, violet), `gold` (gold, amber, silver) or `pastel` (peach, mint, sapphire, violet, silver). |
+| `stage.azimuthDegrees` | no | `-180...180`. Direction of the show; `0` is straight ahead in the View, positive is right. Without it Locus finds open sky. `numbers.direction` in the group wins over it. |
+| `stage.elevationOffsetDegrees` | no | `-45...15`. Moves the whole show up or down. It is added to `numbers.height`. |
+| `stage.distanceMeters` | no | `12...1200`. Accepted but not used in playback. Set `numbers.distance` in the group. |
+| `soundtrack` | no | `{ "path", "offsetSeconds" }`. An `.m4a` of at most 16 MiB and 30 minutes that plays with the show. `offsetSeconds` (`-60...60`): `3` skips the first 3 seconds of the track, `-3` starts it 3 seconds into the show. |
+
+Each cue:
+
+| Field | Required | Meaning |
+|---|---:|---|
+| `id` | yes | Unique in the show. Changing one cue never moves the sparks of another. |
+| `atSeconds` | yes | When the first shell **bursts**, not when it is launched. Put it on the beat. Rockets rise for 2.1 s (small) to 3.9 s (giant) before that, so start the first cue a few seconds in. |
+| `kind` | yes | `shell`: one planned shell. `volley`: `count` shells spread evenly from left to right. `starmine`: a fast dense run at random places in the spread, small unless you set `caliber`. `soloSequence`: single shells one after another; Locus picks each form, so `form` is ignored, and each size too when `caliber` is absent. |
+| `form` | yes | The look, see below. |
+| `caliber` | no | `small`, `medium`, `large`, `giant`. Bursts at about 125, 190, 285 and 385 m, and about 120, 185, 290 and 430 m wide. |
+| `color`, `colorShift`, `pistil` | no | Main colour, second colour and centre: `gold`, `crimson`, `sapphire`, `emerald`, `silver`, `violet`, `peach`, `mint`, `amber`. |
+| `count` | no | `1...120`, default `1`. |
+| `spacingSeconds` | no | `0...120`. Time between shells of one cue. Default `0.45` for `starmine`, else `0.65`. The last shell must burst no later than half a second after `durationSeconds`. |
+| `spreadDegrees` | no | `0...180`. Width of the cue. Default `16` with more than one shell, else `0`. |
+| `azimuthOffsetDegrees` | no | `-180...180`. Left or right of the stage. Locus keeps shells inside the open sky it found, at most 18 degrees to each side. |
+| `elevationOffsetDegrees` | no | `-45...45`. Higher or lower than normal. |
+
+| `form` | Look |
+|---|---|
+| `peony` | Round ball of points without tails. |
+| `chrysanthemum` | Round ball with tails. `colorShift` changes the colour on the way out. |
+| `kamuro` | Long golden rain that hangs and falls. |
+| `willow` | The same shape in silver, slower. |
+| `brocade` | Very fine dense gold crown; `colorShift` colours the tips. |
+| `palm` | Thick arching branches with a bright rising trunk. |
+| `ring` | Tilted ring around a round core (`pistil`). |
+| `doubleRing` | Three layers in `color`, `colorShift` and `pistil`. |
+| `crossette` | Comets fly out and each splits in four; the split uses `colorShift`. |
+| `strobe` | A slow cloud of blinking glitter. |
+| `senrin` | Many small flowers opening one after another. |
+| `cometWall` | A wide curtain of tall rising comets. |
+| `mineWall` | A low wall of fountains from the ground. It has no rise time. |
 
 #### Scene weather, Sky Show, Eclipse, and capability overrides (Locus 2.0.0 / 2.0.1+)
 
@@ -1455,6 +1542,14 @@ calling a paid service. The builder and expected layouts are documented in
 [the example README](../examples/locusplace/README.md).
 
 ### Worked examples from the Gallery
+
+`tools/sample_index.py --find <field>` lists the published samples that use a
+manifest field, and `--get <id>` downloads, checks and unpacks one. The same
+data is at
+[`https://enterlocus.com/data/sample-index.json`](https://enterlocus.com/data/sample-index.json):
+`samples` holds the download records of Rooms, Views and Scenes, and `fields`
+maps each field to the samples that use it. Most Gallery Scenes can be
+downloaded too.
 
 Free Rooms and selected free Views are published as worked examples. Their
 machine-readable list is

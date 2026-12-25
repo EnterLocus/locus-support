@@ -31,6 +31,34 @@ unzip -q /tmp/locusplace-examples/view-only.locusplace -d /tmp/editable-view
 python3 tools/pack_locusplace.py --current-app-version 2.0.0 /tmp/editable-view /tmp/my-view.locusplace
 ```
 
+## Samples of rarely used features (`build_feature_samples.py`, Locus 2.0.2)
+
+[`build_feature_samples.py`](build_feature_samples.py) writes ten small packages
+and their editable folders. All images, models and sounds are made by the script
+and may be reused. The pictures are plain so the settings stay easy to see.
+
+```sh
+python3 examples/locusplace/build_feature_samples.py /tmp/feature-samples
+python3 examples/locusplace/build_feature_samples.py /tmp/lake-sample --only lake
+```
+
+| Sample | Shows |
+| --- | --- |
+| `meadow` | View: full day and night, moving tree shadows, mist, distant lights, a gate to pinch, a flowing texture, sound |
+| `lake` | View: rendered lake with a visible bed, waves and surf, a waterfall, and a lamp to pinch |
+| `storm` | View: cloud sea with growing storm towers around a peak, black hole in the night sky |
+| `lagoon` | View: `waterShimmer` version 1, sea seen from high up |
+| `drift` | View: `waterShimmer` version 2, motion painted into the panorama |
+| `beach` | View: `shore`, computed surf in moonlight |
+| `pavilion` | Room: flowing texture, sliding screen, dimmable lantern, sound |
+| `meadow-night` | Scene: every firework form, stars, Milky Way, Moon, twilight, a custom seat |
+| `storm-watch` | Scene: cloud sea, black hole and drone show settings |
+| `lake-rain` | Scene: rain, lightning, sunlight and waterfall settings |
+
+Room `videoSurfaces` needs a video file, which the script cannot make. Add
+`--video loop.mp4` to put a silent looping clip on the pavilion's wall. The
+Scenes need the samples they change, so import those first.
+
 ## A Scene with its own lights (`decor-lights-scene/`, Locus 2.0.0+ / protocol 1.7.1)
 
 [`decor-lights-scene/`](decor-lights-scene/) is an editable Scene package that

@@ -1,7 +1,7 @@
 # Package v2 delivery for Views
 
 Package v2 (`.locusplace` / `.zip`) is the canonical feature-complete import
-format for Locus 1.2.1 and later. See the offline specs in this repository
+format for Locus 1.2.1 and later. See the offline specs in the public toolkit
 (`reference/locusplace-format.md` and `reference/locus-asset-format.md`), the
 JSON Schemas (`schemas/locusplace-v1.schema.json`,
 `schemas/provenance-v1.schema.json`), and `examples/locusplace/build_examples.py`,

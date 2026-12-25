@@ -2,7 +2,7 @@
 
 Locus Studio for Mac includes a local MCP server. [Connect your agent](https://enterlocus.com/locus-studio/#agents) first. This guide covers what the agent does once it is connected.
 
-Use the Studio tools for local Room, View and Scene delivery when available. In Guide → Agent Setup choose the agent client. The bundled CLI exposes the same operations. Basic preview tools require Studio 1.2 or later. Timeline sampling and camera replay require Studio 1.3 or later. Check the installed tool list first. Older builds without these tools can still use the repository verifier and manual Studio review.
+Use the Studio tools for local Room, View and Scene delivery when available. In Agent Setup choose the agent client. Codex and Claude Code connect themselves from the copied prompt. The bundled CLI exposes the same operations. Basic preview tools require Studio 1.2 or later. Timeline sampling and camera replay require Studio 1.3 or later. Check the installed tool list first. Older builds without these tools can still use the repository verifier and manual Studio review.
 
 At the start of a local preview task, before choosing a destination, and again on “continue”, call `get_workspace` proactively. Check `studioRunning`, `dropFolder`, `watchedRoots` and sharing. Respect an explicit workspace or opt-out. Resolve a mismatch before writing. Never guess a second directory. For an existing review, read all open feedback for your assignment **before editing**. If the assignment is ambiguous, clarify it first.
 

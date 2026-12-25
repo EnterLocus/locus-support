@@ -37,7 +37,7 @@ are separate results.
 
 ## Preview the exact archive
 
-From the repository root set `PACKAGE` to the absolute archive path. Set
+From the toolkit folder set `PACKAGE` to the absolute archive path. Set
 `PREVIEW_DIR` to the **Preview Drop Folder** returned by `get_workspace` or confirmed in Studio’s sidebar.
 Use the actual watched directory.
 Choose a unique filename per package, then reuse it for that package's updates.

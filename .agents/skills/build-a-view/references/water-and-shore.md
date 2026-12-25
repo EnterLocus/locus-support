@@ -126,7 +126,7 @@ residency within `64 MiB`).
     `water` (or `contactCalibration` without `sky.aurora`) with
     `environment.sunPath` (`daySky`, `panoramaGrade`, `light`) requires
     `minimumAppVersion >= "1.5.1"` (`locus.view.water.day-night.v1`).
-- **Worked examples** in `data/place-examples.json`:
+- **Worked examples** in <https://enterlocus.com/data/place-examples.json>:
   `destination.bioluminescent-mangrove-lagoon` (`water` + `fireflies`),
   `destination.tropical-shallow-bay` (`water` + `day-night` + `sound`),
   `destination.cloud-garden-isles` (`water` + `midground` + `sound`).
