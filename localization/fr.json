@@ -2367,7 +2367,6 @@
     "It can check the View from every direction and fix what you mark.": "Il peut vérifier la vue dans toutes les directions et corriger ce que vous marquez.",
     "It can check the View from every direction.": "Il peut vérifier la vue dans toutes les directions.",
     "It can load the Scene, try the seats, change the weather and time of day, and show you screenshots.": "Il peut charger la scène, essayer les places, changer la météo et l’heure, et vous montrer des captures d’écran.",
-    "It can look around the finished View and show you every direction.": "Il peut explorer la vue terminée et vous montrer chaque direction.",
     "It can step through the hours and show you screenshots.": "Il peut parcourir les heures et vous montrer des captures d’écran.",
     "It didn’t build anything, so it judges with fresh eyes. It said no twice and yes the third time.": "Il n’a rien construit, il juge donc avec un regard neuf. Il a dit non deux fois, puis oui la troisième.",
     "It is a composition, not a place.": "C'est une composition, pas un lieu.",
@@ -6071,6 +6070,7 @@
     ". Width of the cue. Default with one shell:": ". Largeur du cue. Par défaut avec une bombe :",
     ": single shells one after another; Locus picks each form (": ": des bombes une par une ; Locus choisit chaque forme (",
     "Playback follows this group:": "La lecture suit ce groupe :",
-    "is ignored). It also picks each size unless you set this field:": "est ignoré). Il choisit aussi chaque taille, sauf si vous définissez ce champ :"
+    "is ignored). It also picks each size unless you set this field:": "est ignoré). Il choisit aussi chaque taille, sauf si vous définissez ce champ :",
+    "Your agent can look around the finished View and show you every direction.": "Votre agent peut explorer la vue terminée et vous montrer chaque direction."
   }
 }

@@ -2368,7 +2368,6 @@
     "It can check the View from every direction and fix what you mark.": "它可以從各個方向檢查景觀，並修改你標出的地方。",
     "It can check the View from every direction.": "它可以從各個方向檢查景觀。",
     "It can load the Scene, try the seats, change the weather and time of day, and show you screenshots.": "它可以載入場景、試坐各個座位、改變天氣和時間，並給你看截圖。",
-    "It can look around the finished View and show you every direction.": "它可以在完成的景觀裡四處查看，並向你展示每個方向。",
     "It can step through the hours and show you screenshots.": "它可以逐個時段查看，並給你看截圖。",
     "It didn’t build anything, so it judges with fresh eyes. It said no twice and yes the third time.": "它沒有參與製作，所以看得更客觀。前兩次沒通過，第三次才點頭。",
     "It is a composition, not a place.": "這是一幅構圖，並非真實地點。",
@@ -6072,6 +6071,7 @@
     ". Width of the cue. Default with one shell:": "。cue 的寬度。單發時預設：",
     ": single shells one after another; Locus picks each form (": "：逐發單獨施放。每一發的形式由 Locus 選擇（",
     "Playback follows this group:": "實際播放由這個群組決定：",
-    "is ignored). It also picks each size unless you set this field:": "會被忽略）。大小也由 Locus 選擇，除非設定這個欄位："
+    "is ignored). It also picks each size unless you set this field:": "會被忽略）。大小也由 Locus 選擇，除非設定這個欄位：",
+    "Your agent can look around the finished View and show you every direction.": "智能體可以在完成的景觀裡四處查看，並向你展示每個方向。"
   }
 }

@@ -441,7 +441,7 @@
     ". Adjust": ". 調整する",
     ". Adjust global Time of Day and Weather weights in": "。全体の時刻と天気の重みは次で調整できます：",
     ". All fields are optional, so missing fields fall back to the\nmanifest’s original text one field at a time.": "を指定できます。すべてのフィールドは省略可能で、未指定の項目にはマニフェストの元のテキストを項目ごとに使用します。",
-    ". Attach a reference image if you have one.": "を作りたいと伝えます。参考画像も添付できます。",
+    ". Attach a reference image if you have one.": "。参考画像も添付できます。",
     ". Author only valid field values and coherent combinations: the packer and schema reject invalid known fields and simultaneous active rain and snow, even though the runtime may clamp out-of-range values or ignore unknown keys when decoding.": "。有効なフィールド値と整合する組み合わせのみ記述してください。ランタイムはデコード時に範囲外の値をクランプしたり未知のキーを無視したりする場合がありますが、パッカーとスキーマは無効な既知フィールドおよび雨と雪の同時有効化を拒否します。",
     ". Basic validation uses the Python standard library,": "を提供する Xcode が必要です。基本的な検証では、Python 標準ライブラリと、",
     ". Check scale, seating, materials, comfort, and performance in Locus.": ". Locusでスケール、座席、素材、快適さ、パフォーマンスを確認してください。",
@@ -2366,7 +2366,6 @@
     "It can check the View from every direction and fix what you mark.": "ビューをあらゆる方向から確認し、印を付けた箇所を修正できます。",
     "It can check the View from every direction.": "ビューをあらゆる方向から確認できます。",
     "It can load the Scene, try the seats, change the weather and time of day, and show you screenshots.": "シーンを読み込み、座席を試し、天気や時刻を変えて、スクリーンショットを見せてくれます。",
-    "It can look around the finished View and show you every direction.": "完成したビューを見渡し、あらゆる方向を見せてくれます。",
     "It can step through the hours and show you screenshots.": "時刻を順に変えて、スクリーンショットを見せてくれます。",
     "It didn’t build anything, so it judges with fresh eyes. It said no twice and yes the third time.": "制作に関わっていないので、新鮮な目で判断できます。2 回は不合格、3 回目で合格でした。",
     "It is a composition, not a place.": "実在の場所ではなく、合成した構図です。",
@@ -6070,6 +6069,7 @@
     ". Width of the cue. Default with one shell:": "。cue の幅。1 発のときのデフォルト：",
     ": single shells one after another; Locus picks each form (": "：1 発ずつ順に上がります。形は Locus が選びます（",
     "Playback follows this group:": "実際の再生は次のグループに従います：",
-    "is ignored). It also picks each size unless you set this field:": "は無視）。サイズも Locus が選びます。固定するには次を設定します："
+    "is ignored). It also picks each size unless you set this field:": "は無視）。サイズも Locus が選びます。固定するには次を設定します：",
+    "Your agent can look around the finished View and show you every direction.": "エージェントは完成したビューを見渡し、あらゆる方向を見せてくれます。"
   }
 }
