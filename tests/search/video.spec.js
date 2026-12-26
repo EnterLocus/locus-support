@@ -80,9 +80,9 @@ test('tutorial chapters seek inline and switching lessons stops the first player
   await expect(player).toHaveCount(0);
   await page.getByRole('link', { name: '4:16 Black hole' }).click();
   await expect(player).toHaveAttribute('src', /embed\/F6fckjdFfDk\?.*start=256$/);
-  await page.getByRole('link', { name: '3:55 Studio feedback' }).press('Enter');
+  await page.getByRole('link', { name: '4:16 Studio feedback' }).press('Enter');
   await expect(player).toHaveCount(1);
-  await expect(player).toHaveAttribute('src', /embed\/Ha16qQ53IRc\?.*start=235$/);
+  await expect(player).toHaveAttribute('src', /embed\/u317KemY1OE\?.*start=256$/);
   await page.locator('#sky-video .youtube-video-cover').click();
   await expect(player).toHaveAttribute('src', /embed\/F6fckjdFfDk\?.*start=0$/);
   await page.getByRole('link', { name: '0:22 Play on TV' }).click();
@@ -94,7 +94,7 @@ test('tutorial chapters seek inline and switching lessons stops the first player
 test('guide posters and chapter links work without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
-  for (const [path, id, seconds] of [['/make-a-room/', 'Ha16qQ53IRc', 45], ['/tune-your-place/', 'F6fckjdFfDk', 98]]) {
+  for (const [path, id, seconds] of [['/make-a-room/', 'u317KemY1OE', 48], ['/tune-your-place/', 'F6fckjdFfDk', 98]]) {
     await page.goto(path);
     const url = 'https://www.youtube.com/watch?v=' + id;
     await expect(page.locator('.youtube-video-cover')).toHaveAttribute('href', url);

@@ -1718,8 +1718,8 @@ class PublicSiteTests(unittest.TestCase):
                 self.assertIn(term, skill, name)
         for page in ("tutorials", "make-a-room"):
             lesson = (ROOT / page / "index.html").read_text()
-            for seconds in (45, 235, 277):
-                self.assertIn(f"Ha16qQ53IRc&amp;t={seconds}s", lesson)
+            for seconds in (48, 256, 296):
+                self.assertIn(f"u317KemY1OE&amp;t={seconds}s", lesson)
 
     def test_studio_guide_has_current_controls_and_translations(self):
         guide = (ROOT / "locus-studio/index.html").read_text()
@@ -1842,7 +1842,7 @@ class PublicSiteTests(unittest.TestCase):
         self.assertNotIn("Draw a floor plan", page)
         # Quick Start, five step prompts, then three in the optional Add a TV section.
         self.assertEqual(page.count('<strong class="prompt-label">Prompt for your agent</strong><q>'), 9)
-        self.assertLess(page.index('id="start"'), page.index('id="amber-vale-video"'))
+        self.assertLess(page.index('id="start"'), page.index('id="morning-drift-video"'))
         self.assertIn("brew install --cask blender enterlocus/tap/locus-studio", re.sub(r"</?span>", "", page))
         self.assertLess(page.index('id="iterate"'), page.index('id="tv"'))
         self.assertIn('href="#tv"', page)
