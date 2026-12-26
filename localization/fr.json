@@ -6061,7 +6061,7 @@
     "changes the colour on the way out.": "change la couleur pendant l’expansion.",
     ". No\ncompiler is needed. Turn it on in the same Scene by choosing the program": ". Aucun compilateur n’est nécessaire. Activez-le dans la même Scene en choisissant le programme",
     "downloads, checks and unpacks one. The same\ndata is at": "en télécharge un, le vérifie et le décompresse. Les mêmes données se trouvent sur",
-    "Version 1.4.4 · Apple Silicon · macOS 27+ · Signed & notarized DMG": "Version 1.4.4 · Apple Silicon · macOS 27+ · DMG signé et notarié",
+    "Version 1.4.5 · Apple Silicon · macOS 27+ · Signed & notarized DMG": "Version 1.4.5 · Apple Silicon · macOS 27+ · DMG signé et notarié",
     "Install Locus Studio and connect your agent first.": "Installez d’abord Locus Studio et connectez votre agent.",
     "If macOS offers to install Apple’s Command Line Tools, choose Install. If it asks whether your agent may access data from other apps, choose Allow. Wait until your agent says Ready.": "Si macOS propose d’installer les outils de ligne de commande d’Apple, choisissez Installer. S’il demande si votre agent peut accéder aux données d’autres apps, choisissez Autoriser. Attendez que votre agent réponde Ready.",
     "Open the app menu and choose “Check for Updates…”. If macOS asks to let Studio access files on a removable volume, choose Allow. That is the update’s disk image. Coming from 1.3 or earlier, run Agent Setup once more to add the new Locus skill.": "Ouvrez le menu de l’app et choisissez « Check for Updates… ». Si macOS demande d’autoriser Studio à accéder aux fichiers d’un volume amovible, choisissez Autoriser. Il s’agit de l’image disque de la mise à jour. Si vous venez de la version 1.3 ou antérieure, relancez Agent Setup pour ajouter la nouvelle skill Locus.",
@@ -6074,6 +6074,9 @@
     ": single shells one after another; Locus picks each form (": ": des bombes une par une ; Locus choisit chaque forme (",
     "Playback follows this group:": "La lecture suit ce groupe :",
     "is ignored). It also picks each size unless you set this field:": "est ignoré). Il choisit aussi chaque taille, sauf si vous définissez ce champ :",
-    "Your agent can look around the finished View and show you every direction.": "Votre agent peut explorer la vue terminée et vous montrer chaque direction."
+    "Your agent can look around the finished View and show you every direction.": "Votre agent peut explorer la vue terminée et vous montrer chaque direction.",
+    "In Studio 1.4.5 or later, review what agents can access and turn on “Allow connected AI agents on this Mac” in Settings → Agents before connecting. After upgrading, restart existing agents. Turn the switch off to block new requests.": "À partir de Studio 1.4.5, vérifiez les accès et autorisez les agents IA connectés à ce Mac dans Réglages → Agents avant la connexion. Redémarrez les agents après la mise à jour. Désactivez cette option pour bloquer les nouvelles demandes.",
+    "Only grant macOS access to agents you trust. Your agents may send previews, paths, feedback and attachments to their AI providers.": "Réservez l’accès à macOS aux agents de confiance. Ils peuvent envoyer des aperçus, chemins, commentaires et pièces jointes à leurs fournisseurs d’IA.",
+    "Agent privacy": "Confidentialité des agents"
   }
 }

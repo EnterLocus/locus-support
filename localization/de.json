@@ -6066,7 +6066,7 @@
     "changes the colour on the way out.": "ändert die Farbe auf dem Weg nach außen.",
     ". No\ncompiler is needed. Turn it on in the same Scene by choosing the program": ". Ein Compiler ist nicht nötig. Aktiviere es in derselben Scene, indem du dieses Programm wählst:",
     "downloads, checks and unpacks one. The same\ndata is at": "lädt eines herunter, prüft und entpackt es. Dieselben Daten findest du unter",
-    "Version 1.4.4 · Apple Silicon · macOS 27+ · Signed & notarized DMG": "Version 1.4.4 · Apple Silicon · macOS 27+ · Signierte & notarisierte DMG",
+    "Version 1.4.5 · Apple Silicon · macOS 27+ · Signed & notarized DMG": "Version 1.4.5 · Apple Silicon · macOS 27+ · Signierte & notarisierte DMG",
     "Install Locus Studio and connect your agent first.": "Installiere zuerst Locus Studio und verbinde deinen Agenten.",
     "If macOS offers to install Apple’s Command Line Tools, choose Install. If it asks whether your agent may access data from other apps, choose Allow. Wait until your agent says Ready.": "Wenn macOS anbietet, Apples Command Line Tools zu installieren, wähle „Installieren“. Wenn gefragt wird, ob dein Agent auf Daten anderer Apps zugreifen darf, wähle „Erlauben“. Warte, bis dein Agent Ready meldet.",
     "Open the app menu and choose “Check for Updates…”. If macOS asks to let Studio access files on a removable volume, choose Allow. That is the update’s disk image. Coming from 1.3 or earlier, run Agent Setup once more to add the new Locus skill.": "Öffne das App-Menü und wähle „Check for Updates…“. Wenn macOS fragt, ob Studio auf Dateien auf einem Wechselmedium zugreifen darf, wähle „Erlauben“. Das ist das Disk-Image des Updates. Wenn du von 1.3 oder früher kommst, führe Agent Setup noch einmal aus, um den neuen Locus-Skill hinzuzufügen.",
@@ -6079,6 +6079,9 @@
     ": single shells one after another; Locus picks each form (": ": einzelne Bomben nacheinander; Locus wählt jede Form (",
     "Playback follows this group:": "Die Wiedergabe richtet sich nach dieser Gruppe:",
     "is ignored). It also picks each size unless you set this field:": "wird ignoriert). Auch die Größe wählt Locus, außer du setzt dieses Feld:",
-    "Your agent can look around the finished View and show you every direction.": "Dein Agent kann sich in der fertigen Ansicht umsehen und dir jede Richtung zeigen."
+    "Your agent can look around the finished View and show you every direction.": "Dein Agent kann sich in der fertigen Ansicht umsehen und dir jede Richtung zeigen.",
+    "In Studio 1.4.5 or later, review what agents can access and turn on “Allow connected AI agents on this Mac” in Settings → Agents before connecting. After upgrading, restart existing agents. Turn the switch off to block new requests.": "Prüfe ab Studio 1.4.5 vor dem Verbinden die Zugriffsrechte und erlaube unter Einstellungen → Agenten verbundene KI-Agenten auf diesem Mac. Starte bestehende Agenten nach dem Update neu. Schalte den Zugriff aus, um neue Anfragen zu blockieren.",
+    "Only grant macOS access to agents you trust. Your agents may send previews, paths, feedback and attachments to their AI providers.": "Erlaube nur vertrauenswürdigen Agenten den macOS-Zugriff. Sie können Vorschauen, Pfade, Feedback und Anhänge an ihre KI-Anbieter senden.",
+    "Agent privacy": "Datenschutz für Agenten"
   }
 }

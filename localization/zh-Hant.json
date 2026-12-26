@@ -6062,7 +6062,7 @@
     "changes the colour on the way out.": "會在飛散途中改變顏色。",
     ". No\ncompiler is needed. Turn it on in the same Scene by choosing the program": "中。不需要編譯器。在同一個 Scene 中選擇以下節目即可啟用：",
     "downloads, checks and unpacks one. The same\ndata is at": "會下載、檢查並解壓縮一個範例。同樣的資料位於",
-    "Version 1.4.4 · Apple Silicon · macOS 27+ · Signed & notarized DMG": "版本 1.4.4 · Apple Silicon · macOS 27+ · 已簽署並公證的 DMG",
+    "Version 1.4.5 · Apple Silicon · macOS 27+ · Signed & notarized DMG": "版本 1.4.5 · Apple Silicon · macOS 27+ · 已簽署並公證的 DMG",
     "Install Locus Studio and connect your agent first.": "先安裝 Locus Studio 並連接智能體。",
     "If macOS offers to install Apple’s Command Line Tools, choose Install. If it asks whether your agent may access data from other apps, choose Allow. Wait until your agent says Ready.": "如果 macOS 提示安裝 Apple 命令列工具，請選擇「安裝」。如果詢問是否允許智能體取用其他 App 的資料，請選擇「允許」。等智能體回覆 Ready 再繼續。",
     "Open the app menu and choose “Check for Updates…”. If macOS asks to let Studio access files on a removable volume, choose Allow. That is the update’s disk image. Coming from 1.3 or earlier, run Agent Setup once more to add the new Locus skill.": "打開應用程式選單，選擇「Check for Updates…」。如果 macOS 詢問是否允許 Studio 存取可移除卷宗上的檔案，請選擇「允許」。那是更新用的磁碟映像檔。從 1.3 或更早版本更新後，請再執行一次 Agent Setup，加入新的 Locus 技能。",
@@ -6075,6 +6075,9 @@
     ": single shells one after another; Locus picks each form (": "：逐發單獨施放。每一發的形式由 Locus 選擇（",
     "Playback follows this group:": "實際播放由這個群組決定：",
     "is ignored). It also picks each size unless you set this field:": "會被忽略）。大小也由 Locus 選擇，除非設定這個欄位：",
-    "Your agent can look around the finished View and show you every direction.": "智能體可以在完成的景觀裡四處查看，並向你展示每個方向。"
+    "Your agent can look around the finished View and show you every direction.": "智能體可以在完成的景觀裡四處查看，並向你展示每個方向。",
+    "In Studio 1.4.5 or later, review what agents can access and turn on “Allow connected AI agents on this Mac” in Settings → Agents before connecting. After upgrading, restart existing agents. Turn the switch off to block new requests.": "在 Studio 1.4.5 或更新版本中，連線前請查看代理程式的存取範圍，在「設定 → 代理程式」開啟「允許此 Mac 上已連線的 AI 代理程式」。升級後請重新啟動現有代理程式。關閉開關即可阻止新要求。",
+    "Only grant macOS access to agents you trust. Your agents may send previews, paths, feedback and attachments to their AI providers.": "僅授予可信任的代理程式 macOS 權限。代理程式可能將預覽、路徑、意見及附件傳送給 AI 供應商。",
+    "Agent privacy": "代理程式隱私權"
   }
 }

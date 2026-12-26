@@ -6060,7 +6060,7 @@
     "changes the colour on the way out.": "は広がる途中で色を変えます。",
     ". No\ncompiler is needed. Turn it on in the same Scene by choosing the program": "です。コンパイラは不要です。同じ Scene で次のプログラムを選ぶと有効になります：",
     "downloads, checks and unpacks one. The same\ndata is at": "は 1 つをダウンロードし、検査して展開します。同じデータの場所：",
-    "Version 1.4.4 · Apple Silicon · macOS 27+ · Signed & notarized DMG": "バージョン 1.4.4 · Apple Silicon · macOS 27+ · 署名・公証済み DMG",
+    "Version 1.4.5 · Apple Silicon · macOS 27+ · Signed & notarized DMG": "バージョン 1.4.5 · Apple Silicon · macOS 27+ · 署名・公証済み DMG",
     "Install Locus Studio and connect your agent first.": "先に Locus Studio をインストールし、エージェントを接続してください。",
     "If macOS offers to install Apple’s Command Line Tools, choose Install. If it asks whether your agent may access data from other apps, choose Allow. Wait until your agent says Ready.": "macOS から Apple のコマンドラインツールのインストールを求められたら、「インストール」を選びます。エージェントがほかのアプリのデータにアクセスする許可を求められたら、「許可」を選びます。エージェントが Ready と答えるまで待ちます。",
     "Open the app menu and choose “Check for Updates…”. If macOS asks to let Studio access files on a removable volume, choose Allow. That is the update’s disk image. Coming from 1.3 or earlier, run Agent Setup once more to add the new Locus skill.": "アプリメニューを開き、「Check for Updates…」を選びます。リムーバブルボリューム上のファイルへのアクセスを macOS に求められたら、「許可」を選びます。これはアップデート用のディスクイメージです。1.3 以前からアップデートした場合は、Agent Setup をもう一度実行して新しい Locus スキルを追加してください。",
@@ -6073,6 +6073,9 @@
     ": single shells one after another; Locus picks each form (": "：1 発ずつ順に上がります。形は Locus が選びます（",
     "Playback follows this group:": "実際の再生は次のグループに従います：",
     "is ignored). It also picks each size unless you set this field:": "は無視）。サイズも Locus が選びます。固定するには次を設定します：",
-    "Your agent can look around the finished View and show you every direction.": "エージェントは完成したビューを見渡し、あらゆる方向を見せてくれます。"
+    "Your agent can look around the finished View and show you every direction.": "エージェントは完成したビューを見渡し、あらゆる方向を見せてくれます。",
+    "In Studio 1.4.5 or later, review what agents can access and turn on “Allow connected AI agents on this Mac” in Settings → Agents before connecting. After upgrading, restart existing agents. Turn the switch off to block new requests.": "Studio 1.4.5 以降では接続前にアクセス範囲を確認し、「設定 → エージェント」でこの Mac の AI エージェントを許可してください。更新後は既存のエージェントを再起動します。オフにすると新しい要求をブロックできます。",
+    "Only grant macOS access to agents you trust. Your agents may send previews, paths, feedback and attachments to their AI providers.": "macOS のアクセス権は信頼できるエージェントにのみ付与してください。プレビュー、パス、フィードバック、添付ファイルが AI 提供元に送信される場合があります。",
+    "Agent privacy": "エージェントのプライバシー"
   }
 }
