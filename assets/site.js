@@ -68,4 +68,62 @@ for (const terminal of document.querySelectorAll('.terminal')) {
   show('Copy'); terminal.append(button);
 }
 
+// Keep Locus Studio download links and version labels pointed at the latest GitHub release.
+(() => {
+  const links = [...document.querySelectorAll('[data-studio-download]')];
+  const labels = [...document.querySelectorAll('[data-studio-version]')];
+  if (!links.length && !labels.length) return;
+  const TAG_RE = /^locus-studio-v(\d+(?:\.\d+)+)-b(\d+)$/i;
+  const DMG_RE = /^LocusStudio-[^/]+\.dmg$/;
+  const URL_PREFIX = 'https://github.com/EnterLocus/locus-support/releases/download/';
+  const CACHE_KEY = 'locus.studio.latestRelease.v1';
+  const CACHE_TTL_MS = 15 * 60 * 1000;
+
+  const parseRelease = release => {
+    if (!release || release.draft || release.prerelease) return null;
+    const match = TAG_RE.exec(release.tag_name || '');
+    if (!match) return null;
+    const asset = (release.assets || []).find(
+      item => DMG_RE.test(item?.name || '') && typeof item?.browser_download_url === 'string' && item.browser_download_url.startsWith(URL_PREFIX)
+    );
+    return asset ? { version: match[1], url: asset.browser_download_url } : null;
+  };
+
+  const apply = latest => {
+    for (const link of links) link.href = latest.url;
+    for (const label of labels) {
+      const current = label.dataset.studioVersion;
+      if (current && current !== latest.version && label.textContent.includes(current)) {
+        label.textContent = label.textContent.replace(current, latest.version);
+        label.dataset.studioVersion = latest.version;
+      }
+    }
+  };
+
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && cached.url && cached.version && Date.now() - cached.at < CACHE_TTL_MS) {
+      apply(cached);
+      return;
+    }
+  } catch {}
+
+  const headers = { Accept: 'application/vnd.github+json' };
+  const load = async () => {
+    const latestRes = await fetch('https://api.github.com/repos/EnterLocus/locus-support/releases/latest', { headers });
+    let latest = latestRes.ok ? parseRelease(await latestRes.json()) : null;
+    if (!latest) {
+      const listRes = await fetch('https://api.github.com/repos/EnterLocus/locus-support/releases?per_page=10', { headers });
+      if (listRes.ok) {
+        const releases = await listRes.json();
+        latest = Array.isArray(releases) ? releases.map(parseRelease).find(Boolean) : null;
+      }
+    }
+    if (!latest) return;
+    apply(latest);
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ...latest, at: Date.now() })); } catch {}
+  };
+  load().catch(() => {});
+})();
+
 import('/assets/motion/motion.js');
