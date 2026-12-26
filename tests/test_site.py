@@ -1720,6 +1720,15 @@ class PublicSiteTests(unittest.TestCase):
             lesson = (ROOT / page / "index.html").read_text()
             for seconds in (48, 256, 296):
                 self.assertIn(f"u317KemY1OE&amp;t={seconds}s", lesson)
+        studio = (ROOT / "locus-studio/index.html").read_text()
+        self.assertIn('href="/assets/video.css"', studio)
+        self.assertIn('src="/assets/video.js"', studio)
+        self.assertLess(studio.index("</header>"), studio.index('id="morning-drift-video"'))
+        self.assertLess(studio.index('id="morning-drift-video"'), studio.index('<nav class="tutorial-toc"'))
+        self.assertIn('<a href="#morning-drift-video">Watch the 8-minute Room tutorial</a>', studio)
+        studio_film = studio.split('id="morning-drift-video"', 1)[1].split("</figure>", 1)[0]
+        for seconds in (48, 256, 296):
+            self.assertIn(f"u317KemY1OE&amp;t={seconds}s", studio_film)
 
     def test_studio_guide_has_current_controls_and_translations(self):
         guide = (ROOT / "locus-studio/index.html").read_text()
