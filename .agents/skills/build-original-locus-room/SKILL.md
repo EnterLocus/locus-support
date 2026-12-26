@@ -224,13 +224,15 @@ secrets or starting a job. Do not recommend a model or provider.
   - 使用免费资源和 Blender 建模。
   - 我有可用的 3D 生成 API，复杂物体可以使用 API 生成。
 
-Use free assets licensed for the intended use and Blender for the first option.
+Use free assets licensed for the intended use and Blender for the first option,
+with a crop of the concept image as the visual reference for each prop.
 For the second, ask only for missing access instructions (a tool name, environment
 variable name or credential file location) and budget. Never ask for a key in chat.
 Limit generation to the agreed objects. Quote paid work, including retries, and
 wait for explicit approval unless the agreed plan and cap already cover it.
 Record rights, costs and provenance. If the creator declines or the API is
-unavailable, use free assets and Blender. For mesh preparation, see
+unavailable, use free assets and Blender. For isolating a prop from the concept
+image, mesh preparation and the route without an API, see
 [optional paid generation](references/optional-paid-generation.md).
 
 Match the comparison camera to the concept image, review the blockout before

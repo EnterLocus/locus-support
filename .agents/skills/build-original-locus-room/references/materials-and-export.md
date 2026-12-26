@@ -36,8 +36,8 @@ When modeling demands detail that suitable external assets could provide,
 search available libraries rather than assuming primitive placeholders are the
 only option. Use only the models and textures needed for the selected Room;
 downloading a large library does not make it a Room input. The creator may supply their own
-properly licensed model, select a free licensed model, or ask ChatGPT to
-generate a needed texture. Treat all of these as authoring inputs, not as
+properly licensed model, select a free licensed model, or ask an image
+model to generate a needed texture. Treat all of these as authoring inputs, not as
 runtime-ready Room content: use Blender to normalize axes, scale, and
 materials; resolve every external dependency; UV-map the model where needed;
 prepare file-backed PBR maps; and review the final exported USDZ.
@@ -69,7 +69,7 @@ URL, required attribution, license, and a record of the changes made in
 `provenance.json`. Prefer mesh assets such as GLB or USD. Do not use Scenario
 SPZ or splat assets: a Locus Room is delivered as a mesh USDZ.
 
-For a ChatGPT-generated texture, keep the generated source and record material
+For an AI-generated texture, keep the generated source and record material
 AI use in provenance. Build or derive the required base-color, roughness,
 metallic, and normal maps, then confirm the UV mapping and PBR response in the
 exported USDZ. A free or generated input is not a promise of RealityKit-ready
