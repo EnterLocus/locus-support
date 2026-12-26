@@ -62,7 +62,8 @@ review. Always check every open note and verify the requested changes.
 | Standard (default) | One fresh critique, then verify any changes | 1 round |
 | Showcase | Fresh critique, then reassess only changed evidence | 3 rounds |
 
-The first validated, loadable revision is **Draft 1**. Count every optional
+Validate and load as soon as the required content is present. Do not start
+optional polish earlier. The first validated, loadable revision is **Draft 1**. Count every optional
 appearance change from that point, including tweaks before critique. Batch edits
 into one round and count it when work begins, even on failure or rollback.
 Share this ceiling across nested skills, retries and resumed chats. For reviewed
@@ -131,8 +132,10 @@ first export that clears schema checks.
    the authored opening pose. On older clients reload in
    a private session and use `capture_viewport`, `select_seat` and `set_environment`.
    Use the small images for critique. Originals are for targeted crops.
-   Treat partial results as missing evidence. Day and night are test overrides
-   for Views with a sun path. Do not label a fixed sky as dynamic. Preserve
+   Treat partial results as missing evidence. On timeout or failure use
+   existing captures or manual checks, without automatic retries. Day and night
+   are test overrides for Views with a sun path. Fixed skies keep their sky
+   and may get a Room light toggle. Do not label a fixed sky as dynamic. Preserve
    a Scene's authored settings. For Views check horizon, seam and motion.
    Disclose styled previews separately. Temporary exposure, rotation or
    lighting changes do not fix the source.
@@ -147,14 +150,16 @@ first export that clears schema checks.
    > Compare the concept to the default like a demanding art director. Check
    > framing, silhouette, light direction and where light lands, contact shadows,
    > material scale, repetition, weak night lighting and baked sunlight at night.
-   > Name one strength to preserve. Return KEEP if changes aren't warranted,
+   > Assess only applicable, supplied evidence. Name one strength to preserve. Return KEEP if changes aren't warranted,
    > REVISE with up to three ranked fixes, or UNVERIFIED for missing evidence.
    > Give frame, location, mismatch, one source edit and visible test for each.
    > Limit your whole answer to 150 words.
 
 3. **Builder, decide.** KEEP stops art work. For UNVERIFIED check missing
    evidence locally once or report the gap. For REVISE reproduce findings.
-   Stop if none justify a change within budget. Preserve the best source and
+   Only act within the brief, editable scope and budget. Preserve requested
+   features and dependencies such as a specified View. Report out-of-scope
+   suggestions separately. Stop if no justified changes remain. Preserve the best source and
    export. In one persistent builder session per round, save the current best
    baseline once with `capture_comparison` (`{"phase":"before"}`). Batch the
    most impactful affordable edits in source. Revalidate, reload, restore the
@@ -169,6 +174,8 @@ first export that clears schema checks.
    ends after verification. Only Showcase can act on remaining material gaps
    identified in this verdict. No new critique chain. Resume steps 6–7 above.
    Report mode, review method, rounds used, best revision and unresolved gaps.
+   A mandatory visual failure still counts as polish if only aesthetic. When
+   capped, report the unmet check and withhold sign-off. Never reset the cap.
 
 ## Repeatable motion in Studio 1.3
 
