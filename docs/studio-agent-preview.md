@@ -50,10 +50,28 @@ Use one MCP session across loads, captures and recording. With the CLI run `/usr
 
 ## Review the work as it changes
 
-One agent can run the entire loop. Apply the full **Draft-1 Craft Pass** below
-for new Rooms, Views, Scenes, or look-development passes; keep bounded bug
-fixes, metadata edits, and single-item feedback follow-ups fast and focused on
-the requested change.
+For a new Room, View, Scene or explicit look-development request, use the
+**Art Director** workflow below. Choose the user's requested mode from their
+message. Default to Standard without asking. Keep metadata, repacks, bug fixes
+and focused feedback edits on the Quick path unless the user requests a broader
+review. Always check every open note and verify the requested changes.
+
+| Mode | Artistic review | Maximum extra source edits and re-renders |
+| --- | --- | --- |
+| Quick | Builder self-check only | 0 |
+| Standard (default) | One fresh critique, then verify any changes | 1 round |
+| Showcase | Fresh critique, then reassess only changed evidence | 3 rounds |
+
+The first validated, loadable revision is **Draft 1**. Count every optional
+appearance change from that point, including tweaks before critique. Batch edits
+into one round and count it when work begins, even on failure or rollback.
+Share this ceiling across nested skills, retries and resumed chats. Record mode,
+rounds used and best revision in the project. A smaller user budget wins.
+No mode grants paid generation, external uploads or extra accounts. Required
+validation, user-requested fixes, technical defects and regressions remain in
+scope even at zero rounds. Fix only that issue without restarting art review.
+Reuse any mandatory reviewer for this role instead of stacking reviews.
+Quick skips optional critique only. Always inspect the final export.
 
 > Credit: The Draft-1 craft-iteration workflow below is adapted from
 > Alex Albert (`@alexalbert__`,
@@ -67,8 +85,8 @@ first export that clears schema checks.
 1. **Study references first and get a rough end-to-end draft loading early.**
    Break down real-world proportions, joinery, material grain scale,
    micro-roughness, foliage/water layering, and light sources from the brief and
-   real references. Get a rough loadable version into Studio early, then spend
-   most of your iteration time looking at actual renders and improving them.
+   real references. Use inexpensive local previews during construction. Include all required
+   features in Draft 1 so even Quick delivers a complete first version.
    Keep intermediate experiments in a private workspace. A CLI batch can use
    `--root` with a Studio-readable directory outside watched folders.
 2. **Use quick previews while iterating, zoom in, and playtest like a user.**
@@ -79,29 +97,15 @@ first export that clears schema checks.
    time of day, and inspect back-to-back motion frames for flicker, pops, or
    stiff movement. After loading, repeat a suspicious frame once assets settle.
    Use `inspect_point` to locate a suspect surface when helpful.
-3. **Fix whatever looks worst first — and throw out what refuses to look real.**
-   Small details betray the whole scene (one fake plant, a boxy chair, a
-   moiré rug, flat terrain, or muddy lighting). If a component, material,
-   lighting rig, or motion sequence still looks off after 2–3 tweaks, stop
-   nudging parameters and **rebuild that part cleanly from scratch** (while
-   strictly honoring any paid API or credit budget).
-4. **Save a baseline.** Record the validated revision, seat, camera position,
-   yaw, pitch, vertical field of view, aspect, environment and any held time.
-   Select the seat before setting the camera. To restore a returned camera
-   with `set_camera`, copy only `worldPosition`, `yawDegrees`, `pitchDegrees`
-   and `fovDegrees`. Omit the output field `mode`. Call `capture_comparison` with
-   `{"phase":"before"}` in the session you will keep for the next export.
-5. **Treat "done" as Draft 1 -> fresh picky-expert critique -> full second pass.**
-   When validation passes and a new build feels finished, treat that revision as
-   **Draft 1**, not the final deliverable. Run an independent critique (below)
-   hunting not only reproducible defects, but anything that still reads as
-   synthetic, flat, generic, or stiff. Then take a **full second improvement
-   pass** addressing the highest-impact findings (rebuilding weak parts where
-   needed), revalidate, reload, and compare with `capture_comparison`
-   (`{"phase":"after"}` restores the seat, camera, and in 1.3 a held baseline
-   time while keeping the new lighting). Inspect adjacent angles and repeat the
-   same motion inputs; keep changes only when they improve the brief without
-   regressions.
+3. **Identify the largest visible gap.** Look for a fake plant, a boxy chair,
+   a moiré rug, flat terrain or muddy lighting. If prior tweaks failed,
+   consider rebuilding that part instead of another tweak, within the same cap.
+4. **Record the starting state.** Keep the validated revision, seat, pose,
+   aspect, environment and held time. Select the seat before the camera.
+   To restore a pose use only `worldPosition`, `yawDegrees`, `pitchDegrees`
+   and `fovDegrees` with `set_camera`.
+5. **Review Draft 1 before spending another bake.** Use the Art Director loop
+   below. Skip optional rounds when the draft holds up.
 6. **Run the post-build 3D asset optimization pass before final delivery.**
    Once visual polish is signed off on any 3D Room or 3D midground View, read
    and run `.agents/skills/optimize-asset-pass/SKILL.md` in `toolkit` to triage
@@ -110,38 +114,55 @@ first export that clears schema checks.
    skybox Views or assets already within budget). Revalidate, reload, and confirm
    parity with `capture_comparison` (including paired Room+View `viewGroundKeepOut`
    checks for 3D Views).
-7. **Leave time for a sharp final render and inspect it honestly.**
-   Always open and inspect the final high-quality bake/export itself (including
-   close crops) to catch regressions introduced at final export or encoding.
-   Report the revision, comparisons, key Draft-1 -> Final rebuilds, **what is
-   still visually weakest** in the delivered result, and any checks you could
-   not perform. Keep Studio review separate from headset checks for stereo
-   scale, tracking, device performance, comfort and audio.
+7. **Inspect the sharp final export.** Open final frames and close crops. Report
+   what is still weakest and which checks were unavailable. Separate Studio
+   results from headset checks for stereo, tracking, performance and comfort.
 
-### Picky-expert second opinion
+### Art Director loop
 
-For new visual builds, start a **fresh subagent** (same model or another
-image-capable reviewer when available and permitted) to critique Draft 1 like a
-picky working professional. No second model, provider account or external upload
-is required. If subagents are unavailable, do a disciplined solo pass with fresh
-close-up crops against the brief and real references before deciding what to
-rebuild.
+1. **Builder, gather evidence locally.** Quick uses existing self-checks and
+   skips the rest of this loop. Otherwise use `capture_art_review` once after
+   `load_revision` with explicit IDs and validated drops. It reloads the same
+   inputs privately and returns local image paths, not an artistic verdict.
+   Inspect the default before any preview grading. On older clients reload in
+   a private session and use `capture_viewport`, `select_seat` and `set_environment`.
+   Include an alternate angle and day/night contrast when applicable. Preserve
+   a Scene's authored settings. For Views check horizon, seam and motion.
+   Disclose styled previews separately. Temporary exposure, rotation or
+   lighting changes do not fix the source.
+2. **Ask one Art Director.** Use a fresh read-only visual subagent without
+   inherited history when available and permitted. Otherwise assess fresh
+   crops separately and label it self-review. Send only the brief, permitted
+   reference, revision and up to four labeled frames including the default.
+   Substitute a detail or motion pair for extra angles where useful. Omit code,
+   logs, chat history, author verdict and recordings. No tools beyond reading
+   supplied images, no delegation, writing files or posting user feedback.
 
-Give the reviewer the brief, intended changes, permitted references, full
-frames, 1:1 close crops, and back-to-back motion frames **without the author's
-verdict**. Ask it to:
-- rank reproducible defects by impact first;
-- then call out everything that still looks synthetic, flat, repeated, stiff, or
-  generic from the user's position (missing contact, moiré, uniform roughness,
-  weak silhouette, flat lighting, awkward reverse angles), naming whether each
-  issue needs a tweak or a full rebuild;
-- tie every finding to a frame, location, and concrete verification step.
+   > Compare the concept to the default like a demanding art director. Check
+   > framing, silhouette, light direction and where light lands, contact shadows,
+   > material scale, repetition, weak night lighting and baked sunlight at night.
+   > Name one strength to preserve. Return KEEP if changes aren't warranted,
+   > REVISE with up to three ranked fixes, or UNVERIFIED for missing evidence.
+   > Give frame, location, mismatch, one source edit and visible test for each.
+   > Limit your whole answer to 150 words.
 
-A reviewer with Studio access can use a separate MCP connection or CLI batch,
-load the same validated drops, and capture an extra angle. Keep it read-only
-apart from its own camera, environment and captures. The author reproduces
-findings, fixes the editable source, and verifies fixes. Keep model comments
-separate from creator feedback. Respect sharing and cost limits.
+3. **Builder, decide.** KEEP stops art work. For UNVERIFIED check missing
+   evidence locally once or report the gap. For REVISE reproduce findings.
+   Stop if none justify a change within budget. Preserve the best source and
+   export. In one persistent builder session per round, save the current best
+   baseline once with `capture_comparison` (`{"phase":"before"}`). Batch the
+   most impactful affordable edits in source. Revalidate, reload, restore the
+   same environment and call `capture_comparison` (`{"phase":"after"}`) in
+   that session. Check adjacent states. After a disconnect, restore the saved
+   best revision and pose before comparing. Never compare unrelated frames.
+4. **Verify and stop.** Send only the criteria and matched changed frames
+   (four maximum) back for one short verdict per round. Use the same reviewer
+   when possible, otherwise a fresh one or self-check. If uncertain, report
+   the gap. Revert optional regressions and ties, preserving requested fixes.
+   Stop on no improvement, KEEP, uncertainty or the round limit. Standard
+   ends after verification. Only Showcase can act on remaining material gaps
+   identified in this verdict. No new critique chain. Resume steps 6–7 above.
+   Report mode, review method, rounds used, best revision and unresolved gaps.
 
 ## Repeatable motion in Studio 1.3
 

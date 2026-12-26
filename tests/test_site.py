@@ -1707,7 +1707,8 @@ class PublicSiteTests(unittest.TestCase):
                          "get_feedback", "status=open", "report_progress", "newRevision",
                          "dropList", "capture_comparison", "set_simulation_time",
                          "step_frames", "capture_sequence", "replay_camera_path",
-                         "One agent can complete the review", "subagent"):
+                         "One agent can complete the review", "subagent", "capture_art_review",
+                         "Quick", "Standard", "Showcase"):
                 self.assertIn(term, skill, name)
         for page in ("tutorials", "make-a-room"):
             lesson = (ROOT / page / "index.html").read_text()

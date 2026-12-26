@@ -21,20 +21,14 @@ drops and Share settings alone. See [Studio checks and runnable examples](https:
   `capture_sequence` or `replay_camera_path`. Compare changed and repeated
   phases. Resume live time and inspect a real recording for cadence. If a tool
   is missing, repeat poses manually and report what remains unverified.
-- One agent can complete the review. For new Views or look-dev passes, follow
-  the Draft-1 craft workflow in `docs/studio-agent-preview.md`: study real
-  references first, get a rough loadable View into Studio early, zoom into 1:1
-  crops of ridgelines, horizons, terrain, foliage and water contacts, and check
-  back-to-back motion frames for flicker or seams. If a midground element,
-  shader, mask or lighting balance still looks synthetic after 2–3 tweaks,
-  throw that component out and rebuild it cleanly (strictly honoring paid
-  generation budgets). Treat the first validated build as **Draft 1**, ask a
-  fresh picky-expert subagent (or run a fresh solo close-crop pass when
-  subagents are unavailable) to critique full frames, close crops and motion
-  sequences without your verdict, take a full second pass before final packing,
-  and inspect the final render while reporting what is still visually weakest.
-  (Skip the Draft-1 rebuild pass for small parameter or metadata edits.)
-- Reproduce findings, fix the editable source, revalidate and reload. Use
+- Follow the Art Director loop in `docs/studio-agent-preview.md` for Draft 1.
+  Default to Standard (at most one targeted refinement round). Quick uses
+  self-checks only. Showcase permits up to three rounds. Stop early on KEEP.
+  One agent can complete the review when a fresh visual subagent is unavailable
+  or not permitted. Disclose self-review. For reviewed drafts use `capture_art_review` when available to judge the unadjusted delivery.
+  Compare horizon, ridgelines, sky and terrain scale, water contacts, seams and adjacent motion frames.
+  Keep focused edits quick. Always inspect the final export.
+- Revalidate and reload after source edits. Use
   `capture_comparison` before and after with matching settings. Recheck nearby
   states. For live delivery confirm `submit_update` is ready for the same revision.
 - **Post-build 3D asset optimization pass (automatic for any View with 3D midground):**

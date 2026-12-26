@@ -106,4 +106,13 @@ python3 tools/pack_locusplace.py --current-app-version 2.0.2 "$source_dir" "$out
 python3 tools/validate_locusplace.py --current-app-version 2.0.2 "$output.locusplace"
 ```
 
-If Locus Studio 1.3+ is available on Mac, drop the `.locusplace` archive into Studio to inspect the water surface, caustics, light shafts, back-to-back motion frames, and the dry-to-submerged Room transition before importing on Apple Vision Pro. For new underwater places, follow the Draft-1 craft workflow in `docs/studio-agent-preview.md` (zoom into close water/seabed contacts, rebuild weak geometry or motion after 2–3 failed tweaks, treat the first validated build as Draft 1 for a fresh picky-expert critique and full second pass, and inspect the final export). Before final packaging, run `.agents/skills/optimize-asset-pass/SKILL.md` in `toolkit` on any 3D Room or static midground USDZ (leaving `.lfm` flexible-motion binary fields and `underwaterInterior` boxes untouched), and verify visuals with `capture_comparison`. Report which checks ran, the package path, `.lfm` patch/vertex summary, what is still visually weakest in the final render, and what still needs physical headset verification (stereo comfort, frame rate, Animated View and Reduce Motion).
+If Locus Studio 1.3+ is available on Mac, drop the `.locusplace` archive into Studio to inspect the water surface, caustics, light shafts, back-to-back motion frames, and the dry-to-submerged Room transition before importing on Apple Vision Pro.
+
+Follow the Art Director loop in `docs/studio-agent-preview.md` for Draft 1.
+Default to Standard (at most one targeted refinement round). Quick uses
+self-checks only. Showcase permits up to three rounds. Stop early on KEEP.
+For reviewed drafts use `capture_art_review` when available to judge the unadjusted delivery.
+Inspect caustics, water and seabed contacts, adjacent motion frames and the dry-to-submerged transition.
+Keep focused edits quick. Always inspect the final export.
+
+Before final packaging, run `.agents/skills/optimize-asset-pass/SKILL.md` in `toolkit` on any 3D Room or static midground USDZ (leaving `.lfm` flexible-motion binary fields and `underwaterInterior` boxes untouched), and verify visuals with `capture_comparison`. Report which checks ran, the package path, `.lfm` patch/vertex summary, what is still visually weakest in the final render, and what still needs physical headset verification (stereo comfort, frame rate, Animated View and Reduce Motion).
