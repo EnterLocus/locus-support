@@ -21,17 +21,14 @@ drops and Share settings alone. See [Studio checks and runnable examples](https:
   `capture_sequence` or `replay_camera_path`. Compare changed and repeated
   phases. Resume live time and inspect a real recording for cadence. If a tool
   is missing, repeat poses manually and report what remains unverified.
-- One agent can complete the review. For new original Scenes or lighting/mood
-  look-dev passes, follow the Draft-1 craft workflow in
-  `docs/studio-agent-preview.md`: playtest every seat, reverse angle, light
-  override, time of day, weather and motion loop like a visitor; rebuild weak
-  lighting, framing or motion setups instead of endless small tweaks; treat the
-  first validated Scene as **Draft 1** for a fresh picky-expert subagent
-  critique (or solo close-crop pass when subagents are unavailable) and full
-  second pass; and inspect the final render while reporting what is still
-  visually weakest. (Skip the Draft-1 rebuild pass for bounded recipe or
-  metadata fixes.)
-- Reproduce findings, fix the editable source, revalidate and reload. Use
+- Follow the Art Director loop in `docs/studio-agent-preview.md` for Draft 1.
+  Default to Standard (at most one targeted refinement round). Quick uses
+  self-checks only. Showcase permits up to three rounds. Stop early on KEEP.
+  One agent can complete the review when a fresh visual subagent is unavailable
+  or not permitted. Disclose self-review. For reviewed drafts use `capture_art_review` when available to judge the unadjusted delivery.
+  Check authored settings, seats, light overrides, weather, transitions and return to defaults.
+  Keep focused edits quick. Always inspect the final export.
+- Revalidate and reload after source edits. Use
   `capture_comparison` before and after with matching settings. Recheck nearby
   states. For live delivery confirm `submit_update` is ready for the same revision.
 
