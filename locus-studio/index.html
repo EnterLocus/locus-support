@@ -69,6 +69,7 @@
       <a href="#setup">Set up your Mac</a>
       <a href="#agents">Connect over MCP</a>
       <a href="#quick-start">Quick Start</a>
+      <a href="#review-modes">Review modes</a>
       <a href="#several-agents">Run several agents</a>
       <a href="#follow">Follow an agent</a>
       <a href="#navigation">Navigation &amp; buttons</a>
@@ -137,7 +138,7 @@
 
     <section class="doc-section" id="quick-start">
       <h2>Quick Start</h2>
-      <p><a href="#morning-drift-video">Watch the 8-minute Room tutorial</a> to see a single image become an apartment with two seats, or <a href="../make-a-room/#review-modes">compare Quick, Standard, and Showcase modes</a> on the same apartment.</p>
+      <p><a href="#morning-drift-video">Watch the 8-minute Room tutorial</a> to see a single image become an apartment with two seats, or <a href="#review-modes">compare Quick, Standard, and Showcase modes</a> on the same apartment.</p>
       <ol class="step-list">
         <li><strong>Choose a project.</strong> Open an empty folder in your agent and say what to make: <a href="../make-a-room/">Room</a> · <a href="../build-a-view/">View</a> · <a href="../make-a-scene/">Scene</a>. Attach a reference image if you have one.
           <div class="callout agent-prompt">
@@ -157,6 +158,31 @@
         <img src="../assets/tutorials/locus-studio/workbench.jpg" width="1600" height="989" loading="lazy" decoding="async" alt="Locus Studio workbench showing Local and Remote sidebar tabs, Preview Drop Folder with copy and reveal icons, Horizon Atelier paired with Autumn Hill View, bottom-right navigation and shortcut help bar, and collapsible Room and Picture &amp; Sunlight Inspector">
         <figcaption>Locus Studio with the left Place list, zero-prompt Preview Drop Folder, 3D RealityKit viewport, bottom navigation bar, and collapsible AVP-parity Quick Settings Inspector (<kbd class="studio-kbd">⌥⌘I</kbd>).</figcaption>
       </figure>
+    </section>
+
+    <section class="doc-section" id="review-modes">
+      <h2>Quick, Standard, or Showcase: same apartment, three modes</h2>
+      <p>Locus Studio includes three Art Director review modes. We ran the same Morning Drift concept image, prompt, and model (Claude Opus 5.6 at default medium effort, $0 paid APIs) in parallel across all three modes.</p>
+      <figure class="guide-figure"><img src="../assets/tutorials/morning-drift-modes-day.jpg" width="1600" height="1086" loading="lazy" decoding="async" alt="Two-by-two comparison of the Morning Drift concept image against Quick, Standard, and Showcase renders in Locus Studio from the sofa seat with Room Lights on"><figcaption>Morning Drift concept image vs. Quick, Standard (default), and Showcase, captured in Locus Studio from the sofa seat with Room Lights on and zero exposure adjustment.</figcaption></figure>
+      <table class="mode-compare-table">
+        <thead>
+          <tr><th>Mode</th><th>Art Director</th><th>Time</th><th>Total tokens (output)</th><th>API cost</th><th>Blind score</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Quick</strong></td><td>Self-check only (0 rounds)</td><td>19 min</td><td>8.4M (86K)</td><td>$5.84</td><td>6.1 / 10</td></tr>
+          <tr><td><strong>Standard (default)</strong></td><td>1 fresh critique + 1 round</td><td>45 min</td><td>10.6M (124K)</td><td>$9.20</td><td>7.2 / 10</td></tr>
+          <tr><td><strong>Showcase</strong></td><td>Fresh critique, up to 3 rounds</td><td>52 min</td><td>19.1M (181K)</td><td>$14.56</td><td>7.7 / 10</td></tr>
+        </tbody>
+      </table>
+      <ul class="check-list">
+        <li><strong>Quick</strong> — Fastest way to check layout, scale, and seats, but skips artistic refinement; daylight stays dim and flat.</li>
+        <li><strong>Standard (default)</strong> — Biggest leap per minute: one Art Director round brings warm directional sunlight, cleaner wood grain, and sculpted plaster ribs.</li>
+        <li><strong>Showcase</strong> — Closest to the concept’s window proportions, foreground sofa framing, woven rug texture, glowing brass lamp, and armchair view, at roughly 1.8× Standard’s tokens.</li>
+      </ul>
+      <figure class="guide-figure"><img src="../assets/tutorials/morning-drift-modes-night.jpg" width="1600" height="384" loading="lazy" decoding="async" alt="Side-by-side comparison of Quick, Standard, and Showcase at night with Room Lights on"><figcaption>Same three Rooms at night (22:00) with Room Lights on, showing how baked lamp layers improve from Quick to Showcase.</figcaption></figure>
+      <p>Standard runs automatically. To switch, name the mode in your prompt:</p>
+      <div class="callout agent-prompt"><strong class="prompt-label">Prompt for your agent</strong><q>Build this as a Locus Room in Showcase mode. Check every seat in Studio and show me what you made.</q></div>
+      <p>Single parallel run per mode on Mac Studio using the built-in Celestial Cloud Sea View. Token totals and API-equivalent costs combine the builder and any Art Director subagent (covered by your plan if you use a subscription). Blind scores are equal-weight averages across composition, lighting, materials, and second seat from a separate reviewer (GPT-6.3 Astra) given unlabeled frames. Times and results vary by Room and model.</p>
     </section>
 
     <section class="doc-section" id="several-agents">
