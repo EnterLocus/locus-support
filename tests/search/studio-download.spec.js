@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 const LATEST_TAG = 'locus-studio-v1.5.0-b40';
 const LATEST_DMG = 'LocusStudio-1.5.0-b40.dmg';
 const LATEST_URL = `https://github.com/EnterLocus/locus-support/releases/download/${LATEST_TAG}/${LATEST_DMG}`;
-const FALLBACK_URL = 'https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.4.4-b29/LocusStudio-1.4.4-b29.dmg';
+const FALLBACK_URL = 'https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.4.5-b30/LocusStudio-1.4.5-b30.dmg';
 
 test('updates Locus Studio download links and localized version labels from latest GitHub release', async ({ page }) => {
   await page.route('https://api.github.com/repos/EnterLocus/locus-support/releases/latest', route =>
@@ -59,7 +59,7 @@ test('falls back to newer Studio release in releases list when latest release is
   await expect(page.locator('[data-studio-version]')).toContainText('Version 1.5.0');
 });
 
-test('keeps static 1.4.4 fallback link without errors when GitHub API is unreachable', async ({ page }) => {
+test('keeps static 1.4.5 fallback link without errors when GitHub API is unreachable', async ({ page }) => {
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));
   await page.route('https://api.github.com/**', route => route.abort());
@@ -67,6 +67,6 @@ test('keeps static 1.4.4 fallback link without errors when GitHub API is unreach
   await page.goto('/locus-studio/', { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(200);
   await expect(page.locator('[data-studio-download]')).toHaveAttribute('href', FALLBACK_URL);
-  await expect(page.locator('[data-studio-version]')).toContainText('Version 1.4.4');
+  await expect(page.locator('[data-studio-version]')).toContainText('Version 1.4.5');
   expect(errors).toEqual([]);
 });
