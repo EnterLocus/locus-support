@@ -1329,12 +1329,18 @@ class PublicSiteTests(unittest.TestCase):
             "./tune-your-place/#weather",
             "./scenes/#surprise-me",
             "./faq/#shareplay-rooms",
-            "LocusStudio-1.4.1-b26.dmg",
+            "Step inside on Vision Pro.",
+            'data-studio-download href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.4.4-b29/LocusStudio-1.4.4-b29.dmg"',
         ]:
             self.assertIn(phrase, homepage)
+        self.assertNotIn("Stream to Vision Pro.", homepage)
         self.assertNotIn("App Review", homepage)
         studio = (ROOT / "locus-studio/index.html").read_text()
         self.assertIn("New exports require Locus 2.0 or later on Apple Vision Pro.", studio.split('<nav class="tutorial-toc"', 1)[0])
+        self.assertIn('data-studio-download href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.4.4-b29/LocusStudio-1.4.4-b29.dmg"', studio)
+        self.assertIn('data-studio-version="1.4.4"', studio)
+        site_js = (ROOT / "assets/site.js").read_text()
+        self.assertIn("https://api.github.com/repos/EnterLocus/locus-support/releases/latest", site_js)
         article = (ROOT / "whats-new/2-0-0/index.html").read_text()
         self.assertIn("Available now", article)
         self.assertNotIn("App Review", article)
