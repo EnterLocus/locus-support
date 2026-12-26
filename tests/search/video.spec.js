@@ -91,10 +91,24 @@ test('tutorial chapters seek inline and switching lessons stops the first player
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
 
+test('locus-studio page opens inline player from poster and chapters', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.route('https://www.youtube-nocookie.com/**', route => route.abort());
+  await page.route('https://api.github.com/**', route => route.abort());
+  await page.goto('/locus-studio/');
+  const player = page.locator('#morning-drift-video iframe');
+  await expect(player).toHaveCount(0);
+  await expect(page.locator('#morning-drift-video .youtube-video-play')).toBeInViewport();
+  await page.getByRole('link', { name: '4:16 Studio feedback' }).click();
+  await expect(player).toHaveCount(1);
+  await expect(player).toHaveAttribute('src', /embed\/u317KemY1OE\?.*start=256$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+});
+
 test('guide posters and chapter links work without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
-  for (const [path, id, seconds] of [['/make-a-room/', 'u317KemY1OE', 48], ['/tune-your-place/', 'F6fckjdFfDk', 98]]) {
+  for (const [path, id, seconds] of [['/make-a-room/', 'u317KemY1OE', 48], ['/locus-studio/', 'u317KemY1OE', 48], ['/tune-your-place/', 'F6fckjdFfDk', 98]]) {
     await page.goto(path);
     const url = 'https://www.youtube.com/watch?v=' + id;
     await expect(page.locator('.youtube-video-cover')).toHaveAttribute('href', url);
