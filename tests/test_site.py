@@ -1849,9 +1849,13 @@ class PublicSiteTests(unittest.TestCase):
         self.assertIn("Show me the plan", page)
         self.assertIn("Make a floor plan and seat layout", page)
         self.assertNotIn("Draw a floor plan", page)
-        # Quick Start, five step prompts, then three in the optional Add a TV section.
-        self.assertEqual(page.count('<strong class="prompt-label">Prompt for your agent</strong><q>'), 9)
+        # Quick Start, Review modes, five step prompts, then three in the optional Add a TV section.
+        self.assertEqual(page.count('<strong class="prompt-label">Prompt for your agent</strong><q>'), 10)
         self.assertLess(page.index('id="start"'), page.index('id="morning-drift-video"'))
+        self.assertLess(page.index('id="morning-drift-video"'), page.index('id="review-modes"'))
+        self.assertIn('href="#review-modes"', page)
+        self.assertIn('../assets/tutorials/morning-drift-modes-day.jpg', page)
+        self.assertIn('../assets/tutorials/morning-drift-modes-night.jpg', page)
         self.assertIn("brew install --cask blender enterlocus/tap/locus-studio", re.sub(r"</?span>", "", page))
         self.assertLess(page.index('id="iterate"'), page.index('id="tv"'))
         self.assertIn('href="#tv"', page)

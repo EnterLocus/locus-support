@@ -224,6 +224,8 @@ td { color: var(--muted); }
 .villa-plan .scale-end { text-anchor: end; }
 .villa-seat-table :is(th, td) { overflow-wrap: normal; }
 .villa-seat-table td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mode-compare-table :is(th, td) { overflow-wrap: normal; white-space: nowrap; }
+.mode-compare-table td { font-variant-numeric: tabular-nums; }
 .page-header p a { color: var(--accent); }
 .faq-list > .faq-intro { max-width: 69ch; margin: 0 0 1rem; color: var(--muted); line-height: 1.72; }
 .faq-answer ul { margin: .9rem 0 0; padding-left: 1.2rem; }
