@@ -65,11 +65,14 @@ review. Always check every open note and verify the requested changes.
 The first validated, loadable revision is **Draft 1**. Count every optional
 appearance change from that point, including tweaks before critique. Batch edits
 into one round and count it when work begins, even on failure or rollback.
-Share this ceiling across nested skills, retries and resumed chats. Record mode,
-rounds used and best revision in the project. A smaller user budget wins.
-No mode grants paid generation, external uploads or extra accounts. Required
-validation, user-requested fixes, technical defects and regressions remain in
-scope even at zero rounds. Fix only that issue without restarting art review.
+Share this ceiling across nested skills, retries and resumed chats. For reviewed
+builds read and update `art-review.md` in the working project (outside exports)
+before editing. Track the brief, target, mode, rounds started and best revision.
+Resume the same brief without resetting the counter. A smaller user budget wins.
+No mode grants paid generation, external uploads or extra accounts. Always fix
+failed validation, explicit user requirements and reproducible functional defects,
+even at zero rounds. Limit repairs to that issue. Visual preferences such as
+softer shadows count as polish. Restore any lost quality after optimization.
 Reuse any mandatory reviewer for this role instead of stacking reviews.
 Quick skips optional critique only. Always inspect the final export.
 
@@ -124,9 +127,12 @@ first export that clears schema checks.
    skips the rest of this loop. Otherwise use `capture_art_review` once after
    `load_revision` with explicit IDs and validated drops. It reloads the same
    inputs privately and returns local image paths, not an artistic verdict.
-   Inspect the default before any preview grading. On older clients reload in
+   Inspect the default before any preview grading. Omit seat overrides for
+   the authored opening pose. On older clients reload in
    a private session and use `capture_viewport`, `select_seat` and `set_environment`.
-   Include an alternate angle and day/night contrast when applicable. Preserve
+   Use the small images for critique. Originals are for targeted crops.
+   Treat partial results as missing evidence. Day and night are test overrides
+   for Views with a sun path. Do not label a fixed sky as dynamic. Preserve
    a Scene's authored settings. For Views check horizon, seam and motion.
    Disclose styled previews separately. Temporary exposure, rotation or
    lighting changes do not fix the source.

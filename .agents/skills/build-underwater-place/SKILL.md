@@ -111,6 +111,7 @@ If Locus Studio 1.3+ is available on Mac, drop the `.locusplace` archive into St
 Follow the Art Director loop in `docs/studio-agent-preview.md` for Draft 1.
 Default to Standard (at most one targeted refinement round). Quick uses
 self-checks only. Showcase permits up to three rounds. Stop early on KEEP.
+If a fresh visual subagent is unavailable or not permitted, self-check and say so.
 For reviewed drafts use `capture_art_review` when available to judge the unadjusted delivery.
 Inspect caustics, water and seabed contacts, adjacent motion frames and the dry-to-submerged transition.
 Keep focused edits quick. Always inspect the final export.
