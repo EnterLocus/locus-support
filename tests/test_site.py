@@ -1881,13 +1881,14 @@ class PublicSiteTests(unittest.TestCase):
         self.assertIn("Build a custom Locus Room from this concept image using the build-original-locus-room skill", room)
         self.assertIn("ask your agent to generate a new one", room)
         self.assertNotIn("Read the complete retained working prompts", room)
-        for asset in ["original-concept.jpg", "blender-render.jpg", "vision-pro-desk.jpg", "vision-pro-dining.jpg"]:
+        for asset in ["original-concept.jpg", "studio-hero-day.jpg", "studio-desk.jpg", "studio-night.jpg"]:
             self.assertIn(asset, room)
-        self.assertIn("GPT 6.1 Sol at high reasoning effort", room)
-        self.assertIn("The result took several iterations", room)
+        self.assertIn("Claude Opus 5.6 in Locus Studio", room)
+        self.assertIn("The result took five iterations", room)
         self.assertNotIn("Sol 1.1.1", room)
         self.assertNotIn("not proof of the paired Alpine View", room)
-        self.assertIn("Some lamps flicker on Apple Vision Pro.", example)
+        self.assertIn("Direct sunlight does not reach the near reading table", example)
+        self.assertIn("iterations-draft1-to-final.jpg", example)
 
         featured = hub[hub.index('class="tutorial-feature-grid"'):hub.index('</section>', hub.index('class="tutorial-feature-grid"'))]
         self.assertIn('href="../make-a-room/"', featured)
