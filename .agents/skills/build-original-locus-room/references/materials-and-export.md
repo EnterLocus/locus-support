@@ -103,16 +103,35 @@ pilot, continue with the usual workflow. Do not search for unofficial builds.
    generator. If a check fails, the source is unavailable or the Mac is
    unsupported, continue with licensed maps or Blender.
 4. Only within the approved scope, run the verified app's
-   `Contents/MacOS/locus-materials` by absolute path. For pilot 0.1.0 on
-   Apple silicon and macOS 14+, `list` shows finishes and
+   `Contents/MacOS/locus-materials` by absolute path. For pilot 0.2.0 on
+   Apple silicon and macOS 14+, `stock` lists 21 Locus finishes and `list`
+   includes the additional procedural materials. The command
    `bake oak-floor 2048 281` writes a tar stream to stdout. In a fresh
    project folder accept only the regular files `material.json`,
-   `baseColor.png`, `roughness.png` and `normal.png`. Use the manifest's
-   physical repeat size and metallic value. Use sRGB for base color and
-   Non-Color for roughness and tangent-space +Y normals. Replace uniform
+   `baseColor.png`, `roughness.png` and `normal.png`. Accept `metallic.png`
+   and `opacity.png` only when declared by the manifest. Reject duplicate
+   names, links and paths. Use the manifest's
+   physical repeat size and metallic value or map. Use sRGB for base color and
+   Non-Color for roughness, metallic, opacity and tangent-space +Y normals. Replace uniform
    maps with constants. Check scale, seams and highlights from the seats.
    Keep version, settings, credits, licenses and hashes with editable
    sources. Package only the maps actually used.
+
+### Material engine credits
+
+Locus Material Tools 0.2.0 uses
+[Matsynth by Andreas Xirtus (xirtus) and contributors](https://github.com/xirtus/Mapsynth/tree/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18),
+now called MapSynth. Its engine sources and presets are distributed under the
+[Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). The pilot
+removes the engine's on-disk PNG writer. Find the corresponding source,
+changes and license in the app under `Contents/Resources/Matsynth Source`.
+Read `Contents/Resources/Credits.txt` without launching the app.
+
+Locus supplies the stock recipes and staggered oak layout. The 120 fitted
+presets reference [Poly Haven scans (CC0)](https://polyhaven.com/license).
+Keep the generated `material.json` with the editable project. Include the
+engine credit, exact revision, recipe, seed and any reference scan ID in
+provenance. Record rights for the Room and any other inputs separately.
 
 ## Known RealityKit failures
 
