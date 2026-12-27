@@ -184,9 +184,9 @@ creator-authorized prop fits. See
 
 Reuse suitable local textures first. If a surface needs a custom procedural
 bake, follow [Optional local material baking](references/materials-and-export.md#optional-local-material-baking).
-Explain the gap and ask before installing or running Locus Material Tools.
-The agent should offer to handle installation. Continue without it if unavailable
-or declined.
+If Studio offers `materialTools`, use `list_materials` to find a match.
+Explain the gap and obtain explicit approval for that bake before calling
+`bake_material`. Skip it when declined or unavailable. No separate install.
 
 Use
 [Headless Blender](references/blender-headless.md) for the default route and

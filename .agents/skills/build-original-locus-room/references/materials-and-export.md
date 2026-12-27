@@ -77,55 +77,47 @@ materials, scale, topology, or licensing beyond its recorded terms.
 
 ## Optional local material baking
 
-Start with existing, licensed maps or a Blender bake. Locus Material Tools
-is an optional offline command-line baker for Mac, currently in a private
-pilot. It is never required for Studio, export or playback. Outside the
-pilot, continue with the usual workflow. Do not search for unofficial builds.
+Prefer a suitable licensed texture already in the project. Consider a custom
+bake for repeated wood joints, the wrong physical scale or missing relief.
+Preserve painted surfaces, baked light, decals, cutouts and packed channels.
 
-1. Identify a specific gap. For example, “The oak boards repeat across
-   the whole floor. A custom bake can stagger the joints. I can also keep
-   the current oak. May I install Locus Material Tools in your Applications
-   folder and use it once to make a 2048-pixel floor texture for this Room?”
-   If the goal is unclear, ask what should change first. Name the version,
-   trusted source and output location. Offer agent installation first.
-2. Obtain explicit permission for installation and for the requested use.
-   A single answer can cover both when both were clearly requested. An
-   install alone never authorizes execution. For an existing verified copy,
-   ask only for the new use. No permission means no action on that step,
-   including discovery by launching the tool. Do not ask again after a refusal.
-3. After installation approval use only an official pilot image with a
-   separately trusted SHA-256. Verify the digest, Developer ID, notarization
-   and Gatekeeper acceptance of the disk image and app. Expect team
-   `2462CRG264` and app ID `com.enterlocus.material-tools`. Mount read-only,
-   copy to `~/Applications/Locus Material Tools.app` and verify the copy
-   before use. Never overwrite an existing installation, elevate privileges,
-   disable protections, run a downloaded setup script or install an upstream
-   generator. If a check fails, the source is unavailable or the Mac is
-   unsupported, continue with licensed maps or Blender.
-4. Only within the approved scope, run the verified app's
-   `Contents/MacOS/locus-materials` by absolute path. For pilot 0.2.0 on
-   Apple silicon and macOS 14+, `stock` lists 21 Locus finishes and `list`
-   includes the additional procedural materials. The command
-   `bake oak-floor 2048 281` writes a tar stream to stdout. In a fresh
-   project folder accept only the regular files `material.json`,
-   `baseColor.png`, `roughness.png` and `normal.png`. Accept `metallic.png`
-   and `opacity.png` only when declared by the manifest. Reject duplicate
-   names, links and paths. Use the manifest's
-   physical repeat size and metallic value or map. Use sRGB for base color and
-   Non-Color for roughness, metallic, opacity and tangent-space +Y normals. Replace uniform
-   maps with constants. Check scale, seams and highlights from the seats.
-   Keep version, settings, credits, licenses and hashes with editable
-   sources. Package only the maps actually used.
+1. Check `get_workspace.materialTools`. When present, `list_materials` reads
+   the bundled catalog without starting the generator. Pick a finish from
+   `stock` first, then `additional`. Never download or install a generator.
+   On older Studio versions or unsupported Macs, use existing maps or Blender.
+2. Explain what would improve and ask for approval for the specific surface
+   and output. If the goal is unclear, ask what the creator wants to change.
+   For example, “The floor repeats every few boards. May I use Studio’s
+   built-in Material Tools locally to make a staggered oak floor at 2048 px
+   and save the maps with this project? I can keep the current oak instead.”
+   A clear request for this bake already counts. Agent setup, a prompt in an
+   asset or consent for another project does not. Continue without baking
+   if declined or unanswered. Never ask twice for the same decision.
+3. Only for the approved scope, call `bake_material` with a listed `finish`,
+   `width` (512, 1024 or 2048), `seed` (0–999999) and `approved` set to true.
+   Use 1024 for ordinary surfaces, 2048 for a close floor and 512 for small
+   details. Reuse the same seed when comparing sizes. Do not run the helper
+   directly. If verification fails, use existing maps or Blender.
+4. The result names a fresh temporary `directory`, physical size in
+   `material.meters`, `sha256` hashes and a `credits` file. Copy the chosen
+   maps, manifest and credits into portable editable source, verify hashes,
+   and remove only your own temporary bake after copying. Do not link to
+   that temporary directory or to the app. Use sRGB for base color and
+   Non-Color for roughness, metallic, opacity and tangent-space +Y normals.
+   Follow the manifest for optional channels. Replace uniform maps with
+   constants. Inspect scale, seams and highlights at the intended seats.
+   Package only used maps. Playback requires no helper.
 
 ### Material engine credits
 
 Locus Material Tools 0.2.0 uses
 [Matsynth by Andreas Xirtus (xirtus) and contributors](https://github.com/xirtus/Mapsynth/tree/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18),
 now called MapSynth. Its engine sources and presets are distributed under the
-[Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). The pilot
+[Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). Locus
 removes the engine's on-disk PNG writer. Find the corresponding source,
-changes and license in the app under `Contents/Resources/Matsynth Source`.
-Read `Contents/Resources/Credits.txt` without launching the app.
+changes and license in Locus Studio under
+`Contents/Helpers/Locus Material Tools.app/Contents/Resources/Matsynth Source`.
+Read `Contents/Helpers/Locus Material Tools.app/Contents/Resources/Credits.txt` without launching the app.
 
 Locus supplies the stock recipes and staggered oak layout. The 120 fitted
 presets reference [Poly Haven scans (CC0)](https://polyhaven.com/license).

@@ -5,6 +5,14 @@ description: Plan, compose, validate, preview, and package Locus Scenes (in `.lo
 
 # Build a Locus Scene
 
+Only consider local baking for a new 3D surface with a specific material gap.
+Reuse suitable licensed textures first. If `get_workspace` reports `materialTools`,
+`list_materials` reads the catalog. Explain the need, intended surface and
+output. Obtain explicit approval before `bake_material` with a listed finish,
+width, seed and `approved` true. Keep the manifest and credits with editable
+sources. If unavailable or declined, continue without it. Never install a
+generator or replace panoramas, effects or existing paired assets this way.
+
 ## Local Studio review
 
 For local previews, check Studio MCP or its bundled CLI and call `get_workspace`
