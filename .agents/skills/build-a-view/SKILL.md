@@ -5,13 +5,13 @@ description: Plan, author, repair, and package any Locus View — routing across
 
 # Build a View
 
-Only consider local baking for a new 3D surface with a specific material gap.
-Reuse suitable licensed textures first. If `get_workspace` reports `materialTools`,
-`list_materials` reads the catalog. Explain the need, intended surface and
-output. Obtain explicit approval before `bake_material` with a listed finish,
-width, seed and `approved` true. Keep the manifest and credits with editable
-sources. If unavailable or declined, continue without it. Never install a
-generator or replace panoramas, effects or existing paired assets this way.
+Reuse suitable licensed textures first. For a new 3D surface that needs a
+custom finish, check `get_workspace.materialTools` and read `list_materials`.
+If available, call `bake_material` locally with a listed `finish`,
+`width` and `seed` without a separate prompt. Respect requests to keep existing
+maps. Keep the manifest and credits with editable sources. If unavailable,
+use existing maps or Blender. Never install a generator or replace panoramas,
+effects or existing paired assets this way.
 
 ## Local Studio review
 

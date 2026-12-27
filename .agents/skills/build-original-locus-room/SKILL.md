@@ -185,8 +185,9 @@ creator-authorized prop fits. See
 Reuse suitable local textures first. If a surface needs a custom procedural
 bake, follow [Optional local material baking](references/materials-and-export.md#optional-local-material-baking).
 If Studio offers `materialTools`, use `list_materials` to find a match.
-Explain the gap and obtain explicit approval for that bake before calling
-`bake_material`. Skip it when declined or unavailable. No separate install.
+If available, call `bake_material` for the requested work without
+a separate prompt. Respect requests to keep existing maps. If unavailable,
+use existing maps or Blender. Never install a separate generator.
 
 Use
 [Headless Blender](references/blender-headless.md) for the default route and
