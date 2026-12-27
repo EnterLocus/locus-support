@@ -1330,15 +1330,15 @@ class PublicSiteTests(unittest.TestCase):
             "./scenes/#surprise-me",
             "./faq/#shareplay-rooms",
             "Step inside on Vision Pro.",
-            'data-studio-download href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.4.5-b30/LocusStudio-1.4.5-b30.dmg"',
+            'data-studio-download href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.4.9-b34/LocusStudio-1.4.9-b34.dmg"',
         ]:
             self.assertIn(phrase, homepage)
         self.assertNotIn("Stream to Vision Pro.", homepage)
         self.assertNotIn("App Review", homepage)
         studio = (ROOT / "locus-studio/index.html").read_text()
         self.assertIn("New exports require Locus 2.0 or later on Apple Vision Pro.", studio.split('<nav class="tutorial-toc"', 1)[0])
-        self.assertIn('data-studio-download href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.4.5-b30/LocusStudio-1.4.5-b30.dmg"', studio)
-        self.assertIn('data-studio-version="1.4.5"', studio)
+        self.assertIn('data-studio-download href="https://github.com/EnterLocus/locus-support/releases/download/locus-studio-v1.4.9-b34/LocusStudio-1.4.9-b34.dmg"', studio)
+        self.assertIn('data-studio-version="1.4.9"', studio)
         site_js = (ROOT / "assets/site.js").read_text()
         self.assertIn("https://api.github.com/repos/EnterLocus/locus-support/releases/latest", site_js)
         article = (ROOT / "whats-new/2-0-0/index.html").read_text()
@@ -1718,8 +1718,8 @@ class PublicSiteTests(unittest.TestCase):
                 self.assertIn(term, skill, name)
         for page in ("tutorials", "make-a-room"):
             lesson = (ROOT / page / "index.html").read_text()
-            for seconds in (48, 256, 296):
-                self.assertIn(f"u317KemY1OE&amp;t={seconds}s", lesson)
+            for seconds in (56, 264, 304):
+                self.assertIn(f"zfAaXyF8Pz0&amp;t={seconds}s", lesson)
         studio = (ROOT / "locus-studio/index.html").read_text()
         self.assertIn('href="/assets/video.css"', studio)
         self.assertIn('src="/assets/video.js"', studio)
@@ -1727,8 +1727,8 @@ class PublicSiteTests(unittest.TestCase):
         self.assertLess(studio.index('id="morning-drift-video"'), studio.index('<nav class="tutorial-toc"'))
         self.assertIn('<a href="#morning-drift-video">Watch the 8-minute Room tutorial</a>', studio)
         studio_film = studio.split('id="morning-drift-video"', 1)[1].split("</figure>", 1)[0]
-        for seconds in (48, 256, 296):
-            self.assertIn(f"u317KemY1OE&amp;t={seconds}s", studio_film)
+        for seconds in (56, 264, 304):
+            self.assertIn(f"zfAaXyF8Pz0&amp;t={seconds}s", studio_film)
 
     def test_studio_guide_has_current_controls_and_translations(self):
         guide = (ROOT / "locus-studio/index.html").read_text()
