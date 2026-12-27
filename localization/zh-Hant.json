@@ -6076,7 +6076,7 @@
     "Playback follows this group:": "實際播放由這個群組決定：",
     "is ignored). It also picks each size unless you set this field:": "會被忽略）。大小也由 Locus 選擇，除非設定這個欄位：",
     "Your agent can look around the finished View and show you every direction.": "智能體可以在完成的景觀裡四處查看，並向你展示每個方向。",
-    "In Studio 1.4.5 or later, review what agents can access and turn on “Allow connected AI agents on this Mac” in Settings → Agents before connecting. After upgrading, restart existing agents. Turn the switch off to block new requests.": "在 Studio 1.4.5 或更新版本中，連線前請查看代理程式的存取範圍，在「設定 → 代理程式」開啟「允許此 Mac 上已連線的 AI 代理程式」。升級後請重新啟動現有代理程式。關閉開關即可阻止新要求。",
+    "In Agent Setup, review access and choose “Allow & Copy Setup Prompt” if shown. If you see only a switch, turn it on to continue. After upgrading, allow existing connections when prompted and restart your agents. To pause or restore access, open Settings → Agents.": "在 Agent Setup 查看存取範圍。如顯示「Allow & Copy Setup Prompt」，同意後點選即可。如果只看到開關，請先開啟。升級後如有提示，允許現有連線並重新啟動代理程式。可隨時在 Settings → Agents 關閉或恢復存取。",
     "Only grant macOS access to agents you trust. Your agents may send previews, paths, feedback and attachments to their AI providers.": "僅授予可信任的代理程式 macOS 權限。代理程式可能將預覽、路徑、意見及附件傳送給 AI 供應商。",
     "Agent privacy": "代理程式隱私權",
     "1 fresh critique + 1 round": "1 次獨立審片 + 1 輪精修",

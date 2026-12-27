@@ -6074,7 +6074,7 @@
     "Playback follows this group:": "실제 재생은 이 그룹을 따릅니다:",
     "is ignored). It also picks each size unless you set this field:": "은 무시됨). 크기도 Locus가 고릅니다. 직접 정하려면 다음을 설정하세요:",
     "Your agent can look around the finished View and show you every direction.": "에이전트가 완성된 뷰를 둘러보고 모든 방향을 보여 줄 수 있습니다.",
-    "In Studio 1.4.5 or later, review what agents can access and turn on “Allow connected AI agents on this Mac” in Settings → Agents before connecting. After upgrading, restart existing agents. Turn the switch off to block new requests.": "Studio 1.4.5 이상에서 연결하기 전에 접근 범위를 확인하고 설정 → 에이전트에서 이 Mac에 연결된 AI 에이전트를 허용하세요. 업데이트 후 기존 에이전트를 재시작하세요. 스위치를 끄면 새 요청이 차단됩니다.",
+    "In Agent Setup, review access and choose “Allow & Copy Setup Prompt” if shown. If you see only a switch, turn it on to continue. After upgrading, allow existing connections when prompted and restart your agents. To pause or restore access, open Settings → Agents.": "Agent Setup에서 접근 범위를 확인한 후 “Allow & Copy Setup Prompt”가 표시되면 선택하세요. 스위치만 보이면 스위치를 켜세요. 업데이트 후 메시지가 나오면 기존 연결을 허용하고 에이전트를 다시 시작하세요. Settings → Agents에서 접근을 끄거나 다시 켤 수 있습니다.",
     "Only grant macOS access to agents you trust. Your agents may send previews, paths, feedback and attachments to their AI providers.": "신뢰하는 에이전트에만 macOS 접근 권한을 부여하세요. 에이전트는 미리보기, 경로, 피드백 및 첨부 파일을 AI 제공업체로 전송할 수 있습니다.",
     "Agent privacy": "에이전트 개인정보 보호",
     "1 fresh critique + 1 round": "독립 비평 1회 + 수정 1라운드",
