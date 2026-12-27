@@ -116,8 +116,8 @@ now called MapSynth. Its engine sources and presets are distributed under the
 [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). Locus
 removes the engine's on-disk PNG writer. Find the corresponding source,
 changes and license in Locus Studio under
-`Contents/Resources/MaterialTools/Matsynth Source`.
-Read `Contents/Resources/MaterialTools/Credits.txt` without launching the app.
+`Contents/Helpers/Locus Material Tools.app/Contents/Resources/Matsynth Source`.
+Read `Contents/Helpers/Locus Material Tools.app/Contents/Resources/Credits.txt` without launching the app.
 
 Locus supplies the stock recipes and staggered oak layout. The 120 fitted
 presets reference [Poly Haven scans (CC0)](https://polyhaven.com/license).
