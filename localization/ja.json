@@ -6074,7 +6074,7 @@
     "Playback follows this group:": "実際の再生は次のグループに従います：",
     "is ignored). It also picks each size unless you set this field:": "は無視）。サイズも Locus が選びます。固定するには次を設定します：",
     "Your agent can look around the finished View and show you every direction.": "エージェントは完成したビューを見渡し、あらゆる方向を見せてくれます。",
-    "In Studio 1.4.5 or later, review what agents can access and turn on “Allow connected AI agents on this Mac” in Settings → Agents before connecting. After upgrading, restart existing agents. Turn the switch off to block new requests.": "Studio 1.4.5 以降では接続前にアクセス範囲を確認し、「設定 → エージェント」でこの Mac の AI エージェントを許可してください。更新後は既存のエージェントを再起動します。オフにすると新しい要求をブロックできます。",
+    "In Agent Setup, review access and choose “Allow & Copy Setup Prompt” if shown. If you see only a switch, turn it on to continue. After upgrading, allow existing connections when prompted and restart your agents. To pause or restore access, open Settings → Agents.": "Agent Setup でアクセス内容を確認し、「Allow & Copy Setup Prompt」が表示されたら選択します。スイッチだけが表示された場合はオンにします。アップデート後に確認画面が出たら既存の接続を許可し、エージェントを再起動します。アクセスの停止と再開は Settings → Agents で行えます。",
     "Only grant macOS access to agents you trust. Your agents may send previews, paths, feedback and attachments to their AI providers.": "macOS のアクセス権は信頼できるエージェントにのみ付与してください。プレビュー、パス、フィードバック、添付ファイルが AI 提供元に送信される場合があります。",
     "Agent privacy": "エージェントのプライバシー",
     "1 fresh critique + 1 round": "独立レビュー1回 + 修正1ラウンド",
