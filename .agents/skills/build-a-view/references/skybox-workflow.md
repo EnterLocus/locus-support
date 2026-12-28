@@ -12,8 +12,9 @@ python3 -m pip install numpy Pillow
 python3 tools/skybox/skybox.py --help
 ```
 
-Production authoring requires credentials for an explicitly configured image
-API that returns genuinely high-resolution restoration and face edits. Nano
+The optional paid enhancement pass needs a configured image API for
+high-resolution restoration and face edits. A supplied or approved base can be
+packaged directly when it meets the requested quality. Nano
 Banana Pro at native 4K is the previously tested baseline. Use the same
 whole-panorama restoration → all detailed faces → narrow merge → repair/review
 sequence when substituting another model. The Python tools exchange local
@@ -48,12 +49,13 @@ and freeze the exact file, dimensions, prompt, and SHA-256. In a model
 comparison, every route starts from that exact frozen file.
 
 **Step 2 — Select API, quote cost and native resolution, then enhance:**
-After base acceptance, offer Nano Banana Pro (tested baseline), Nano Banana 2.1
+For explicitly requested paid work after base acceptance, consider Nano Banana Pro (tested baseline), Nano Banana 2.1
 (lower-cost comparison candidate; static review passed with limits, owner
 headset review pending so it is not yet the default), and GPT Image 2.6
-Sunburst. Ask only for missing API/model and credential-reference information
-(environment variable name or secure credential-file reference; never paste a
-secret in chat). Load keys quietly and never print, commit, or persist them.
+Sunburst. Use configured access only.
+Do not request keys, credential locations or model choices. Without access,
+deliver the approved base when suitable and flag any unmet resolution target. Never expose credentials.
+
 Read [models, per-View costs, bulk discounts and the quote contract](models-and-cost.md)
 and [native resolution](resolution.md) before promising output size.
 

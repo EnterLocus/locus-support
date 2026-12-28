@@ -63,15 +63,11 @@ delivered Room must work without access to the generation service.
 
 ## Without a 3D generation API
 
-This is a complete route, not a reduced one. Look for a licensed free model
-close to the concept image first, then model the rest in Blender. Use a plain
-crop of the concept image as the visual reference, and do not pay for an
-isolated picture that has no 3D job to feed. For upholstery and plants, a
-licensed model usually looks better than hand-coded geometry. For pieces built
-in Blender, prefer simple turned or slatted designs, and soft pieces with
-separate, rounded cushions. If no free model is close to a defining piece, model
-its main silhouette in Blender, or show the creator the closest free model and
-let them choose. Prepare downloaded models as in
+Build the silhouette in Blender first. Give cushions individual seams and
+compression, and plants irregular branches with visible gaps. Check a reverse
+view and a close crop against a cleared reference. If needed, supplement with
+verified licensed assets. Never ask for keys or missing access details.
+Prepare downloaded models as in
 [Prepare an imported mesh](#prepare-an-imported-mesh). Tell the creator which
 props differ from the concept image.
 

@@ -168,37 +168,34 @@ under `tools/` are CLIs versus importable Python helpers.
   perspective audits are distinct from Locus import and physical Apple Vision
   Pro stereo depth, glare, frame pacing, and comfort review.
 
-## Choosing how to make complex 3D objects
+## Original midground objects
 
-Ask only when a standalone midground object such as a tree or a rock formation
-could benefit from generation. Skip this for panorama-only Views, simple geometry
-and objects already supplied by the creator. Keep terrain, placement and scale
-under author control. See [3D midground](references/midground-3d.md).
+Skip modeling for panorama-only Views. Keep placement and scale under author
+control. See [3D midground](references/midground-3d.md).
 
-Honor an existing choice for this project across the Room and View. If the
-choice is still open, check for a configured 3D generation API without exposing
-secrets or starting a job. Do not recommend a model or provider.
+Model new 3D assets locally in Blender by default, including complex props.
+Do not ask for a model, a provider choice, an API key or a credential location.
+Do not probe for generation credentials or offer a paid 3D service. Use existing
+creator assets when requested. If useful, supplement original work with verified
+CC0 or CC BY 4.0 assets and retain credit, source, license and changes.
+Never trace, project or submit restricted stock or its screenshots.
 
-- If an API is available, confirm only whether to use it and the spending limit.
-- If none is configured, ask once in the creator's language, with two options:
+1. Study real examples and the approved concept. Build an editable rough version
+   end to end. Make creative decisions within the brief. Preserve scale and
+   the source scripts, including original texture generation.
+2. Spend most of the pass inspecting and improving quick renders. Compare the
+   reimported asset with references from front, back, close up and in context.
+   Check adjacent frames for shimmer and exercise any interaction. Fix the worst
+   visible defect first. Rebuild weak elements when small changes stall.
+3. Treat that result as a draft. Within the requested quality and time budget,
+   get a fresh independent critique of the frames when available and authorized,
+   then take another full pass. In Studio follow its Art Director round limits.
+   Inspect sharp final renders, triangle count, texture footprint and grounding.
+   Report remaining weaknesses and skipped checks, including absent review.
 
-  **How would you like to make the 3D models?**
-  - Use free assets and model in Blender.
-  - I have a 3D generation API. Use it for complex objects.
-
-  Simplified Chinese wording
-
-  **你想如何制作 3D 模型？**
-  - 使用免费资源和 Blender 建模。
-  - 我有可用的 3D 生成 API，复杂物体可以使用 API 生成。
-
-Use free assets licensed for the intended use and Blender for the first option.
-For the second, ask only for missing access instructions (a tool name, environment
-variable name or credential file location) and budget. Never ask for a key in chat.
-Limit generation to the agreed objects. Quote paid work, including retries, and
-wait for explicit approval unless the agreed plan and cap already cover it.
-Record rights, costs and provenance. If the creator declines or the API is
-unavailable, use free assets and Blender.
+Only if the creator explicitly requests paid generation, use an already configured
+tool within an approved scope and cost cap including retries. Record costs and
+rights. If unavailable, continue locally and explain the limitation.
 
 ## Paid-API and static-skybox checkpoints
 
@@ -217,9 +214,9 @@ creator checkpoints (full step-by-step workflow in
    exact file, dimensions, prompt, and SHA-256.
 2. **Checkpoint 2 — Quote before every paid submission**: offer tested API
    routes (Nano Banana Pro baseline, Nano Banana 2.1 lower-cost candidate, GPT
-   Image 2.6 Sunburst), ask only for missing model and environment-variable /
-   credential-file references (never paste secrets in chat), offer Standard vs
-   Batch where eligible, and quote the full stage plan `N_paid = B + G + F + R + E`
+   Image 2.6 Sunburst) only for requested paid enhancement. Use configured
+   access only. Otherwise keep the approved base and report any quality gap.
+   Offer Standard vs Batch where eligible, and quote the full stage plan `N_paid = B + G + F + R + E`
    with output + input/thinking charges and calculated native ERP size (never
    promise 12K or force-enlarge undersized faces). Wait for explicit creator
    approval before submitting paid calls unless the creator explicitly
