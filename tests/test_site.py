@@ -506,6 +506,10 @@ class PublicSiteTests(unittest.TestCase):
                 "--export",
                 "scenes.json",
                 "listings.json",
+                "settings-catalogs-v202.jpg",
+                "places-catalog-filter-v202.jpg",
+                "Filter by catalog in Places",
+                "Include in All Sources",
                 "../reference/personal-catalog/",
             ],
         }
@@ -807,6 +811,10 @@ class PublicSiteTests(unittest.TestCase):
                 "e5129809db6f055ae36b78a8a6e0a1583e3edcfad4334496f014eb000305118c",
             "locus-1.4.6-glide.jpg":
                 "3a6f55c7ba64646e6aa3c0e82acc10cbf00944d2dde13160f7bef8ac563a1c11",
+            "settings-catalogs-v202.jpg":
+                "e8b6b45fe0498da8262927db88aa91e87961126905992c410ad8227a3e297af6",
+            "places-catalog-filter-v202.jpg":
+                "008eea96989c0fd80b3fe625d58db9fda686d7ccb3a82498484a82ff1dbc9f88",
         }
         screenshot_root = ROOT / "assets" / "screenshots"
         self.assertEqual(

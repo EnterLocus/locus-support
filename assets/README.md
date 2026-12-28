@@ -557,3 +557,7 @@ SHA-256 values are pinned in `data/external-assets.json`.
 
 - `assets/promo/locus-2.0.2-reef-lounge-poster.jpg` (1280 × 720 JPEG, 237,514 bytes, SHA-256 `e0d93b3b038da3cb6ab2a589e36d20ab7e634e2d25f63973824232c0ce3f2c3a`) is the curated `official.reef-lounge` (Reefside Lounge) capture showing Sunvault’s sunlit coral reef, sea turtle, golden kelp, and schooling fish through a dry lounge window with Room Lights on.
 - `assets/promo/locus-2.0.2-submerged-villa-poster.jpg` (1280 × 720 JPEG, 224,784 bytes, SHA-256 `e4c4fa1df471ae185f43f396d552a1e2df3158e8eb01416f0b3f7c141e066b94`) is the curated `official.reef-villa` capture showing Hilltop Villa submerged in turquoise reef water with sunlit caustics across the living room and terrace.
+
+## Personal catalog screenshots (`personal-catalog/`)
+
+`screenshots/settings-catalogs-v202.jpg` (1920 × 1080, SHA-256 `e8b6b45fe0498da8262927db88aa91e87961126905992c410ad8227a3e297af6`) and `screenshots/places-catalog-filter-v202.jpg` (1920 × 1080, SHA-256 `008eea96989c0fd80b3fe625d58db9fda686d7ccb3a82498484a82ff1dbc9f88`) are captured directly from Locus 2.0.2 on the visionOS Simulator using a local sample personal catalog (`My Places` at `catalog.example.com`) with public `enterlocus.com` example thumbnails. No private credentials, local IP addresses, or third-party unlicensed assets appear in either frame.

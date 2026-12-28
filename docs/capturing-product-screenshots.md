@@ -94,3 +94,12 @@ web hashes are recorded in `assets/README.md`.
 `screenshots/locus-1.4.6-glide.jpg` is the owner-selected frame at 00:19.500
 from the Glide recording, resized without cropping to 1920 × 1080 for the
 release article. Its source and JPEG hashes are recorded in `assets/README.md`.
+
+## Personal catalog tutorial captures (`Locus 2.0.2`)
+
+The personal catalog tutorial (`personal-catalog/`) uses two 1920 × 1080 JPEG exports captured from Locus 2.0.2 on the visionOS Simulator using a sample personal catalog (`My Places` at `catalog.example.com`):
+
+- `screenshots/settings-catalogs-v202.jpg` — `Settings → Catalogs` showing the built-in Locus library, a connected personal catalog card with its switches (`Enabled`, `Include in All Sources`, `Refresh Automatically`), and `+ Add Catalog`; and
+- `screenshots/places-catalog-filter-v202.jpg` — `Places` filtered to `My Places` via the source filter pill next to `Scenes`, `Rooms`, and `Views`, showing the personal blind box and Scenes.
+
+Hashes and public-asset provenance are recorded in `assets/README.md`.
