@@ -820,37 +820,6 @@
       "notes": "Cozy timber holiday cabin with scanned PBR surfaces, 4-layer baked irradiance lighting, and Hide Desk workspace."
     },
     {
-      "packageID": "space.coastal-pergola-patio",
-      "kind": "room",
-      "title": "Limestone Pergola",
-      "license": "LicenseRef-EnterLocus-Example",
-      "features": [
-        "sound",
-        "light-layers",
-        "baked-irradiance",
-        "interactive-states",
-        "particles",
-        "generated-furniture"
-      ],
-      "package": {
-        "contentVersion": "2.0.1",
-        "minimumAppVersion": "1.5.2",
-        "fileName": "space.coastal-pergola-patio-2.0.1.locusplace",
-        "url": "https://media.enterlocus.net/examples/space.coastal-pergola-patio/space.coastal-pergola-patio-2.0.1.locusplace",
-        "byteCount": 37161526,
-        "sha256": "cdfcfea3cc33432f481ee5fc85d418d6af5a9c2030f7607ca9960c78a2239621"
-      },
-      "source": {
-        "sourceVersion": "2.0.1",
-        "blenderVersion": "5.3.0",
-        "fileName": "space.coastal-pergola-patio-source-2.0.1.zip",
-        "url": "https://media.enterlocus.net/examples/space.coastal-pergola-patio/space.coastal-pergola-patio-source-2.0.1.zip",
-        "byteCount": 36361085,
-        "sha256": "88e79b1787e84eb194b61f9f89f9c086a924be9c736ccfee3628d9f8001fb418"
-      },
-      "notes": "Floating two-tier Mediterranean limestone sky terrace with cedar pergola, live hearth flames, and 2-layer baked irradiance lighting."
-    },
-    {
       "packageID": "space.moon-viewing-tea-deck",
       "kind": "room",
       "title": "Moonlit Tea Deck",

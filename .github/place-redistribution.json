@@ -279,20 +279,6 @@
     "role": "source",
     "sha256": "12ff193681526007f492a4544722769f8c34e44d5bfbe2a656b0bbf435e3543f"
   },
-  "space.coastal-pergola-patio/space.coastal-pergola-patio-2.0.1.locusplace": {
-    "byteCount": 37161526,
-    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
-    "license": "LicenseRef-EnterLocus-Example",
-    "role": "package",
-    "sha256": "cdfcfea3cc33432f481ee5fc85d418d6af5a9c2030f7607ca9960c78a2239621"
-  },
-  "space.coastal-pergola-patio/space.coastal-pergola-patio-source-2.0.1.zip": {
-    "byteCount": 36361085,
-    "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
-    "license": "LicenseRef-EnterLocus-Example",
-    "role": "source",
-    "sha256": "88e79b1787e84eb194b61f9f89f9c086a924be9c736ccfee3628d9f8001fb418"
-  },
   "space.courtyard-gallery/space.courtyard-gallery-example-1.2.2.locusplace": {
     "byteCount": 12295057,
     "evidence": "2026-12-18 Gallery audit of archive, provenance, authoring inputs and restricted asset inventory",
