@@ -73,7 +73,8 @@ class AuthoringLocalizationTests(unittest.TestCase):
                  'experimental-gaussian-furniture', 'underwater',
                  'create-your-own-place', 'build-a-room', 'package-format',
                  'asset-rights', 'make-a-black-hole-view', 'build-a-view',
-                 'add-a-tv', 'make-a-day-night-view', 'tropical-shallow-bay']
+                 'add-a-tv', 'make-a-day-night-view', 'tropical-shallow-bay',
+                 'personal-catalog']
         for page in pages:
             relative = Path(page) / 'index.html'
             source = (ROOT / relative).read_text()
@@ -111,6 +112,24 @@ class AuthoringLocalizationTests(unittest.TestCase):
                                              localization.load_catalog(ROOT, locale))
                     self.assertEqual(code_text(translated), expected)
                     self.assertIn('"formatVersion"', ''.join(code_text(translated)))
+
+    def test_personal_catalog_reference_is_translated_and_preserves_code(self):
+        relative = Path('reference/personal-catalog/index.html')
+        source = (ROOT / relative).read_text()
+        expected = code_text(source)
+        keys = localization._sources_in_html(source)
+        self.assertTrue(expected)
+        for locale in localization.TRANSLATED_LOCALES:
+            catalog = localization.load_catalog(ROOT, locale)
+            translated = build_site._translate_document(source, relative, locale, catalog)
+            with self.subTest(locale=locale):
+                self.assertEqual(code_text(translated), expected)
+                self.assertIn('tools/locus_catalog.py', ''.join(code_text(translated)))
+            for key in keys:
+                with self.subTest(locale=locale, source=key):
+                    self.assertTrue(localization.has_translation(key, catalog))
+                    self.assertEqual(Counter(PROTECTED.findall(key)),
+                                     Counter(PROTECTED.findall(catalog[key])))
 
 
 if __name__ == '__main__':

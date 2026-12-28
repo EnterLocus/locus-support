@@ -72,9 +72,25 @@ for (let index = 0; index < tokens.length; index += 1) {
 const tocItems = toc.map(({level, id, label}) =>
   `<li class="reference-toc-level-${level}"><a href="#${escapeHtml(id)}">${escapeHtml(label)}</a></li>`).join('');
 const tocHtml = `<details class="reference-toc" open><summary>On this page</summary><ol>${tocItems}</ol></details>`;
-const completeGuide = path.basename(sourcePath) === 'locusplace-format.md';
-const pageTitle = completeGuide ? 'Complete Locus Package v2 authoring' : 'Public Locus Package v2 and compatibility ZIP formats';
 const sourceName = path.basename(sourcePath);
+const metadataBySource = {
+  'locusplace-format.md': {
+    title: 'Complete Locus Package v2 authoring',
+    description: 'The complete Locus Package v2 authoring guide: envelope layout, Room, View, and Scene manifests, capabilities, packing, and validation.',
+    ogDescription: 'Exact Package v2 archive layout, manifests, capabilities, and validation flow.',
+  },
+  'personal-catalog.md': {
+    title: 'Personal catalogs (locus.external.v1)',
+    description: 'The locus.external.v1 personal catalog contract: LAN server, static export, Scenes, blind boxes, listing dates, localized previews, and wire format.',
+    ogDescription: 'Exact locus.external.v1 wire format, Scene media paths, listing dates, and authentication rules.',
+  },
+};
+const pageMeta = metadataBySource[sourceName] || {
+  title: 'Public Locus Package v2 and compatibility ZIP formats',
+  description: 'The complete Locus Package v2 and legacy compatibility ZIP authoring reference.',
+  ogDescription: 'Exact Package v2 structure, capabilities, fields, limits, and compatibility formats.',
+};
+const pageTitle = pageMeta.title;
 const route = outputBase.replace(/^\/+|\/+$/g, '');
 const canonical = `https://enterlocus.com/${route}/`;
 const toolsHtml = `<div class="reference-tools"><a class="reference-download" href="../${escapeHtml(sourceName)}" download>Download Markdown</a></div>`;
@@ -87,8 +103,8 @@ const document = `<!doctype html>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
   <title>${escapeHtml(pageTitle)} — Locus</title>
-  <meta name="description" content="The complete Locus Package v2 and legacy compatibility ZIP authoring reference.">
-  <meta property="og:title" content="${escapeHtml(pageTitle)}"><meta property="og:description" content="Exact Package v2 structure, capabilities, fields, limits, and compatibility formats."><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://enterlocus.com/assets/social-preview-spatial-20261106.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/assets/social-preview-spatial-20261106.jpg">
+  <meta name="description" content="${escapeHtml(pageMeta.description)}">
+  <meta property="og:title" content="${escapeHtml(pageTitle)}"><meta property="og:description" content="${escapeHtml(pageMeta.ogDescription)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://enterlocus.com/assets/social-preview-spatial-20261106.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/assets/social-preview-spatial-20261106.jpg">
   <link rel="canonical" href="${canonical}"><link rel="icon" type="image/png" href="../../assets/favicon.png"><link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/docs.css"><link rel="stylesheet" href="../../assets/reference.css">
   <link rel="stylesheet" href="/assets/search.css"><script type="module" src="/assets/search.js"></script>

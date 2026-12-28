@@ -23,7 +23,11 @@ EXCLUDED = {'.git', '.github', '.claude', '.scratch', '.site', 'node_modules', '
             'playwright.config.js', 'localization', '.build', 'bin'}
 SITE = 'https://enterlocus.com'
 MARKDOWN_REFERENCE = Path('reference/locus-asset-format/index.html')
-MARKDOWN_REFERENCES = (MARKDOWN_REFERENCE, Path('reference/locusplace-format/index.html'))
+MARKDOWN_REFERENCES = (
+    MARKDOWN_REFERENCE,
+    Path('reference/locusplace-format/index.html'),
+    Path('reference/personal-catalog/index.html'),
+)
 
 
 def page_url(relative: Path, locale: str = 'en') -> str:

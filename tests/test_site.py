@@ -499,6 +499,15 @@ class PublicSiteTests(unittest.TestCase):
             "make-a-day-night-view": ["environment.sunPath", "daySky", "panoramaGrade", "panoramaBlend", "gpuTextures", "astc-6x6-srgb", "sunFreeSky"],
             "tropical-shallow-bay": ["Tropical Shallow Bay", "sky.mask", "disc.skyMask", "locus.view.water.day-night.v1", "1.5.1", "sun-sky-mask.png", "Prompt for your agent"],
             "github-pages-skyboxes": ["GitHub Pages", "image itself", "Save as View…"],
+            "personal-catalog": [
+                "locus.external.v1",
+                "tools/locus_catalog.py",
+                "Settings → Catalogs → Add Catalog",
+                "--export",
+                "scenes.json",
+                "listings.json",
+                "../reference/personal-catalog/",
+            ],
         }
 
         for slug, required_phrases in tutorials.items():
@@ -532,6 +541,7 @@ class PublicSiteTests(unittest.TestCase):
         faq = (ROOT / "faq" / "index.html").read_text()
         self.assertIn('href="../recline/"', faq)
         self.assertIn('href="../github-pages-skyboxes/"', faq)
+        self.assertIn('href="../personal-catalog/"', faq)
         self.assertIn('href="../make-a-view/"', faq)
         self.assertIn('href="../make-a-room/"', faq)
         self.assertNotIn("A new button will appear", faq)
@@ -1948,7 +1958,7 @@ class PublicSiteTests(unittest.TestCase):
                  "build-a-view/index.html", "add-a-tv/index.html",
                  "make-a-day-night-view/index.html", "tropical-shallow-bay/index.html",
                  "sakura-coast/index.html", "underwater/index.html",
-                 "train-across-the-sea/index.html"]
+                 "train-across-the-sea/index.html", "personal-catalog/index.html"]
         extracted = localization.extract_sources(ROOT)["pages"]
         for locale in localization.TRANSLATED_LOCALES:
             catalog = localization.load_catalog(ROOT, locale)
