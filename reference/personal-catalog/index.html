@@ -1,0 +1,287 @@
+<!doctype html>
+<!-- Generated from reference/personal-catalog.md by tools/render_markdown_page.mjs. Do not edit directly. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Personal catalogs (locus.external.v1) — Locus</title>
+  <meta name="description" content="The locus.external.v1 personal catalog contract: LAN server, static export, Scenes, blind boxes, listing dates, localized previews, and wire format.">
+  <meta property="og:title" content="Personal catalogs (locus.external.v1)"><meta property="og:description" content="Exact locus.external.v1 wire format, Scene media paths, listing dates, and authentication rules."><meta property="og:type" content="website"><meta property="og:url" content="https://enterlocus.com/reference/personal-catalog/"><meta property="og:image" content="https://enterlocus.com/assets/social-preview-spatial-20261106.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://enterlocus.com/assets/social-preview-spatial-20261106.jpg">
+  <link rel="canonical" href="https://enterlocus.com/reference/personal-catalog/"><link rel="icon" type="image/png" href="../../assets/favicon.png"><link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/docs.css"><link rel="stylesheet" href="../../assets/reference.css">
+  <link rel="stylesheet" href="/assets/search.css"><script type="module" src="/assets/search.js"></script>
+<script src="/assets/site.js" defer></script></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><a class="brand" href="../../" aria-label="Locus home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Locus</span></a><nav aria-label="Primary navigation"><a href="../../whats-new/">What’s New</a><a href="../../gallery/">Gallery</a><a aria-current="page" href="../../tutorials/">Tutorials</a><a href="../../faq/">FAQ</a><a href="../../support/">Support</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><button class="search-trigger" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button></nav></header>
+  <main data-pagefind-body id="main" class="page-main reference-page"><article class="reference-content"><p class="kicker">Technical reference</p><h1 id="personal-catalogs" tabindex="-1">Personal catalogs</h1><div class="reference-tools"><a class="reference-download" href="../personal-catalog.md" download>Download Markdown</a></div><details class="reference-toc" open><summary>On this page</summary><ol><li class="reference-toc-level-2"><a href="#run-a-private-library">Run a private library</a></li><li class="reference-toc-level-2"><a href="#export-for-static-hosting">Export for static hosting</a></li><li class="reference-toc-level-2"><a href="#scenes-series-and-blind-boxes">Scenes, series and blind boxes</a></li><li class="reference-toc-level-3"><a href="#scene-media">Scene media</a></li><li class="reference-toc-level-3"><a href="#room-and-view-ordering">Room and View ordering</a></li><li class="reference-toc-level-3"><a href="#client-compatibility">Client compatibility</a></li><li class="reference-toc-level-2"><a href="#wire-format">Wire format</a></li><li class="reference-toc-level-3"><a href="#translated-previews">Translated previews</a></li><li class="reference-toc-level-3"><a href="#file-references-and-access">File references and access</a></li></ol></details>
+<p>This is the <strong>locus.external.v1</strong> server contract. The companion tool can serve a
+directory today. Adding it to Places requires a client with External Catalog
+support. Existing versions that only support Mac Preview cannot pair with it.</p>
+<h2 id="run-a-private-library" tabindex="-1">Run a private library</h2>
+<p>Put complete, single-Room or single-View Package v2 archives ending in
+<code>.locusplace</code> directly in a folder. Use different package and content IDs for
+each entry in that folder. Run from the authoring repository on a Mac with
+Python 3.9 or later.</p>
+<pre><code class="language-sh">python3 tools/locus_catalog.py ~/MyPlaces --name &quot;My Places&quot;
+</code></pre>
+<p>To check compatibility with a particular Locus release, add
+<code>--app-version 2.0.2</code> with the version you intend to use. This option works
+for both serving and exporting. Archives keep their original version
+requirements. Run with <code>--help</code> to see the default validation version.</p>
+<p>Keep the process running. In a compatible Locus build, open Settings →
+Catalogs → Add Catalog. On a trusted home network, paste the printed link
+or select the nearby server and enter the current six-digit PIN. Review
+the host and Room and View counts before adding. To browse this catalog
+on its own, choose it in the Places source menu. The link grants access to the whole library. Anyone who gets a
+copy can use it. Do not publish it, log terminal output, or include it in a
+screenshot. Local HTTP sends both credentials and files in clear text. Use
+HTTPS for remote hosting and never expose this development server directly to
+the internet. To accept only local connections, add <code>--bind 127.0.0.1</code>.</p>
+<p>The server checks for changes every two seconds. While a file is incomplete
+or IDs conflict, the previous valid snapshot stays available. Hidden files,
+unreferenced subfolders and unrelated files are ignored. Links are rejected. Allow disk
+space for a private snapshot of the library. Stop with Control-C.</p>
+<p>Restarting with the same folder retains access. State is kept under
+<code>~/.locus-catalog/</code>, keyed by the resolved path. Before reusing a path for a
+different library, restart with <code>--rotate-token</code> to invalidate both the old
+link and all paired devices. Rotation cannot recall downloaded files.
+<code>--public</code> explicitly allows anonymous downloads. It does not revoke tokens.</p>
+<h2 id="export-for-static-hosting" tabindex="-1">Export for static hosting</h2>
+<pre><code class="language-sh">python3 tools/locus_catalog.py ~/MyPlaces --export ~/NewCatalog
+</code></pre>
+<p>Use a new output directory. Publish the generated <code>catalog.json</code> and
+<code>objects/</code> together, publishing the index last. Static files have <strong>no
+authentication</strong>. To limit access, protect both the index and every object
+on the server. Adding a fragment alone does not protect anything.</p>
+<h2 id="scenes-series-and-blind-boxes" tabindex="-1">Scenes, series and blind boxes</h2>
+<p>Place an optional <code>scenes.json</code> beside the Room and View archives. The server
+watches this file and the media it references. The same input works for static
+exports. Start with <a href="../../examples/personal-catalog/scenes.json">this example</a>.</p>
+<pre><code class="language-sh">work=$(mktemp -d)
+python3 examples/locusplace/build_examples.py &quot;$work/examples&quot;
+mkdir &quot;$work/Places&quot;
+cp &quot;$work/examples/room-only.locusplace&quot; &quot;$work/examples/view-only.locusplace&quot; &quot;$work/Places/&quot;
+cp examples/personal-catalog/scenes.json &quot;$work/Places/&quot;
+python3 tools/locus_catalog.py &quot;$work/Places&quot; --name &quot;Golden hour&quot; --bind 127.0.0.1
+</code></pre>
+<p>Loopback is for testing on the host. To connect a Vision Pro, remove
+<code>--bind 127.0.0.1</code> on a trusted LAN. Select Golden hour in Places. Try the
+four-square button on the first box, then draw from the second box, which
+keeps its contents hidden. A minimal definition looks like this.</p>
+<pre><code class="language-json">{
+  &quot;scenes&quot;: [
+    {&quot;id&quot;: &quot;sunrise&quot;, &quot;title&quot;: &quot;First light&quot;, &quot;viewID&quot;: &quot;destination.example-view&quot;,
+     &quot;dayCycleMode&quot;: &quot;fixed&quot;, &quot;fixedHour&quot;: 6.5},
+    {&quot;id&quot;: &quot;sunset&quot;, &quot;title&quot;: &quot;Last light&quot;, &quot;viewID&quot;: &quot;destination.example-view&quot;,
+     &quot;dayCycleMode&quot;: &quot;fixed&quot;, &quot;fixedHour&quot;: 18, &quot;browseVisibility&quot;: &quot;blindBoxOnly&quot;}
+  ],
+  &quot;boxes&quot;: [
+    {&quot;id&quot;: &quot;golden&quot;, &quot;title&quot;: &quot;Golden hour&quot;, &quot;allowPreview&quot;: true,
+     &quot;arrivals&quot;: [{&quot;officialSceneID&quot;: &quot;sunrise&quot;}, {&quot;officialSceneID&quot;: &quot;sunset&quot;}]}
+  ]
+}
+</code></pre>
+<ul>
+<li>Use up to 128 Scenes. <code>viewID</code> and optional <code>roomID</code> identify content in
+this source or built into Locus. Omit the Room for Room Portal. Set
+<code>seatID</code> for a starting seat. A missing pairing stays out of the grid
+and draw. Use <code>blindBoxOnly</code> to omit a Scene from normal browsing.</li>
+<li>Use up to 64 boxes with up to 64 explicit arrivals each. The recipe field
+<code>officialSceneID</code> refers to a Scene <strong>in this catalog</strong>. A direct arrival
+can use <code>viewID</code> and optional <code>roomID</code>. Set <code>tier</code> to <code>surprise</code> for a rare
+arrival. Use positive <code>weight</code> values to adjust relative frequency.</li>
+<li>Set <code>allowPreview</code> to <code>true</code> on each box that should show the four-square
+Browse Box button. False or omitted hides it even in developer mode.
+The setting doesn’t affect draws or protect the contents of the index.</li>
+<li>A box may also use a <code>pool</code> of Room and View combinations from this source.
+For example, <code>&quot;pool&quot;: {&quot;roomIDs&quot;: [&quot;space.example-room&quot;], &quot;viewIDs&quot;: [&quot;destination.example-view&quot;]}</code>.
+Omit either list to consider all eligible items of that kind in this source.
+Each explicit list accepts 1–64 IDs. Only explicit arrivals can be previewed.</li>
+<li>In <code>sceneSeries</code>, group Scenes by their IDs. In <code>series</code>, group Room or
+View <strong>package IDs</strong> of the same kind. Each group has an <code>id</code>, <code>title</code> and
+ordered <code>members</code> array. The first matching group claims a member. Use up to
+32 Scene series and 64 Room or View series.</li>
+<li>Favorites stay local to the user and are scoped to the catalog. Personal
+Scenes don’t have public likes or rankings. Omit <code>access</code> and purchase fields.</li>
+</ul>
+<h3 id="scene-media" tabindex="-1">Scene media</h3>
+<p>Put files under the library folder using the relative paths below. Replace
+<code>&lt;hash&gt;</code> with the lowercase SHA-256 of the file bytes. For a thumbnail, banner,
+light track or custom music file, supply a JSON object with <code>path</code>, <code>sha256</code>
+and integer <code>byteCount</code>. For example, run <code>shasum -a 256 cover.jpg</code> and
+<code>wc -c &lt; cover.jpg</code> before naming and copying a cover.</p>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Path relative to the library folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scene <code>thumbnail</code></td>
+<td><code>extensions/locus.places.scenes.v1/&lt;sceneID&gt;-&lt;hash&gt;.jpg</code></td>
+</tr>
+<tr>
+<td>Scene series <code>banner</code></td>
+<td><code>extensions/locus.places.scenes.v1/series-&lt;seriesID&gt;-&lt;hash&gt;.jpg</code></td>
+</tr>
+<tr>
+<td>Room or View series <code>banner</code></td>
+<td><code>extensions/locus.places.series.v1/&lt;seriesID&gt;-&lt;hash&gt;.jpg</code></td>
+</tr>
+<tr>
+<td><code>decorLights.track</code></td>
+<td><code>extensions/locus.places.scenes.v1/&lt;sceneID&gt;-lights-&lt;hash&gt;.ldec</code></td>
+</tr>
+<tr>
+<td><code>overrides.roomMusicOverride.audio</code> with <code>mode</code> set to <code>custom</code></td>
+<td><code>extensions/locus.places.scenes.v1/&lt;sceneID&gt;-music-&lt;hash&gt;.m4a</code></td>
+</tr>
+<tr>
+<td><code>droneShow.trackObjectPath</code></td>
+<td><code>drone-shows/v1/&lt;hash&gt;.ldsh</code></td>
+</tr>
+<tr>
+<td><code>fireworks.soundtrack.objectPath</code> or <code>droneShow.soundtrack.objectPath</code></td>
+<td><code>scene-audio/v1/&lt;hash&gt;.m4a</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use the original Room ID in the light track header. A bundled light track
+uses <code>builtInTrackID</code> instead of <code>track</code>. Drone shows use <code>trackSHA256</code> and
+<code>trackByteCount</code> alongside <code>trackObjectPath</code>. Soundtracks use <code>sha256</code> and
+<code>byteCount</code> alongside <code>objectPath</code>. Never supply a local URL or a remote URL.
+Scene media also accepts the <code>locus.places.scenes.v2</code> directory. Room music
+can also use AAC, MP3, WAV or CAF. JPEG covers are limited to 2 MiB.</p>
+<p>The tool verifies sizes and hashes, then writes a single <code>sceneAssets</code> ZIP
+object containing the referenced files. The limits are 1,024 files, 16 MiB
+per file and 128 MiB total before packaging. The client downloads the ZIP
+when adding or refreshing the catalog and reuses unchanged media. Keep the
+last valid snapshot available until the new files are ready.</p>
+<h3 id="room-and-view-ordering" tabindex="-1">Room and View ordering</h3>
+<p>To set listing dates, put an optional <code>listings.json</code> beside the archives.
+Use package IDs as keys, with UTC dates or timestamps.</p>
+<pre><code class="language-json">{
+  &quot;place.example-view-only&quot;: {&quot;addedAt&quot;: &quot;2026-10-10&quot;, &quot;updatedAt&quot;: &quot;2026-12-01T16:00:00Z&quot;},
+  &quot;place.example-room-only&quot;: {&quot;addedAt&quot;: &quot;2026-11-12&quot;}
+}
+</code></pre>
+<p>Recently Added uses the later of <code>addedAt</code> and <code>updatedAt</code> within each priority
+group. Favorites First, New First and On Device First work across sources.
+Only <code>addedAt</code> starts the 14-day New window. Keep it unchanged on revisions.
+Set <code>updatedAt</code> for substantive content changes. Repacking a file or restarting
+the server leaves the order unchanged. Undated entries sort by title after
+dated entries of equal priority.</p>
+<p>Choosing a catalog keeps its series together in Recently Added. A series
+with at least two visible members follows its most recent grouped member.
+Inside the series, new members appear newest first, then the remaining
+members follow the authored order. Search, narrower filters and other sort
+modes show individual items. Refresh the catalog in Locus after editing.</p>
+<h3 id="client-compatibility" tabindex="-1">Client compatibility</h3>
+<p>Clients request the full index with <code>X-Locus-Catalog-Scenes: 2</code> and
+<code>X-Locus-Catalog-Listing-Dates: 1</code>. The companion server omits dates for
+earlier clients. Clients sending <code>X-Locus-Catalog-Scenes: 1</code> receive inline
+Scenes and boxes without pools, series or Scene media. Clients without the
+Scenes header receive the translated or legacy Room and View index. Static hosting serves the full export to everyone. Use a separate
+<code>--legacy-index</code> export for older clients.</p>
+<h2 id="wire-format" tabindex="-1">Wire format</h2>
+<p>GET the index as UTF-8 JSON. Its required keys are <code>format</code> (the exact string
+<code>locus.external.v1</code>), <code>name</code> (1–256 UTF-8 bytes), and <code>items</code> (up to 4,096).
+Optional arrays <code>scenes</code>, <code>boxes</code>, <code>sceneSeries</code> and <code>series</code> follow the format
+above. Optional <code>sceneAssets</code> is a file reference to <code>objects/&lt;sha256&gt;.zip</code>.
+The whole document must fit in 4 MiB. Use the export command to generate a
+working example with real digests.</p>
+<p>Each item has the following fields. The dates, thumbnail and localizations are optional.</p>
+<div class="reference-table-scroll" role="region" aria-label="Format table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>packageID</td>
+<td>Original package identifier from locusplace.json</td>
+</tr>
+<tr>
+<td>contentID</td>
+<td>Single space or destination ID, unique in this source</td>
+</tr>
+<tr>
+<td>kind</td>
+<td>room or view</td>
+</tr>
+<tr>
+<td>title</td>
+<td>Original display title, up to 1,024 UTF-8 bytes</td>
+</tr>
+<tr>
+<td>localizations</td>
+<td>Language tags mapped to translated preview fields, as shown below</td>
+</tr>
+<tr>
+<td>contentVersion, minimumAppVersion</td>
+<td>Three-part versions from locusplace.json</td>
+</tr>
+<tr>
+<td>addedAt, updatedAt</td>
+<td>Original listing date and optional revision date, as above</td>
+</tr>
+<tr>
+<td>archive</td>
+<td>File reference for the unchanged .locusplace, up to 1 GiB</td>
+</tr>
+<tr>
+<td>thumbnail</td>
+<td>File reference for a PNG or JPEG, up to 8 MiB</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="translated-previews" tabindex="-1">Translated previews</h3>
+<p>Author translations in the Room’s <code>space.json</code> or View’s <code>destination.json</code>.
+The tool copies the optional <code>title</code>, <code>caption</code>, <code>libraryCaption</code> and <code>searchTerms</code>
+fields from each language into the index. Seat, light and other resource
+labels stay inside the package. The catalog name stays as supplied.</p>
+<pre><code class="language-json">{
+  &quot;title&quot;: &quot;Autumn Hill View&quot;,
+  &quot;localizations&quot;: {
+    &quot;zh-Hans&quot;: { &quot;title&quot;: &quot;秋日山丘景观&quot;, &quot;searchTerms&quot;: [&quot;秋色&quot;] },
+    &quot;ja&quot;: { &quot;title&quot;: &quot;秋の丘の眺め&quot; }
+  }
+}
+</code></pre>
+<p>Use up to 32 language tags. Keep Simplified and Traditional Chinese separate.
+Locus follows the app language and falls back to the original text.
+After download, inline package translations take precedence, including an
+explicitly empty dictionary. For an older package without a translations
+dictionary, Locus saves the preview translations from that download for
+offline use. Updating the index alone does not change installed content.</p>
+<p>The server includes translations when a client sends
+<code>X-Locus-Catalog-Localizations: 1</code>. Older clients reject unknown item keys,
+so the server omits translations for them. Static exports include translations
+by default. Use <code>--export ~/LegacyCatalog --legacy-index</code> for a separate
+static directory compatible with older clients. Both use identical archives.</p>
+<h3 id="file-references-and-access" tabindex="-1">File references and access</h3>
+<p>A file reference contains exactly <code>path</code>, <code>sha256</code> (64 lowercase hex digits)
+and <code>byteCount</code> (positive integer). Paths relative to the index directory
+must be <code>objects/&lt;sha256&gt;.locusplace</code>, <code>objects/&lt;sha256&gt;.png</code>,
+<code>objects/&lt;sha256&gt;.jpg</code> or <code>objects/&lt;sha256&gt;.zip</code> for Scene media. Serve bytes without redirects or content encoding.
+An index is a complete snapshot. All listed objects must be downloadable
+with the same access. Do not include purchase fields or custom endpoints.</p>
+<p>An optional <code>#token=&lt;opaque-value&gt;</code> in the invitation URL is removed locally.
+Use 1–1,024 ASCII letters, digits or characters from <code>._~-</code>. The client
+sends the value as an Authorization Bearer header only to this source.
+Do not put credentials in URL queries or user info. Nearby servers advertise
+<code>_locus-catalog._tcp</code> without secrets. POST <code>{&quot;pin&quot;:&quot;123456&quot;}</code> to <code>/pair</code>
+on a trusted LAN to exchange the displayed one-time PIN for a JSON response
+with a single <code>token</code> field. The companion server rotates the PIN after
+success, timeout or repeated failures.</p>
+</article></main>
+  <footer><div><span class="brand-footer">Locus</span><span>Locus for Apple Vision Pro.</span></div><nav aria-label="Footer navigation"><a href="../../whats-new/">What’s New</a><a href="../../gallery/">Gallery</a><a href="../../tutorials/">Tutorials</a><a href="../../faq/">FAQ</a><a href="../../support/">Support</a><a href="../../privacy/">Privacy</a><a href="https://www.reddit.com/r/EnterLocus/">Community</a><a href="https://github.com/EnterLocus/locus-support/issues/new?template=bug.yml">Report a Bug</a></nav></footer>
+</body>
+</html>
