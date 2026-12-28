@@ -27,13 +27,7 @@
 
     <section class="doc-section" id="advanced"><p class="lesson-label">Advanced</p><h2>Package a reusable View</h2>
       <p><a href="../locus-studio/#agents">Connect your agent to Locus Studio over MCP.</a> It can check the View from every direction and fix what you mark. <a href="../locus-studio/#follow">Follow your agent live in Studio.</a></p>
-      <p>A panorama needs no 3D models. If you use the build-a-view skill to add detailed objects such as trees or rocks in the midground, a 3D generation API can help. If no API is set up, your agent may ask you to choose.</p>
-      <p><strong>How would you like to make the 3D models?</strong></p>
-      <ul class="check-list">
-        <li>Use free assets and model in Blender.</li>
-        <li>I have a 3D generation API. Use it for complex objects.</li>
-      </ul>
-      <p>If you choose the API, your agent will ask how to access it and what it can spend. If it’s already set up, just confirm whether to use it and your budget. Keep API keys out of chat.</p>
+      <p>Your agent builds detailed objects in Blender by default. No 3D generation key is needed. Ask it to compare the first render with the reference, inspect the back and close-ups, then refine and check the final export.</p>
       <p>For stable identity, in-place updates, localized display text, media and masks, an optional <code>sourceImage</code>, View-owned USDZ <code>midground</code> scenery and water, sound, provenance, and optional bundled Experiences, use a complete Package v2 ZIP in Locus 1.2.1 or later:</p><pre><code>my-view.zip
 ├── locusplace.json
 └── catalog/

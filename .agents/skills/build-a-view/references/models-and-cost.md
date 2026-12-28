@@ -322,8 +322,8 @@ input files only after completed outputs and receipts have durable copies.
 
 Default: quote each concrete paid submission (or exact itemized Batch list)
 and wait for approval. Show the full output-count formula, known costs, unknown
-input/thinking components, resolution and proposed reservation first. Reuse
-model/key answers; never ask for a key value in chat.
+input/thinking components, resolution and proposed reservation first. Use configured access only.
+Never request keys or credential locations.
 
 If the creator explicitly overrides this default by approving a defined
 whole-run plan under a combined cap, record that authorization and proceed
