@@ -6460,6 +6460,6 @@
     "(Locus masks the token in the field with an eye button), and choose": "（Locus 会在输入框中用眼睛按钮掩码显示令牌），然后点击",
     "Build a custom Locus Room from this concept image using the build-original-locus-room skill. Plan the floor layout and seats first. Model the Room in headless Blender, run check_room.py with seat renders, and output the .locusplace file.": "使用 build-original-locus-room 技能，根据这张概念图制作一个自定义 Locus 房间。先规划平面布局和座位。用 Blender 在后台建模，运行 check_room.py 并生成座位视角渲染图，最后输出 .locusplace 文件。",
     "Build a custom Locus Room from this concept image using the build-original-locus-room skill. Plan the floor layout and seats first. Model the Room in headless Blender, run check_room.py with seat renders, check every seat in Studio, and output the .locusplace file.": "使用 build-original-locus-room skill，根据这张概念图制作自定义 Locus 房间。先规划平面布局和座位。在无界面 Blender 中建模，运行 check_room.py 并渲染每个座位，在 Studio 中检查每个座位，最后输出 .locusplace 文件。",
-    "Your agent builds detailed objects in Blender by default. No 3D generation key is needed. Ask it to compare the first render with the reference, inspect the back and close-ups, then refine and check the final export.": "代理默认用 Blender 制作复杂物件，无需 3D 生成服务密钥。让它把初稿与参考图对照，检查背面和特写，再改进模型并核对最终导出结果。"
+    "Your agent builds detailed objects in Blender by default. No 3D generation key is needed. Ask it to compare the first render with the reference, inspect the back and close-ups, then refine and check the final export.": "智能体默认用 Blender 制作复杂物件，无需 3D 生成服务密钥。让它把初稿与参考图对照，检查背面和特写，再改进模型并核对最终导出结果。"
   }
 }
