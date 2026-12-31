@@ -325,3 +325,50 @@ class GallerySiteTests(unittest.TestCase):
         claimed = {mid for sr in scenes_manifest["series"] for mid in sr["members"]}
         self.assertEqual(index_html.count('data-gallery-scene-card data-series-member="true"'), len(claimed))
         self.assertEqual(index_html.count('data-gallery-scene-card data-access='), len(scenes_manifest["scenes"]) - len(claimed))
+
+    def test_web_places_manifest_and_try_in_browser_ctas(self):
+        from tools import render_gallery
+        web_places = render_gallery.load_web_places(ROOT / "data" / "web-places.json")
+        places_by_id = {p["id"]: p for p in self.manifest["places"]}
+        scenes_manifest = json.loads((ROOT / "data" / "gallery-scenes.json").read_text())
+        scenes_by_slug = {s["slug"]: s for s in scenes_manifest["scenes"]}
+
+        self.assertEqual(len(web_places["places"]), 41)
+        self.assertEqual(len(web_places["scenes"]), 13)
+        for place_id, query in web_places["places"].items():
+            self.assertIn(place_id, places_by_id, f"Unknown web place {place_id}")
+            self.assertEqual(places_by_id[place_id]["access"], "free", f"Non-free web place {place_id}")
+            self.assertTrue(query.startswith("?"))
+        for slug, query in web_places["scenes"].items():
+            self.assertIn(slug, scenes_by_slug, f"Unknown web scene {slug}")
+            self.assertEqual(scenes_by_slug[slug]["access"], "free", f"Non-free web scene {slug}")
+            self.assertTrue(query.startswith("?"))
+
+        # Eligible Place gets Try in browser CTA in every locale; Supporter Place does not
+        ocean_car = places_by_id["space.ocean-line-car"]
+        supporter_place = next(p for p in self.manifest["places"] if p["access"] == "supporter")
+        for locale in render_gallery.LOCALES:
+            rendered = render_gallery.place_page(ocean_car, self.manifest, locale, web_places=web_places)
+            self.assertIn('class="gallery-web-cta"', rendered)
+            self.assertIn('href="https://web.enterlocus.com/?scene=ocean-line"', rendered)
+            self.assertIn(render_gallery.COPY[locale]["try_web"], rendered)
+            supporter_html = render_gallery.place_page(supporter_place, self.manifest, locale, web_places=web_places)
+            self.assertNotIn('class="gallery-web-cta"', supporter_html)
+
+        # Preview release Place suppresses Try in browser CTA
+        preview_car = {**ocean_car, "previewRelease": "2.1.0"}
+        self.assertNotIn('class="gallery-web-cta"', render_gallery.place_page(preview_car, self.manifest, "en", web_places=web_places))
+
+        # Eligible Scene gets Try in browser CTA; drone-only Scene does not
+        ocean_scene = scenes_by_slug["ocean-line"]
+        drone_scene = scenes_by_slug["cloud-palace-whale-dragon"]
+        ocean_scene_html = render_gallery.scene_page(ocean_scene, places_by_id, scenes_manifest, "en", web_places=web_places)
+        self.assertIn('class="gallery-web-cta"', ocean_scene_html)
+        self.assertIn('href="https://web.enterlocus.com/?scene=ocean-line"', ocean_scene_html)
+        drone_scene_html = render_gallery.scene_page(drone_scene, places_by_id, scenes_manifest, "en", web_places=web_places)
+        self.assertNotIn('class="gallery-web-cta"', drone_scene_html)
+
+        # Gallery index exposes In browser filter and exact data-web counts
+        index_html = render_gallery.gallery_page(self.manifest, "en", scenes_manifest=scenes_manifest, web_places=web_places)
+        self.assertIn('data-gallery-filter="web"', index_html)
+        self.assertEqual(index_html.count('data-web="true"'), 41 + 13)
