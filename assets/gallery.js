@@ -21,9 +21,9 @@
     const sceneCards = [...app.querySelectorAll('[data-gallery-scene-card]')];
     const sceneSeriesCards = [...app.querySelectorAll('[data-gallery-scene-series-card]')];
     const scenesStatus = app.querySelector('[data-gallery-scenes-status]');
-    const toggles = new Set(['animated', 'sound', 'example']);
+    const toggles = new Set(['animated', 'sound', 'example', 'web']);
     const groups = new Map();
-    const active = { type: 'all', access: 'all', animated: false, sound: false, example: false };
+    const active = { type: 'all', access: 'all', animated: false, sound: false, example: false, web: false };
 
     for (const button of buttons) {
       const group = button.dataset.galleryFilter;
@@ -32,7 +32,7 @@
       button.addEventListener('click', () => {
         const value = button.dataset.value;
         active[group] = toggles.has(group) ? !active[group] : value;
-        if (group === 'example') syncExampleURL();
+        if (group === 'example' || group === 'web') syncFilterURL();
         render();
       });
     }
@@ -49,9 +49,11 @@
     }
     search?.addEventListener('input', render);
     resetters.forEach(button => button.addEventListener('click', reset));
-    // `?examples` opens the Gallery with only downloadable examples shown.
-    if (groups.has('example') && new URLSearchParams(location.search).has('examples')) active.example = true;
-    if (scenesSection && (location.hash === '#scenes' || new URLSearchParams(location.search).has('scenes'))) active.type = 'scene';
+    // `?examples` / `?web` open the Gallery pre-filtered.
+    const initParams = new URLSearchParams(location.search);
+    if (groups.has('example') && initParams.has('examples')) active.example = true;
+    if (groups.has('web') && initParams.has('web')) active.web = true;
+    if (scenesSection && (location.hash === '#scenes' || initParams.has('scenes'))) active.type = 'scene';
     window.addEventListener('hashchange', () => {
       if (scenesSection && location.hash === '#scenes' && active.type !== 'scene') {
         active.type = 'scene';
@@ -59,18 +61,21 @@
       }
     });
 
-    function syncExampleURL() {
+    function syncFilterURL() {
       const params = new URLSearchParams(location.search);
       if (active.example) params.set('examples', ''); else params.delete('examples');
-      const query = params.toString().replace(/(^|&)examples=(?=&|$)/, '$1examples');
+      if (active.web) params.set('web', ''); else params.delete('web');
+      const query = params.toString()
+        .replace(/(^|&)examples=(?=&|$)/, '$1examples')
+        .replace(/(^|&)web=(?=&|$)/, '$1web');
       history.replaceState(history.state, '', location.pathname + (query ? `?${query}` : '') + location.hash);
     }
 
     function reset() {
-      const hadExample = active.example;
-      active.type = 'all'; active.access = 'all'; active.animated = false; active.sound = false; active.example = false;
+      const hadUrlFilter = active.example || active.web;
+      active.type = 'all'; active.access = 'all'; active.animated = false; active.sound = false; active.example = false; active.web = false;
       if (search) search.value = '';
-      if (hadExample) syncExampleURL();
+      if (hadUrlFilter) syncFilterURL();
       render(); search?.focus();
     }
 
@@ -81,23 +86,25 @@
       if (active.access !== 'all' && card.dataset.access !== active.access) return false;
       if (active.animated && card.dataset.animated !== 'true') return false;
       if (active.example && card.dataset.example !== 'true') return false;
+      if (active.web && card.dataset.web !== 'true') return false;
       return !(active.sound && card.dataset.sound !== 'true');
     }
 
     function render() {
       const isSceneMode = active.type === 'scene' && Boolean(scenesSection);
       const query = (search?.value || '').trim().toLocaleLowerCase();
-      const narrowed = Boolean(query) || active.access !== 'all' || active.animated || active.sound || active.example;
+      const narrowed = Boolean(query) || active.access !== 'all' || active.animated || active.sound || active.example || active.web;
       if (isSceneMode) {
         placesSection.hidden = true;
         if (moreExamples) moreExamples.hidden = true;
         scenesSection.hidden = false;
-        const sceneNarrowed = Boolean(query) || active.access !== 'all';
+        const sceneNarrowed = Boolean(query) || active.access !== 'all' || active.web;
         let scenesVisible = 0;
         sceneCards.forEach(card => {
           const matchQuery = !query || card.dataset.search.includes(query);
           const matchAccess = active.access === 'all' || card.dataset.access === active.access;
-          const show = matchQuery && matchAccess;
+          const matchWeb = !active.web || card.dataset.web === 'true';
+          const show = matchQuery && matchAccess && matchWeb;
           card.hidden = sceneNarrowed ? !show : Boolean(card.dataset.seriesMember) || !show;
           if (show) scenesVisible += 1;
         });

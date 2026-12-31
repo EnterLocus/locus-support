@@ -71,8 +71,11 @@
 .gallery-detail-copy h1 { margin: .8rem 0 1rem; font-size: clamp(3rem, 5.4vw, 5.25rem); font-weight: 400; line-height: 1; letter-spacing: -.055em; hyphens: auto; }
 .gallery-detail-copy > p:not(.kicker) { color: var(--muted); font-size: 1.12rem; line-height: 1.7; }
 .gallery-meta { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.5rem 0; }
-.gallery-cta { display: inline-flex; padding: .8rem 1.05rem; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: var(--accent-ink); font-weight: 650; text-decoration: none; }
-.gallery-back { display: inline-block; margin: 2.3rem 0 0; color: var(--accent); font-weight: 600; }
+.gallery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
+.gallery-cta { display: inline-flex; align-items: center; gap: .45rem; padding: .8rem 1.05rem; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: var(--accent-ink); font-weight: 650; text-decoration: none; }
+.gallery-web-cta { display: inline-flex; align-items: center; gap: .45rem; padding: .8rem 1.05rem; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--ink); font-weight: 600; text-decoration: none; transition: border-color .16s ease, color .16s ease; }
+.gallery-web-cta:hover, .gallery-web-cta:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+.gallery-back { display: inline-block; margin: 1.65rem 0 0; color: var(--accent); font-weight: 600; }
 .gallery-cta + .gallery-back { margin-left: .9rem; }
 .gallery-series-members { padding: 0 0 7rem; }
 .gallery-membership { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; margin: 1.15rem 0; }
