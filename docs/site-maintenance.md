@@ -4,14 +4,14 @@
 
 Run `npm ci` and `npm run build`, then
 `python3 tools/serve_site.py`. Pagefind generates a same-origin
-search index from each public page's `data-pagefind-body`. GitHub Pages deploys
-`.site/`, including the index. Dependencies and local evidence are excluded.
+search index from each public page's `data-pagefind-body`. Cloudflare Pages
+(`locus-support`) builds and deploys `.site/`, including the index, on pushes
+to `main`. Dependencies and local evidence are excluded.
 
-**Publish GitHub Pages** builds and deploys the site on pushes to `main` or a
-manual dispatch. It runs one Ubuntu deployment job. Run the applicable Python,
-Blender/RealityKit and browser checks locally before merging; those checks are
-not part of the deployment Action. The separate **Verify public support surface**
-and **Refresh public Gallery** workflows remain disabled.
+Run the applicable Python, Blender/RealityKit and browser checks locally before
+merging; those checks are not part of the deployment build. The separate
+**Verify public support surface** and **Refresh public Gallery** workflows
+remain disabled.
 
 Search supports Command/Ctrl-K and Escape. FAQ questions have stable heading
 IDs; links to them open the matching answer. Keep existing IDs when editing
