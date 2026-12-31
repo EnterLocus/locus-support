@@ -17,12 +17,10 @@ Use explicit source and output paths and fixed random seeds where procedural
 variation is involved. Preserve the original Room when revising it and write a
 separate output version.
 
-Python can model architecture and assemble external furniture, plants, PBR
-materials, and lighting environments. Download chosen assets before building,
-retain their local files, and record source URLs, licenses, required credits,
-and hashes. Check that their terms permit redistribution inside the Room USDZ.
-Do not limit a headless build to primitive furniture or flat colors, and do not
-assume an asset library or paid generation service is required.
+For any additional inputs record their source, license, credits, changes and
+hashes. Check permission for the Room USDZ and any editable files you will
+share. Exclude unverified models, maps and their derivatives. Keep restricted
+stock and its screenshots out of the modeling process.
 
 ## Decide what to code, source, or generate
 
@@ -41,16 +39,12 @@ for a whole Room or drawing a crude boundary by material softness:
   glazing 3D generation fails in practice because generative meshes warp planes,
   round corners, fuse addressable sub-entities, and bake false reflections into
   glass.
-- **Source from licensed libraries or optional single-object image-to-3D**
-  (standalone freeform and sculpted props): high-entropy organic and upholstered
-  forms (sofas, lounge chairs, cushions, plants, rocks, ceramics, sculpture)
-  plus standalone sculpted or ornate hard-surface props (curved solid-wood
-  chairs, carved frames, decorative lamp bodies) that carry no architectural
-  tolerances, large planar spans, or articulated sub-parts—avoiding "programmer
-  art" chamfered boxes. Search the free licensed sources in
-  [Materials and export](materials-and-export.md#asset-and-texture-inputs)
-  first; use creator-authorized
-  [Optional paid generation](optional-paid-generation.md) only when elected.
+- **Model standalone props locally.** Avoid the "programmer art" look of
+  repeated bevels by studying real profiles, how materials join and where
+  the object rests. Use the planting method below for organic forms.
+  Supplement with [cleared assets](materials-and-export.md#asset-and-texture-inputs)
+  where useful. Follow [optional paid generation](optional-paid-generation.md)
+  only on an explicit request within the approved budget.
 - **Bridge hybrid seats and multi-part/SubD objects**: for SubD industrial
   shapes or multi-part articulated equipment that neither simple `bpy` CSG nor
   raw image-to-3D solves cleanly alone, prefer a clean licensed mesh or split
@@ -61,6 +55,37 @@ for a whole Room or drawing a crude boundary by material softness:
   Python to place the eye `0.25–0.35 m` in front of the backrest (never at the
   bounding-box center), and author any paired desk alignment surface as a clean
   Python slab.
+
+## Planting a Room
+
+1. **Design the gaps from the seats.** In the first rough export, frame a
+   landmark through a fork or between clumps. Look from the lowest seat,
+   across the terrace and back through the canopy. Protect paths, the
+   desk, lamps and the downward view of the controls. A shallow dip in
+   the bed can preserve both a tall plant and the horizon.
+2. **Grow a family.** Keep the seed for the main forks separate from seeds
+   for leaf clusters, ground cover and surface paint. Record dimensions in
+   metres, chosen seeds, transforms and script version. Vary branch height,
+   droop, reach and tip lift with age and light. Bend each axis first.
+   Place its children on the bent path and carry bark grain through the
+   joint. Attach the visible base of each painted leaf to its stalk. Check
+   the silhouette above and below against a bright window.
+3. **Fit the whole footprint.** Set the rocks before the smaller plants.
+   Sample the final ground triangles under root toes, the low side of a
+   stone, and both base corners of each blade. Turn or shift a plant to
+   clear adjacent wood, glazing and fixtures. Include any wind motion.
+   Scatter gravel and paint contact shading from those same positions.
+4. **Check the actual export.** If the underside disappears, inspect face
+   orientation and how the destination handles two-sided cutouts before
+   adding leaves. If backs must be modeled, reverse winding and normals,
+   preserve UVs and recheck counts. Rebuild affected lighting groups after
+   a geometry or material edit. Check smooth bark across lightmap seams and
+   switch each lamp group separately.
+5. **Prove the change.** For autumn foliage, hold branch positions and
+   cutout masks fixed while changing pigment. Reimport both exports. Match
+   the camera, light and framing for whole and detail views, then inspect
+   a reverse angle and adjacent frames. Keep the winning recipe and its
+   editable source. Recheck seat anchors if the bounds changed.
 
 ## Run scripts inside Blender
 
@@ -136,9 +161,8 @@ Also run these high-leverage geometric and prop audits before baking or export:
   `LocusBakeUV`. Skip unnecessary semi-transparent glass cups on tables (prone
   to plastic appearance/sort issues), verify functional prop orientation (e.g.,
   teapot spouts facing inward toward the tea mat), avoid decorative shallow
-  reflecting pools that rely on planar mirror reflections, and route complex
-  figurative sculptures, animals, or plush daybeds to licensed/generated meshes
-  instead of crude procedural primitives.
+  reflecting pools that rely on planar mirror reflections, and inspect the
+  profiles of complex sculptures and plush daybeds from the closest seat.
 
 Repair
 the source and rerender affected views. Contact sheets and geometry checks help

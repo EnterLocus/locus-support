@@ -172,14 +172,11 @@ the creator's chosen DCC) owns the spatial skeleton, architectural envelope,
 stairs, guardrails, mullions, single-sheet transmissive glazing, rectilinear
 tables and cabinetry, `deskEntitiesByTeleportID` tabletop slabs, `Hide Desk`
 groups, TV screen quads, empty water basins, luminaire groups, lightmap baking,
-and calibrated seat anchors. Licensed 3D libraries, creator-supplied meshes, or
-optional single-object image-to-3D supply standalone freeform and sculpted
-props—upholstered sofas and lounge chairs, cushions, plants, rocks, ceramics,
-and standalone sculpted hard-surface pieces that need no CAD tolerances or
-moving sub-parts. Never generate a whole Room or architectural shell as one 3D
-mesh, and avoid faking upholstery or organic forms out of primitive chamfered
-boxes ("programmer art") when a suitable licensed asset or optional
-creator-authorized prop fits. See
+and calibrated seat anchors. Start sculpted props in the same editable build.
+Give cushions seams and a load-bearing profile. Give plants a branching
+structure and painted leaves. For a potted tree, rock garden or planted
+terrace, follow [Planting a Room](references/blender-headless.md#planting-a-room).
+Keep the shell and movable parts separate. See
 [Decide what to code, source, or generate](references/blender-headless.md#decide-what-to-code-source-or-generate).
 
 Reuse suitable local textures first. If a surface needs a custom procedural

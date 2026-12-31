@@ -67,6 +67,57 @@ land in `midground.path` rather than the panorama:
   emission stays dark. Use an unlit material, shown under "`light.midground` draws
   no emission" in `reference/locus-asset-format.md`.
 
+## From one plant to a landscape
+
+Start with one editable specimen and a small patch at the intended viewing
+distance. Study cleared real examples for branching and scale. Draw your
+own foliage and bark. Keep the script version, seeds, dimensions in metres,
+paint, transforms and export settings together. If replacing an old asset,
+trace its derivatives through distant silhouettes, terrain shading, reflections
+and lighting. Rebuild affected layers from cleared inputs. Keep credits with
+the sources and the package.
+
+**Set the silhouette.** Vary the years of growth along a trunk. Let older
+branches droop under load and turn up at the ends. Leave some wood visible
+between irregular fans. For a delicate winter spruce, keep windows through
+the crown at three scales, between neighbours, between boughs and within
+each spray. Break settled snow into upper lobes with shaded undersides and
+exposed green tips. Look through the tree from below and in profile.
+
+**Check the cutout at distance.** Pin the first opaque part of a spray to
+the bent twig. Test the alpha threshold in the destination renderer against
+bright and dark skies. Compare a close view, the projected size at the seat
+and a slow pan. If a distant leader disappears, inspect the mip levels and
+strengthen the broken parts locally. Lowering the cutoff everywhere can
+fill every opening. Check whether the source alpha already compensates for
+filtering before applying coverage correction a second time.
+
+**Plant in groups.** Save the openings and sightlines first. Give zones,
+individuals and paint their own stable seeds so editing a flower bed
+doesn't reroll the forest. Cluster younger stems around a few mature ones. Vary
+forks, reach, exposure and crown direction. Compare siblings from two
+angles at a common scale. Change one control at a time in matched views.
+Choose detail by projected size across the available seats and route.
+Fix it at export if another detail setting moves branches or flowers.
+
+**Seat each plant on real ground.** Place rock and fallen wood first.
+Turn stones so one face bears on the slope. On broken wood, carry grain
+along the fibres and show rings across the break. Fit moss to the raised
+bark. Check the contacts from the downhill side and at water level.
+Project roots and both lower corners of bent grass onto the final ground
+triangles. Reject unsupported spans. Follow the local bank and wave bed,
+including the back of a slope. Use those same placements for contact
+shadows. Check the swept volume of moving fronds against nearby wood.
+Keep twigs, cut ends and nearby growth that must disappear together in
+the same masking unit. Test the View alone and with the Room visible.
+
+**Inspect the result in motion.** Reopen the package at the starting pose,
+then check a reverse view and the busiest stretch. Look at adjacent frames
+within each shot at real speed and frame by frame. Watch roots, broken
+leaders, repeated crowns and floating shadows. For a moving loop check
+both sides of the join across successive laps. A held pose can isolate a
+bad transform. Only live playback shows the cadence.
+
 ## Large-scale 4-layer parallax, terrain, geology, and GPU/VRAM craft
 
 Practical lessons distilled from building large coastal, alpine, and stylized
@@ -140,8 +191,7 @@ Practical lessons distilled from building large coastal, alpine, and stylized
   (sunk slightly into the ground) and place only closed, inward-tapered bare
   rocks (`<= 1.1–1.35`) along beaches and intertidal coastlines.
 - **Foliage diversity, distance-graded LOD & GPU texture VRAM discipline**:
-  Repeating one tree model reads like an early-2000s game. Mix multiple scanned
-  age/size variations, broadleaf accents, weathered snags/driftwood, understory
+  Mix related trees of different ages, broadleaf accents, weathered wood, understory
   ferns/shrubs, and root-pivoted `windSway` grasses in the hero zone
   (`r < 95 m`, tight individual bounds for clean Room keep-out), and
   sector-batch upland canopy (`95..148 m`). Keep `midground.usdz` within hard
