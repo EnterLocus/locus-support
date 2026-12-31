@@ -171,7 +171,9 @@ under `tools/` are CLIs versus importable Python helpers.
 ## Original midground objects
 
 Skip modeling for panorama-only Views. Keep placement and scale under author
-control. See [3D midground](references/midground-3d.md).
+control. For trees, undergrowth, driftwood or a planted shore, follow
+[From one plant to a landscape](references/midground-3d.md#from-one-plant-to-a-landscape).
+The same guide covers 3D midground export.
 
 Model new 3D assets locally in Blender by default, including complex props.
 Do not ask for a model, a provider choice, an API key or a credential location.

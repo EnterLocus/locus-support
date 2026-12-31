@@ -32,15 +32,14 @@ a material looks plausible from a visitor's eye point.
 
 ## Asset and texture inputs
 
-When modeling demands detail that suitable external assets could provide,
-search available libraries rather than assuming primitive placeholders are the
-only option. Use only the models and textures needed for the selected Room;
-downloading a large library does not make it a Room input. The creator may supply their own
-properly licensed model, select a free licensed model, or ask an image
-model to generate a needed texture. Treat all of these as authoring inputs, not as
-runtime-ready Room content: use Blender to normalize axes, scale, and
-materials; resolve every external dependency; UV-map the model where needed;
-prepare file-backed PBR maps; and review the final exported USDZ.
+For a new prop, start with original modeling and painting in the build.
+Use [the planting method](blender-headless.md#planting-a-room) for organic
+forms. Supplement with creator-selected or licensed inputs when appropriate.
+Check the individual files and their distribution terms, including any
+textures packed inside a model and any editable sources to be shared. If a
+plant is replaced, regenerate its baked shadows and reflections too. In
+Blender, normalize axes and scale, resolve external dependencies, check UVs
+and file-backed PBR maps, and review the final exported USDZ.
 
 Useful public sources include:
 
