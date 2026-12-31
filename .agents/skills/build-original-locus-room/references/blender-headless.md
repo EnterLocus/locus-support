@@ -81,8 +81,9 @@ for a whole Room or drawing a crude boundary by material softness:
    preserve UVs and recheck counts. Rebuild affected lighting groups after
    a geometry or material edit. Check smooth bark across lightmap seams and
    switch each lamp group separately.
-5. **Prove the change.** For autumn foliage, hold branch positions and
-   cutout masks fixed while changing pigment. Reimport both exports. Match
+5. **Prove the change.** For an autumn colour study, hold branch positions
+   and cutout masks fixed while changing pigment. This produces separate
+   authoring variants. Reimport both exports. Match
    the camera, light and framing for whole and detail views, then inspect
    a reverse angle and adjacent frames. Keep the winning recipe and its
    editable source. Recheck seat anchors if the bounds changed.

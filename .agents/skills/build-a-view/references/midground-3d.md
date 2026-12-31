@@ -84,6 +84,14 @@ the crown at three scales, between neighbours, between boughs and within
 each spray. Break settled snow into upper lobes with shaded undersides and
 exposed green tips. Look through the tree from below and in profile.
 
+For a repeatable comparison, render a single tree on transparent film from
+three level angles. Use the same orthographic scale throughout. In the top
+part of each silhouette, count pixels above half alpha and divide by the
+area of their convex hull. Subtract from one to estimate the open fraction.
+Keep the crop and resolution fixed. Two crowns with the same fraction can
+look quite different if one has a single large hole and the other has many
+fine gaps. Judge the composition again in the View.
+
 **Check the cutout at distance.** Pin the first opaque part of a spray to
 the bent twig. Test the alpha threshold in the destination renderer against
 bright and dark skies. Compare a close view, the projected size at the seat

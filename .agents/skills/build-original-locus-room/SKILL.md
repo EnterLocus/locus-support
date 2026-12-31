@@ -176,7 +176,8 @@ and calibrated seat anchors. Start sculpted props in the same editable build.
 Give cushions seams and a load-bearing profile. Give plants a branching
 structure and painted leaves. For a potted tree, rock garden or planted
 terrace, follow [Planting a Room](references/blender-headless.md#planting-a-room).
-Keep the shell and movable parts separate. See
+Keep the shell and movable parts separate. Never generate a whole Room
+or architectural shell as one 3D mesh. See
 [Decide what to code, source, or generate](references/blender-headless.md#decide-what-to-code-source-or-generate).
 
 Reuse suitable local textures first. If a surface needs a custom procedural
