@@ -41,7 +41,8 @@ _LITERAL_NAMES = {
 def public_html_files(root: Path) -> list[Path]:
     excluded = {".git", ".site", ".scratch", "node_modules", "tests", "test-results", "playwright-report"}
     return sorted(path.relative_to(root) for path in root.rglob("*.html")
-                  if not any(part in excluded for part in path.relative_to(root).parts))
+                  if path != root / "404.html"  # Pages serves this single file at any missing URL.
+                  and not any(part in excluded for part in path.relative_to(root).parts))
 
 
 def _key(value: str) -> str:
