@@ -40,6 +40,15 @@ class SiteLocalizationTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         return root
 
+    def test_root_error_document_is_copied_verbatim_only_once(self):
+        root = self.build_fixture()
+        (root / '404.html').write_text(PAGE)
+        build_site.build()
+        output = root / '.site'
+        self.assertEqual(list(output.rglob('404.html')), [output / '404.html'])
+        self.assertEqual((output / '404.html').read_text(), PAGE)
+        self.assertNotIn('/404', (output / 'sitemap.xml').read_text())
+
     def test_generator_preserves_source_and_localizes_public_links_and_seo(self):
         root = self.build_fixture({
             'Welcome': 'Bienvenue', 'A description': 'Une description', 'Hello': 'Bonjour',

@@ -149,7 +149,7 @@ def resolve_nav_href(page_rel_dir, href):
     # string ("" for the site root). Mirrors how a browser would resolve the
     # relative href against the page's own URL.
     base = page_rel_dir if page_rel_dir not in ("", ".") else "."
-    return posixpath.normpath(posixpath.join(base, href))
+    return posixpath.normpath(posixpath.join(base, href)).lstrip("/")
 
 
 def solid_png(width, height=1):
@@ -373,6 +373,9 @@ class PublicSiteTests(unittest.TestCase):
                 route = "/" if relative == pathlib.Path("index.html") else (
                     f"/{relative.parent.as_posix()}/"
                 )
+                if relative == pathlib.Path("404.html"):
+                    route = "/404.html"
+                    self.assertEqual(parser.meta.get("robots"), "noindex")
                 canonical = f"https://enterlocus.com{route}"
                 self.assertEqual(parser.meta.get("og:url"), canonical)
                 relations = {
@@ -413,7 +416,9 @@ class PublicSiteTests(unittest.TestCase):
                 parsed = urllib.parse.urlsplit(href)
                 if parsed.scheme or href.startswith("#"):
                     continue
-                target = (path.parent / urllib.parse.unquote(parsed.path)).resolve()
+                local = urllib.parse.unquote(parsed.path)
+                base = ROOT if local.startswith("/") else path.parent
+                target = (base / local.lstrip("/")).resolve()
                 if parsed.path.endswith("/") or target.is_dir():
                     target = target / "index.html"
                 with self.subTest(page=path.relative_to(ROOT), href=href):

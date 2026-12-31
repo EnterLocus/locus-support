@@ -1,2 +1,4 @@
 /zh-hans /zh-Hans/ 301
 /zh-hans/* /zh-Hans/:splat 301
+/zh-hant /zh-Hant/ 301
+/zh-hant/* /zh-Hant/:splat 301
