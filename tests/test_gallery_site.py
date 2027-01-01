@@ -17,7 +17,7 @@ class GallerySiteTests(unittest.TestCase):
     def test_lowpoly_pairs_are_exposed_in_their_public_series(self):
         from tools import external_assets
         groups = {
-            "low-poly-cabins": {"space.cloud-garden-cabin", "space.root-library", "space.layered-lodge"},
+            "low-poly-cabins": {"space.root-library", "space.layered-lodge"},
             "low-poly-landscapes": {"destination.cloud-garden-isles", "destination.ancient-forest",
                                     "destination.jungle-terraces"},
         }
@@ -333,8 +333,8 @@ class GallerySiteTests(unittest.TestCase):
         scenes_manifest = json.loads((ROOT / "data" / "gallery-scenes.json").read_text())
         scenes_by_slug = {s["slug"]: s for s in scenes_manifest["scenes"]}
 
-        self.assertEqual(len(web_places["places"]), 41)
-        self.assertEqual(len(web_places["scenes"]), 13)
+        self.assertEqual(len(web_places["places"]), 33)
+        self.assertEqual(len(web_places["scenes"]), 12)
         for place_id, query in web_places["places"].items():
             self.assertIn(place_id, places_by_id, f"Unknown web place {place_id}")
             self.assertEqual(places_by_id[place_id]["access"], "free", f"Non-free web place {place_id}")
@@ -371,4 +371,4 @@ class GallerySiteTests(unittest.TestCase):
         # Gallery index exposes In browser filter and exact data-web counts
         index_html = render_gallery.gallery_page(self.manifest, "en", scenes_manifest=scenes_manifest, web_places=web_places)
         self.assertIn('data-gallery-filter="web"', index_html)
-        self.assertEqual(index_html.count('data-web="true"'), 41 + 13)
+        self.assertEqual(index_html.count('data-web="true"'), 33 + 12)

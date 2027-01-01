@@ -110,7 +110,7 @@
       "title": "Holiday Lights · Maple Courtyard House",
       "description": "Paired golden bells and a vermilion bow crown the living hall bridge, while folded lanterns glow across both bridges, the engawa walk, the courtyard corridors and the central maple.",
       "roomID": "space.japanese-courtyard-mansion",
-      "viewID": "destination.winter-lake-lights",
+      "viewID": "destination.winter-valley-lights",
       "roomTitle": "Maple Courtyard House",
       "viewTitle": "Winter Lake Lights",
       "seatID": "seat.living-sofa-east",
@@ -2038,13 +2038,12 @@
       "title": "Canopy Overlook · Alpine Lake Under the Milky Way",
       "description": "Canopy Overlook paired with Alpine Lake Under the Milky Way.",
       "roomID": "space.canopy-stargazing-deck",
-      "viewID": "destination.milky-way-alpine-lake",
+      "viewID": "destination.starlight-pine-canyon",
       "roomTitle": "Canopy Overlook",
       "viewTitle": "Alpine Lake Under the Milky Way",
       "seatID": null,
       "dayCycleMode": "followSystem",
       "fixedHour": null,
-      "access": "supporter",
       "image": {
         "url": "https://media.enterlocus.net/gallery/scene-66795371eac051a4dd468017cd23c9b3f65b3821d8fff1527e5e67511c22cb77.jpg",
         "width": 1280,
@@ -2081,7 +2080,8 @@
         "sha256": "30a768ec0de7bf7db94032c59f0a35a53b3d0326ced67d3cea892e2936ed223a",
         "minimumAppVersion": "1.6.3",
         "contentVersion": "1.0.0"
-      }
+      },
+      "access": "free"
     },
     {
       "id": "official.moon-viewing-tea-lake",
@@ -2350,7 +2350,7 @@
       "title": "Free Capsule · Low Orbit Earth",
       "description": "Free Capsule paired with Low Orbit Earth.",
       "roomID": "space.free-capsule",
-      "viewID": "destination.low-orbit-earth",
+      "viewID": "destination.earth-from-space",
       "roomTitle": "Free Capsule",
       "viewTitle": "Low Orbit Earth",
       "seatID": null,
@@ -2454,7 +2454,7 @@
       "title": "Aegean Terrace Estate · White Sand Atoll",
       "description": "Aegean Terrace Estate paired with White Sand Atoll.",
       "roomID": "space.aegean-terrace-estate",
-      "viewID": "destination.white-sand-atoll",
+      "viewID": "destination.tropical-shallow-bay",
       "roomTitle": "Aegean Terrace Estate",
       "viewTitle": "White Sand Atoll",
       "seatID": null,
@@ -2506,7 +2506,7 @@
       "title": "Maple Courtyard House · Autumn River Valley",
       "description": "Maple Courtyard House paired with Autumn River Valley.",
       "roomID": "space.japanese-courtyard-mansion",
-      "viewID": "destination.autumn-river-valley",
+      "viewID": "destination.autumn-hill-view",
       "roomTitle": "Maple Courtyard House",
       "viewTitle": "Autumn River Valley",
       "seatID": null,
@@ -2662,7 +2662,7 @@
       "title": "Olive & Oak Café · Above the Clouds",
       "description": "Olive & Oak Café paired with Above the Clouds.",
       "roomID": "space.sunlit-cafe",
-      "viewID": "destination.cloud-sea-level",
+      "viewID": "destination.celestial-cloud-sea",
       "roomTitle": "Olive & Oak Café",
       "viewTitle": "Above the Clouds",
       "seatID": null,
@@ -2714,7 +2714,7 @@
       "title": "Olive & Oak Café · Spruit Sunrise",
       "description": "Olive & Oak Café paired with Spruit Sunrise.",
       "roomID": "space.sunlit-cafe",
-      "viewID": "destination.spruit-sunrise",
+      "viewID": "destination.sunlit-bay",
       "roomTitle": "Olive & Oak Café",
       "viewTitle": "Spruit Sunrise",
       "seatID": null,
@@ -2755,58 +2755,6 @@
         "url": "https://media.enterlocus.net/examples/scene.example-sunlit-cafe-sunrise/scene.example-sunlit-cafe-sunrise-1.0.0.locusplace",
         "byteCount": 203829,
         "sha256": "007da3aff84fca8c4adcfc442174a470d2b25104c619edab74df44ac431a78ec",
-        "minimumAppVersion": "1.6.3",
-        "contentVersion": "1.0.0"
-      }
-    },
-    {
-      "id": "official.old-town-cafe-winter",
-      "slug": "old-town-cafe-winter",
-      "exampleID": "scene.example-old-town-cafe-winter",
-      "title": "Old Town Café · Winter Valley Lights",
-      "description": "Old Town Café paired with Winter Valley Lights.",
-      "roomID": "space.old-town-cafe",
-      "viewID": "destination.winter-valley-lights",
-      "roomTitle": "Old Town Café",
-      "viewTitle": "Winter Valley Lights",
-      "seatID": null,
-      "dayCycleMode": "followSystem",
-      "fixedHour": null,
-      "access": "supporter",
-      "image": {
-        "url": "https://media.enterlocus.net/gallery/scene-748798b1c501d4768f0d40683bf4639c8693daeaac14843f00c63f25d511b29e.jpg",
-        "width": 1280,
-        "height": 720,
-        "sha256": "748798b1c501d4768f0d40683bf4639c8693daeaac14843f00c63f25d511b29e"
-      },
-      "localizations": {
-        "zh-Hans": {
-          "title": "老城咖啡馆 · 冬日山谷灯火"
-        },
-        "zh-Hant": {
-          "title": "老城咖啡館 · 冬日山谷燈火"
-        },
-        "ja": {
-          "title": "オールドタウン・カフェ · 冬の谷の灯り"
-        },
-        "ko": {
-          "title": "구시가지 카페 · 겨울 계곡의 불빛"
-        },
-        "de": {
-          "title": "Altstadtcafé · Lichter im Wintertal"
-        },
-        "fr": {
-          "title": "Café de la vieille ville · Lumières de la vallée en hiver"
-        },
-        "es": {
-          "title": "Café del casco antiguo · Luces del valle invernal"
-        }
-      },
-      "download": {
-        "fileName": "scene.example-old-town-cafe-winter-1.0.0.locusplace",
-        "url": "https://media.enterlocus.net/examples/scene.example-old-town-cafe-winter/scene.example-old-town-cafe-winter-1.0.0.locusplace",
-        "byteCount": 162820,
-        "sha256": "905f6c7118e7befce50394d27f1e0a116867910080a305f526aa22bc9e199d19",
         "minimumAppVersion": "1.6.3",
         "contentVersion": "1.0.0"
       }
@@ -2859,58 +2807,6 @@
         "url": "https://media.enterlocus.net/examples/scene.example-lakeside-cabin-shore/scene.example-lakeside-cabin-shore-1.0.0.locusplace",
         "byteCount": 275179,
         "sha256": "588b501f1512c48090f60ce692ca0a9032a9abb91312b39b7bc62052318492fb",
-        "minimumAppVersion": "1.6.3",
-        "contentVersion": "1.0.0"
-      }
-    },
-    {
-      "id": "official.cloud-garden",
-      "slug": "cloud-garden",
-      "exampleID": "scene.example-cloud-garden",
-      "title": "Cloud Garden Cabin · Cloud Garden Isles",
-      "description": "Cloud Garden Cabin paired with Cloud Garden Isles.",
-      "roomID": "space.cloud-garden-cabin",
-      "viewID": "destination.cloud-garden-isles",
-      "roomTitle": "Cloud Garden Cabin",
-      "viewTitle": "Cloud Garden Isles",
-      "seatID": null,
-      "dayCycleMode": "followSystem",
-      "fixedHour": null,
-      "access": "free",
-      "image": {
-        "url": "https://media.enterlocus.net/gallery/scene-5ba8072f86027ea3bac2942a7837466cd8afa98a37d02eed4d3a2582c8499ed1.jpg",
-        "width": 1280,
-        "height": 720,
-        "sha256": "5ba8072f86027ea3bac2942a7837466cd8afa98a37d02eed4d3a2582c8499ed1"
-      },
-      "localizations": {
-        "zh-Hans": {
-          "title": "云上花园小屋 · 云上花园浮岛"
-        },
-        "zh-Hant": {
-          "title": "雲上花園小屋 · 雲上花園浮島"
-        },
-        "ja": {
-          "title": "雲の庭のキャビン · 雲の庭の浮島"
-        },
-        "ko": {
-          "title": "구름 정원 오두막 · 구름 정원 섬"
-        },
-        "de": {
-          "title": "Wolkengarten-Hütte · Wolkengarten-Inseln"
-        },
-        "fr": {
-          "title": "Cabane du jardin des nuages · Îles du jardin des nuages"
-        },
-        "es": {
-          "title": "Cabaña del jardín de nubes · Islas del jardín de nubes"
-        }
-      },
-      "download": {
-        "fileName": "scene.example-cloud-garden-1.0.0.locusplace",
-        "url": "https://media.enterlocus.net/examples/scene.example-cloud-garden/scene.example-cloud-garden-1.0.0.locusplace",
-        "byteCount": 138574,
-        "sha256": "820a4afaf2cfc5c1b6285771ed6578a03d8cc0d8f229f39ed7a0a79966e49dd9",
         "minimumAppVersion": "1.6.3",
         "contentVersion": "1.0.0"
       }
@@ -3078,7 +2974,7 @@
       "title": "Skyline Office · Midnight Metropolis",
       "description": "Skyline Office paired with Midnight Metropolis.",
       "roomID": "space.skyline-office",
-      "viewID": "destination.deep-night-future-city",
+      "viewID": "destination.tokyo-night-overlook",
       "roomTitle": "Skyline Office",
       "viewTitle": "Midnight Metropolis",
       "seatID": null,
@@ -3234,7 +3130,7 @@
       "title": "Horizon Atelier · Above the Clouds",
       "description": "Horizon Atelier paired with Above the Clouds.",
       "roomID": "space.horizon-atelier",
-      "viewID": "destination.cloud-sea-level",
+      "viewID": "destination.celestial-cloud-sea",
       "roomTitle": "Horizon Atelier",
       "viewTitle": "Above the Clouds",
       "seatID": null,
@@ -3286,7 +3182,7 @@
       "title": "Cascade House · Morning in the Giant Waterfall Valley",
       "description": "Cascade House paired with Morning in the Giant Waterfall Valley.",
       "roomID": "space.cascade-house",
-      "viewID": "destination.giant-waterfall-valley",
+      "viewID": "destination.misty-redwood-grove",
       "roomTitle": "Cascade House",
       "viewTitle": "Morning in the Giant Waterfall Valley",
       "seatID": null,
@@ -3338,7 +3234,7 @@
       "title": "Crossbeam House · Pine Valley",
       "description": "Crossbeam House paired with Pine Valley.",
       "roomID": "space.crossbeam-house",
-      "viewID": "destination.pine-valley",
+      "viewID": "destination.snowy-pine-valley",
       "roomTitle": "Crossbeam House",
       "viewTitle": "Pine Valley",
       "seatID": null,
@@ -3884,8 +3780,7 @@
       "description": "Warm window seats in sunlit and winter cafés from sunrise to above the clouds.",
       "members": [
         "official.sunlit-cafe-cloud-sea",
-        "official.sunlit-cafe-sunrise",
-        "official.old-town-cafe-winter"
+        "official.sunlit-cafe-sunrise"
       ],
       "localizations": {
         "de": {
@@ -3920,8 +3815,7 @@
       "kind": "curated",
       "cover": [
         "official.sunlit-cafe-cloud-sea",
-        "official.sunlit-cafe-sunrise",
-        "official.old-town-cafe-winter"
+        "official.sunlit-cafe-sunrise"
       ]
     },
     {
@@ -3929,7 +3823,6 @@
       "title": "Low Poly Worlds",
       "description": "Handcrafted low-poly cabins paired with their matching stylized worlds.",
       "members": [
-        "official.cloud-garden",
         "official.root-library",
         "official.layered-lodge"
       ],
@@ -3965,7 +3858,6 @@
       },
       "kind": "curated",
       "cover": [
-        "official.cloud-garden",
         "official.root-library",
         "official.layered-lodge"
       ]
