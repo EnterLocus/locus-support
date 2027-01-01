@@ -64,6 +64,32 @@ list: clear paths and focal points, no floating or intersecting objects,
 sufficient visible-surface thickness, readable usable desks, and distinct
 all-on vs. small-lights-only lighting moods.
 
+### Starting dimensions
+
+Adjust these to the design:
+
+| Part | Starting range |
+| --- | --- |
+| Door opening | 0.85–1.0 m wide, 2.05–2.3 m high |
+| Desk or dining table top | 0.72–0.76 m |
+| Sofa seat | 0.40–0.46 m |
+| Stair riser | 0.16–0.19 m, same tread depth throughout |
+| Guardrail | 1.0–1.1 m above its floor |
+
+Seated eye height is roughly the cushion top plus 0.60–0.65 m when relaxed, or
+0.70–0.75 m when upright.
+
+### Stairs
+
+- Size the steps so that twice the riser plus the tread is about 600–650 mm.
+- Leave open floor in the direction of travel before the first tread. A stair
+  that starts right behind a wall or planter cannot be entered.
+- End every flight at a connected landing, through a real opening in the slab,
+  with headroom over the last steps.
+- Work out the open side of the landing from the direction the top flight
+  travels. Leave that side clear and guard the other fall edges. A gap on some
+  other side does not count.
+
 ## Use both inputs through the build
 
 Set a comparison camera to the concept's eye height, framing, and direction.

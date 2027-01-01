@@ -321,8 +321,30 @@ highlight unchanged.
 - Update the editable source and verify exported
   `UsdPreviewSurface.inputs:clearcoatRoughness` so future exports never revert.
 
+### Guard glass and sliding doors
+
+- **Make guard glass read as a guard.** Clear glass at about 1.5% opacity
+  looked like an open drop on the headset. On every fall edge (void, stair,
+  terrace) use a light tint and a visible cap rail.
+- **Glaze only the outermost leaf of a stacked-open slider.** Overlapping leaves
+  each add another full-height transparent layer that nobody can tell apart.
+- **Keep leaves at least 4 cm from a pane**, including any wind motion.
+
 ## 4. Isolate defects and verify on Apple Vision Pro
 
+- **Expect Room materials to be brighter on the headset than on the Mac.** The
+  two use different tone curves. For the same linear value the headset result
+  is about 1.4 times as bright at 0.18 and 1.5 times at 1.0, and it stops
+  rising at an input of 2.30 where the Mac curve continues to 6.04. Views keep
+  the Mac curve on the headset, so the balance between Room and View changes too.
+  - Use Mac captures to compare revisions. Do not use them to approve final
+    lamp, neon or white-wall brightness. Report that as not verified until it
+    is seen on a headset.
+  - The curve works per color channel. As a starting point keep the strongest
+    channel of saturated neon below about 2.0, or the hue can shift towards
+    white. Warm white diffusers keep the `1.5–3.0` range above.
+  - Do not bake a correction for either curve into base color, emission or
+    light layers.
 - **Causal A/B for lighting or glass artifacts:** hold Room, View, seat, sun,
   EV, and app version fixed. Change one parameter in a recoverable copy, verify
   which Room variant is actually loaded, and compare all-off, all-on, and each

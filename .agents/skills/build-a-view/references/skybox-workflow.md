@@ -100,6 +100,32 @@ Review a perspective audit immediately. A wide beach photo, even if cropped to
 2:1, is not a full sphere. Do not stretch a non-2:1 output to conceal the failure;
 ask for a corrected sphere. The CLI rejects non-2:1 sources.
 
+### Write a prompt for a View that surrounds a Room
+
+The Room supplies the floor, windows, roof and furniture. The View supplies the
+world outside. In each prompt:
+
+- Ask for the full 360×180° equirectangular panorama at 2:1. Make each prompt
+  complete on its own, without "same as above".
+- Keep the space around the camera free of interiors, window frames, decks,
+  railings, furniture and nearby lamps. Write "no nearby buildings" for a town,
+  not "no buildings", and give distances. Do not ask for an empty circular
+  clearing. Natural ground reads better.
+- Keep trunks, rocks and foliage from crowding the camera. Put the main
+  attraction at eye level or slightly below, with a detailed middle distance
+  and real depth behind it. Side and rear views must hold up too, without
+  repeating the main subject.
+- Choose one time of day and one light direction. Make separate prompts for
+  day and night. Keep dark scenes readable in layers.
+- Leave out people, animals, traffic, boats, falling petals and large particles
+  near the camera. Frozen movement is obvious.
+- With a lake, river or sea, say where the waterline goes. For example: "The
+  camera floats about two meters above calm water. The distant waterline and
+  the foot of the far shore lie on the horizontal midline or just below it."
+  Then measure it against the
+  [waterline rule](water-and-shore.md#1-painted-waterline-rule-required-for-all-water-views).
+  A prompt does not prove the result.
+
 ## 2. Restore ambiguous regions once, with global context
 
 For a low-resolution AI base, first perform a native approximately 4K-wide
@@ -229,6 +255,11 @@ the face. Inspect palms, shorelines, buildings and horizon against the input.
 A featureless sky face can remain the deterministic source projection. This
 preserves its smoothness; its file size is not evidence of new detail.
 
+To decide whether a face is featureless, convert it to luma, blur it with
+σ = 1 px and take the standard deviation. Below about 5 on a 0–255 scale, keep
+the source projection. Asking an image model to add fine detail to an almost
+empty dark sky has returned gravel.
+
 Keep originals in `faces/`; put accepted edited faces and a copy of its metadata
 in `enhanced/`. Every face with meaningful detail must be enhanced: vegetation,
 sea, clouds and sand are not featureless. Do not copy four detailed faces through
@@ -305,6 +336,23 @@ sufficient context, then merge and review again. A simple wrap repair belongs
 at the center of a rolled panorama or the `pz` face. Preserve neighboring good
 pixels. Avoid unlimited rerolls: agree on a small attempt budget, record failed
 outputs, and discard a candidate if repeated content drift remains.
+
+Lessons from wrap and seam repair:
+
+- **Measure first and leave a clean join alone.** Divide the mean difference
+  across the wrap columns by the mean difference between ordinary neighboring
+  columns, in top, middle and bottom bands. Near 1 is clean. Above about 1.3
+  look at a crop before spending anything. Editing a clean face has made it
+  worse.
+- **Do not blur the seam band before the edit.** A model told to preserve the
+  picture turned that soft ramp into a hard stripe.
+- **Ask for the whole image to become one scene**, with even haze, brightness
+  and sharpness. "Repaint a band" left the edges of that band visible.
+- **Similarity scores mean the opposite in a repair.** For enhancement, a face
+  that no longer matches its input has drifted. For a repair, the input holds
+  the defect, so a good fix scores lower. Averages over the whole image can
+  hide a good local fix too. Use the difference image to find the changed
+  spots, then judge those crops by eye.
 
 For sky dots or noise, prefer retaining the smooth source sky or an explicitly
 reviewed sky mask with a soft boundary. Do not apply a blanket blur that wipes

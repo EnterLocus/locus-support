@@ -255,7 +255,11 @@ belongs in **Preview in 3D**), and never include Cycles-only optical illusions
 (such as planar reflecting-pool mirror reflections or opaque white light-beam
 cones) that do not exist in real time. Use [Materials and export](references/materials-and-export.md)
 for export-safe PBR and [Lighting and glass](references/lighting-and-glass.md)
-for controlled fixtures, baked irradiance lighting, and glazing. A lamp that
+for controlled fixtures, baked irradiance lighting, and glazing. For neon,
+lampshades, a sense of speed or a stylized look, read
+[Effects without full-screen post-processing](references/materials-and-export.md#effects-without-full-screen-post-processing).
+Room materials are brighter on the headset than on the Mac, so leave final lamp
+and white-wall brightness unapproved until it is seen there. A lamp that
 only glows as a fixture is incomplete when the scene calls for it to light
 nearby architecture: bake each semantic luminaire group into its own
 `lighting.bakedIndirect.layers` image using **`mode: "irradiance"`** (Locus

@@ -37,6 +37,11 @@ the burner surface or top of the logs:
   Empty `+90°` about X (`rotation_euler = (+pi/2, 0, 0)`) so local `+Y` points
   straight up in RealityKit. Tuck the emitter slightly behind the front log so
   flames rise naturally from the log stack without clipping the grate or lintel.
+- Flame height follows the burner's depth, not its length: about
+  `0.55 m × (depth / 0.14 m)^0.4`, kept between 0.30 and 0.90 m. Size the
+  emitter to the real burner and check that the firebox opening clears that
+  height. The flame starts at the anchor, so an anchor above the fuel makes it
+  float.
 - Runs continuously by default (never tied to `luminaireGroups` and carries no
   sound; pair it with an emitter in `sound.json` if crackling audio is wanted).
   To let visitors cycle multi-stage fire states (for example `off`, `embers`,
@@ -67,6 +72,10 @@ For a **Room-owned pool, plunge basin, or reflecting tray** declared in
   reflecting pools whose hero thumbnail depends on Cycles mirror reflections
   (dry zen gardens, stone courts, or deep plunge basins read much more honestly
   on device).
+- Room water reflects the View's panorama and covers the basin. An enclosed
+  courtyard pool can show sky where walls stand, and lamps modeled under the
+  surface disappear. Check the nearest seat before building a design around
+  either one.
 - Set `minimumAppVersion` to `"1.3.0"` or later (higher if subfields require it;
   check with `tools/validate_locusplace.py`).
 - If outdoor View water passes beneath a Room terrace or infinity pool, prefer
@@ -200,6 +209,16 @@ at most 128 MiB; no unreferenced audio files) in the Room root directory:
 }
 ```
 
+- **Make loops that do not give themselves away.** Trim any fade-in, fade-out
+  or slow level drift first. Overlap the tail and head with equal-power curves
+  for ambience. For music, cut on a whole bar where the chord matches the
+  opening. Check the decoded file, because AAC can add a short silence at the
+  wrap. ALAC in `.m4a` avoids it. Play at least four repeats.
+- Give layers that loop together lengths without a common factor, for example
+  17, 19 and 22 s, so the mix does not repeat every time the shortest one does.
+- Placed sources (`point`, `points`) need mono clips. Listen to the original,
+  the left and right channels and the mono sum before converting. Summing can
+  cancel or swell the sound.
 - Total `gain` across all `1...8` sources must be `<= 1.0`.
 - `role`: `"background"` (arbitrates by `backgroundPriority` `0...100` against
   the paired View), `"effect"` (point/points loops or `random` cues with

@@ -120,6 +120,46 @@ Keep the generated `material.json` with the editable project. Include the
 engine credit, exact revision, recipe, seed and any reference scan ID in
 provenance. Record rights for the Room and any other inputs separately.
 
+## Size textures by viewing distance
+
+Size each map by how near a visitor gets. Starting points in pixels:
+
+| Surface | Color / normal / roughness |
+| --- | --- |
+| Floors, desk tops and a feature wall within 1–3 m | 2048 / 1024 / 512 |
+| Fabrics, marble, plaster, cabinets, rugs | 1024 / 512 / 256 |
+| Exterior cladding, pool tile, pebbles, soil, bark | 512 / 256 / 256 |
+| Sculpted furniture | 1024 / 512 / 256 |
+
+Check the density at the seat as well. Surfaces within reach need about
+3,000–4,000 px/m and walls 1–2 m away about 1,000–2,000 px/m. Get there with
+metric UVs and tiling, not with one huge map.
+
+### Wood floors and joinery
+
+- Run the grain along each board. Stagger the end joints and keep the desk
+  grain quieter than the floor.
+- Vary color, roughness and the normal map together per board, from a fixed
+  seed. Edges then catch the light without painted black lines. A 4.4 × 2.2 m
+  tile with ten 22 cm rows and two boards per row is a good start.
+- Give cut ends their own end-grain map. A repeated tile cannot continue the
+  grain around a corner.
+- Check a desk edge up close and the floor under raking light.
+
+## Effects without full-screen post-processing
+
+Locus has no full-screen bloom, motion blur, color grading or temporal
+anti-aliasing pass. Do not design an asset that needs one. Build the effect
+into the asset:
+
+| Wanted | Do this |
+| --- | --- |
+| Neon or lamp glow | Use an emissive mesh and bake its light onto the nearby walls, floor and furniture as a [light layer](lighting-and-glass.md). String lights can use a Scene's `decorLights`, which draw their own halo. |
+| A sense of speed | Move near objects past the window, add slower far layers, passing lights and matching sound. Keep the cabin still around the visitor. Never fake a radial or full-screen blur. Locus does not know where the eyes look, so the blur lands on what the visitor is looking at and can cause discomfort. |
+| Light through a lampshade | Use a textured emission map that keeps the weave. Blender subsurface scattering does not survive export, so bake the look you need. |
+| Stylized look | Use shape, palette and painted textures on standard PBR materials. No toon shader is needed. |
+| Less shimmer | Fix the cause with [Flicker prevention](flicker-prevention.md). Anti-aliasing smooths geometry edges, not sparkling highlights or noisy textures. |
+
 ## Known RealityKit failures
 
 **Do not rely on a double-sided material flag.** It can be back-face culled.
@@ -139,6 +179,22 @@ natural wood), and subtle normal maps.
 **Do not ship one packed ORM image.** An occlusion/roughness/metallic texture
 can render black in the target path. Split it into separate grayscale roughness
 and metallic image files, then wire each to its own input.
+
+**Give every texture a unique file name.** USD export can write all images into
+one folder by file name. Two imported models whose maps are both `color.jpg`
+then silently share one file, and a chair ends up wearing another prop's metal.
+Prefix each map with its model and fail the export on a collision.
+
+**Check that every texture reader names a real UV set.** In the exported USDZ,
+each `UsdPrimvarReader_float2` `inputs:varname` must match a `texCoord2f`
+primvar on every mesh that uses the material. If it matches none, RealityKit
+falls back to the mesh's first set. With `LocusIndirectUV` present, stone can
+then sample the lightmap layout and streak. List the primvars with
+`UsdGeom.PrimvarsAPI(prim).GetPrimvars()` before suspecting the textures.
+
+**Do not rely on a normal map for deep relief up close.** It reads flat in
+stereo. A fieldstone chimney or rough rock within a few meters needs real
+displaced geometry, driven by the same height map, with its edges closed.
 
 **Do not use a zero-thickness desktop.** Desk measurement needs a real tabletop
 volume. Model a slab with a physical thickness and map the desk seat to that
