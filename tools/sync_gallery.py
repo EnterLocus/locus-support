@@ -359,7 +359,15 @@ def export(catalog, descriptor, archive, profile, images, photo_registry=None, r
         selected.extend((entry, app_version) for entry, app_version in
                         select_release_previews(catalog, profile, release_previews)
                         if entry['packageID'] not in normal_ids)
+    retiring_ids = {
+        pid
+        for item in catalog.get('extensions', {}).get('locus.places.series.v1', {}).get('series', [])
+        if str(item.get('id', '')).startswith('retiring-soon')
+        for pid in item.get('members', [])
+    }
     for entry, preview_release in selected:
+        if entry['packageID'] in retiring_ids:
+            continue
         preview = entry['preview']
         pid = entry['packageID']
         if not re.fullmatch(r'(?:destination|space)\.[a-z0-9-]+', pid):
@@ -394,6 +402,8 @@ def export(catalog, descriptor, archive, profile, images, photo_registry=None, r
         raise ValueError('Duplicate Place identity or slug')
     series = []
     for item in catalog.get('extensions', {}).get('locus.places.series.v1', {}).get('series', []):
+        if str(item.get('id', '')).startswith('retiring-soon'):
+            continue
         by_id = {place['id']: place for place in places}
         members = []
         for package_id in item['members']:

@@ -303,7 +303,7 @@ class RenderingTests(unittest.TestCase):
                 prefix = '' if locale == 'en' else f'/{locale}'
                 self.assertIn(f'href="{prefix}/gallery/place/cloud-garden-isles/"', page)
                 self.assertNotIn('media.enterlocus.net/examples/', page)
-        other = render_gallery.place_page(self.places['destination.toposcope-sunset'], self.gallery, 'en')
+        other = render_gallery.place_page(self.places['destination.golden-gate-hills'], self.gallery, 'en')
         self.assertNotIn('data-gallery-example-withheld', other)
 
     def test_every_locale_has_every_example_string_and_feature(self):
