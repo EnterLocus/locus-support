@@ -50,6 +50,8 @@ regions anchored to `panorama.path` via `sourcePanoramaSHA256`:
 - **Loop quality**: trim source easing frames before searching loop cuts, use a
   short forward dissolve only where smooth, never reverse-loop water, and test
   four consecutive repeats.
+- **Production steps**: see
+  [Make a loop that looks natural](#make-a-loop-that-looks-natural).
 - **`media.dayNight` (`1.4.11+`, omit for static daytime `media`)**: the only
   `media` shape allowed with `sunPath.panoramaBlend` (also requires `daySky`,
   `sky.mask`, and `gpuTextures` v2 sidecars). Video tracks must have a
@@ -59,6 +61,50 @@ regions anchored to `panorama.path` via `sourcePanoramaSHA256`:
   dimensions (`<= 4096×2048`, aggregate decode budget `<= 4096×2048`).
 - **Worked examples** in <https://enterlocus.com/data/place-examples.json>: `destination.emerald-grotto`,
   `destination.desert-canyon-oasis`, `destination.graniteperch`.
+
+### Make a loop that looks natural
+
+Start from useful existing footage. Generate video only when the creator asks
+for it and has approved the cost.
+
+1. **Cover the whole moving system.** Include the fall, its impact, the pool it
+   feeds, the foam and the glint. A wide clip covers the area but smears a
+   narrow waterfall. Composite a separate close-up offline if the fall needs
+   more pixels, and deliver both from one file so they share one clock.
+2. **Direct the motion.** Ask for a locked camera, steady light and motion that
+   continues through both ends, with no settling and no cuts. Describe where
+   the water enters and leaves relative to landmarks. Check the flow direction
+   in each area. One reversed pool spoils the clip, and playing it backwards
+   breaks the areas that were right.
+3. **Register the clip before touching the mask.** A doubled ridge or railing
+   usually means the clip sits in the wrong place. Use the clip's real angular
+   height, not a rounded one. Search small shifts in pitch, span and yaw for
+   the lowest difference over static structure such as rock or buildings. Then
+   look at a 50/50 blend with the photo.
+4. **Trim, then close the loop.** Generated clips often slow down at both ends.
+   Compare the motion there with the middle and cut the slow frames first.
+   Then use a short forward dissolve, about 0.5–1 s. Never reverse water and
+   never hold a frame.
+5. **Draw the mask by intent.** Outline the water you mean to move, then extend
+   it where the clip shows real contact motion. Smooth falls and distant glint
+   score low on motion measures, so do not let a threshold remove them. Keep
+   mismatched rock and plants in the photo. A wide feather can cover a thin
+   peak that never moves, so check every hard edge inside it.
+6. **Treat three edges differently.** Where video meets photo, fade fully to
+   black before the region ends. Where two video regions meet, compute the
+   feather across the shared edge and add no fade there. At the `u = 0 / 1`
+   wrap, make the first and last mask columns equal and add no feather. Put the
+   horizon fade in the sky when the sea moves all the way to the horizon.
+7. **Encode once from the best master.** Use 8-bit 4:2:0 limited range. Full
+   range output from raw RGB has turned a sea green. Repeated lossy encodes
+   with a short keyframe interval pulse in brightness.
+8. **Judge the composite, not the scores.** Play at least four repeats at normal
+   speed through the real mask, with a Room visible and with Animated View off.
+   A better seam number has come with worse-looking water.
+
+To join several clips into one band of sea, cut them from the same panorama,
+overlap them and switch in a narrow feather over calm water or behind a fixed
+landmark. Blending across the whole overlap doubles the rocks.
 
 ## 2. Shader fireflies (`fireflies`, App 1.3.0+)
 
@@ -205,3 +251,23 @@ Contract: `tools/package_sound.py`.
     (`intervalSeconds` `[0.25, 600]`, `maxConcurrent: 1`, optional
     `avoidImmediateRepeat`).
   - Translate source titles in `localizations.<lang>.soundTitles` keyed by `id`.
+
+### Prepare the clips
+
+- **Measure every generated clip before using it.** Sound models often ignore
+  requests for sparseness. Print the level of each second. More than about
+  10 dB of swing across a bed means a one-off effect, not a loop. Levels can
+  also differ by tens of dB between clips, so set gain per clip.
+- **Prefer low, full bird calls and water.** Thin calls with most energy above
+  3 kHz can sound like equipment feedback.
+- **Fix density by spacing, not by boosting.** Raising a very quiet floor also
+  raises its noise. Keep a few good events and rebuild the gaps from the
+  quietest part of the recording.
+- **Close the loop on the decoded sound.** Trim fades and slow drift, then
+  overlap tail and head with equal-power curves for ambience. AAC can add a
+  short silence at the wrap. ALAC in `.m4a` avoids it. Check short level
+  windows across the join and listen to at least four repeats.
+- **Give layers lengths without a common factor.** Loops of 17, 19 and 22 s take
+  almost two hours to line up again. Equal lengths repeat together every time.
+- Listen to any sound that comes with an accepted video before making a new bed.
+  It can be extracted and placed as its own source.

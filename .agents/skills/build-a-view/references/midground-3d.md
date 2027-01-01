@@ -100,6 +100,10 @@ strengthen the broken parts locally. Lowering the cutoff everywhere can
 fill every opening. Check whether the source alpha already compensates for
 filtering before applying coverage correction a second time.
 
+If a stand reads as a dark wall, hide the second row first. Move competing
+crowns apart before thinning one tree. Then add depth between inner sprays and
+break up pale bands of snow.
+
 **Plant in groups.** Save the openings and sightlines first. Give zones,
 individuals and paint their own stable seeds so editing a flower bed
 doesn't reroll the forest. Cluster younger stems around a few mature ones. Vary

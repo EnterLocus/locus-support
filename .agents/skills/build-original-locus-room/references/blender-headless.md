@@ -115,6 +115,20 @@ add-ons. Repeated builds should replace only their own scene or named
 collection without accumulating duplicates. Save the `.blend` and separate
 long authoring, baking, review, and export stages so they can be retried.
 
+Two traps in generated scenes:
+
+- **Use stable indices in object names, not raw floating-point values.** Blender
+  5.2 read a long number after a dot as a duplicate-name suffix and aborted
+  with `stoi out of range`. Check that names stay unique after USD export.
+- **Turn props about their own center.** A mesh built in world coordinates has
+  its object origin at the scene origin. Rotating the object swings the prop
+  away from its shelf. Transform the mesh about its own center instead.
+
+When a licensed plant model is used, inspect it before placing copies. One
+file can hold several variants in a row, and each variant can be separate bark,
+leaf and stem meshes. Pick one whole plant, record its world transforms before
+regrouping, then check its height and soil contact.
+
 ## Render, inspect, and repair
 
 Create cameras at the intended seat eye positions and facing directions from
@@ -146,6 +160,17 @@ Also run these high-leverage geometric and prop audits before baking or export:
   real seat furniture and solid floor beneath it (`>= 0.5 m` inset from
   unguarded edges), and match authentic cultural seating typology rather than
   defaulting every deck to a generic Western sofa.
+- **Cushions that rest on the backrest:** Tilt back pillows about 3–8° more than
+  the backrest behind them, or 12–20° against an upright back. Put the pillow's
+  foot in front of the backrest face by about half its thickness plus its
+  height × (sin of the pillow tilt − sin of the backrest tilt), so its top
+  touches the backrest instead of passing through it. Render each seat type
+  once from the side at seat height.
+- **Furniture and props make sense together:** Every chair faces its table, its
+  partner or the view. Ottomans do not turn their backs to the coffee table.
+  Books, pens and cushions lie as gravity would leave them. Pots and legs sit
+  fully on their support. Pendants reach the ceiling. Look at joinery from the
+  back and below, where shelves, handles and lamp heads need visible brackets.
 - **No buried column caps or overlapping `LocusBakeUV` on pedestal tables:**
   Terminate table pedestals and columns flush against the tabletop underside
   with `cap_ends=False` (never let a capped cylinder poke inside the tabletop
@@ -164,6 +189,11 @@ Also run these high-leverage geometric and prop audits before baking or export:
   teapot spouts facing inward toward the tea mat), avoid decorative shallow
   reflecting pools that rely on planar mirror reflections, and inspect the
   profiles of complex sculptures and plush daybeds from the closest seat.
+
+For revisions keep one overall camera and one detail camera fixed, with the same
+lens, exposure and preview light, so before and after can be compared. Judge
+base materials in neutral daylight first. Test a new camera at low samples,
+because a lamp or chair back close to the lens can fill the frame.
 
 Repair
 the source and rerender affected views. Contact sheets and geometry checks help
